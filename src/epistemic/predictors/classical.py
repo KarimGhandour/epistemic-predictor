@@ -26,6 +26,11 @@ class EpistemicPredictor(ABC):
     def predict_proba(self, obs: ObservableBatch) -> np.ndarray:
         """Predict P(Y = 1 | observable evidence) of shape (W,) in [0, 1]."""
 
+    @property
+    def contains_neural_component(self) -> bool:
+        """Return True iff this predictor includes any learned neural network component."""
+        return False
+
     @abstractmethod
     def count_parameters(self) -> int:
         """Return number of fitted scalar parameters."""
@@ -542,6 +547,13 @@ class HybridFallbackClusterPredictor(EpistemicPredictor):
         if name is not None:
             self.name = name
 
+    @property
+    def contains_neural_component(self) -> bool:
+        """Explicitly report whether either primary or fallback predictor is neural."""
+        return bool(
+            self.primary.contains_neural_component or self.fallback.contains_neural_component
+        )
+
     def fit(
         self, train_obs: ObservableBatch, train_y: np.ndarray | None = None
     ) -> HybridFallbackClusterPredictor:
@@ -566,4 +578,202 @@ class HybridFallbackClusterPredictor(EpistemicPredictor):
 
     def count_parameters(self) -> int:
         return self.primary.count_parameters() + self.fallback.count_parameters()
+
+
+class ApproxPartitionBayesPredictor(EpistemicPredictor):
+    """Purely classical approximate Bayesian provenance marginalization (B5_approx_partition_is).
+
+    Scales latent-partition marginalization beyond the Bell-number tractability limit (n <= 7)
+    via exact conditional Chinese Restaurant Process (CRP) Monte Carlo sampling:
+    1. Known-provenance reports form fixed initial tables satisfying all must-link and
+       cannot-link constraints.
+    2. By Kingman/Pitman exchangeability of CRP(theta), seating each unknown-provenance
+       report sequentially into existing tables (weight = block size) or a new table
+       (weight = theta) yields exact i.i.d. draws G^(m) ~ P_CRP(G | constraints).
+    3. Averaging exact cluster-marginalized joint likelihoods P(S, Y=y | G^(m)) over M draws
+       in log space gives an unbiased marginal-likelihood estimator that is asymptotically
+       exact as M -> inf and contains ZERO neural parameters.
+    """
+
+    name = "B5_approx_partition_is"
+    information_regime = "claims_history_and_partial_provenance_classical_approx_marginal"
+
+    def __init__(
+        self,
+        n_samples: int = 64,
+        crp_theta: float = 1.0,
+        fit_copy_prob: bool = False,
+        seed: int = 0,
+        name: str | None = None,
+    ) -> None:
+        if n_samples < 1:
+            raise ValueError(f"n_samples must be >= 1, got {n_samples}")
+        if crp_theta <= 0.0:
+            raise ValueError(f"crp_theta must be > 0, got {crp_theta}")
+        self.n_samples = int(n_samples)
+        self.crp_theta = float(crp_theta)
+        self.fit_copy_prob = bool(fit_copy_prob)
+        self.seed = int(seed)
+        if name is not None:
+            self.name = name
+        self._base = ClassicalClusterBayesPredictor(fit_copy_prob=fit_copy_prob)
+        self.last_partitions_evaluated: np.ndarray = np.array([], dtype=np.int64)
+        self.last_inference_seconds: float = 0.0
+
+    def fit(
+        self, train_obs: ObservableBatch, train_y: np.ndarray | None = None
+    ) -> ApproxPartitionBayesPredictor:
+        self._base.fit(train_obs, train_y)
+        return self
+
+    def predict_proba(self, obs: ObservableBatch) -> np.ndarray:
+        import math
+        import time
+
+        from epistemic.oracle.exact import (
+            _normalize_binary_log_joint,
+            exact_posterior_dependent_single,
+        )
+
+        t0 = time.perf_counter()
+        rng = np.random.default_rng(self.seed)
+
+        a_hat = self._base.alpha_hat
+        b_hat = self._base.beta_hat
+        pi_hat = self._base.pi_hat
+        c_hat = self._base.c_hat
+        lp_y1_prior = math.log(max(pi_hat, 1e-15))
+        lp_y0_prior = math.log(max(1.0 - pi_hat, 1e-15))
+
+        k_arr = obs.history_correct.astype(np.float64)
+        m_arr = obs.history_total.astype(np.float64)
+        r_bar_all = np.where(obs.mask, (a_hat + k_arr) / (a_hat + b_hat + m_arr), 0.5)
+
+        w_count = obs.n_worlds
+        out = np.empty(w_count, dtype=np.float64)
+        parts_eval = np.empty(w_count, dtype=np.int64)
+
+        for w in range(w_count):
+            mask_w = obs.mask[w]
+            claims = obs.claims[w, mask_w]
+            n = int(claims.size)
+            if n == 0:
+                out[w] = pi_hat
+                parts_eval[w] = 1
+                continue
+
+            cids = obs.observed_cluster_ids[w, mask_w]
+            pk = obs.provenance_known[w, mask_w]
+            r_bar = r_bar_all[w, mask_w]
+
+            if self.fit_copy_prob:
+                c_eff = np.full(n, c_hat, dtype=np.float64)
+            else:
+                obs_c = obs.observed_copy_probs[w, mask_w].astype(np.float64)
+                c_eff = np.where(pk, obs_c, c_hat)
+
+            # Fast exact path when 100% provenance is observed (unique constrained partition)
+            if bool(np.all(pk)):
+                cluster_q = r_bar.copy()
+                for cid in np.unique(cids):
+                    idx = np.where(cids == cid)[0]
+                    cluster_q[idx] = float(np.mean(cluster_q[idx]))
+                out[w] = exact_posterior_dependent_single(
+                    claims=claims,
+                    cluster_ids=cids,
+                    cluster_reliabilities=cluster_q,
+                    copy_probs=c_eff,
+                    prior_pi=pi_hat,
+                )
+                parts_eval[w] = 1
+                continue
+
+            # Precompute per-report log copy probabilities for Z=1 and Z=0
+            log_p_z1 = np.empty(n, dtype=np.float64)
+            log_p_z0 = np.empty(n, dtype=np.float64)
+            for i in range(n):
+                ci = float(c_eff[i])
+                si = int(claims[i])
+                p1 = ci if si == 1 else (1.0 - ci)
+                p0 = ci if si == 0 else (1.0 - ci)
+                log_p_z1[i] = -math.inf if p1 <= 0.0 else math.log(p1)
+                log_p_z0[i] = -math.inf if p0 <= 0.0 else math.log(p0)
+
+            # Fixed initial tables for known-provenance reports
+            known_blocks: list[list[int]] = []
+            known_idx = np.where(pk)[0]
+            if known_idx.size > 0:
+                for cid in np.unique(cids[known_idx]):
+                    known_blocks.append([int(i) for i in known_idx[cids[known_idx] == cid]])
+            unk_idx = [int(i) for i in np.where(~pk)[0]]
+
+            log_y1_draws = np.empty(self.n_samples, dtype=np.float64)
+            log_y0_draws = np.empty(self.n_samples, dtype=np.float64)
+            theta = self.crp_theta
+
+            for m_idx in range(self.n_samples):
+                blocks = [b.copy() for b in known_blocks]
+                seated = int(known_idx.size)
+                for u in unk_idx:
+                    denom = seated + theta
+                    draw = float(rng.random()) * denom
+                    cum = 0.0
+                    placed = False
+                    for b in blocks:
+                        cum += len(b)
+                        if draw < cum:
+                            b.append(u)
+                            placed = True
+                            break
+                    if not placed:
+                        blocks.append([u])
+                    seated += 1
+
+                ll1 = lp_y1_prior
+                ll0 = lp_y0_prior
+                for b in blocks:
+                    sz = len(b)
+                    q_sum = 0.0
+                    s_z1 = 0.0
+                    s_z0 = 0.0
+                    for i in b:
+                        q_sum += float(r_bar[i])
+                        s_z1 += float(log_p_z1[i])
+                        s_z0 += float(log_p_z0[i])
+                    q_j = min(max(q_sum / sz, 1e-12), 1.0 - 1e-12)
+                    lq = math.log(q_j)
+                    l1mq = math.log(1.0 - q_j)
+
+                    a1 = lq + s_z1
+                    b1 = l1mq + s_z0
+                    if math.isinf(a1) and a1 < 0 and math.isinf(b1) and b1 < 0:
+                        ll1 = -math.inf
+                    else:
+                        mx = a1 if a1 >= b1 else b1
+                        ll1 += mx + math.log(math.exp(a1 - mx) + math.exp(b1 - mx))
+
+                    a0 = l1mq + s_z1
+                    b0 = lq + s_z0
+                    if math.isinf(a0) and a0 < 0 and math.isinf(b0) and b0 < 0:
+                        ll0 = -math.inf
+                    else:
+                        mx = a0 if a0 >= b0 else b0
+                        ll0 += mx + math.log(math.exp(a0 - mx) + math.exp(b0 - mx))
+
+                log_y1_draws[m_idx] = ll1
+                log_y0_draws[m_idx] = ll0
+
+            tot_y1 = -np.inf if np.all(np.isneginf(log_y1_draws)) else float(logsumexp(log_y1_draws))
+            tot_y0 = -np.inf if np.all(np.isneginf(log_y0_draws)) else float(logsumexp(log_y0_draws))
+            out[w] = float(_normalize_binary_log_joint(np.array([tot_y0]), np.array([tot_y1]))[0])
+            parts_eval[w] = self.n_samples
+
+        self.last_partitions_evaluated = parts_eval
+        self.last_inference_seconds = time.perf_counter() - t0
+        return out
+
+    def count_parameters(self) -> int:
+        # (pi_hat, alpha_hat, beta_hat, c_hat) + crp_theta hyperparameter
+        return 5 if self.fit_copy_prob else 4
+
 

@@ -1,0 +1,127 @@
+{
+  "M1_history_only_control": {
+    "dev": {
+      "brier_mean": 0.05473015546120889,
+      "brier_std": 0.0003309378728378036,
+      "hcer_090_mean": 0.014425453040007035,
+      "hcer_090_std": 0.0005509912667235968,
+      "kl_to_info_matched_mean": 0.005579440395893629,
+      "kl_to_info_matched_std": 0.0003897543691085817,
+      "nll_mean": 0.1812049133333271,
+      "nll_std": 0.0012117590258828364
+    },
+    "dev_rel_shift_recent_m8": {
+      "brier_mean": 0.03052091846622752,
+      "brier_std": 0.001646362882832486,
+      "hcer_090_mean": 0.005049333007450617,
+      "hcer_090_std": 9.430813213826349e-05,
+      "kl_to_info_matched_mean": 0.014600531596942435,
+      "kl_to_info_matched_std": 0.004079692607235319,
+      "nll_mean": 0.11945285620386267,
+      "nll_std": 0.006596093498184086
+    },
+    "dev_rel_shift_silent": {
+      "brier_mean": 0.32449648548053867,
+      "brier_std": 0.007662084784053365,
+      "hcer_090_mean": 0.37744243432615676,
+      "hcer_090_std": 0.014335272575006018,
+      "kl_to_info_matched_mean": 0.020010229823414195,
+      "kl_to_info_matched_std": 0.002490889747038146,
+      "nll_mean": 1.148041915085356,
+      "nll_std": 0.0408056618663843
+    },
+    "dev_unseen": {
+      "brier_mean": 0.08233629443304225,
+      "brier_std": 0.00037797064145576333,
+      "hcer_090_mean": 0.030079813445185778,
+      "hcer_090_std": 0.0013382225285417297,
+      "kl_to_info_matched_mean": 0.008353688502582052,
+      "kl_to_info_matched_std": 0.0007792084018118013,
+      "nll_mean": 0.26612482781570035,
+      "nll_std": 0.0007975226319682344
+    }
+  },
+  "M1_id_dropout_100_fixed": {
+    "dev": {
+      "brier_mean": 0.05473015546120889,
+      "brier_std": 0.0003309378728378036,
+      "hcer_090_mean": 0.014425453040007035,
+      "hcer_090_std": 0.0005509912667235968,
+      "kl_to_info_matched_mean": 0.005579440395893629,
+      "kl_to_info_matched_std": 0.0003897543691085817,
+      "nll_mean": 0.1812049133333271,
+      "nll_std": 0.0012117590258828364
+    },
+    "dev_rel_shift_recent_m8": {
+      "brier_mean": 0.03052091846622752,
+      "brier_std": 0.001646362882832486,
+      "hcer_090_mean": 0.005049333007450617,
+      "hcer_090_std": 9.430813213826349e-05,
+      "kl_to_info_matched_mean": 0.014600531596942435,
+      "kl_to_info_matched_std": 0.004079692607235319,
+      "nll_mean": 0.11945285620386267,
+      "nll_std": 0.006596093498184086
+    },
+    "dev_rel_shift_silent": {
+      "brier_mean": 0.32449648548053867,
+      "brier_std": 0.007662084784053365,
+      "hcer_090_mean": 0.37744243432615676,
+      "hcer_090_std": 0.014335272575006018,
+      "kl_to_info_matched_mean": 0.020010229823414195,
+      "kl_to_info_matched_std": 0.002490889747038146,
+      "nll_mean": 1.148041915085356,
+      "nll_std": 0.0408056618663843
+    },
+    "dev_unseen": {
+      "brier_mean": 0.08233629443304225,
+      "brier_std": 0.00037797064145576333,
+      "hcer_090_mean": 0.030079813445185778,
+      "hcer_090_std": 0.0013382225285417297,
+      "kl_to_info_matched_mean": 0.008353688502582052,
+      "kl_to_info_matched_std": 0.0007792084018118013,
+      "nll_mean": 0.26612482781570035,
+      "nll_std": 0.0007975226319682344
+    }
+  },
+  "M1_id_dropout_100_preserved_audit002_anomaly": {
+    "dev": {
+      "brier_mean": 0.10337062272235897,
+      "brier_std": 0.017485779313955296,
+      "hcer_090_mean": 0.06052720865374102,
+      "kl_to_info_matched_mean": 0.1563689096348016,
+      "label": "PRESERVED_AUDIT002_ANOMALY_UNTRAINED_EMBEDDINGS",
+      "nll_mean": 0.3480208873072236
+    },
+    "dev_rel_shift_recent_m8": {
+      "brier_mean": 0.0992850865524939,
+      "brier_std": 0.03814617897882472,
+      "hcer_090_mean": 0.04741481346448394,
+      "kl_to_info_matched_mean": 0.21146890522837536,
+      "label": "PRESERVED_AUDIT002_ANOMALY_UNTRAINED_EMBEDDINGS",
+      "nll_mean": 0.330043896072397
+    },
+    "dev_rel_shift_silent": {
+      "brier_mean": 0.39465493507536337,
+      "brier_std": 0.048125322683815065,
+      "hcer_090_mean": 0.47490882964694514,
+      "kl_to_info_matched_mean": 0.29168894543453633,
+      "label": "PRESERVED_AUDIT002_ANOMALY_UNTRAINED_EMBEDDINGS",
+      "nll_mean": 1.57661099510112
+    },
+    "dev_unseen": {
+      "brier_mean": 0.08340241260113944,
+      "brier_std": 0.00054145784048829,
+      "hcer_090_mean": 0.029691784820564567,
+      "kl_to_info_matched_mean": 0.009400287424601928,
+      "label": "PRESERVED_AUDIT002_ANOMALY_UNTRAINED_EMBEDDINGS",
+      "nll_mean": 0.2683801013433831
+    }
+  },
+  "epistemic_label": "PRELIMINARY RESULT (P0.1 Preflight Replay - Dev Splits Only)",
+  "experiment_id": "E1-PREFLIGHT-DROPOUT100-001",
+  "max_abs_diff_under_source_id_mutation": 0.0,
+  "max_abs_diff_vs_M1_history_only": 0.0,
+  "n_seeds": 5,
+  "note": "Retains results/E1-SOURCE-DROPOUT-003 untouched; verifies that enforcing source-ID disabling at both training and evaluation eliminates the untrained-embedding seen-source degradation (0.1034 -> ~0.0547, matching M1_history_only identically).",
+  "runtime_seconds": 97.26870545199927
+}

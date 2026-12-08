@@ -29,6 +29,53 @@ from epistemic.oracle.exact import (
 )
 from epistemic.worlds.schemas import ObservableBatch, PrivilegedBatch
 
+REFERENCE_TAXONOMY: dict[str, dict[str, str]] = {
+    "O1_privileged": {
+        "category": "privileged_true_parameter_reference",
+        "exact_under_model": "yes_privileged_upper_bound",
+        "notes": "Conditions on simulator true r_i/q_j, true cluster assignments, and true copy probs.",
+    },
+    "O2_single_world": {
+        "category": "exact_observable_posterior_when_provenance_observed",
+        "exact_under_model": "yes_when_100pct_provenance_known_or_independent",
+        "notes": (
+            "Exact single-world Bayes posterior ONLY when provenance is 100% observed (or worlds "
+            "are independent). Under partial or hidden provenance, treating unknown reports as "
+            "isolated singletons is a MISSPECIFIED naive-singleton reference (O2_naive_unknown_singleton), "
+            "NOT the exact provenance-marginalized Bayes posterior."
+        ),
+    },
+    "O2_naive_unknown_singleton": {
+        "category": "misspecified_naive_singleton_reference",
+        "exact_under_model": "no_ignores_latent_copying_among_unknown_reports",
+        "notes": (
+            "Alias for o2_single_world_predict under partial/hidden provenance; explicitly NOT "
+            "an exact information-matched reference because exact inference must marginalize "
+            "over latent dependency partitions."
+        ),
+    },
+    "O3_cross_world": {
+        "category": "exact_cross_world_training_conditioned_posterior",
+        "exact_under_model": "yes_stationary_persistent_sources",
+        "notes": "Pools labeled training claims across persistent source IDs plus disjoint eval histories.",
+    },
+    "O4_latent_partition_exact": {
+        "category": "exact_latent_partition_marginalization",
+        "exact_under_model": "yes_under_crp_partition_prior_for_n_le_7",
+        "notes": "Exhaustively sums over all constraint-consistent set partitions (Bell number B_n).",
+    },
+    "B5_approx_partition_is": {
+        "category": "classical_approximate_bayesian_marginalization",
+        "exact_under_model": "asymptotically_exact_crp_importance_sampling",
+        "notes": "Purely classical Monte Carlo marginalization over constrained CRP partitions; scales to arbitrary n.",
+    },
+    "O2_stationary_under_drift": {
+        "category": "misspecified_stationary_bayesian_under_reliability_drift",
+        "exact_under_model": "no_assumes_r_deploy_equals_r_hist",
+        "notes": "Stationary O2/B3_EB predictor evaluated under silent deployment reliability shift.",
+    },
+}
+
 
 def o1_privileged_predict(
     observable: ObservableBatch,
@@ -43,11 +90,15 @@ def o2_single_world_predict(
     assume_independent: bool = False,
     respect_provenance_known: bool = True,
 ) -> np.ndarray:
-    """O2: Single-world observable oracle strictly avoiding hidden-cluster leakage.
+    """O2: Single-world observable reference strictly avoiding hidden-cluster leakage.
 
-    Unlike legacy `info_matched_oracle_predict`, when `respect_provenance_known=True`
-    any report with `provenance_known == False` is NOT grouped via `source_ids`,
-    preventing hidden-provenance cluster membership from leaking through `orig_sid`.
+    When provenance is 100% observed (or worlds are independent), this is the EXACT
+    observable-information Bayesian posterior under the generative model.
+    When provenance is partial or hidden (`provenance_known` contains False entries),
+    treating unknown reports as isolated singletons is a MISSPECIFIED naive-singleton
+    reference (`O2_naive_unknown_singleton`) rather than exact latent-partition Bayes;
+    use `exact_latent_provenance_batch` (n <= 7) or `ApproxPartitionBayesPredictor`
+    for provenance-marginalized inference.
     """
     alphas = observable.beta_alpha + observable.history_correct.astype(np.float64)
     betas = observable.beta_beta + (
@@ -430,6 +481,7 @@ def o4_claims_and_history_predict(eval_obs: ObservableBatch) -> np.ndarray:
 
 
 __all__ = [
+    "REFERENCE_TAXONOMY",
     "audit_history_double_counting",
     "o1_privileged_predict",
     "o2_single_world_predict",

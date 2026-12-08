@@ -352,6 +352,20 @@ def generate_world_dataset(
                 true_cluster_ids[w, :pos] = true_cluster_ids[w, perm]
                 true_copy_probs[w, :pos] = true_copy_probs[w, perm]
                 latent_z[w, :pos] = latent_z[w, perm]
+
+            # Post-permutation anti-leakage relabeling (P0.2): reassign observed_cluster_ids on
+            # unknown-provenance reports strictly in post-permutation order so generation order
+            # cannot be recovered by sorting observed_cluster_ids. Preserves legacy hashes when
+            # mask_hidden_provenance_source_ids is False.
+            if config.mask_hidden_provenance_source_ids and pos > 0:
+                pk_w = provenance_known[w, :pos]
+                if not np.all(pk_w):
+                    known_cids = observed_cluster_ids[w, :pos][pk_w]
+                    next_cid = int(np.max(known_cids)) + 1 if known_cids.size > 0 else 0
+                    for slot in range(pos):
+                        if not pk_w[slot]:
+                            observed_cluster_ids[w, slot] = next_cid
+                            next_cid += 1
         else:
             raise ValueError(f"Unknown mode: {config.mode}")
 

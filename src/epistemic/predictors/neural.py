@@ -465,10 +465,34 @@ class TorchEpistemicPredictor(EpistemicPredictor):
         self.arch = arch
         self.cfg = train_config or NeuralTrainConfig()
         self.name = name or arch
-        self.information_regime = _REGIME_BY_ARCH[arch]
+        self._disable_source_id = bool(
+            float(self.cfg.source_id_dropout) >= 1.0
+            or arch
+            in (
+                "B1_raw_neural",
+                "M1_history_only",
+                "M2_cluster_aware",
+                "M2_cluster_rawsize",
+                "M2_mixed_provenance",
+                "M3_set_attention",
+            )
+        )
+        if float(self.cfg.source_id_dropout) >= 1.0 and arch in (
+            "M1_id_dropout",
+            "M1_deepsets",
+            "M1_flat_concat",
+            "M1_id_history_gated",
+        ):
+            self.information_regime = "claims_and_history_identity_disabled"
+        else:
+            self.information_regime = _REGIME_BY_ARCH[arch]
         self.device = resolve_device(self.cfg.device)
         self.source_to_idx: dict[int, int] = {}
         self.model: nn.Module | None = None
+
+    @property
+    def contains_neural_component(self) -> bool:
+        return True
 
     def _build_model(self, vocab_size: int, max_reports: int) -> nn.Module:
         hd = self.cfg.hidden_dim
@@ -478,7 +502,10 @@ class TorchEpistemicPredictor(EpistemicPredictor):
             return _SourceConditionedNet(vocab_size=vocab_size, emb_dim=16, hidden_dim=hd)
         if self.arch in ("M1_deepsets", "M1_id_dropout", "M1_randomized_source_identity"):
             return _ContextualizedDeepSetsNet(
-                vocab_size=vocab_size, use_source_id=True, emb_dim=8, hidden_dim=hd
+                vocab_size=vocab_size,
+                use_source_id=not self._disable_source_id,
+                emb_dim=0 if self._disable_source_id else 8,
+                hidden_dim=hd,
             )
         if self.arch == "M1_id_history_gated":
             return _HistoryGatedSourceNet(
@@ -493,8 +520,8 @@ class TorchEpistemicPredictor(EpistemicPredictor):
             return _FlatConcatContextualizedNet(
                 max_reports=max_reports,
                 vocab_size=vocab_size,
-                use_source_id=True,
-                emb_dim=8,
+                use_source_id=not self._disable_source_id,
+                emb_dim=0 if self._disable_source_id else 8,
                 hidden_dim=max(32, int(hd * 0.75)),
             )
         if self.arch in ("M2_cluster_aware", "M2_mixed_provenance"):
@@ -526,6 +553,8 @@ class TorchEpistemicPredictor(EpistemicPredictor):
         mask: torch.Tensor,
     ) -> torch.Tensor:
         assert self.model is not None
+        if self._disable_source_id:
+            src_idx = torch.zeros_like(src_idx)
         if self.arch == "B1_raw_neural":
             return self.model(claims_signed, mask)
         if self.arch == "B2_source_id_neural":
@@ -552,11 +581,17 @@ class TorchEpistemicPredictor(EpistemicPredictor):
         torch.manual_seed(self.cfg.seed)
         np.random.seed(self.cfg.seed)
 
-        active_sids = train_obs.source_ids[train_obs.mask]
-        unique_sids = np.unique(active_sids[active_sids >= 0])
-        # Reserve 0 for UNK / unseen sources
-        self.source_to_idx = {int(s): idx + 1 for idx, s in enumerate(unique_sids)}
-        vocab_size = len(unique_sids) + 1
+        if self._disable_source_id:
+            # Enforce identical train/eval information-access contract when identity is disabled:
+            # no source vocabulary is populated and no untrained embedding rows exist.
+            self.source_to_idx = {}
+            vocab_size = 1
+        else:
+            active_sids = train_obs.source_ids[train_obs.mask]
+            unique_sids = np.unique(active_sids[active_sids >= 0])
+            # Reserve 0 for UNK / unseen sources
+            self.source_to_idx = {int(s): idx + 1 for idx, s in enumerate(unique_sids)}
+            vocab_size = len(unique_sids) + 1
 
         self.model = self._build_model(vocab_size=vocab_size, max_reports=train_obs.max_reports).to(
             self.device
@@ -592,18 +627,17 @@ class TorchEpistemicPredictor(EpistemicPredictor):
         for _ in range(self.cfg.epochs):
             for batch in loader:
                 c_s, h_f, p_f, s_i, cl_i, m_f, yb = [x.to(self.device) for x in batch]
-                if rand_ids and vocab_size > 1:
+                if self._disable_source_id:
+                    s_i = torch.zeros_like(s_i)
+                elif rand_ids and vocab_size > 1:
                     # Randomly remap active source IDs to uniform seen indices, destroying ID shortcut
                     rand_idx = torch.randint(
                         1, vocab_size, size=s_i.shape, generator=drop_gen, device=self.device
                     )
                     s_i = torch.where(m_f > 0.5, rand_idx, torch.zeros_like(s_i))
                 elif drop_p > 0.0:
-                    if drop_p >= 1.0:
-                        s_i = torch.zeros_like(s_i)
-                    else:
-                        keep = torch.rand(s_i.shape, generator=drop_gen, device=self.device) >= drop_p
-                        s_i = torch.where(keep, s_i, torch.zeros_like(s_i))
+                    keep = torch.rand(s_i.shape, generator=drop_gen, device=self.device) >= drop_p
+                    s_i = torch.where(keep, s_i, torch.zeros_like(s_i))
 
                 optimizer.zero_grad(set_to_none=True)
                 logits = self._forward_batch(c_s, h_f, p_f, s_i, cl_i, m_f)
@@ -619,7 +653,7 @@ class TorchEpistemicPredictor(EpistemicPredictor):
         if self.model is None:
             raise RuntimeError("Model must be fit before calling predict_proba.")
         self.model.eval()
-        tensors = _build_event_tensors(obs, self.source_to_idx)
+        tensors = _build_event_tensors(obs, {} if self._disable_source_id else self.source_to_idx)
         probs_list: list[np.ndarray] = []
         n = obs.n_worlds
         bs = max(256, self.cfg.batch_size)
@@ -663,6 +697,10 @@ class EnsembleEpistemicPredictor(EpistemicPredictor):
         self.name = name or f"{arch}_ensemble{len(seeds)}"
         self.information_regime = f"{_REGIME_BY_ARCH[arch]}_ensemble"
         self.members: list[TorchEpistemicPredictor] = []
+
+    @property
+    def contains_neural_component(self) -> bool:
+        return True
 
     def fit(
         self, train_obs: ObservableBatch, train_y: np.ndarray | None = None
