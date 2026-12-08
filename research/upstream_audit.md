@@ -58,13 +58,14 @@ All guardrails evaluate a candidate arm $a$ via `harm_estimate(a) <= threshold` 
 
 ## 6. Local Reproducibility & Code Audit Observations
 
-- **CPU Reproducibility Feasibility:** Completely feasible on CPU for moderate episode counts (`n_episodes = 250–1000`, `d_arm = 10` has only 1,024 hypotheses per vectorized matrix-vector multiply). The paper's full 10,000-episode $\times$ 3 thresholds $\times$ 13 guardrail/$\alpha$ configurations sweep is straightforward on cloud GPU (Colab) or multi-core CPU, while a smaller subset (`n_episodes = 250`, as in `configs/config.yaml`) runs in seconds on CPU. Note that upstream `requirements.txt` pins `numpy<2.0` and includes heavy optional packages (`pygame`, `ray`, `wandb`, `hydra-core`), whereas the core math only requires `torch`, `numpy`, `scipy`, and `gymnasium`.
+- **CPU Reproducibility Feasibility:** Completely feasible on CPU for moderate episode counts (`n_episodes = 250–1000`, `d_arm = 10` has only 1,024 hypotheses per vectorized matrix-vector multiply). The paper's full 10,000-episode $\times$ 3 thresholds $\times$ 13 guardrail/$\alpha$ configurations sweep is straightforward on cloud GPU (Colab) or multi-core CPU, while a smaller subset (`n_episodes = 250`, as in `configs/config.yaml`) runs in seconds on CPU. Note that upstream `utils/utils.py` hard-imports `ray`, `plotly`, `gymnasium`, and `termcolor`, and `requirements.txt` pins `numpy<2.0` alongside `pygame`, `wandb`, and `hydra-core`, whereas the underlying Bayesian guardrail math requires only `torch`, `numpy`, and `scipy`.
 - **Minor Upstream Code Issues Observed (Documented Neutrally):**
   - `test_guardrails.py:64`: `if agent.guardrail == "non_iid":` compares a `Guardrail` instance to a string (and uses `"non_iid"` instead of `"non-iid"`), so the `alpha` assertion never triggers.
   - `test_guardrails.py:175`: `t.all(m_alpha=...)` is a keyword-argument typo (would raise `TypeError` if the second branch executed).
   - `test_guardrails.py:186–201`: Assertions are dedented outside their `for alpha in alphas:` loops, checking only the final `alpha = 0.9`.
   - `test_guardrails.py:266`: Error-message f-string references undefined variable `posterior_explosion_prob`.
   - `agents/agents.py:153–154`: Rejection loop resamples until an unrejected action is drawn, relying on `Boltzmann.get_action` zeroing rejected probabilities (safe for `Boltzmann`, but `RandomAgent` could loop stochastically).
+  - `utils/utils.py:64–66, 72–85`: Error bars are reported as $\pm 2\,\mathrm{SEM}$; `create_agent()` recreates `ExplodingBandit` per Ray actor with `fixed_explosion_threshold=None` by default, meaning different actors independently re-estimate `explosion_threshold` via 100 random Monte Carlo batches unless pinned explicitly.
 
 ---
 
