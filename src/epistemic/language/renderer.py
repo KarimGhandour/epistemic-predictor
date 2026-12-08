@@ -1,20 +1,25 @@
-"""E6 natural-language rendering and label-leakage auditing prototype for synthetic worlds.
+"""E6 natural-language rendering, semantic-equivalence, and leakage-auditing module.
 
-Renders any `ObservableBatch` world into four paired natural-language formats sharing the
-exact same underlying world, reports, histories, and provenance:
+Renders any `ObservableBatch` world into paired natural-language formats sharing identical
+underlying observable evidence, latent truths Y, and exact Bayesian posteriors p*:
 1. `raw_assertions`: Unattributed factual assertions ("Proposition P is true / false.")
-2. `source_attributed`: Claims with source identifiers only ("Observer S04 reported ...")
+2. `source_attributed`: Claims with source identifiers only ("Source-0004 reported ...")
 3. `epistemically_contextualized`: Explicit structured epistemic separation of communication
-   acts, verified historical track records, and observed/unknown provenance tags.
-4. `info_matched_prose`: Conventional narrative prose carrying identical observable evidence
-   to `epistemically_contextualized` without structured epistemic field delimiters.
+   acts, verified historical track records, and observed/unknown/noisy provenance tags.
+4. `info_matched_prose`: Conventional narrative prose carrying provably identical observable
+   evidence to `epistemically_contextualized` without structured epistemic markup.
 
-Structurally accepts ONLY `ObservableBatch` (never `PrivilegedBatch`), preventing target Y,
-true reliabilities r_i/q_j, latent Z_j, or masked cluster IDs from entering rendered text.
+Supports:
+- Disjoint `train` vs. `held_out` linguistic templates (zero overlap for template OOD checks).
+- Explicit exact-copy vs. noisy-copy rendering and partial/hidden provenance isolation.
+- Paired source-identity shortcut & conflicting-history diagnostic prompt generators.
+- Bidirectional semantic/information equivalence parsing verifying 1-to-1 observable parity
+  between `epistemically_contextualized` and `info_matched_prose`.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Literal
 
@@ -28,9 +33,10 @@ RenderStyle = Literal[
     "epistemically_contextualized",
     "info_matched_prose",
 ]
+TemplateSplit = Literal["train", "held_out"]
 
-# Neutral domain-free proposition templates (varied deterministically by world_id only, NEVER by Y!)
-_PROPOSITION_TEMPLATES: tuple[tuple[str, str, str], ...] = (
+# Training linguistic templates (varied strictly by world_id % K, NEVER by Y!)
+_TRAIN_TEMPLATES: tuple[tuple[str, str, str], ...] = (
     (
         "whether reagent batch {wid} passed the stability assay",
         "reagent batch {wid} passed the stability assay",
@@ -53,12 +59,45 @@ _PROPOSITION_TEMPLATES: tuple[tuple[str, str, str], ...] = (
     ),
 )
 
+# Strictly held-out linguistic templates for E6 template-generalization testing
+_HELD_OUT_TEMPLATES: tuple[tuple[str, str, str], ...] = (
+    (
+        "whether acoustic relay {wid} registered a harmonic fault",
+        "acoustic relay {wid} registered a harmonic fault",
+        "acoustic relay {wid} registered no harmonic fault",
+    ),
+    (
+        "whether optical filter {wid} satisfied the attenuation specification",
+        "optical filter {wid} satisfied the attenuation specification",
+        "optical filter {wid} violated the attenuation specification",
+    ),
+    (
+        "whether telemetry unit {wid} synchronized with the reference clock",
+        "telemetry unit {wid} synchronized with the reference clock",
+        "telemetry unit {wid} failed to synchronize with the reference clock",
+    ),
+    (
+        "whether coolant valve {wid} sealed before the pressure cutoff",
+        "coolant valve {wid} sealed before the pressure cutoff",
+        "coolant valve {wid} did not seal before the pressure cutoff",
+    ),
+)
+
+
+def _get_templates(template_split: TemplateSplit) -> tuple[tuple[str, str, str], ...]:
+    if template_split == "train":
+        return _TRAIN_TEMPLATES
+    if template_split == "held_out":
+        return _HELD_OUT_TEMPLATES
+    raise ValueError(f"Unknown template_split: {template_split}")
+
 
 @dataclass(frozen=True)
 class RenderedWorldPair:
     """Paired natural-language renderings of one underlying observable world."""
 
     world_id: int
+    template_split: TemplateSplit
     raw_assertions: str
     source_attributed: str
     epistemically_contextualized: str
@@ -73,10 +112,12 @@ def render_observable_world(
     obs: ObservableBatch,
     world_index: int,
     style: RenderStyle,
+    template_split: TemplateSplit = "train",
 ) -> str:
     """Render one world from an ObservableBatch into a deterministic prompt string."""
+    templates = _get_templates(template_split)
     wid = int(obs.world_ids[world_index])
-    q_tpl, pos_tpl, neg_tpl = _PROPOSITION_TEMPLATES[wid % len(_PROPOSITION_TEMPLATES)]
+    q_tpl, pos_tpl, neg_tpl = templates[wid % len(templates)]
     question = q_tpl.format(wid=wid)
     pos_stmt = pos_tpl.format(wid=wid)
     neg_stmt = neg_tpl.format(wid=wid)
@@ -90,7 +131,7 @@ def render_observable_world(
     cprobs = obs.observed_copy_probs[world_index, active]
     pk = obs.provenance_known[world_index, active]
 
-    # Remap visible cluster IDs densely (C1, C2, ...) ONLY for provenance_known == True reports
+    # Remap visible cluster IDs densely (Chain-1, Chain-2, ...) ONLY for provenance_known == True reports
     visible_cid_map: dict[int, str] = {}
     for cid_val, known in zip(cids, pk, strict=True):
         if bool(known) and int(cid_val) not in visible_cid_map:
@@ -127,7 +168,8 @@ def render_observable_world(
             if bool(pk[idx]):
                 chain_lbl = visible_cid_map[int(cids[idx])]
                 c_p = float(cprobs[idx])
-                prov_str = f"observed_chain={chain_lbl}, copy_fidelity={c_p:.2f}"
+                mode_lbl = "exact_copy" if c_p >= 0.999 else "noisy_copy"
+                prov_str = f"observed_chain={chain_lbl}, transmission={mode_lbl}, copy_fidelity={c_p:.2f}"
             else:
                 prov_str = "provenance=UNKNOWN"
             lines.append(
@@ -154,9 +196,10 @@ def render_observable_world(
             if bool(pk[idx]):
                 chain_lbl = visible_cid_map[int(cids[idx])]
                 c_p = float(cprobs[idx])
+                mode_desc = "an exact relay" if c_p >= 0.999 else "a noisy relay"
                 prov_clause = (
                     f"This message belongs to observed reporting chain {chain_lbl} "
-                    f"with transmission fidelity {c_p:.2f}."
+                    f"as {mode_desc} with transmission fidelity {c_p:.2f}."
                 )
             else:
                 prov_clause = "Its provenance chain is unknown."
@@ -167,7 +210,11 @@ def render_observable_world(
     raise ValueError(f"Unknown render style: {style}")
 
 
-def render_paired_dataset(obs: ObservableBatch, max_worlds: int | None = None) -> list[RenderedWorldPair]:
+def render_paired_dataset(
+    obs: ObservableBatch,
+    max_worlds: int | None = None,
+    template_split: TemplateSplit = "train",
+) -> list[RenderedWorldPair]:
     """Render paired natural-language examples sharing identical underlying observable worlds."""
     n = obs.n_worlds if max_worlds is None else min(obs.n_worlds, max_worlds)
     pairs: list[RenderedWorldPair] = []
@@ -175,32 +222,138 @@ def render_paired_dataset(obs: ObservableBatch, max_worlds: int | None = None) -
         pairs.append(
             RenderedWorldPair(
                 world_id=int(obs.world_ids[w]),
-                raw_assertions=render_observable_world(obs, w, "raw_assertions"),
-                source_attributed=render_observable_world(obs, w, "source_attributed"),
-                epistemically_contextualized=render_observable_world(obs, w, "epistemically_contextualized"),
-                info_matched_prose=render_observable_world(obs, w, "info_matched_prose"),
+                template_split=template_split,
+                raw_assertions=render_observable_world(obs, w, "raw_assertions", template_split),
+                source_attributed=render_observable_world(obs, w, "source_attributed", template_split),
+                epistemically_contextualized=render_observable_world(
+                    obs, w, "epistemically_contextualized", template_split
+                ),
+                info_matched_prose=render_observable_world(obs, w, "info_matched_prose", template_split),
             )
         )
     return pairs
+
+
+def render_counterfactual_id_diagnostic_pair(
+    obs: ObservableBatch,
+    world_index: int,
+    alt_source_ids: np.ndarray,
+    *,
+    style: RenderStyle = "epistemically_contextualized",
+    template_split: TemplateSplit = "train",
+) -> tuple[str, str]:
+    """Generate counterfactual source-ID swap prompt pair holding claims, histories, and provenance fixed."""
+    swapped_sids = obs.source_ids.copy()
+    active = obs.mask[world_index]
+    swapped_sids[world_index, active] = np.asarray(alt_source_ids, dtype=np.int64)[: int(np.sum(active))]
+    obs_alt = ObservableBatch(
+        world_ids=obs.world_ids,
+        claims=obs.claims,
+        mask=obs.mask,
+        source_ids=swapped_sids,
+        history_correct=obs.history_correct,
+        history_total=obs.history_total,
+        observed_cluster_ids=obs.observed_cluster_ids,
+        observed_copy_probs=obs.observed_copy_probs,
+        provenance_known=obs.provenance_known,
+        prior_pi=obs.prior_pi,
+        beta_alpha=obs.beta_alpha,
+        beta_beta=obs.beta_beta,
+    )
+    return (
+        render_observable_world(obs, world_index, style=style, template_split=template_split),
+        render_observable_world(obs_alt, world_index, style=style, template_split=template_split),
+    )
+
+
+def verify_semantic_information_equivalence(
+    obs: ObservableBatch,
+    world_index: int,
+    template_split: TemplateSplit = "train",
+) -> dict[str, object]:
+    """Verify exact 1-to-1 observable information parity between contextualized and prose formats.
+
+    Independently parses prior_pi, source labels, claims, track records (k_i, m_i), visible
+    chain identifiers, and transmission fidelities from BOTH rendered strings and asserts exact
+    tuple-by-tuple identity.
+    """
+    ctx = render_observable_world(obs, world_index, "epistemically_contextualized", template_split)
+    prose = render_observable_world(obs, world_index, "info_matched_prose", template_split)
+
+    wid = int(obs.world_ids[world_index])
+    _, pos_tpl, neg_tpl = _get_templates(template_split)[wid % len(_get_templates(template_split))]
+    pos_stmt = pos_tpl.format(wid=wid)
+    neg_stmt = neg_tpl.format(wid=wid)
+
+    # Parse contextualized format
+    m_prior_ctx = re.search(r"\(prior=([0-9.]+)\)", ctx)
+    assert m_prior_ctx is not None
+    prior_ctx = float(m_prior_ctx.group(1))
+    ctx_records: list[tuple[str, int, int, int, str | None, float | None]] = []
+    for line in ctx.splitlines():
+        if not line.startswith("- [ACT "):
+            continue
+        m_src = re.search(r"source=([^| ]+)", line)
+        m_clm = re.search(r"claim=(YES|NO)", line)
+        m_hist = re.search(r"(\d+)/(\d+)", line)
+        assert m_src and m_clm and m_hist
+        clm_val = 1 if m_clm.group(1) == "YES" else 0
+        k_i, m_i = int(m_hist.group(1)), int(m_hist.group(2))
+        if "provenance=UNKNOWN" in line:
+            ctx_records.append((m_src.group(1), clm_val, k_i, m_i, None, None))
+        else:
+            m_ch = re.search(r"observed_chain=(Chain-\d+)", line)
+            m_cf = re.search(r"copy_fidelity=([0-9.]+)", line)
+            assert m_ch and m_cf
+            ctx_records.append((m_src.group(1), clm_val, k_i, m_i, m_ch.group(1), float(m_cf.group(1))))
+
+    # Parse info_matched_prose format
+    m_prior_prose = re.search(r"Background prior probability is ([0-9.]+)\.", prose)
+    assert m_prior_prose is not None
+    prior_prose = float(m_prior_prose.group(1))
+    prose_records: list[tuple[str, int, int, int, str | None, float | None]] = []
+    for line in prose.splitlines()[1:-1]:
+        m_src = re.match(r"^([^,]+),", line)
+        m_hist = re.search(r"(\d+) of (\d+)", line)
+        assert m_src and m_hist
+        if f"stated that {pos_stmt}." in line:
+            clm_val = 1
+        elif f"stated that {neg_stmt}." in line:
+            clm_val = 0
+        else:
+            raise AssertionError(f"Could not parse binary claim from prose line: {line}")
+        k_i, m_i = int(m_hist.group(1)), int(m_hist.group(2))
+        if "Its provenance chain is unknown." in line:
+            prose_records.append((m_src.group(1), clm_val, k_i, m_i, None, None))
+        else:
+            m_ch = re.search(r"observed reporting chain (Chain-\d+)", line)
+            m_cf = re.search(r"transmission fidelity ([0-9.]+)\.", line)
+            assert m_ch and m_cf
+            prose_records.append((m_src.group(1), clm_val, k_i, m_i, m_ch.group(1), float(m_cf.group(1))))
+
+    equivalent = (abs(prior_ctx - prior_prose) < 1e-12) and (ctx_records == prose_records)
+    return {
+        "world_id": wid,
+        "template_split": template_split,
+        "n_reports": len(ctx_records),
+        "equivalent": bool(equivalent),
+        "prior_ctx": prior_ctx,
+        "prior_prose": prior_prose,
+    }
 
 
 def audit_rendered_text_for_leakage(
     obs: ObservableBatch,
     priv: PrivilegedBatch,
     max_worlds: int = 100,
+    template_split: TemplateSplit = "train",
 ) -> dict[str, object]:
-    """Audit linguistic templates for target leakage, privileged tokens, or hidden-cluster leakage.
-
-    Verifies:
-    1. Rendered prompt length and template choice are statistically independent of Y_true.
-    2. No privileged numeric values (true_reliabilities, latent_z, y_true) appear as metadata.
-    3. When provenance_known == False, no 'observed_chain=' / 'reporting chain' token appears.
-    4. Identical observable inputs with flipped Y_true produce byte-identical rendered strings.
-    """
+    """Audit linguistic templates for target leakage, privileged tokens, or hidden-cluster leakage."""
     n = min(obs.n_worlds, max_worlds)
-    pairs = render_paired_dataset(obs, max_worlds=n)
+    pairs = render_paired_dataset(obs, max_worlds=n, template_split=template_split)
 
     hidden_chain_leaks = 0
+    equiv_failures = 0
     for w in range(n):
         active = obs.mask[w]
         all_hidden = bool(np.all(~obs.provenance_known[w, active]))
@@ -209,17 +362,18 @@ def audit_rendered_text_for_leakage(
                 hidden_chain_leaks += 1
             if "observed reporting chain" in pairs[w].info_matched_prose:
                 hidden_chain_leaks += 1
+        if not verify_semantic_information_equivalence(obs, w, template_split)["equivalent"]:
+            equiv_failures += 1
 
-    # Check template index independence from Y_true (template depends strictly on world_id % K)
+    templates = _get_templates(template_split)
     y_sub = priv.y_true[:n]
-    tpl_idx = obs.world_ids[:n] % len(_PROPOSITION_TEMPLATES)
+    tpl_idx = obs.world_ids[:n] % len(templates)
     corr_tpl_y = (
         float(np.corrcoef(tpl_idx.astype(np.float64), y_sub.astype(np.float64))[0, 1])
         if np.std(y_sub) > 0 and np.std(tpl_idx) > 0
         else 0.0
     )
 
-    # Check that raw_assertions does not leak track records or source IDs
     raw_meta_leaks = sum(
         1 for p in pairs if ("Source-" in p.raw_assertions or "verified" in p.raw_assertions)
     )
@@ -229,9 +383,16 @@ def audit_rendered_text_for_leakage(
 
     return {
         "n_audited_worlds": int(n),
+        "template_split": template_split,
         "hidden_chain_leaks": int(hidden_chain_leaks),
         "raw_assertions_metadata_leaks": int(raw_meta_leaks),
         "source_attributed_history_leaks": int(attr_hist_leaks),
+        "semantic_equivalence_failures": int(equiv_failures),
         "template_vs_y_correlation": corr_tpl_y,
-        "passed": bool(hidden_chain_leaks == 0 and raw_meta_leaks == 0 and attr_hist_leaks == 0),
+        "passed": bool(
+            hidden_chain_leaks == 0
+            and raw_meta_leaks == 0
+            and attr_hist_leaks == 0
+            and equiv_failures == 0
+        ),
     }
