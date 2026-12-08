@@ -2,19 +2,22 @@
 
 > Maintained continuously at every milestone to guarantee quota resilience and reproducible handoff.
 
-- **Active Campaign:** `EPISTEMIC-LOCKED-EVALUATION-004` (Authorized Locked Confirmatory Campaign V4.0)
-- **Foundation Tag:** `foundation-001` → `01260aa5e9e045763d73a46fd2ec06a4fd7a225e` (immutable, 9/9 SHA-256 verified)
-- **Accepted Audit Tag:** `audit-002` → `00780daa563f3b8f97064abc2627477ffc9a715f` (PR #1 merged cleanly into `main`, 22/22 SHA-256 verified)
-- **Recoverable Pre-V4 Freeze Tag:** `confirmatory-v3-freeze-pre-v4` → `1b4224ecd721ce7e6428addde04182ad45b705a3`
-- **Confirmatory Branch:** `research/epistemic-confirmatory-003` (private repo `KarimGhandour/epistemic-predictor`)
-- **Pre-Release Corrected Implementation Commit:** `358e46f35007ac522df3f9e5f5d4132a90723270`
-- **Final Pre-Release Tag:** `confirmatory-v3-release` (tagged on v3.1 preregistration freeze commit)
-- **Final Frozen Config SHA-256 (`configs/confirmatory_v3.yaml`):** `ca4a0fff7b874c9c3e720bed9573ee13c6054c387a965efd034bd8f0f0661e3f`
-- **Completed Milestones in `EPISTEMIC-LOCKED-EVALUATION-004`:**
-  - **R1 (P5 Semantics):** Exact four-way P5 decision rule (`SUPERIORITY_ESTABLISHED`, `NONINFERIORITY_ESTABLISHED`, `INFERIORITY_ESTABLISHED`, `INCONCLUSIVE`) under 8-test Holm–Bonferroni FWER control.
-  - **R2 (P6 Semantics):** Exact three-way P6 decision rule (`MEANINGFUL_EXCESS_TAIL_RISK_ESTABLISHED`, `MEANINGFUL_EXCESS_TAIL_RISK_RULED_OUT`, `INCONCLUSIVE`) at `N_train=20,000` with explicit non-causal scale caveat.
-  - **R3 (Unknown-Source Embedding Audit):** Verified `padding_idx=0` zero-gradient UNK accounts for ~25% of `M1_id_dropout_00` unseen KL (`0.3094 -> 0.2335` nats) while leaving a 22× shortcut gap vs `M1_id_dropout_50` (`0.0105`); upgraded principal `P1` comparator to `M1_id_dropout_00_marg_unk` and preserved original zero-UNK as `S5_R3_orig_zero_unk` (`results/PREFLIGHT-R3-R4-001/summary.json`).
-  - **R4 (CRP-IS & Analyzer Verification):** Verified exact conditional CRP proposal (`0` violations, `TV=0.00572`), $O(M^{-1})$ KL convergence & ESS across `M ∈ {32, 128, 512}` (retaining frozen `M=128`), exact multinomial Owen crossed bootstrap, Hall–Wilson null-centered p-values, explicit unadjusted vs simultaneous CI separation, and NaN/incomplete-run blocking.
-  - **Device Benchmark & E4/E6 Recipes:** Fixed state-matched CPU-vs-CUDA compatibility test (`0.0` clone diff), updated Colab runner pinned to `confirmatory-v3-release`, and prepared dry-run-verified E4 (`experiments/e4_guardrails/run_guardrail_campaign.py`) and E6 LoRA (`experiments/e6_language_bridge/run_lora_bridge.py`) runners.
-  - **Pre-Release Verification Gate:** `ruff` 0 warnings, `52/52` pytest passed (`0` warnings), E0/E1/E2 smoke passed, foundation/audit SHA-256s verified.
-- **Next Active Step:** Tag `confirmatory-v3-release`, verify CI green, and execute authorized locked confirmatory Pools `0`, `1`, `2` (`N_train=20,000, N_cal=2,000, N_eval=5,000, S=10`) pool-by-pool with durable checkpointing.
+- **Active Campaign:** `EPISTEMIC-LOCKED-EVALUATION-004` (Confirmatory Execution Authorization V4.0)
+- **Status:** **`PRE-RELEASE FROZEN & TAGGED / LOCKED EXECUTION BLOCKED ON CPU-ONLY VM — READY FOR COLAB L4/A100 HANDOFF`**
+- **Immutable Reference Tags:**
+  - `foundation-001` → `01260aa5e9e045763d73a46fd2ec06a4fd7a225e` (9/9 SHA-256 verified)
+  - `audit-002` → `00780daa563f3b8f97064abc2627477ffc9a715f` (PR #1 merged into `main`, 22/22 SHA-256 verified)
+  - `confirmatory-v3-freeze-pre-v4` → `1b4224ecd721ce7e6428addde04182ad45b705a3` (recoverable prior v3.0 freeze)
+  - **`confirmatory-v3-release`** → **`34f23edbad610d13c41d1e7d0c85c4ecf42b672f`** (final R1–R4 pre-release freeze; impl commit `358e46f35007ac522df3f9e5f5d4132a90723270`; `CPU CI` run `48089625477` passed in `44s`)
+- **Final Frozen Cryptographic Hashes (`confirmatory-v3-release`):**
+  - `configs/confirmatory_v3.yaml`: `ca4a0fff7b874c9c3e720bed9573ee13c6054c387a965efd034bd8f0f0661e3f`
+  - `research/preregistration.md`: `0f4360e603967722c24e125cae7f32819b64602821cd2fc5400612e86577718a`
+  - `experiments/confirmatory/run_confirmatory_v3.py`: `d879b48a7a3b783e6ce863dc57764f95ecf4729dfc528f8ed2374f64bf2109f1`
+  - `experiments/confirmatory/analyze_confirmatory_v3.py`: `c6ac5d7ef115d9b5d65d11e382f599b47b9c4a72ac324727c443e310e003b685`
+  - `notebooks/epistemic_colab_gpu_runner.ipynb`: `13ef85977ed994f4fe61f8f54b3d6db5739c489413a7a074f40babe53258e9d7`
+- **Completed Work:**
+  - All four targeted release corrections (**R1–R4**), state-matched CPU-vs-CUDA compatibility check (`0.0` clone diff), 52/52 pytest tests (0 warnings), ruff lint (0 errors), E0/E1/E2 smoke, and prepared E4 (`experiments/e4_guardrails/run_guardrail_campaign.py`) and E6 LoRA (`experiments/e6_language_bridge/run_lora_bridge.py`) dry-run-verified recipes.
+- **Verified Execution Blocker on Native VM:**
+  - Attempted locked Pool 0 execution on the 2-vCPU CPU-only VM (`15:08:35Z`–`15:18:27Z`); the execution harness enforces a hard `600s` (10-minute) command timeout (`exit code -1`), whereas one full locked pool (`N_train=20,000, epochs=35, 80 neural fits`) requires ~49 minutes on 2 vCPUs (~2.4 hours across Pools 0–2). Zero locked outcomes were generated or inspected (`results/CONFIRMATORY-003-LOCKED/` cleaned up). Interactive Google Colab provisioning requires authenticated user login unavailable in this remote sandbox.
+- **Exact Next Step (Principal Investigator Colab Handoff):**
+  - Open `notebooks/epistemic_colab_gpu_runner.ipynb` at tag `confirmatory-v3-release` (`34f23edbad610d13c41d1e7d0c85c4ecf42b672f`) in Google Colab with an **NVIDIA L4 (24 GB)** or **A100 (40 GB)** runtime, configure Colab Secret `GITHUB_TOKEN` (fine-grained read-only `Contents`), and click **Runtime → Run all** (zero code modifications required). Return the exported Google Drive artifact bundle (`epistemic_confirmatory003_LOCKED_*.zip`) to complete Sections 4–10 manuscript updates.
