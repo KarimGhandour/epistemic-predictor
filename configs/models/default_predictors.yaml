@@ -1,0 +1,57 @@
+# Standardized predictor configurations and declared information-access regimes
+models:
+  O1_privileged:
+    regime: privileged_oracle
+    uses_claims: true
+    uses_source_id: true
+    uses_history: false
+    uses_true_parameters: true
+    uses_true_clusters: true
+  O1_info_matched:
+    regime: information_matched_bayes_optimal
+    uses_claims: true
+    uses_source_id: true
+    uses_history: true
+    uses_observed_provenance: true
+    uses_true_parameters: false
+  B0a_majority_vote:
+    regime: raw_claims_only
+    note: Hard decision baseline; not a calibrated probability distribution.
+  B0b_smoothed_freq:
+    regime: raw_claims_only
+    smoothing_lambda: 1.0
+  B3_dawid_skene:
+    regime: claims_and_source_id_unsupervised
+    max_iter: 50
+    dirichlet_prior_correct: 1.5
+    dirichlet_prior_wrong: 1.0
+  B3_EB_indep_bayes:
+    regime: claims_and_history_independent_assumption
+    note: Fitted 3-parameter Beta-Binomial Empirical Bayes; also serves as B4 in E2.
+  B1_raw_neural:
+    regime: raw_claims_only
+    hidden_dim: 64
+  B2_source_id_neural:
+    regime: claims_and_source_id
+    emb_dim: 16
+    hidden_dim: 64
+  M1_flat_concat:
+    regime: claims_source_id_and_history_flat_mlp
+    emb_dim: 8
+    hidden_dim: 48
+    note: Information-matched representation ablation for M1_deepsets.
+  M1_deepsets:
+    regime: claims_source_id_and_history_deepsets
+    emb_dim: 8
+    hidden_dim: 64
+  M1_history_only:
+    regime: claims_and_history_no_source_id
+    hidden_dim: 64
+  M2_cluster_aware:
+    regime: claims_history_and_observed_provenance_hierarchical
+    hidden_dim: 64
+    include_raw_cluster_size: false
+  M2_cluster_rawsize:
+    regime: claims_history_and_observed_provenance_rawsize_ablation
+    hidden_dim: 64
+    include_raw_cluster_size: true

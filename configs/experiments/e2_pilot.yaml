@@ -1,0 +1,34 @@
+experiment_id: E2-PILOT-002
+epistemic_label: PRELIMINARY RESULT
+dataset:
+  dataset_name: e2_source_dependence_pilot
+  mode: dependent
+  n_train: 3000
+  n_dev: 1000
+  n_clusters_min: 2
+  n_clusters_max: 4
+  cluster_size_min: 1
+  cluster_size_max: 5
+  copy_prob_min: 0.80
+  copy_prob_max: 1.00
+  prior_pi: 0.5
+  n_sources: 32
+  beta_alpha: 2.0
+  beta_beta: 1.5
+  history_min: 5
+  history_max: 25
+  data_seed: 2027
+duplication_stress:
+  base_n_worlds: 500
+  n_independent_clusters: 3
+  copy_counts: [1, 2, 4, 8, 16]
+  noisy_copy_prob: 0.80
+training:
+  seeds: [0, 1, 2, 3, 4]
+  epochs: 40
+  batch_size: 64
+  lr: 0.003
+  weight_decay: 0.0001
+  hidden_dim: 64
+  device: auto
+bootstrap_resamples: 1000

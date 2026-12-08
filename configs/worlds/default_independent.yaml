@@ -1,0 +1,12 @@
+dataset_name: default_independent
+mode: independent
+n_worlds: 1000
+n_reports_min: 8
+n_reports_max: 8
+prior_pi: 0.5
+n_sources: 32
+beta_alpha: 2.0
+beta_beta: 1.5
+reliability_mode: beta
+history_min: 0
+history_max: 25

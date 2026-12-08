@@ -1,0 +1,17 @@
+dataset_name: default_dependent
+mode: dependent
+n_worlds: 1000
+n_clusters_min: 2
+n_clusters_max: 4
+cluster_size_min: 1
+cluster_size_max: 5
+copy_prob_min: 0.80
+copy_prob_max: 1.00
+provenance_visibility: observed
+prior_pi: 0.5
+n_sources: 32
+beta_alpha: 2.0
+beta_beta: 1.5
+reliability_mode: beta
+history_min: 5
+history_max: 25

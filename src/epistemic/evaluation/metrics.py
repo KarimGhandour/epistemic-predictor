@@ -295,6 +295,69 @@ def paired_world_bootstrap(
     }
 
 
+def _per_world_loss(
+    y_true: np.ndarray,
+    p_pred: np.ndarray,
+    metric_fn_name: str,
+    p_ref: np.ndarray | None = None,
+) -> np.ndarray:
+    y = np.asarray(y_true, dtype=np.float64)
+    p = np.asarray(p_pred, dtype=np.float64)
+    if metric_fn_name == "brier":
+        return (p - y) ** 2
+    if metric_fn_name == "nll":
+        pc = clip_probs(p)
+        return -(y * np.log(pc) + (1.0 - y) * np.log(1.0 - pc))
+    if metric_fn_name == "kl":
+        if p_ref is None:
+            raise ValueError("p_ref is required for KL loss.")
+        pr = np.clip(np.asarray(p_ref, dtype=np.float64), 0.0, 1.0)
+        q = clip_probs(p)
+        return np.maximum(
+            np.where(pr > 0, pr * np.log(np.clip(pr, PROB_CLIP_EPS, 1.0) / q), 0.0)
+            + np.where(pr < 1, (1 - pr) * np.log(np.clip(1 - pr, PROB_CLIP_EPS, 1.0) / (1 - q)), 0.0),
+            0.0,
+        )
+    raise ValueError(f"Unsupported metric_fn_name: {metric_fn_name}")
+
+
+def paired_world_bootstrap_multiseed(
+    y_true: np.ndarray,
+    preds_a_seeds: list[np.ndarray],
+    preds_b_seeds: list[np.ndarray],
+    metric_fn_name: str = "brier",
+    p_ref: np.ndarray | None = None,
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> dict[str, float]:
+    """World-level paired bootstrap on seed-averaged per-world losses (NOT ensemble predictions)."""
+    loss_a = np.mean(
+        np.stack([_per_world_loss(y_true, pa, metric_fn_name, p_ref) for pa in preds_a_seeds], axis=0),
+        axis=0,
+    )
+    loss_b = np.mean(
+        np.stack([_per_world_loss(y_true, pb, metric_fn_name, p_ref) for pb in preds_b_seeds], axis=0),
+        axis=0,
+    )
+    diffs = loss_a - loss_b
+    mean_diff = float(np.mean(diffs))
+    std_diff = float(np.std(diffs, ddof=1))
+    cohens_dz = float(mean_diff / std_diff) if std_diff > 1e-12 else 0.0
+
+    rng = np.random.default_rng(seed)
+    n = len(y_true)
+    idx = rng.integers(0, n, size=(n_resamples, n))
+    boot_means = np.mean(diffs[idx], axis=1)
+    ci_low, ci_high = np.percentile(boot_means, [2.5, 97.5])
+    return {
+        "metric": metric_fn_name,
+        "mean_diff_a_minus_b": mean_diff,
+        "ci95_low": float(ci_low),
+        "ci95_high": float(ci_high),
+        "cohens_dz": cohens_dz,
+    }
+
+
 def simulation_based_calibration_check(
     y_true: np.ndarray,
     p_posterior: np.ndarray,

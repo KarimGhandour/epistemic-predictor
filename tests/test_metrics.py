@@ -53,3 +53,17 @@ def test_paired_bootstrap_and_evaluate_bundle() -> None:
     boot = paired_world_bootstrap(y, p_good, p_bad, metric_fn_name="brier", n_resamples=500, seed=1)
     assert boot["mean_diff_a_minus_b"] < 0.0
     assert boot["ci95_high"] < 0.0
+
+
+def test_multiseed_bootstrap_avoids_ensemble_bias() -> None:
+    from epistemic.evaluation.metrics import paired_world_bootstrap_multiseed
+
+    # Model B has two wildly overconfident opposing seeds (0.01 and 0.99); their average is 0.5!
+    # Model A is consistently 0.55 on true p_ref = 0.5. Single-seed KL(A) << single-seed KL(B).
+    p_ref = np.full(200, 0.5)
+    y = np.array([0, 1] * 100, dtype=np.int8)
+    preds_a = [np.full(200, 0.55), np.full(200, 0.55)]
+    preds_b = [np.full(200, 0.01), np.full(200, 0.99)]
+    res = paired_world_bootstrap_multiseed(y, preds_a, preds_b, metric_fn_name="kl", p_ref=p_ref, n_resamples=500)
+    assert res["mean_diff_a_minus_b"] < -1.0
+    assert res["ci95_high"] < -1.0

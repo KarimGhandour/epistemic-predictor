@@ -1,0 +1,26 @@
+experiment_id: E1-PILOT-002
+epistemic_label: PRELIMINARY RESULT
+dataset:
+  dataset_name: e1_contextualization_pilot
+  mode: independent
+  n_train: 3000
+  n_dev: 1000
+  n_reports_min: 8
+  n_reports_max: 8
+  prior_pi: 0.5
+  n_sources: 32
+  beta_alpha: 2.0
+  beta_beta: 1.5
+  history_min: 0
+  history_max: 25
+  reliability_shift_delta: -0.35
+  data_seed: 2026
+training:
+  seeds: [0, 1, 2, 3, 4]
+  epochs: 40
+  batch_size: 64
+  lr: 0.003
+  weight_decay: 0.0001
+  hidden_dim: 64
+  device: auto
+bootstrap_resamples: 1000
