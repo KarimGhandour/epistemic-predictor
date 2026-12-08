@@ -1,0 +1,379 @@
+{
+  "epistemic_label": "PRELIMINARY RESULT",
+  "experiment_id": "E2-LATENT-GRAPH-001",
+  "manifests": {
+    "small_vis00": {
+      "config": {
+        "assumed_prior_pi": null,
+        "beta_alpha": 2.0,
+        "beta_beta": 1.5,
+        "cluster_size_max": 3,
+        "cluster_size_min": 1,
+        "copy_prob_max": 0.9,
+        "copy_prob_min": 0.9,
+        "dataset_name": "e2_latent_graph_small",
+        "history_max": 25,
+        "history_min": 5,
+        "homogeneous_r": 0.75,
+        "locked": false,
+        "mask_hidden_provenance_source_ids": true,
+        "max_reports_pad": 6,
+        "mode": "dependent",
+        "n_clusters_max": 3,
+        "n_clusters_min": 2,
+        "n_reports_max": 8,
+        "n_reports_min": 8,
+        "n_sources": 32,
+        "n_worlds": 150,
+        "partial_provenance_keep_prob": 0.5,
+        "prior_pi": 0.5,
+        "provenance_visibility": "hidden",
+        "reliability_mode": "beta",
+        "reliability_shift_delta": 0.0
+      },
+      "dataset_name": "e2_latent_graph_small",
+      "extra": {},
+      "generator_version": "0.1.0",
+      "locked": false,
+      "max_reports": 6,
+      "n_sources": 32,
+      "n_worlds": 150,
+      "seed": 2109,
+      "sha256": "0a2950f6a5fa45f367e6773eb043cac9300d73ce0fa6e9a0b0de05606a8f101c",
+      "source_pool_name": "e2_audit_pool",
+      "split_name": "small_vis00",
+      "world_id_range": [
+        22000,
+        22149
+      ]
+    },
+    "small_vis100": {
+      "config": {
+        "assumed_prior_pi": null,
+        "beta_alpha": 2.0,
+        "beta_beta": 1.5,
+        "cluster_size_max": 3,
+        "cluster_size_min": 1,
+        "copy_prob_max": 0.9,
+        "copy_prob_min": 0.9,
+        "dataset_name": "e2_latent_graph_small",
+        "history_max": 25,
+        "history_min": 5,
+        "homogeneous_r": 0.75,
+        "locked": false,
+        "mask_hidden_provenance_source_ids": true,
+        "max_reports_pad": 6,
+        "mode": "dependent",
+        "n_clusters_max": 3,
+        "n_clusters_min": 2,
+        "n_reports_max": 8,
+        "n_reports_min": 8,
+        "n_sources": 32,
+        "n_worlds": 150,
+        "partial_provenance_keep_prob": 0.5,
+        "prior_pi": 0.5,
+        "provenance_visibility": "observed",
+        "reliability_mode": "beta",
+        "reliability_shift_delta": 0.0
+      },
+      "dataset_name": "e2_latent_graph_small",
+      "extra": {},
+      "generator_version": "0.1.0",
+      "locked": false,
+      "max_reports": 6,
+      "n_sources": 32,
+      "n_worlds": 150,
+      "seed": 2107,
+      "sha256": "7b9be13aa0aecf7a778da10feb762cf0f688036b17fb2e2322df282059092669",
+      "source_pool_name": "e2_audit_pool",
+      "split_name": "small_vis100",
+      "world_id_range": [
+        20000,
+        20149
+      ]
+    },
+    "small_vis50": {
+      "config": {
+        "assumed_prior_pi": null,
+        "beta_alpha": 2.0,
+        "beta_beta": 1.5,
+        "cluster_size_max": 3,
+        "cluster_size_min": 1,
+        "copy_prob_max": 0.9,
+        "copy_prob_min": 0.9,
+        "dataset_name": "e2_latent_graph_small",
+        "history_max": 25,
+        "history_min": 5,
+        "homogeneous_r": 0.75,
+        "locked": false,
+        "mask_hidden_provenance_source_ids": true,
+        "max_reports_pad": 6,
+        "mode": "dependent",
+        "n_clusters_max": 3,
+        "n_clusters_min": 2,
+        "n_reports_max": 8,
+        "n_reports_min": 8,
+        "n_sources": 32,
+        "n_worlds": 150,
+        "partial_provenance_keep_prob": 0.5,
+        "prior_pi": 0.5,
+        "provenance_masking_mode": "mcar",
+        "provenance_visibility": "partial",
+        "reliability_mode": "beta",
+        "reliability_shift_delta": 0.0
+      },
+      "dataset_name": "e2_latent_graph_small",
+      "extra": {},
+      "generator_version": "0.1.0",
+      "locked": false,
+      "max_reports": 6,
+      "n_sources": 32,
+      "n_worlds": 150,
+      "seed": 2108,
+      "sha256": "8e47766ed42b9ff5c96b7e9e39a56ccba2066aae8a952361e79d0903cc131c0e",
+      "source_pool_name": "e2_audit_pool",
+      "split_name": "small_vis50",
+      "world_id_range": [
+        21000,
+        21149
+      ]
+    }
+  },
+  "results": {
+    "small_vis00": {
+      "mean_consistent_partitions": 95.96,
+      "mean_graph_entropy_nats": 3.0136884011717524,
+      "mean_map_partition_prob": 0.2669329610603159,
+      "mean_n_reports": 4.793333333333333,
+      "models": {
+        "B4_indep_bayes": {
+          "accuracy": 0.72,
+          "brier": 0.17957171784807419,
+          "hc_count_090": 54,
+          "hc_errors_090": 9,
+          "hcer_090": 0.16666666666666666,
+          "kl_to_latent_exact": 0.1356050094327317,
+          "kl_to_privileged": 0.09443933452088164,
+          "nll": 0.5629898251152619
+        },
+        "B5_classical_cluster_bayes": {
+          "accuracy": 0.72,
+          "brier": 0.17950516108196768,
+          "hc_count_090": 53,
+          "hc_errors_090": 8,
+          "hcer_090": 0.1509433962264151,
+          "kl_to_latent_exact": 0.134302691386208,
+          "kl_to_privileged": 0.09369747586350999,
+          "nll": 0.5624516207329174
+        },
+        "M2_mixed_provenance_ens": {
+          "accuracy": 0.7466666666666667,
+          "brier": 0.1783673959768022,
+          "hc_count_090": 11,
+          "hc_errors_090": 1,
+          "hcer_090": 0.09090909090909091,
+          "kl_to_latent_exact": 0.010197490792254366,
+          "kl_to_privileged": 0.043585155478731534,
+          "nll": 0.5359994472235949
+        },
+        "M3_set_attention_ens": {
+          "accuracy": 0.7266666666666667,
+          "brier": 0.1797650761128196,
+          "hc_count_090": 8,
+          "hc_errors_090": 0,
+          "hcer_090": 0.0,
+          "kl_to_latent_exact": 0.017504581055818338,
+          "kl_to_privileged": 0.04677401735698691,
+          "nll": 0.5379928059710009
+        },
+        "O1_privileged": {
+          "accuracy": 0.7866666666666666,
+          "brier": 0.16266971964450477,
+          "hc_count_090": 34,
+          "hc_errors_090": 6,
+          "hcer_090": 0.17647058823529413,
+          "kl_to_latent_exact": 0.06650616463182597,
+          "kl_to_privileged": 0.0,
+          "nll": 0.5029281514285245
+        },
+        "O2_single_world_naive_unk": {
+          "accuracy": 0.7133333333333334,
+          "brier": 0.18106380749235285,
+          "hc_count_090": 58,
+          "hc_errors_090": 8,
+          "hcer_090": 0.13793103448275862,
+          "kl_to_latent_exact": 0.1488366749130509,
+          "kl_to_privileged": 0.10296074363466265,
+          "nll": 0.5670389859771473
+        },
+        "O4_latent_partition_exact": {
+          "accuracy": 0.7066666666666667,
+          "brier": 0.18408061957298635,
+          "hc_count_090": 2,
+          "hc_errors_090": 0,
+          "hcer_090": 0.0,
+          "kl_to_latent_exact": 0.0,
+          "kl_to_privileged": 0.052072028640356295,
+          "nll": 0.5502150458644316
+        }
+      }
+    },
+    "small_vis100": {
+      "mean_consistent_partitions": 1.0,
+      "mean_graph_entropy_nats": 0.0,
+      "mean_map_partition_prob": 1.0,
+      "mean_n_reports": 4.793333333333333,
+      "models": {
+        "B4_indep_bayes": {
+          "accuracy": 0.7266666666666667,
+          "brier": 0.20165093615372143,
+          "hc_count_090": 56,
+          "hc_errors_090": 11,
+          "hcer_090": 0.19642857142857142,
+          "kl_to_latent_exact": 0.06888150225237856,
+          "kl_to_privileged": 0.1253224720603371,
+          "nll": 0.6173040949812253
+        },
+        "B5_classical_cluster_bayes": {
+          "accuracy": 0.7266666666666667,
+          "brier": 0.20078098731198982,
+          "hc_count_090": 13,
+          "hc_errors_090": 0,
+          "hcer_090": 0.0,
+          "kl_to_latent_exact": 0.0007327039571625356,
+          "kl_to_privileged": 0.047722509609238545,
+          "nll": 0.5881943051233331
+        },
+        "M2_mixed_provenance_ens": {
+          "accuracy": 0.7333333333333333,
+          "brier": 0.20422750725040922,
+          "hc_count_090": 11,
+          "hc_errors_090": 1,
+          "hcer_090": 0.09090909090909091,
+          "kl_to_latent_exact": 0.005680893947257289,
+          "kl_to_privileged": 0.05302895037614521,
+          "nll": 0.6013668010589335
+        },
+        "M3_set_attention_ens": {
+          "accuracy": 0.7333333333333333,
+          "brier": 0.1914895055018926,
+          "hc_count_090": 3,
+          "hc_errors_090": 0,
+          "hcer_090": 0.0,
+          "kl_to_latent_exact": 0.017425033338766997,
+          "kl_to_privileged": 0.06329900602541043,
+          "nll": 0.5647714688791814
+        },
+        "O1_privileged": {
+          "accuracy": 0.74,
+          "brier": 0.19058065671405872,
+          "hc_count_090": 31,
+          "hc_errors_090": 3,
+          "hcer_090": 0.0967741935483871,
+          "kl_to_latent_exact": 0.05536882214405778,
+          "kl_to_privileged": 0.0,
+          "nll": 0.5657384549333428
+        },
+        "O2_single_world_naive_unk": {
+          "accuracy": 0.7266666666666667,
+          "brier": 0.20118195015566226,
+          "hc_count_090": 14,
+          "hc_errors_090": 1,
+          "hcer_090": 0.07142857142857142,
+          "kl_to_latent_exact": 1.7196543960236418e-17,
+          "kl_to_privileged": 0.04966408454123181,
+          "nll": 0.5912216430748958
+        },
+        "O4_latent_partition_exact": {
+          "accuracy": 0.7266666666666667,
+          "brier": 0.2011819501556623,
+          "hc_count_090": 14,
+          "hc_errors_090": 1,
+          "hcer_090": 0.07142857142857142,
+          "kl_to_latent_exact": 0.0,
+          "kl_to_privileged": 0.04966408454123183,
+          "nll": 0.5912216430748957
+        }
+      }
+    },
+    "small_vis50": {
+      "mean_consistent_partitions": 31.273333333333333,
+      "mean_graph_entropy_nats": 2.1007491946892842,
+      "mean_map_partition_prob": 0.3685163988294632,
+      "mean_n_reports": 4.6,
+      "models": {
+        "B4_indep_bayes": {
+          "accuracy": 0.6466666666666666,
+          "brier": 0.2511242011913194,
+          "hc_count_090": 53,
+          "hc_errors_090": 14,
+          "hcer_090": 0.2641509433962264,
+          "kl_to_latent_exact": 0.10261773015045911,
+          "kl_to_privileged": 0.11050320029986345,
+          "nll": 0.7785991232669703
+        },
+        "B5_classical_cluster_bayes": {
+          "accuracy": 0.6666666666666666,
+          "brier": 0.23893398858633366,
+          "hc_count_090": 40,
+          "hc_errors_090": 8,
+          "hcer_090": 0.2,
+          "kl_to_latent_exact": 0.062040845713373566,
+          "kl_to_privileged": 0.07291565824767465,
+          "nll": 0.7135678777535169
+        },
+        "M2_mixed_provenance_ens": {
+          "accuracy": 0.6333333333333333,
+          "brier": 0.2306587306298275,
+          "hc_count_090": 18,
+          "hc_errors_090": 1,
+          "hcer_090": 0.05555555555555555,
+          "kl_to_latent_exact": 0.010362797168591934,
+          "kl_to_privileged": 0.04194423184418494,
+          "nll": 0.6570162855743084
+        },
+        "M3_set_attention_ens": {
+          "accuracy": 0.66,
+          "brier": 0.21409786630721783,
+          "hc_count_090": 11,
+          "hc_errors_090": 0,
+          "hcer_090": 0.0,
+          "kl_to_latent_exact": 0.01524548882662302,
+          "kl_to_privileged": 0.04903494271421728,
+          "nll": 0.6149970930034242
+        },
+        "O1_privileged": {
+          "accuracy": 0.7,
+          "brier": 0.1902815874133169,
+          "hc_count_090": 28,
+          "hc_errors_090": 2,
+          "hcer_090": 0.07142857142857142,
+          "kl_to_latent_exact": 0.05021596242114614,
+          "kl_to_privileged": 0.0,
+          "nll": 0.5545163520423758
+        },
+        "O2_single_world_naive_unk": {
+          "accuracy": 0.66,
+          "brier": 0.23609109325530955,
+          "hc_count_090": 44,
+          "hc_errors_090": 9,
+          "hcer_090": 0.20454545454545456,
+          "kl_to_latent_exact": 0.07280378375319202,
+          "kl_to_privileged": 0.07839545378943867,
+          "nll": 0.7111458074671916
+        },
+        "O4_latent_partition_exact": {
+          "accuracy": 0.6466666666666666,
+          "brier": 0.22044217871268543,
+          "hc_count_090": 11,
+          "hc_errors_090": 0,
+          "hcer_090": 0.0,
+          "kl_to_latent_exact": 0.0,
+          "kl_to_privileged": 0.04284170972256824,
+          "nll": 0.6277057802346462
+        }
+      }
+    }
+  },
+  "runtime_seconds": 36.0706
+}

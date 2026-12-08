@@ -91,9 +91,9 @@ def run_provenance_audit(smoke: bool = False, device: str = "auto") -> dict[str,
     else:
         exp_id = "E2-PROVENANCE-003"
         lg_id = "E2-LATENT-GRAPH-001"
-        n_train, n_dev, n_dup, n_small = 3000, 800, 400, 250
+        n_train, n_dev, n_dup, n_small = 2500, 800, 400, 150
         seeds = [0, 1, 2, 3, 4]
-        epochs = 35
+        epochs = 30
         n_boot = 1000
         copy_counts = (1, 2, 4, 8, 16)
 
@@ -358,12 +358,13 @@ def run_provenance_audit(smoke: bool = False, device: str = "auto") -> dict[str,
                 arch=arch,
                 name=label,
                 train_config=NeuralTrainConfig(
-                    epochs=epochs, batch_size=64, lr=3e-3, weight_decay=1e-4,
+                    epochs=epochs, batch_size=128, lr=3e-3, weight_decay=1e-4,
                     hidden_dim=64, seed=seed, device=device,
                 ),
             )
             model.fit(tr_ds.observable, tr_ds.privileged.y_true)
             fit_t = time.perf_counter() - t0
+            print(f"  [progress] {label} seed={seed} fit={fit_t:.1f}s", flush=True)
             n_params = model.count_parameters()
             trained_for_small[label].append(model)
 

@@ -257,7 +257,7 @@ def run_tail_risk_and_mitigation(smoke: bool = False, device: str = "auto") -> d
     m2_ens = EnsembleEpistemicPredictor(
         arch="M2_cluster_aware",
         seeds=seeds,
-        base_config=NeuralTrainConfig(epochs=epochs, batch_size=64, lr=3e-3, weight_decay=1e-4, hidden_dim=64, device=device),
+        base_config=NeuralTrainConfig(epochs=epochs, batch_size=128, lr=3e-3, weight_decay=1e-4, hidden_dim=64, device=device),
         name="M2_ensemble5",
     ).fit(train_obs100.observable, train_obs100.privileged.y_true)
     t_m2_ens = time.perf_counter() - t0
@@ -274,14 +274,14 @@ def run_tail_risk_and_mitigation(smoke: bool = False, device: str = "auto") -> d
     t0 = time.perf_counter()
     m2_mixed = TorchEpistemicPredictor(
         "M2_mixed_provenance",
-        NeuralTrainConfig(epochs=epochs, batch_size=64, lr=3e-3, weight_decay=1e-4, hidden_dim=64, seed=0, device=device),
+        NeuralTrainConfig(epochs=epochs, batch_size=128, lr=3e-3, weight_decay=1e-4, hidden_dim=64, seed=0, device=device),
     ).fit(train_mixed.observable, train_mixed.privileged.y_true)
     t_m2_mixed = time.perf_counter() - t0
 
     t0 = time.perf_counter()
     m1_hist = TorchEpistemicPredictor(
         "M1_history_only",
-        NeuralTrainConfig(epochs=epochs, batch_size=64, lr=3e-3, weight_decay=1e-4, hidden_dim=64, seed=0, device=device),
+        NeuralTrainConfig(epochs=epochs, batch_size=128, lr=3e-3, weight_decay=1e-4, hidden_dim=64, seed=0, device=device),
     ).fit(train_obs100.observable, train_obs100.privileged.y_true)
     t_m1 = time.perf_counter() - t0
 
