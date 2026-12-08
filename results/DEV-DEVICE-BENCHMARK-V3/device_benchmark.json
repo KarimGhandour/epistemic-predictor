@@ -2,27 +2,48 @@
   "by_device": {
     "cpu": {
       "M1_id_dropout_50": {
-        "est_confirmatory_35ep_20k_single_seed_seconds": 106.01725844499015,
-        "fit_seconds_10ep_2k": 3.0290645269997185,
-        "inference_seconds_500w": 0.02570247599942377,
+        "est_confirmatory_35ep_20k_single_seed_seconds": 98.52340179493694,
+        "eval_brier": 0.04440620629740618,
+        "fit_seconds_10ep_2k": 2.8149543369981984,
+        "inference_seconds_500w": 0.02693180499773007,
         "parameters": 9609,
-        "peak_rss_mb": 353.09765625,
+        "peak_rss_mb": 354.5078125,
         "peak_vram_mb": 0.0
       },
       "M2_cluster_aware": {
-        "est_confirmatory_35ep_20k_single_seed_seconds": 91.27933965500233,
-        "fit_seconds_10ep_2k": 2.6079811330000666,
-        "inference_seconds_500w": 0.03702247900037037,
+        "est_confirmatory_35ep_20k_single_seed_seconds": 118.66508475501178,
+        "eval_brier": 0.1657680144062337,
+        "fit_seconds_10ep_2k": 3.3904309930003365,
+        "inference_seconds_500w": 0.03536797099877731,
         "parameters": 21505,
-        "peak_rss_mb": 364.98828125,
+        "peak_rss_mb": 365.234375,
         "peak_vram_mb": 0.0
       }
     }
   },
-  "cpu_vs_cuda_compatibility": {},
+  "cpu_vs_cuda_compatibility": {
+    "M1_id_dropout_50_cpu_clone_selfcheck": {
+      "state_matched_max_abs_pred_diff": 0.0,
+      "state_matched_mean_abs_pred_diff": 0.0
+    },
+    "M2_cluster_aware_cpu_clone_selfcheck": {
+      "state_matched_max_abs_pred_diff": 0.0,
+      "state_matched_mean_abs_pred_diff": 0.0
+    }
+  },
   "cuda_info": {
     "cuda_available": false
   },
+  "hardware": {
+    "cpu_count": 2,
+    "cuda_available": false,
+    "device_used": "cpu",
+    "gpu_name": null,
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch_version": "2.15.0+cpu",
+    "vram_gb": 0.0
+  },
   "recommendation": "No CUDA device available on this host. Benchmark measured CPU baseline timing; re-run `--mode benchmark-device` inside Google Colab GPU runtime to verify CUDA speedup.",
-  "total_seconds": 6.548432837000291
+  "total_seconds": 7.250304638000671
 }

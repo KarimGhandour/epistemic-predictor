@@ -1,0 +1,63 @@
+{
+  "campaign": "EPISTEMIC-LOCKED-EVALUATION-004",
+  "epistemic_label": "PRELIMINARY RESULT (Development-Only Pre-Release Verification R3 & R4 - Zero Locked Data)",
+  "experiment_id": "PREFLIGHT-R3-R4-001",
+  "r3_unknown_source_embedding_audit": {
+    "dataset_setup": "Dev E1 independent worlds (N_train=3000, N_eval=1000 seen, N_eval=1000 unseen, 32 seen / 32 unseen sources, seeds 0..4, dev seeds 2026/3026)",
+    "finding": "nn.Embedding(..., padding_idx=0) keeps row 0 identically zero with zero training gradients; on active unseen reports in M1_id_dropout_00, this untrained zero-vector accounts for ~25% of unseen KL error (0.3094 -> 0.2335 nats) and doubles seed SD (0.1563 -> 0.0778). Replacing zero-UNK with exact seen-embedding mixture marginalization (`marginalize_seen_embeddings`) removes the untrained-UNK artifact while leaving a 22x unseen KL gap vs. M1_id_dropout_50 (0.2335 vs. 0.0105 nats), confirming genuine source-identity shortcut learning.",
+    "amendment_decision": "Principal P1 comparator upgraded to M1_id_dropout_00_marg_unk (same trained weights with deterministic seen-embedding mixture marginalization fallback on unseen sources; bit-identical on seen sources); original M1_id_dropout_00 (zero UNK) preserved as S5_R3_orig_zero_unk and mean_embedding fallback as S6_R3_mean_unk.",
+    "metrics_5seed_mean_sd": {
+      "M1_id_dropout_00": {
+        "emb_row0_norm_seed0": 0.0,
+        "emb_seen_mean_norm_seed0": 0.4938,
+        "emb_seen_row_norm_mean_seed0": 2.6002,
+        "original_zero_unk": {"seen_brier": "0.0597 +/- 0.0015", "unseen_brier": "0.1686 +/- 0.0555", "unseen_kl": "0.3094 +/- 0.1563", "unseen_nll": "0.5277 +/- 0.1681"},
+        "mean_embedding": {"seen_brier": "0.0597 +/- 0.0015", "unseen_brier": "0.1749 +/- 0.0611", "unseen_kl": "0.3360 +/- 0.1887", "unseen_nll": "0.5542 +/- 0.2044"},
+        "marginalize_seen_embeddings": {"seen_brier": "0.0597 +/- 0.0015", "unseen_brier": "0.1453 +/- 0.0329", "unseen_kl": "0.2335 +/- 0.0778", "unseen_nll": "0.4505 +/- 0.0826"}
+      },
+      "M1_id_dropout_50": {
+        "original_zero_unk": {"seen_brier": "0.0611 +/- 0.0010", "unseen_brier": "0.0546 +/- 0.0006", "unseen_kl": "0.0105 +/- 0.0012", "unseen_nll": "0.1883 +/- 0.0022"}
+      },
+      "M1_history_only": {
+        "original_zero_unk": {"seen_brier": "0.0872 +/- 0.0001", "unseen_brier": "0.0520 +/- 0.0005", "unseen_kl": "0.0064 +/- 0.0005", "unseen_nll": "0.1786 +/- 0.0014"}
+      },
+      "M1_id_history_gated": {
+        "original_zero_unk": {"seen_brier": "0.0588 +/- 0.0009", "unseen_brier": "0.1292 +/- 0.0332", "unseen_kl": "0.2392 +/- 0.1333", "unseen_nll": "0.4184 +/- 0.1212"},
+        "mean_embedding": {"seen_brier": "0.0588 +/- 0.0009", "unseen_brier": "0.1292 +/- 0.0332", "unseen_kl": "0.2392 +/- 0.1333", "unseen_nll": "0.4184 +/- 0.1212"}
+      },
+      "B2_source_id_neural": {
+        "original_zero_unk": {"seen_brier": "0.0606 +/- 0.0020", "unseen_brier": "0.3204 +/- 0.0417", "unseen_kl": "0.7150 +/- 0.1932", "unseen_nll": "0.9504 +/- 0.2041"},
+        "mean_embedding": {"seen_brier": "0.0606 +/- 0.0020", "unseen_brier": "0.3222 +/- 0.0327", "unseen_kl": "0.7059 +/- 0.1674", "unseen_nll": "0.9422 +/- 0.1766"},
+        "marginalize_seen_embeddings": {"seen_brier": "0.0606 +/- 0.0020", "unseen_brier": "0.3037 +/- 0.0035", "unseen_kl": "0.6127 +/- 0.0113", "unseen_nll": "0.8460 +/- 0.0117"}
+      },
+      "M1_flat_concat": {
+        "original_zero_unk": {"seen_brier": "0.1756 +/- 0.0089", "unseen_brier": "0.1638 +/- 0.0325", "unseen_kl": "0.5014 +/- 0.1984", "unseen_nll": "0.6810 +/- 0.1909"},
+        "mean_embedding": {"seen_brier": "0.1756 +/- 0.0089", "unseen_brier": "0.1668 +/- 0.0308", "unseen_kl": "0.5027 +/- 0.1778", "unseen_nll": "0.6852 +/- 0.1670"}
+      }
+    }
+  },
+  "r4_approx_partition_crp_is_verification": {
+    "frozen_confirmatory_budget_retained": 128,
+    "proposal_exactness_check_n5_50k_draws": {
+      "valid_constrained_partitions": 10,
+      "constraint_violations": 0,
+      "max_abs_prob_error_vs_exact_conditional_crp": 0.00264,
+      "total_variation_distance": 0.00572
+    },
+    "small_vis50_N300_5mc_seeds": {
+      "M_32": {"true_param_kl_to_O4": 0.000727, "true_param_mc_sd": 0.01270, "fitted_param_kl_to_O4": 0.001260, "ess_mean": 20.92, "ess_ratio": 0.654},
+      "M_128": {"true_param_kl_to_O4": 0.000189, "true_param_mc_sd": 0.00636, "fitted_param_kl_to_O4": 0.000709, "ess_mean": 82.34, "ess_ratio": 0.643},
+      "M_512": {"true_param_kl_to_O4": 0.000043, "true_param_mc_sd": 0.00312, "fitted_param_kl_to_O4": 0.000538, "ess_mean": 328.45, "ess_ratio": 0.641}
+    },
+    "small_vis00_N300_5mc_seeds": {
+      "M_32": {"true_param_kl_to_O4": 0.001274, "true_param_mc_sd": 0.01794, "fitted_param_kl_to_O4": 0.001708, "ess_mean": 21.10, "ess_p10": 11.79, "ess_ratio": 0.659},
+      "M_128": {"true_param_kl_to_O4": 0.000283, "true_param_mc_sd": 0.00861, "fitted_param_kl_to_O4": 0.000622, "ess_mean": 82.30, "ess_p10": 40.70, "ess_ratio": 0.643},
+      "M_512": {"true_param_kl_to_O4": 0.000068, "true_param_mc_sd": 0.00426, "fitted_param_kl_to_O4": 0.000425, "ess_mean": 327.56, "ess_p10": 155.68, "ess_ratio": 0.640}
+    },
+    "large_vis00_N300_3mc_seeds": {
+      "M_32": {"brier_mean": 0.14762, "mc_sd": 0.04609, "ess_mean": 12.65, "ess_median": 10.35, "ess_p10": 2.89, "ess_ratio": 0.395, "seconds_per_300w": 0.77},
+      "M_128": {"brier_mean": 0.14512, "mc_sd": 0.02835, "ess_mean": 42.01, "ess_median": 26.99, "ess_p10": 5.78, "ess_ratio": 0.328, "seconds_per_300w": 2.18},
+      "M_512": {"brier_mean": 0.14365, "mc_sd": 0.01523, "ess_mean": 153.86, "ess_median": 90.50, "ess_p10": 11.83, "ess_ratio": 0.301, "seconds_per_300w": 7.34}
+    }
+  }
+}

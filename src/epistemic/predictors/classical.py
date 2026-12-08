@@ -618,6 +618,7 @@ class ApproxPartitionBayesPredictor(EpistemicPredictor):
             self.name = name
         self._base = ClassicalClusterBayesPredictor(fit_copy_prob=fit_copy_prob)
         self.last_partitions_evaluated: np.ndarray = np.array([], dtype=np.int64)
+        self.last_ess: np.ndarray = np.array([], dtype=np.float64)
         self.last_inference_seconds: float = 0.0
 
     def fit(
@@ -652,6 +653,45 @@ class ApproxPartitionBayesPredictor(EpistemicPredictor):
         w_count = obs.n_worlds
         out = np.empty(w_count, dtype=np.float64)
         parts_eval = np.empty(w_count, dtype=np.int64)
+        ess_arr = np.empty(w_count, dtype=np.float64)
+
+        def _eval_blocks_log_joint(
+            blocks: list[list[int]],
+            r_bar: np.ndarray,
+            log_p_z1: np.ndarray,
+            log_p_z0: np.ndarray,
+        ) -> tuple[float, float]:
+            ll1 = lp_y1_prior
+            ll0 = lp_y0_prior
+            for b in blocks:
+                sz = len(b)
+                q_sum = 0.0
+                s_z1 = 0.0
+                s_z0 = 0.0
+                for i in b:
+                    q_sum += float(r_bar[i])
+                    s_z1 += float(log_p_z1[i])
+                    s_z0 += float(log_p_z0[i])
+                q_j = min(max(q_sum / sz, 1e-12), 1.0 - 1e-12)
+                lq = math.log(q_j)
+                l1mq = math.log(1.0 - q_j)
+
+                a1 = lq + s_z1
+                b1 = l1mq + s_z0
+                if math.isinf(a1) and a1 < 0 and math.isinf(b1) and b1 < 0:
+                    ll1 = -math.inf
+                else:
+                    mx = a1 if a1 >= b1 else b1
+                    ll1 += mx + math.log(math.exp(a1 - mx) + math.exp(b1 - mx))
+
+                a0 = l1mq + s_z1
+                b0 = lq + s_z0
+                if math.isinf(a0) and a0 < 0 and math.isinf(b0) and b0 < 0:
+                    ll0 = -math.inf
+                else:
+                    mx = a0 if a0 >= b0 else b0
+                    ll0 += mx + math.log(math.exp(a0 - mx) + math.exp(b0 - mx))
+            return ll1, ll0
 
         for w in range(w_count):
             mask_w = obs.mask[w]
@@ -660,6 +700,7 @@ class ApproxPartitionBayesPredictor(EpistemicPredictor):
             if n == 0:
                 out[w] = pi_hat
                 parts_eval[w] = 1
+                ess_arr[w] = 1.0
                 continue
 
             cids = obs.observed_cluster_ids[w, mask_w]
@@ -686,6 +727,7 @@ class ApproxPartitionBayesPredictor(EpistemicPredictor):
                     prior_pi=pi_hat,
                 )
                 parts_eval[w] = 1
+                ess_arr[w] = 1.0
                 continue
 
             # Precompute per-report log copy probabilities for Z=1 and Z=0
@@ -729,46 +771,31 @@ class ApproxPartitionBayesPredictor(EpistemicPredictor):
                         blocks.append([u])
                     seated += 1
 
-                ll1 = lp_y1_prior
-                ll0 = lp_y0_prior
-                for b in blocks:
-                    sz = len(b)
-                    q_sum = 0.0
-                    s_z1 = 0.0
-                    s_z0 = 0.0
-                    for i in b:
-                        q_sum += float(r_bar[i])
-                        s_z1 += float(log_p_z1[i])
-                        s_z0 += float(log_p_z0[i])
-                    q_j = min(max(q_sum / sz, 1e-12), 1.0 - 1e-12)
-                    lq = math.log(q_j)
-                    l1mq = math.log(1.0 - q_j)
-
-                    a1 = lq + s_z1
-                    b1 = l1mq + s_z0
-                    if math.isinf(a1) and a1 < 0 and math.isinf(b1) and b1 < 0:
-                        ll1 = -math.inf
-                    else:
-                        mx = a1 if a1 >= b1 else b1
-                        ll1 += mx + math.log(math.exp(a1 - mx) + math.exp(b1 - mx))
-
-                    a0 = l1mq + s_z1
-                    b0 = lq + s_z0
-                    if math.isinf(a0) and a0 < 0 and math.isinf(b0) and b0 < 0:
-                        ll0 = -math.inf
-                    else:
-                        mx = a0 if a0 >= b0 else b0
-                        ll0 += mx + math.log(math.exp(a0 - mx) + math.exp(b0 - mx))
-
+                ll1, ll0 = _eval_blocks_log_joint(blocks, r_bar, log_p_z1, log_p_z0)
                 log_y1_draws[m_idx] = ll1
                 log_y0_draws[m_idx] = ll0
 
-            tot_y1 = -np.inf if np.all(np.isneginf(log_y1_draws)) else float(logsumexp(log_y1_draws))
-            tot_y0 = -np.inf if np.all(np.isneginf(log_y0_draws)) else float(logsumexp(log_y0_draws))
-            out[w] = float(_normalize_binary_log_joint(np.array([tot_y0]), np.array([tot_y1]))[0])
+            # Guard rare exact-copy (c=1.0) zero-likelihood collapse across all MC draws
+            log_w = np.logaddexp(log_y1_draws, log_y0_draws)
+            if bool(np.all(np.isneginf(log_w))):
+                fallback_blocks = [b.copy() for b in known_blocks] + [[u] for u in unk_idx]
+                fb_y1, fb_y0 = _eval_blocks_log_joint(fallback_blocks, r_bar, log_p_z1, log_p_z0)
+                if math.isinf(fb_y1) and fb_y1 < 0 and math.isinf(fb_y0) and fb_y0 < 0:
+                    out[w] = pi_hat
+                else:
+                    out[w] = float(_normalize_binary_log_joint(np.array([fb_y0]), np.array([fb_y1]))[0])
+                ess_arr[w] = 0.0
+            else:
+                lw_norm = log_w - float(logsumexp(log_w))
+                w_norm = np.exp(lw_norm)
+                ess_arr[w] = float(1.0 / max(float(np.sum(w_norm * w_norm)), 1e-15))
+                tot_y1 = -np.inf if np.all(np.isneginf(log_y1_draws)) else float(logsumexp(log_y1_draws))
+                tot_y0 = -np.inf if np.all(np.isneginf(log_y0_draws)) else float(logsumexp(log_y0_draws))
+                out[w] = float(_normalize_binary_log_joint(np.array([tot_y0]), np.array([tot_y1]))[0])
             parts_eval[w] = self.n_samples
 
         self.last_partitions_evaluated = parts_eval
+        self.last_ess = ess_arr
         self.last_inference_seconds = time.perf_counter() - t0
         return out
 

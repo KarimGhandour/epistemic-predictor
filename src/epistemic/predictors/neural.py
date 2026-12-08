@@ -11,7 +11,6 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader, TensorDataset
 
 from epistemic.evaluation.registry import resolve_device
 from epistemic.predictors.classical import EpistemicPredictor
@@ -451,6 +450,7 @@ class NeuralTrainConfig:
     hidden_dim: int = 64
     source_id_dropout: float = 0.0
     randomize_source_ids: bool = False
+    unknown_source_fallback: str = "zero"
 
 
 class TorchEpistemicPredictor(EpistemicPredictor):
@@ -464,6 +464,8 @@ class TorchEpistemicPredictor(EpistemicPredictor):
     ) -> None:
         self.arch = arch
         self.cfg = train_config or NeuralTrainConfig()
+        if self.cfg.unknown_source_fallback not in ("zero", "mean_embedding", "marginalize_seen_embeddings"):
+            raise ValueError(f"Unsupported unknown_source_fallback: {self.cfg.unknown_source_fallback}")
         self.name = name or arch
         self._disable_source_id = bool(
             float(self.cfg.source_id_dropout) >= 1.0
@@ -597,20 +599,18 @@ class TorchEpistemicPredictor(EpistemicPredictor):
             self.device
         )
         tensors = _build_event_tensors(train_obs, self.source_to_idx)
-        y_t = torch.from_numpy(train_y.astype(np.float32))
+        c_all = tensors["claims_signed"].to(self.device)
+        h_all = tensors["hist_feats"].to(self.device)
+        p_all = tensors["prov_feats"].to(self.device)
+        s_all = tensors["src_idx"].to(self.device)
+        cl_all = tensors["cluster_ids"].to(self.device)
+        m_all = tensors["mask"].to(self.device)
+        y_all = torch.from_numpy(train_y.astype(np.float32)).to(self.device)
 
-        ds = TensorDataset(
-            tensors["claims_signed"],
-            tensors["hist_feats"],
-            tensors["prov_feats"],
-            tensors["src_idx"],
-            tensors["cluster_ids"],
-            tensors["mask"],
-            y_t,
-        )
-        gen = torch.Generator()
+        n_train = int(y_all.shape[0])
+        bs = int(self.cfg.batch_size)
+        gen = torch.Generator(device="cpu")
         gen.manual_seed(self.cfg.seed)
-        loader = DataLoader(ds, batch_size=self.cfg.batch_size, shuffle=True, generator=gen)
 
         optimizer = torch.optim.AdamW(
             self.model.parameters(), lr=self.cfg.lr, weight_decay=self.cfg.weight_decay
@@ -625,8 +625,17 @@ class TorchEpistemicPredictor(EpistemicPredictor):
 
         self.model.train()
         for _ in range(self.cfg.epochs):
-            for batch in loader:
-                c_s, h_f, p_f, s_i, cl_i, m_f, yb = [x.to(self.device) for x in batch]
+            perm = torch.randperm(n_train, generator=gen).to(self.device)
+            for start in range(0, n_train, bs):
+                idx = perm[start : start + bs]
+                c_s = c_all[idx]
+                h_f = h_all[idx]
+                p_f = p_all[idx]
+                s_i = s_all[idx]
+                cl_i = cl_all[idx]
+                m_f = m_all[idx]
+                yb = y_all[idx]
+
                 if self._disable_source_id:
                     s_i = torch.zeros_like(s_i)
                 elif rand_ids and vocab_size > 1:
@@ -649,26 +658,67 @@ class TorchEpistemicPredictor(EpistemicPredictor):
         return self
 
     @torch.no_grad()
-    def predict_proba(self, obs: ObservableBatch) -> np.ndarray:
+    def predict_proba(
+        self,
+        obs: ObservableBatch,
+        *,
+        unknown_source_fallback: str | None = None,
+    ) -> np.ndarray:
         if self.model is None:
             raise RuntimeError("Model must be fit before calling predict_proba.")
+        fallback = self.cfg.unknown_source_fallback if unknown_source_fallback is None else unknown_source_fallback
+        if fallback not in ("zero", "mean_embedding", "marginalize_seen_embeddings"):
+            raise ValueError(f"Unsupported unknown_source_fallback: {fallback}")
+
         self.model.eval()
         tensors = _build_event_tensors(obs, {} if self._disable_source_id else self.source_to_idx)
         probs_list: list[np.ndarray] = []
         n = obs.n_worlds
         bs = max(256, self.cfg.batch_size)
-        for start in range(0, n, bs):
-            end = min(n, start + bs)
-            logits = self._forward_batch(
-                tensors["claims_signed"][start:end].to(self.device),
-                tensors["hist_feats"][start:end].to(self.device),
-                tensors["prov_feats"][start:end].to(self.device),
-                tensors["src_idx"][start:end].to(self.device),
-                tensors["cluster_ids"][start:end].to(self.device),
-                tensors["mask"][start:end].to(self.device),
-            )
-            probs = torch.sigmoid(logits).cpu().numpy().astype(np.float64)
-            probs_list.append(probs)
+        emb = getattr(self.model, "emb", None)
+        has_seen_emb = (not self._disable_source_id) and (emb is not None) and (emb.weight.shape[0] > 1)
+
+        orig_row0: torch.Tensor | None = None
+        if fallback == "mean_embedding" and has_seen_emb:
+            assert emb is not None
+            orig_row0 = emb.weight.data[0].clone()
+            emb.weight.data[0] = emb.weight.data[1:].mean(dim=0)
+
+        try:
+            for start in range(0, n, bs):
+                end = min(n, start + bs)
+                c_s = tensors["claims_signed"][start:end].to(self.device)
+                h_f = tensors["hist_feats"][start:end].to(self.device)
+                p_f = tensors["prov_feats"][start:end].to(self.device)
+                s_i = tensors["src_idx"][start:end].to(self.device)
+                cl_i = tensors["cluster_ids"][start:end].to(self.device)
+                m_f = tensors["mask"][start:end].to(self.device)
+
+                if fallback == "marginalize_seen_embeddings" and has_seen_emb and self.arch in (
+                    "M1_deepsets",
+                    "M1_id_dropout",
+                    "M1_randomized_source_identity",
+                    "B2_source_id_neural",
+                ):
+                    assert emb is not None
+                    e_all = emb.weight[1:]  # (V - 1, E)
+                    n_seen = e_all.shape[0]
+                    base_in = c_s if self.arch == "B2_source_id_neural" else h_f
+                    bsz, n_rep, _ = base_in.shape
+                    h_seen = self.model.phi(torch.cat([base_in, emb(s_i)], dim=-1))
+                    in_exp = base_in.unsqueeze(2).expand(bsz, n_rep, n_seen, -1)
+                    e_exp = e_all.view(1, 1, n_seen, -1).expand(bsz, n_rep, n_seen, -1)
+                    h_marg = self.model.phi(torch.cat([in_exp, e_exp], dim=-1)).mean(dim=2)
+                    h_rep = torch.where((s_i == 0).unsqueeze(-1), h_marg, h_seen) * m_f.unsqueeze(-1)
+                    logits = self.model.rho(h_rep.sum(dim=1)).squeeze(-1)
+                else:
+                    logits = self._forward_batch(c_s, h_f, p_f, s_i, cl_i, m_f)
+
+                probs = torch.sigmoid(logits).cpu().numpy().astype(np.float64)
+                probs_list.append(probs)
+        finally:
+            if orig_row0 is not None and emb is not None:
+                emb.weight.data[0] = orig_row0
         return np.concatenate(probs_list, axis=0)
 
     def count_parameters(self) -> int:

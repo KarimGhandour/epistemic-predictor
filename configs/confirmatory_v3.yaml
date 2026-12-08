@@ -1,9 +1,10 @@
-# Frozen Confirmatory Protocol Configuration v3.0 — EPISTEMIC-CONFIRMATORY-003
-# DO NOT EDIT AFTER CONFIRMATORY FREEZE WITHOUT LOGGING A FORMAL PROTOCOL AMENDMENT.
+# Frozen Confirmatory Protocol Configuration v3.1 — EPISTEMIC-LOCKED-EVALUATION-004
+# Amended pre-release (R1-R4) from recoverable tag `confirmatory-v3-freeze-pre-v4` BEFORE any locked data access.
+# DO NOT EDIT AFTER `confirmatory-v3-release` TAG WITHOUT LOGGING A FORMAL PROTOCOL AMENDMENT.
 
-protocol_version: "3.0"
-campaign_id: "EPISTEMIC-CONFIRMATORY-003"
-epistemic_status: "FROZEN_AWAITING_LOCKED_RELEASE"
+protocol_version: "3.1"
+campaign_id: "EPISTEMIC-LOCKED-EVALUATION-004"
+epistemic_status: "FROZEN_RELEASE_AUTHORIZED_R1_R4_AMENDED"
 
 # Locked seed allocation — strictly unused during FOUNDATION-001 (2026/3030) and AUDIT-002 (2026/4040/5050)
 locked_release_guard:
@@ -92,7 +93,8 @@ small_worlds:
 
 statistical_protocol:
   family_wise_alpha: 0.05
-  multiplicity_method: "holm_bonferroni"
+  multiplicity_method: "holm_bonferroni_8_test_family_plus_p2_iu_gate"
+  holm_family_size: 8
   confidence_thresholds: [0.70, 0.80, 0.90, 0.95, 0.99]
   matched_coverages: [0.20, 0.40, 0.60, 0.80]
   primary_hypothesis_ledger:
@@ -101,25 +103,25 @@ statistical_protocol:
       test_type: "superiority"
       in_holm_family: true
       model_a: "M1_id_dropout_50"
-      model_b: "M1_id_dropout_00"
+      model_b: "M1_id_dropout_00_marg_unk"
       split: "e1_test_ood_unseen"
       endpoint: "kl_to_o2"
       direction: "less_than"
       min_meaningful_effect: -0.10
       noninferiority_margin: null
-      description: "Unseen-source posterior KL improvement of 50% ID dropout over 0% dropout."
+      description: "R3-amended principal H1 estimand: unseen-source KL improvement of 50% ID dropout over 0% dropout using principled seen-embedding mixture marginalization UNK fallback (original zero-UNK preserved as S5_R3_orig_zero_unk)."
     - test_id: "P2"
       hypothesis: "H1"
       test_type: "noninferiority_gate"
       in_holm_family: false
       model_a: "M1_id_dropout_50"
-      model_b: "M1_id_dropout_00"
+      model_b: "M1_id_dropout_00_marg_unk"
       split: "e1_test_id_seen"
       endpoint: "brier"
       direction: "noninferior_within_margin"
       min_meaningful_effect: null
       noninferiority_margin: 0.005
-      description: "Co-primary intersection-union gate for H1: seen-source Brier noninferiority (+0.005)."
+      description: "Co-primary intersection-union gate for H1: seen-source Brier noninferiority (+0.005; bit-identical between M1_id_dropout_00 and M1_id_dropout_00_marg_unk on seen sources)."
     - test_id: "P3"
       hypothesis: "H2"
       test_type: "superiority"
@@ -146,7 +148,7 @@ statistical_protocol:
       description: "Hidden-provenance (0%) NLL superiority of mixed-provenance M2 over naive-singleton B5."
     - test_id: "P5"
       hypothesis: "H2"
-      test_type: "superiority_with_null_gate"
+      test_type: "four_way_superiority_ni_inferiority"
       in_holm_family: true
       model_a: "M2_mixed_provenance"
       model_b: "B5_M1_fallback_hybrid"
@@ -155,10 +157,10 @@ statistical_protocol:
       direction: "less_than"
       min_meaningful_effect: -0.01
       noninferiority_margin: 0.005
-      description: "Partial-provenance (50% MCAR) NLL comparison against mandatory hybrid fallback comparator."
+      description: "R1-amended four-way decision (SUPERIORITY_ESTABLISHED <-0.01 | NONINFERIORITY_ESTABLISHED <+0.005 | INFERIORITY_ESTABLISHED >+0.005 | INCONCLUSIVE) on 50% MCAR partial provenance under 8-test Holm FWER."
     - test_id: "P6"
       hypothesis: "H3"
-      test_type: "superiority"
+      test_type: "three_way_excess_or_ruled_out"
       in_holm_family: true
       model_a: "M2_cluster_aware"
       model_b: "B5_classical_cluster_bayes"
@@ -167,7 +169,7 @@ statistical_protocol:
       direction: "greater_than"
       min_meaningful_effect: 0.010
       noninferiority_margin: null
-      description: "Paired unconditional high-confidence error frequency surge at tau=0.90 under OOD noisy copying (c=0.80, k=16) at N_train=20,000."
+      description: "R2-amended three-way decision at N_train=20,000 (MEANINGFUL_EXCESS_TAIL_RISK_ESTABLISHED >+0.010 | MEANINGFUL_EXCESS_TAIL_RISK_RULED_OUT <+0.010 | INCONCLUSIVE) without causal scale-mitigation claims."
   secondary_prespecified_tests:
     - test_id: "S1"
       hypothesis: "H3-mitigation"
@@ -197,3 +199,17 @@ statistical_protocol:
       split: "e2_test_ood_hidden00"
       endpoint: "nll"
       description: "Mixed-provenance M2 vs. provenance-free M1_history_only on 0% hidden provenance."
+    - test_id: "S5_R3_orig_zero_unk"
+      hypothesis: "H1-R3-original-v3-comparator"
+      model_a: "M1_id_dropout_50"
+      model_b: "M1_id_dropout_00"
+      split: "e1_test_ood_unseen"
+      endpoint: "kl_to_o2"
+      description: "Original v3.0 H1 comparator preserved transparently: 50% ID dropout vs. 0% dropout with original untrained zero-vector UNK."
+    - test_id: "S6_R3_mean_unk"
+      hypothesis: "H1-R3-mean-embedding-fallback"
+      model_a: "M1_id_dropout_50"
+      model_b: "M1_id_dropout_00_mean_unk"
+      split: "e1_test_ood_unseen"
+      endpoint: "kl_to_o2"
+      description: "R3 diagnostic: 50% ID dropout vs. 0% dropout with mean seen-source embedding UNK fallback."

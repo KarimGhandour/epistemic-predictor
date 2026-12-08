@@ -13,9 +13,11 @@ Supports three strictly separated modes:
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
+import platform
 import resource
 import time
 from pathlib import Path
@@ -27,6 +29,7 @@ import yaml
 
 from epistemic.evaluation.metrics import (
     apply_temperature_scaling,
+    brier_score,
     fit_temperature_scaling,
 )
 from epistemic.evaluation.registry import append_experiment_record, resolve_device
@@ -85,8 +88,51 @@ def _peak_rss_mb() -> float:
     return float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) / 1024.0
 
 
+def _collect_hardware_info(device: str) -> dict[str, Any]:
+    """Capture verified runtime hardware & PyTorch accelerator metadata for auditability."""
+    info: dict[str, Any] = {
+        "device_used": device,
+        "platform": platform.platform(),
+        "processor": platform.processor() or platform.machine(),
+        "cpu_count": int(os.cpu_count() or 1),
+        "torch_version": torch.__version__,
+        "cuda_available": bool(torch.cuda.is_available()),
+        "gpu_name": None,
+        "vram_gb": 0.0,
+    }
+    if torch.cuda.is_available():
+        props = torch.cuda.get_device_properties(0)
+        info["gpu_name"] = props.name
+        info["vram_gb"] = round(props.total_memory / (1024**3), 2)
+    return info
+
+
+def compare_state_matched_device_equivalence(
+    cpu_predictor: TorchEpistemicPredictor,
+    eval_obs: ObservableBatch,
+    target_device: str,
+) -> dict[str, float]:
+    """Clone an exact trained CPU model state onto `target_device` and verify forward parity."""
+    p_cpu = cpu_predictor.predict_proba(eval_obs)
+    cloned = TorchEpistemicPredictor(
+        arch=cpu_predictor.arch,
+        train_config=copy.deepcopy(cpu_predictor.cfg),
+        name=cpu_predictor.name,
+    )
+    cloned.device = torch.device(target_device)
+    cloned.source_to_idx = dict(cpu_predictor.source_to_idx)
+    assert cpu_predictor.model is not None
+    cloned.model = copy.deepcopy(cpu_predictor.model).to(cloned.device)
+    p_target = cloned.predict_proba(eval_obs)
+    diff = np.abs(p_cpu - p_target)
+    return {
+        "state_matched_max_abs_pred_diff": float(np.max(diff)),
+        "state_matched_mean_abs_pred_diff": float(np.mean(diff)),
+    }
+
+
 def run_device_benchmark(cfg: dict[str, Any], out_dir: Path) -> dict[str, Any]:
-    """Benchmark CPU vs. CUDA (if present) on development-only data before assuming GPU is faster."""
+    """Benchmark CPU vs. CUDA speed and exact state-matched forward numerical equivalence."""
     t_all = time.perf_counter()
     pool = create_source_pool("bench_pool", 32, seed=77901, beta_alpha=2.0, beta_beta=1.5)
     train_e1 = generate_world_dataset(
@@ -124,8 +170,14 @@ def run_device_benchmark(cfg: dict[str, Any], out_dir: Path) -> dict[str, Any]:
             "vram_gb": round(props.total_memory / (1024**3), 2),
         })
 
-    results: dict[str, Any] = {"cuda_info": cuda_info, "by_device": {}, "cpu_vs_cuda_compatibility": {}}
-    preds_by_dev: dict[str, dict[str, np.ndarray]] = {d: {} for d in devices}
+    results: dict[str, Any] = {
+        "hardware": _collect_hardware_info("cuda" if torch.cuda.is_available() else "cpu"),
+        "cuda_info": cuda_info,
+        "by_device": {},
+        "cpu_vs_cuda_compatibility": {},
+    }
+    cpu_fitted: dict[str, tuple[TorchEpistemicPredictor, ObservableBatch]] = {}
+    brier_by_dev: dict[str, dict[str, float]] = {d: {} for d in devices}
 
     for dev in devices:
         dev_res: dict[str, Any] = {}
@@ -149,7 +201,9 @@ def run_device_benchmark(cfg: dict[str, Any], out_dir: Path) -> dict[str, Any]:
             t1 = time.perf_counter()
             p = model.predict_proba(ev_ds.observable)
             inf_s = time.perf_counter() - t1
-            preds_by_dev[dev][label] = p
+            brier_by_dev[dev][label] = float(brier_score(ev_ds.privileged.y_true, p))
+            if dev == "cpu":
+                cpu_fitted[label] = (model, ev_ds.observable)
             peak_vram_mb = (
                 float(torch.cuda.max_memory_allocated()) / (1024**2) if dev == "cuda" else 0.0
             )
@@ -157,25 +211,35 @@ def run_device_benchmark(cfg: dict[str, Any], out_dir: Path) -> dict[str, Any]:
                 "fit_seconds_10ep_2k": fit_s,
                 "inference_seconds_500w": inf_s,
                 "est_confirmatory_35ep_20k_single_seed_seconds": fit_s * 35.0,
+                "eval_brier": brier_by_dev[dev][label],
                 "parameters": model.count_parameters(),
                 "peak_vram_mb": peak_vram_mb,
                 "peak_rss_mb": _peak_rss_mb(),
             }
         results["by_device"][dev] = dev_res
 
-    if "cuda" in preds_by_dev:
+    if "cuda" in devices:
         for label in ("M1_id_dropout_50", "M2_cluster_aware"):
-            p_cpu = preds_by_dev["cpu"][label]
-            p_gpu = preds_by_dev["cuda"][label]
+            cpu_model, ev_obs = cpu_fitted[label]
+            eq = compare_state_matched_device_equivalence(cpu_model, ev_obs, "cuda")
             cpu_t = results["by_device"]["cpu"][label]["fit_seconds_10ep_2k"]
             gpu_t = results["by_device"]["cuda"][label]["fit_seconds_10ep_2k"]
             results["cpu_vs_cuda_compatibility"][label] = {
-                "max_abs_pred_diff": float(np.max(np.abs(p_cpu - p_gpu))),
-                "mean_abs_pred_diff": float(np.mean(np.abs(p_cpu - p_gpu))),
+                **eq,
+                "max_abs_pred_diff": eq["state_matched_max_abs_pred_diff"],
+                "end_to_end_brier_cpu": brier_by_dev["cpu"][label],
+                "end_to_end_brier_cuda": brier_by_dev["cuda"][label],
+                "end_to_end_brier_abs_diff": abs(brier_by_dev["cpu"][label] - brier_by_dev["cuda"][label]),
                 "cuda_speedup_over_cpu": float(cpu_t / max(gpu_t, 1e-9)),
                 "recommended_device": "cuda" if gpu_t < cpu_t else "cpu",
             }
     else:
+        # Always verify CPU-to-CPU state-matched clone equivalence as baseline self-check
+        for label in ("M1_id_dropout_50", "M2_cluster_aware"):
+            cpu_model, ev_obs = cpu_fitted[label]
+            results["cpu_vs_cuda_compatibility"][f"{label}_cpu_clone_selfcheck"] = (
+                compare_state_matched_device_equivalence(cpu_model, ev_obs, "cpu")
+            )
         results["recommendation"] = (
             "No CUDA device available on this host. Benchmark measured CPU baseline timing; "
             "re-run `--mode benchmark-device` inside Google Colab GPU runtime to verify CUDA speedup."
@@ -191,6 +255,7 @@ def _run_single_pool(
     pool_seed: int,
     cfg: dict[str, Any],
     *,
+    config_sha256: str,
     n_train: int,
     n_cal: int,
     n_eval: int,
@@ -210,6 +275,8 @@ def _run_single_pool(
         print(f"[pool {pool_idx}] Found completed checkpoint at {pool_out_dir}; skipping.")
         return json.loads(manifest_file.read_text(encoding="utf-8"))
 
+    if device == "cuda" and torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
     t_pool = time.perf_counter()
     pool_out_dir.mkdir(parents=True, exist_ok=True)
     n_sources = int(cfg["confirmatory"]["n_sources_per_pool"])
@@ -239,8 +306,13 @@ def _run_single_pool(
 
     def _record_cost(
         name: str, *, fit_s: float, inf_s: float, params: int, neural: bool, ens_size: int = 1,
-        mean_parts: float = 1.0,
+        mean_parts: float = 1.0, mean_ess: float | None = None,
     ) -> None:
+        peak_vram = (
+            float(torch.cuda.max_memory_allocated()) / (1024**2)
+            if (device == "cuda" and torch.cuda.is_available())
+            else 0.0
+        )
         model_costs[name] = {
             "fit_seconds": fit_s,
             "inference_seconds": inf_s,
@@ -248,7 +320,9 @@ def _run_single_pool(
             "contains_neural_component": bool(neural),
             "ensemble_size": int(ens_size),
             "mean_partitions_evaluated": float(mean_parts),
+            "mean_ess": None if mean_ess is None else float(mean_ess),
             "peak_rss_mb": _peak_rss_mb(),
+            "peak_vram_mb": peak_vram,
         }
 
     # ========================== PART A: E1 (Independent Worlds) ==========================
@@ -360,6 +434,8 @@ def _run_single_pool(
         inf_tot = 0.0
         n_params = 0
         preds_map: dict[str, list[np.ndarray]] = {sn: [] for sn in e1_splits}
+        preds_mean_unk: dict[str, list[np.ndarray]] = {sn: [] for sn in e1_splits}
+        preds_marg_unk: dict[str, list[np.ndarray]] = {sn: [] for sn in e1_splits}
         for s in seeds:
             tf0 = time.perf_counter()
             m = TorchEpistemicPredictor(
@@ -375,10 +451,19 @@ def _run_single_pool(
             n_params = m.count_parameters()
             for sname, (obs, _) in e1_splits.items():
                 ti0 = time.perf_counter()
-                preds_map[sname].append(m.predict_proba(obs))
+                preds_map[sname].append(m.predict_proba(obs, unknown_source_fallback="zero"))
                 inf_tot += time.perf_counter() - ti0
+                if mname == "M1_id_dropout_00":
+                    # R3: Evaluate exact same trained weights with principled deterministic UNK fallbacks
+                    preds_mean_unk[sname].append(m.predict_proba(obs, unknown_source_fallback="mean_embedding"))
+                    preds_marg_unk[sname].append(
+                        m.predict_proba(obs, unknown_source_fallback="marginalize_seen_embeddings")
+                    )
         for sname in e1_splits:
             arrays_to_save[f"{sname}__{mname}"] = np.stack(preds_map[sname], axis=0)
+            if mname == "M1_id_dropout_00":
+                arrays_to_save[f"{sname}__M1_id_dropout_00_mean_unk"] = np.stack(preds_mean_unk[sname], axis=0)
+                arrays_to_save[f"{sname}__M1_id_dropout_00_marg_unk"] = np.stack(preds_marg_unk[sname], axis=0)
         _record_cost(
             f"E1::{mname}", fit_s=fit_tot / len(seeds), inf_s=inf_tot / len(seeds),
             params=n_params, neural=True, ens_size=1,
@@ -610,6 +695,7 @@ def _run_single_pool(
             f"E2::{model.name}", fit_s=fit_s, inf_s=inf_s, params=model.count_parameters(),
             neural=False,
             mean_parts=float(np.mean(model.last_partitions_evaluated)) if isinstance(model, ApproxPartitionBayesPredictor) else 1.0,
+            mean_ess=float(np.mean(model.last_ess)) if isinstance(model, ApproxPartitionBayesPredictor) and model.last_ess.size > 0 else None,
         )
         for sname, sds in small_eval_datasets.items():
             ti0 = time.perf_counter()
@@ -620,6 +706,7 @@ def _run_single_pool(
                 f"SMALL::{sname}::{model.name}", fit_s=fit_s, inf_s=rt, params=model.count_parameters(),
                 neural=False,
                 mean_parts=float(np.mean(model.last_partitions_evaluated)) if isinstance(model, ApproxPartitionBayesPredictor) else 1.0,
+                mean_ess=float(np.mean(model.last_ess)) if isinstance(model, ApproxPartitionBayesPredictor) and model.last_ess.size > 0 else None,
             )
 
     # Neural & Hybrid E2 models (seeded across ALL S seeds; single-model and ensemble saved separately!)
@@ -745,11 +832,27 @@ def _run_single_pool(
         arrays_to_save[f"{sname}__B5_M1_fallback_hybrid"] = np.stack(hyb_preds[sname], axis=0)
 
     np.savez_compressed(npz_file, **arrays_to_save)
+    pool_rt = time.perf_counter() - t_pool
+    peak_vram = (
+        float(torch.cuda.max_memory_allocated()) / (1024**2)
+        if (device == "cuda" and torch.cuda.is_available())
+        else 0.0
+    )
     meta = {
+        "status": "completed",
         "pool_idx": pool_idx,
         "pool_seed": pool_seed,
         "mode": mode_tag,
+        "config_sha256": config_sha256,
         "device": device,
+        "hardware": _collect_hardware_info(device),
+        "training_config": {
+            "epochs": epochs,
+            "batch_size": batch_size,
+            "lr": float(tr_cfg["lr"]),
+            "weight_decay": float(tr_cfg["weight_decay"]),
+            "hidden_dim": int(tr_cfg["hidden_dim"]),
+        },
         "n_train": n_train,
         "n_cal": n_cal,
         "n_eval": n_eval,
@@ -759,14 +862,17 @@ def _run_single_pool(
         "fitted_temperatures_m2_cal": temp_by_seed,
         "dataset_manifests": dataset_manifests,
         "model_costs": model_costs,
-        "runtime_seconds": time.perf_counter() - t_pool,
+        "peak_rss_mb": _peak_rss_mb(),
+        "peak_vram_mb": peak_vram,
+        "runtime_seconds": pool_rt,
+        "gpu_hours_used": (pool_rt / 3600.0) if device == "cuda" else 0.0,
     }
     manifest_file.write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return meta
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Frozen Confirmatory Runner v3.0 (EPISTEMIC-CONFIRMATORY-003)")
+    parser = argparse.ArgumentParser(description="Frozen Confirmatory Runner v3.1 (EPISTEMIC-LOCKED-EVALUATION-004)")
     parser.add_argument(
         "--mode",
         choices=["dev-smoke", "benchmark-device", "locked-confirmatory"],
@@ -806,7 +912,7 @@ def main() -> None:
         out_dir = args.out_dir or Path("results/CONFIRMATORY-003-LOCKED")
         base_offset = int(cfg["locked_release_guard"]["world_id_base_offset"])
         stride = int(cfg["locked_release_guard"]["world_id_pool_stride"])
-        epistemic_label = "CONFIRMATORY RESULT (Locked Splits - EPISTEMIC-CONFIRMATORY-003)"
+        epistemic_label = "CONFIRMATORY RESULT (Locked Splits - EPISTEMIC-LOCKED-EVALUATION-004)"
         exp_id = "CONFIRMATORY-003-LOCKED"
     else:
         ds_cfg = cfg["dev_smoke"]
@@ -825,13 +931,12 @@ def main() -> None:
         exp_id = "DEV-SMOKE-CONFIRMATORY-V3"
 
     selected_pools = list(range(len(pool_seeds))) if args.pool == "all" else [int(args.pool)]
-    t0 = time.perf_counter()
-    pool_metas: list[dict[str, Any]] = []
     for p_idx in selected_pools:
         meta = _run_single_pool(
             pool_idx=p_idx,
             pool_seed=pool_seeds[p_idx],
             cfg=cfg,
+            config_sha256=cfg_sha,
             n_train=n_train,
             n_cal=n_cal,
             n_eval=n_eval,
@@ -844,19 +949,32 @@ def main() -> None:
             world_id_offset=base_offset + p_idx * stride,
             mode_tag=args.mode,
         )
-        pool_metas.append(meta)
         print(f"[{exp_id}] Completed pool {p_idx} in {meta['runtime_seconds']:.1f}s (device={resolved_dev})")
+
+    # Merge all completed pool checkpoints on disk so pool-by-pool resumption preserves full state
+    all_completed_metas: list[dict[str, Any]] = []
+    for pdir in sorted(out_dir.glob("pool_*")):
+        mfile = pdir / "pool_metadata.json"
+        if mfile.exists():
+            all_completed_metas.append(json.loads(mfile.read_text(encoding="utf-8")))
+    completed_indices = sorted(int(m["pool_idx"]) for m in all_completed_metas)
+    tot_rt = float(sum(float(m.get("runtime_seconds", 0.0)) for m in all_completed_metas))
+    tot_gpu_hrs = float(sum(float(m.get("gpu_hours_used", 0.0)) for m in all_completed_metas))
 
     run_manifest = {
         "experiment_id": exp_id,
+        "protocol_version": str(cfg.get("protocol_version", "3.1")),
         "mode": args.mode,
         "epistemic_label": epistemic_label,
         "config_path": str(args.config),
         "config_sha256": cfg_sha,
         "device": resolved_dev,
-        "pools_completed": selected_pools,
+        "hardware": _collect_hardware_info(resolved_dev),
+        "pools_completed": completed_indices,
         "n_pools_total": len(pool_seeds),
-        "total_runtime_seconds": time.perf_counter() - t0,
+        "all_pools_complete": len(completed_indices) == len(pool_seeds),
+        "total_runtime_seconds": tot_rt,
+        "total_gpu_hours_used": tot_gpu_hrs,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "run_manifest.json").write_text(json.dumps(run_manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -864,12 +982,15 @@ def main() -> None:
     if args.mode == "locked-confirmatory":
         append_experiment_record(
             experiment_id=exp_id,
-            status="completed",
+            status="completed" if run_manifest["all_pools_complete"] else "partial",
             epistemic_label=epistemic_label,
-            config={"config_sha256": cfg_sha, "pools": selected_pools, "device": resolved_dev},
-            dataset_manifests={f"pool_{m['pool_idx']}": m["dataset_manifests"] for m in pool_metas},
-            aggregate_metrics={"n_pools_completed": len(pool_metas)},
-            runtime_seconds=run_manifest["total_runtime_seconds"],
+            config={"config_sha256": cfg_sha, "pools": completed_indices, "device": resolved_dev},
+            dataset_manifests={f"pool_{m['pool_idx']}": m["dataset_manifests"] for m in all_completed_metas},
+            aggregate_metrics={
+                "n_pools_completed": len(completed_indices),
+                "total_gpu_hours_used": tot_gpu_hrs,
+            },
+            runtime_seconds=tot_rt,
             seed=seeds,
             artifacts={"run_dir": str(out_dir), "run_manifest": str(out_dir / "run_manifest.json")},
         )
