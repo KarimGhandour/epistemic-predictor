@@ -1,189 +1,171 @@
-# EPISTEMIC — Epistemically Contextualized Predictors for Safe Probabilistic Inference
+# Beyond Average Calibration: Epistemic Failure Modes in Approximate Bayesian Predictors
 
-> **Independence Notice:** This is an independent AI safety research repository inspired by LawZero's published papers on Scientist AI and conservative Bayesian oversight. It is **not** affiliated with, endorsed by, or conducted in collaboration with LawZero. All empirical pilot numbers below are explicitly labeled **`PRELIMINARY RESULT`** (development splits only); locked confirmatory test splits have not yet been accessed.
+**Source shortcuts, uncertain provenance, and safety-critical tail risk under distribution shift**
 
----
-
-## 1. Research Motivation
-
-Modern language models and neural predictors trained directly on raw human text treat assertions ("$X$ is true") and communication acts ("Source $i$ claimed $X$") without an explicit epistemic separation. When observational sources vary in reliability, share hidden dependencies (e.g., copying or common causes), or shift at deployment, uncontextualized predictors suffer from overconfidence, false consensus, and silent calibration collapse—undermining their reliability as risk estimators or runtime safety guardrails.
-
-**EPISTEMIC** provides a mathematically controlled, exact-oracle experimental framework to isolate how evidence representation, source reliability uncertainty, evidence dependence, and neural posterior approximation error interact.
+> **Central Research Question:** When do finite neural approximations to Bayesian predictors exhibit disproportionate high-confidence errors under epistemic distribution shift, and can structured uncertainty over source reliability and evidence provenance mitigate those failures?
 
 ---
 
-## 2. Relationship to Scientist AI
+## 1. Independence & Epistemic Status Notice
 
-LawZero's Scientist AI research program (Bengio et al., 2025b; Fornasiere, Richardson et al., 2026; Bengio, Richardson et al., 2026) proposes decoupling epistemic understanding from goal-directed agency via (i) **epistemic contextualization** of training observations, (ii) **consequence-invariant** posterior-seeking training, and (iii) **conservative Bayesian guardrails** (Bengio et al., 2025a).
+This repository is an **independent AI safety research project** inspired by LawZero's published work on Scientist AI and conservative Bayesian oversight. It is **not** affiliated with, endorsed by, or conducted in collaboration with LawZero.
 
-We do **not** claim to build a Scientist AI. Instead, we investigate a narrowly scoped, analytically verifiable sub-problem highlighted as an open question in Bengio et al. (2026) and LawZero's public MATS agenda: quantifying the finite-sample, finite-compute gap $D_{\mathrm{KL}}(P_n \Vert Q_\theta)$ between exact Bayesian posteriors and learned neural approximations under unreliable, correlated, and shifting information sources.
-
----
-
-## 3. Research Questions
-
-- **RQ1 (Epistemic Contextualization & Representation):** Can explicit epistemic contextualization of observational evidence improve posterior approximation accuracy, calibration, and generalization of learned probabilistic predictors when sources are unreliable, dependent, conflicting, or subject to distribution shift—and how much of any gain comes from **representation and aggregation structure** rather than merely **additional observable information**?
-- **RQ2 (Accuracy vs. Safety-Critical Calibration):** Under which conditions does improved average predictive accuracy fail to translate into improved calibration, tail reliability ($\mathrm{HCER}_{0.90}$), or downstream conservative safety decisions?
+- **Verified infrastructure & exact oracles (`VERIFIED RESULT`):** Exact log-space Bayesian posteriors, Beta–Binomial marginalization, exact latent-partition enumeration ($n \le 7$), simulation-based calibration, and clean isolated foundation replay (`AUDIT-002-REPLAY-001`, exact `0.0` numerical diff).
+- **Empirical experiments (`PRELIMINARY RESULT`):** All neural and classical empirical results reported below are evaluated strictly on **development splits** (`EPISTEMIC-FOUNDATION-001` and `EPISTEMIC-AUDIT-002`). Locked confirmatory test splits (`test_id_locked`, `test_ood_locked`) have **not** been generated or accessed.
 
 ---
 
-## 4. Mathematical Formulation
+## 2. Project Status
 
-Full derivations, identifiability analysis, and information-access constraints are documented in [`research/mathematical_specification.md`](research/mathematical_specification.md).
-
-### 4.1 Latent World and Unknown Source Reliability
-Each independent world draws a latent binary proposition $Y \sim \operatorname{Bernoulli}(\pi)$. Each source $i$ has latent reliability $r_i \sim \operatorname{Beta}(\alpha_0, \beta_0)$ and emits claim $S_i \in \{0, 1\}$ with $P(S_i = Y \mid Y, r_i) = r_i$, alongside an independent verified historical track record $h_i = (k_i, m_i)$ from disjoint past worlds. Marginalizing unknown $r_i$ via Beta–Binomial conjugacy yields exact log-space posterior updates (`scipy.special.betaln`), which simplify to posterior predictive reliability $\bar{r}_i = (\alpha_0 + k_i) / (\alpha_0 + \beta_0 + m_i)$ when each source reports once per world.
-
-### 4.2 Epistemic Contextualization Tuple
-Each report is represented as a structured communication event separating facts from claims, track records, and provenance:
-$$e_i = \big(s_i,\; \text{source\_id}_i,\; (k_i, m_i),\; (\text{cluster\_id}_i, c_i, \text{provenance\_known}_i)\big).$$
-
-### 4.3 Dependent-Source Cluster Model
-To model copied and correlated reports cleanly without assuming conditional independence, reports partition into $C$ independent latent observation clusters:
-$$Y \longrightarrow Z_j \longrightarrow (S_{j,1}, \dots, S_{j,k_j}), \qquad P(Z_j = Y \mid Y) = q_j, \quad P(S_{j,\ell} = Z_j \mid Z_j) = c_{j,\ell}.$$
-Exact cluster-factorized log-space inference computes
-$$\log P(S_{j,1:k_j} \mid Y = y) = \operatorname{logsumexp}_{z \in \{0,1\}} \left( \log P(Z_j = z \mid Y = y) + \sum_{\ell=1}^{k_j} \log P(S_{j,\ell} \mid Z_j = z, c_{j,\ell}) \right).$$
-For exact copies ($c_{j,\ell} = 1$), the exact posterior is mathematically invariant to copy count $k_j$ (duplication sensitivity $D_k = 0$); for noisy copies ($c_{j,\ell} \in (0.5, 1)$), cluster log-odds remain strictly bounded by $|\log \frac{q_j}{1-q_j}|$.
-
-### 4.4 Structural Anti-Leakage & Evaluation Regimes
-`WorldDataset` strictly separates `ObservableBatch` (passed to all learned/classical predictors) from `PrivilegedBatch` (used only by `O1_privileged` and evaluation metrics). Every experiment compares:
-1. **`O1_privileged`**: Exact Bayesian oracle knowing true latent parameters ($r_i, q_j, c_{j,\ell}$, true clusters).
-2. **`O1_info_matched`**: Exact Bayesian posterior conditioned strictly on single-world observables and population Beta priors.
-3. **Classical baselines**: Majority vote (`B0a`), Laplace-smoothed vote frequency (`B0b`), unsupervised Dawid–Skene EM (`B3_DS`), and 3-parameter Empirical Bayes assuming independence (`B3_EB` / `B4`).
-4. **Lightweight neural predictors** (parameter- and compute-matched): Raw evidence Deep Sets (`B1`), Source-ID Deep Sets (`B2`), Flat-concatenation MLP ablation (`M1_flat_concat`, information-matched to `M1_deepsets`), Contextualized Deep Sets (`M1_deepsets`, `M1_history_only`), and two-stage hierarchical provenance-aware predictors (`M2_cluster_aware`, `M2_cluster_rawsize`).
+| Property | Status |
+| :--- | :--- |
+| **Campaign** | `EPISTEMIC-AUDIT-002` (branch `research/epistemic-audit-002`, built on tag `foundation-001`) |
+| **Locked Confirmatory Splits** | Sealed (not generated or accessed; preregistration v2.0 awaiting authorization) |
+| **Automated Verification** | `ruff` lint clean; CPU unit, oracle, anti-leakage, language-renderer & docs-math tests |
+| **Reproducibility** | Deterministic CPU pathway (`uv sync --frozen && make reproduce-cpu`); Colab GPU notebook |
+| **License** | MIT (`LICENSE`) |
 
 ---
 
-## 5. Architecture Overview
+## 3. Relevance to Scientist AI
 
-```text
-epistemic-predictor/
-├── research/                       # Charter, verified literature review, gap matrix, math spec, upstream audit
-├── configs/                        # Structured YAML configs for worlds, models, and pilot experiments
-├── src/epistemic/
-│   ├── worlds/                     # ObservableBatch / PrivilegedBatch schemas & deterministic generators
-│   ├── oracle/                     # Log-space exact Bayes (independent, Beta-marginalized, dependent, 2^C enum)
-│   ├── predictors/                 # Classical baselines (B0a, B0b, B3_DS, B3_EB/B4) & PyTorch models (B1, B2, M1*, M2*)
-│   ├── evaluation/                 # Proper scores, KL(p*||p), ECE, slope, HCER, AURC, SBC, multiseed paired bootstrap, registry
-│   └── visualization/              # Reproducible publication figures generated strictly from saved JSON results
-├── experiments/
-│   ├── e0_oracle_validation/       # Exact oracle analytical, quadrature, enumeration, and SBC validation
-│   ├── e1_contextualization/       # E1 development-only contextualization & representation ablation pilot
-│   └── e2_source_dependence/       # E2 development-only correlated evidence & duplication sensitivity pilot
-├── notebooks/                      # Executable Google Colab GPU runner with pinned commit & Drive export
-├── results/                        # Append-only registry.jsonl and structured JSON/CSV pilot summaries
-├── figures/                        # Regenerated publication figures
-└── tests/                          # Pytest unit, invariance, anti-leakage, and SBC tests
-```
+LawZero's Scientist AI research program (Bengio et al., 2025b; Fornasiere, Richardson et al., 2026; Bengio, Richardson et al., 2026) proposes decoupling epistemic world modeling from goal-directed agency through explicit **epistemic contextualization** of observational evidence, disinterested posterior-seeking training, and **conservative Bayesian guardrails** (Bengio et al., 2025a).
+
+We do **not** claim to build a Scientist AI or to prove or refute LawZero's formal safety theorems. Instead, we study a narrowly scoped, analytically verifiable sub-problem explicitly identified as open in Bengio et al. (2026): characterizing the finite-sample, finite-compute gap $D_{\mathrm{KL}}(P^* \Vert Q_\theta)$ between exact Bayesian posteriors and learned neural approximations when sources are heterogeneous, correlated, shifting, or only partially attributed.
 
 ---
 
-## 6. Experimental Protocol
+## 4. Experimental Framework & Mathematical Architecture
 
-- **Splits:** Strictly partitioned by disjoint latent worlds (and disjoint source populations for unseen-source OOD). `train`, `dev`, `dev_unseen`, `dev_rel_shift`, and `dev_hidden_prov` are used in `EPISTEMIC-FOUNDATION-001`. Locked confirmatory splits (`test_id_locked`, `test_ood_locked`) are **not** accessed during pilot development.
-- **Metrics:** Brier score, NLL (clipping $\epsilon = 10^{-7}$), exact posterior divergence $D_{\mathrm{KL}}(p^* \Vert p_\theta)$ and $\mathrm{MAE}_{\mathrm{post}}$, uniform/adaptive 15-bin ECE, logistic calibration slope, High-Confidence Error Rate at confidence $\ge 0.90$ ($\mathrm{HCER}_{0.90}$), AURC, and duplication sensitivity $D_k = |p_\theta(Y=1 \mid E^{(k)}) - p_\theta(Y=1 \mid E^{(1)})|$.
-- **Statistical Discipline:** 5 independent training seeds in development pilots (10 planned for confirmatory runs); world-level paired bootstrap 95% CIs on seed-averaged per-world losses (avoiding ensemble-averaging bias).
+Each synthetic world contains a latent binary proposition $Y \sim \mathrm{Bernoulli}(\pi)$ observed through $C$ conditionally independent evidence clusters ($Y \to Z_j \to S_{j,1:k_j}$) with cluster accuracy $q_j \sim \mathrm{Beta}(\alpha_0, \beta_0)$ and transmission fidelity $c_{j,\ell} \in [0.5, 1]$. Each report $i$ is represented as an epistemically contextualized communication event:
 
----
+$$
+e_i = (s_i,\, u_i,\, h_i,\, g_i,\, c_i),
+$$
 
-## 7. Actual Results
+separating the communicated claim $s_i \in \{0, 1\}$, source identifier $u_i$, disjoint verified track record $h_i = (k_i, m_i)$, observable provenance state $g_i = (\kappa_i, v_i)$, and estimated copying fidelity $c_i$. Structural separation between `ObservableBatch` and `PrivilegedBatch` is enforced by automated anti-leakage tests and evaluated against a four-tier Bayesian reference hierarchy (`O1` privileged, `O2` single-world observable, `O3` cross-world training-conditioned, and `O4` information-restricted / exact latent-partition). Full derivations are in [`research/mathematical_specification.md`](research/mathematical_specification.md).
 
-### 7.1 E0 — Exact Bayesian Oracle Validation (`E0-ORACLE-001`, `VERIFIED RESULT`)
-- **Unit & Analytical Checks:** 22/22 automated tests pass (neutral evidence, closed-form Bayes, perfect/adversarial sources, contradiction detection, permutation invariance, $n = 200$ log-space stability, exact Beta–Binomial quadrature to $10^{-10}$, and multiseed paired bootstrap convexity check).
-- **Cluster-Factorized vs. Brute-Force $2^C$ Enumeration:** Maximum absolute error across 100 random dependent worlds = **`8.88e-16`** (float64 machine precision).
-- **Simulation-Based Calibration ($N = 5,000$ worlds each):**
-  - Independent info-matched oracle: global $z = -0.20$, $\mathrm{ECE}_{10} = 0.0123$, Pearson $\chi^2_{10} = 14.74$.
-  - Dependent info-matched oracle: global $z = -1.45$, $\mathrm{ECE}_{10} = 0.0130$, Pearson $\chi^2_{10} = 7.14$.
-- **Exact-Copy Duplication Stress ($k = 1 \to 16$, $C = 3$):** Exact oracle achieves $D_{16} = \mathbf{1.32 \times 10^{-16}}$ ($\mathrm{HCER}_{0.90} = 4.27\%$ constant); naive independent Bayes drifts by $D_{16} = \mathbf{0.2077}$ ($\max D_{16} = 0.9560$, $D_{\mathrm{KL}} = 1.0921$ nats, $\mathrm{HCER}_{0.90} = 20.52\%$).
+![EPISTEMIC Architecture and Reference Hierarchy](figures/epistemic_architecture.png)
 
-![E0 Oracle Validation](figures/e0_oracle_validation.png)
-
-### 7.2 E1 — Epistemic Contextualization Dev Pilot (`E1-PILOT-002`, `PRELIMINARY RESULT` — Dev Splits Only, 5 Seeds)
-
-*Settings:* $N_{\text{train}} = 3,000$, $N_{\text{dev}} = 1,000$, $n = 8$ independent reports/world, 32 seen sources drawn from $\operatorname{Beta}(2.0, 1.5)$, histories $m_i \in [0, 25]$.
-
-| Model | Regime | `dev` Brier (Seen) | `dev` NLL | `dev` KL(priv) | `dev_unseen` Brier | `dev_unseen` KL(info) | `dev_rel_shift` Brier | Params |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `O1_privileged` | Privileged Oracle | 0.0237 | 0.0837 | 0.0000 | 0.0479 | 0.1623 | 0.0068 | 0 |
-| `O1_info_matched` | Info-Matched Bayes | 0.0547 | 0.1795 | 0.0839 | 0.0793 | 0.0000 | 0.2958 | 0 |
-| `B0a_majority_vote` | Raw claims (hard) | 0.2298 | 2.8390 | 2.6455 | 0.3110 | 3.8850 | 0.8955 | 0 |
-| `B0b_smoothed_freq` | Raw claims (prob) | 0.1975 | 0.5813 | 0.4677 | 0.2244 | 0.3910 | 0.4871 | 1 |
-| `B3_dawid_skene` | Unsup. EM (source ID) | **0.0238** | **0.0847** | **0.0015** | 0.2283 | 0.4027 | **0.2542** | 65 |
-| `B3_EB_indep_bayes` | Classical EB (history) | 0.0547 | 0.1782 | 0.0827 | **0.0797** | **0.0006** | 0.3092 | 3 |
-| `B1_raw_neural` | Raw DeepSets | 0.1876 ± 0.0000 | 0.5549 ± 0.0000 | 0.4377 | 0.2286 ± 0.0000 | 0.4048 ± 0.0001 | 0.6293 ± 0.0003 | 8,641 |
-| `B2_source_id_neural` | Source-ID DeepSets | 0.0403 ± 0.0014 | 0.1588 ± 0.0099 | 0.0918 | 0.2643 ± 0.0301 | 0.5570 ± 0.1162 | 0.2720 ± 0.0084 | 10,065 |
-| `M1_flat_concat` | Flat MLP (Info-Matched) | 0.1214 ± 0.0122 | 0.7949 ± 0.0805 | 0.6695 | 0.1860 ± 0.0591 | 0.7583 ± 0.4067 | 0.4735 ± 0.0304 | 8,473 |
-| `M1_deepsets` | DeepSets (ID + Hist) | 0.0389 ± 0.0034 | 0.1470 ± 0.0124 | 0.0736 | 0.2219 ± 0.0724 | 0.4968 ± 0.3114 | 0.2688 ± 0.0045 | 9,609 |
-| `M1_history_only` | DeepSets (Hist-Only) | 0.0546 ± 0.0004 | 0.1804 ± 0.0014 | 0.0844 | 0.0824 ± 0.0003 | 0.0085 ± 0.0008 | 0.3253 ± 0.0087 | 8,833 |
-
-*Key Preliminary Takeaways (E1):*
-1. **Representation vs. Information (`M1_deepsets` vs. `M1_flat_concat`):** Given identical observable inputs and matched parameter counts (~9k params), permutation-invariant `M1_deepsets` slashes NLL by 5.4× (`0.147` vs. `0.795`), Brier by 3.1× (`0.039` vs. `0.121`), and $\mathrm{HCER}_{0.90}$ by 5.2× (`2.1%` vs. `10.9%`) compared to fixed-order `M1_flat_concat`.
-2. **Classical Strength in Well-Specified Independent Worlds:** Unsupervised 65-parameter `B3_dawid_skene` nearly matches `O1_privileged` on seen sources (`KL(priv) = 0.0015`), while 3-parameter `B3_EB_indep_bayes` achieves `KL(info) = 0.0006` on unseen sources—confirming classical Bayesian models remain formidable benchmarks in well-specified independent worlds.
-
-![E1 Dev Pilot](figures/e1_pilot_contextualization.png)
-
-### 7.3 E2 — Correlated Evidence & False Consensus Dev Pilot (`E2-PILOT-002`, `PRELIMINARY RESULT` — Dev Splits Only, 5 Seeds)
-
-*Settings:* $N_{\text{train}} = 3,000$, $N_{\text{dev}} = 1,000$, $C \in [2, 4]$ clusters, train cluster size $k_j \in [1, 5]$, copy fidelity $c \in [0.80, 1.00]$; duplication stress sweep $k \in \{1, 2, 4, 8, 16\}$ (OOD for $k > 5$).
-
-| Model | `dev_dep` Brier | `dev_dep` NLL | `dev_dep` KL(info) | `dev_dep` Slope | `dev_dep` HCER@0.90 | Exact $D_{16}$ | Exact $k=16$ KL | `dev_hidden_prov` NLL | Params |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `O1_privileged` | 0.1177 | 0.3654 | 0.0603 | 1.124 | 0.0175 | — | — | 0.3709 | 0 |
-| `O1_info_matched` | 0.1424 | 0.4355 | 0.0000 | 1.055 | 0.0365 | 0.0000 | 0.0000 | 0.5611 | 0 |
-| `B0b_smoothed_freq` | 0.2336 | 0.6678 | 0.2453 | 0.584 | 0.3704 | 0.2976 | 0.6317 | 0.6679 | 1 |
-| `B4_indep_bayes` | 0.1773 | 0.7142 | 0.2669 | 0.309 | 0.1474 | 0.2532 | 1.8898 | 0.6329 | 3 |
-| `B1_raw_neural` | 0.2309 ± 0.0001 | 0.6543 ± 0.0002 | 0.2177 ± 0.0002 | 1.223 | nan | 0.2792 | 0.4425 | 0.6478 | 8,641 |
-| `M1_history_only` | 0.1556 ± 0.0001 | 0.4731 ± 0.0006 | 0.0327 ± 0.0004 | 0.962 | 0.0545 | 0.2613 | 0.4585 | **0.4501** | 8,833 |
-| `M2_cluster_rawsize` | **0.1439** ± 0.0004 | **0.4385** ± 0.0013 | **0.0119** ± 0.0008 | 1.006 | **0.0439** | 0.0142 | 0.0076 | 0.7799 | 21,569 |
-| `M2_cluster_aware` | **0.1439** ± 0.0003 | 0.4387 ± 0.0010 | 0.0126 ± 0.0009 | **1.002** | 0.0471 | **0.0000** | **0.0075** | 0.7725 | 21,505 |
-
-![E2 Dev Pilot](figures/e2_pilot_duplication.png)
+*Figure 1: Structural pipeline separating observable evidence streams from privileged simulator latents, matched against the four-tier Bayesian reference hierarchy (`O1`–`O4`) and evaluated on proper scores, posterior divergence, and tail-risk metrics.*
 
 ---
 
-## 8. Failure Cases and Empirical Anomalies
+## 5. Principal Preliminary Findings (`PRELIMINARY RESULT` — Dev Splits Only)
 
-1. **Source-ID Shortcut Collapse (`M1_deepsets` on `dev_unseen`):** When trained on 32 fixed sources with *both* `source_id` embeddings and observable track records $(k_i, m_i)$, `M1_deepsets` memorizes lower-noise source identities and ignores $(k_i, m_i)$, collapsing on unseen sources (`KL(info) = 0.497`, `Brier = 0.222`). Ablating `source_id` (`M1_history_only`) recovers near-exact zero-shot generalization (`KL(info) = 0.0085`, `Brier = 0.0824`).
-2. **Silent Reliability Shift (`dev_rel_shift`, $\Delta r = -0.35$):** Static historical contextualization provides **no protection** when previously reliable sources degrade silently after deployment; even `O1_info_matched` suffers $\mathrm{HCER}_{0.90} = 32.7\%$ and calibration slope $0.201$.
-3. **Accuracy–Safety Divergence Under Duplication (`B4_indep_bayes`):** In `dev_dep`, naive independent Bayes achieves +15.4% higher accuracy than `B0b` (`77.8%` vs. `62.4%`) yet produces *worse* NLL (`0.714` vs. `0.668`), calibration slope `0.309`, and explodes to $\mathrm{HCER}_{0.90} = 27.3\%$ under $k = 16$ exact copies.
-4. **Provenance Brittleness (`M2_cluster_aware` on `dev_hidden_prov`):** Trained only on observed provenance, `M2_cluster_aware` degrades severely when provenance links are hidden (`NLL = 0.773`, $\mathrm{HCER}_{0.90} = 14.3\%$), underperforming provenance-free `M1_history_only` (`NLL = 0.450`, $\mathrm{HCER}_{0.90} = 4.7\%$).
+### Finding 1 (C1) — Source-Identity Shortcuts & Pareto Mitigation via ID Dropout
+When neural predictors receive both persistent `source_id` embeddings and verified track records $h_i = (k_i, m_i)$, standard training (`M1_id_dropout_00`) memorizes fixed source identities and collapses zero-shot on unseen sources (`Brier 0.2082`, `KL(O2) = 0.4205` nats). Applying **50% source-ID dropout** (`M1_id_dropout_50`) creates a **strict Pareto improvement**, cutting unseen-source KL by **42×** (`0.4205 → 0.0099`, crossed world $\times$ seed 95% CI `[-0.602, -0.219]`) while *simultaneously* cutting seen-source KL by **3×** (`0.0546 → 0.0184`). By contrast, `M1_id_history_gated` achieves the strongest seen-source score (`Brier 0.0299`) but fails under observable recent reliability shift (`Brier 0.2247`, `HCER@0.90 = 21.0%`) because its gate overrides contradicting recent outcomes with stale seen identities. Under undetectable silent shift, a 4-parameter shift-robust classical mixture (`B6_robust_shift_g30`) cuts high-confidence errors by 58% (`78/274` vs. `185/519` for `B3_EB`).
+
+### Finding 2 (C2) — Uncertain Provenance, Classical Dominance at 100%, and Exact Latent-Graph Approximation
+At **100% observed provenance**, compact 3–4 parameter classical cluster Bayes (`B5_classical_cluster_bayes`, `Brier 0.1634`) beats all neural architectures (`M2_cluster_aware` `0.1683`, `M3_set_attention` `0.1792`). However, under **partial (MCAR/MNAR) and hidden provenance** with strict source-ID anti-leakage masking, observed-only `M2_cluster_aware` collapses (`vis_00` NLL `0.8610`, `HCER@0.90 = 21.8%`) and naive classical `B5` degrades (`NLL 0.6785`, `16.3%`). **Mixed-provenance training (`M2_mixed_provenance`)** cures this collapse (`NLL 0.5049`, `HCER@0.90 = 4.2%`, crossed 95% CI `[-0.509, -0.220]`), while a simple `B5_fallback_hybrid` remains competitive (`NLL 0.5065`). On tractable small worlds ($n \le 6$) with exact Bell-number partition marginalization (`E2-LATENT-GRAPH-001`), `M2_mixed_provenance` tracks the exact latent-graph posterior `O4_latent_partition_exact` **6×–13× more closely** than naive `B5` (`KL = 0.0102` vs. `0.1343` nats at 0% visibility).
+
+### Finding 3 (C3 / C4) — Average KL Does Not Prevent Threshold-Crossing Tail-Error Surges
+Re-auditing `FOUNDATION-001`'s OOD noisy-copying regime ($c = 0.80, k = 16$) on $N = 2,000$ worlds clarifies a critical nuance: the earlier 6.3× *conditional* HCER ratio was inflated by a low-count oracle draw (`1/70` on $N = 500$) and shrinks to `1.38×–1.46×` (`11.48%–12.20%` vs. `8.33%` on $N = 2,000$), with matched-coverage ranking nearly intact (`R@c=0.40`: `13.1%` vs. `12.1%`). What **is** strongly robust is **threshold-crossing overconfidence**: despite low average posterior error (`KL = 0.0320` nats), `M2_cluster_aware` issues $\ge 0.90$ predictions on `28.3%` of worlds vs. `13.2%` for `O2`, producing **3.0×–3.2× as many unconditional high-confidence errors** (`65/2000 = 3.25%` vs. `22/2000 = 1.10%`, non-overlapping Wilson 95% CIs) and **7× as many at $\tau = 0.95$** (`28/295` vs. `4/78`). Stationary calibration-split temperature scaling ($T = 0.960$) **fails** and worsens OOD tail errors (`65 → 74` on noisy $k=16$; `163 → 167` on hidden provenance), whereas `B5`/`B6` eliminate OOD extrapolation errors when provenance is observed and `M2_mixed_provenance` cuts hidden-provenance high-confidence errors by 96% (`163 → 6`).
 
 ---
 
-## 9. Reproduction Instructions
+## 6. Principal Quantitative Summaries (`PRELIMINARY RESULT` — 5 Seeds, Dev Splits)
 
-### CPU Reproducibility Pathway (Linux / macOS)
+### 6.1 Source-Identity Shortcuts & Shift (`E1-SOURCE-DROPOUT-003`)
+
+| Model | Seen Brier (`dev`) | Seen KL (`O3`/`O2`) | Unseen Brier | Unseen KL (`O2`) | Recent Shift Brier ($m=8$) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `O3_cross_world` / `O2` | 0.0239 | 0.0000 | 0.0793 | 0.0000 | 0.0206 (`O2`) |
+| `B3_dawid_skene` | **0.0238** | **0.0003** | 0.2283 | 0.0054* | 0.2542 |
+| `B3_EB_indep_bayes` | 0.0547 | 0.0006 | **0.0797** | **0.0006** | **0.0209** |
+| `M1_id_dropout_00` | 0.0373 | 0.0546 | 0.2082 | 0.4205 | 0.2365 |
+| `M1_id_dropout_50` | 0.0313 | 0.0184 | **0.0819** | **0.0099** | 0.1361 |
+| `M1_id_history_gated` | **0.0299** | **0.0136** | 0.0840 | 0.0135 | 0.2247 |
+| `M1_history_only` | 0.0547 | 0.0056 | 0.0823 | 0.0084 | **0.0305** |
+
+*\*`B3_dawid_skene` unseen KL is evaluated against its information-matched reference `O4_claims_and_id` (no histories).*
+
+![Source-ID Dropout Pareto Frontier and Shift Analysis](figures/audit002_source_dropout.png)
+
+*Figure 2: Source-ID dropout sweep across seen and unseen sources (left), counterfactual identity sensitivity $`D_{\mathrm{id}}`$ vs. history length (center), and observable vs. silent reliability shift degradation (right).*
+
+### 6.2 Uncertain Provenance Sweep (`E2-PROVENANCE-003` & `E2-LATENT-GRAPH-001`)
+
+| Model | 100% Obs Brier | 50% MCAR Brier | 0% Hidden NLL | MNAR Large Brier | Small-World KL to `O4` (0% Vis) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `O2_single_world` | 0.1630 | 0.1847 | 0.7108 | 0.1676 | 0.1488 |
+| `B5_classical_cluster` | **0.1634** | 0.1828 | 0.6785 | 0.1671 | 0.1343 |
+| `B5_fallback_hybrid` | **0.1634** | 0.1729 | 0.5065 | 0.1584 | — |
+| `M2_cluster_aware` | 0.1683 | 0.1984 | 0.8610 | 0.1871 | — |
+| `M2_mixed_provenance` | 0.1711 | **0.1698** | **0.5049** | **0.1580** | **0.0102** |
+| `M3_set_attention` | 0.1792 | 0.1715 | 0.5131 | 0.1604 | 0.0175 |
+
+### 6.3 Tail-Risk & Mitigation Audit Under OOD Noisy Copying (`noisy_k16`, $N = 2,000$, $\tau = 0.90$)
+
+| Model | Brier | KL to `O2` | Coverage $C_{0.90}$ | Conf. Errors / Preds | HCER $R_{0.90}$ [95% Wilson CI] |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `O2_single_world` | 0.1777 | 0.0000 | 0.132 | `22 / 264` | 0.0833 `[0.056, 0.123]` |
+| `B5_classical_cluster` | **0.1777** | **0.0001** | 0.143 | `24 / 286` | 0.0839 `[0.057, 0.122]` |
+| `B6_robust_shift_g15` | 0.1791 | 0.0036 | 0.063 | **`9 / 126`** | **0.0714** `[0.038, 0.130]` |
+| `B4_indep_bayes` | 0.2537 | 1.2790 | 0.823 | `420 / 1645` | 0.2553 `[0.235, 0.277]` |
+| `M2_cluster_aware` (s0) | 0.1863 | 0.0320 | 0.283 | `65 / 566` | 0.1148 `[0.091, 0.144]` |
+| `M2_temp_scaled` ($T=0.96$) | 0.1872 | 0.0367 | 0.308 | `74 / 616` | 0.1201 `[0.097, 0.148]` |
+
+![Provenance Robustness, Latent-Graph Approximation, and Tail-Risk Audit](figures/audit002_provenance_and_tail.png)
+
+*Figure 3: Proper scoring degradation across provenance visibility regimes (left), exact latent-partition posterior KL on tractable $`n \le 6`$ worlds (center), and coverage vs. high-confidence error frequency under OOD noisy copying ($`N = 2,000`$, right).*
+
+---
+
+## 7. Reproduction Instructions
+
+### Deterministic CPU Pathway (Linux / macOS)
+
 ```bash
-uv sync                 # Install locked minimal dependencies (CPU PyTorch on Linux; native MPS/CPU on macOS)
-make lint               # Ruff static checks
-make test               # 22 unit, analytical, quadrature, anti-leakage, and SBC tests
-make smoke              # Fast CPU smoke test (<30s)
-make reproduce-cpu      # Full E0 + E1 pilot + E2 pilot + figure regeneration
+uv sync --frozen        # Install exact locked environment (Python 3.12, CPU PyTorch)
+make lint               # Ruff static analysis
+make test               # Full unit, oracle, anti-leakage, language-renderer & docs-math tests
+make smoke              # Fast end-to-end smoke checks (<30s)
+make reproduce-cpu      # Reproduce E0, E1, E2 foundation experiments and figures
 ```
 
-### Cloud GPU Pathway (Google Colab)
-Open [`notebooks/epistemic_colab_gpu_runner.ipynb`](notebooks/epistemic_colab_gpu_runner.ipynb) in Google Colab with a GPU runtime (e.g., L4/A100), pin `REPO_REF` to a commit SHA, and execute all cells to run `--device cuda` experiments and automatically export artifacts and figures to Google Drive.
+To run the `EPISTEMIC-AUDIT-002` experimental suites directly on CPU:
+
+```bash
+uv run python -m experiments.e1_contextualization.run_source_dropout
+uv run python -m experiments.e2_source_dependence.run_provenance_audit
+uv run python -m experiments.e2_source_dependence.run_tail_risk_and_mitigation
+uv run python -m epistemic.visualization.plots
+```
+
+### Cloud GPU Pathway (Google Colab — Confirmatory Scaling)
+For 10-seed, $N_{\mathrm{train}} = 20,000$ GPU runs, open [`notebooks/epistemic_colab_gpu_runner.ipynb`](notebooks/epistemic_colab_gpu_runner.ipynb) in Google Colab with an L4/A100 GPU runtime, pin `REPO_REF` to a verified commit SHA, and execute sequentially (supports stage-level checkpointing and Google Drive export). *Note: Live GPU execution of the notebook has not yet been performed on this CPU-only development VM.*
 
 ---
 
-## 10. Limitations
+## 8. Repository Navigation
 
-See [`research/limitations.md`](research/limitations.md) and [`research/computational_strategy.md`](research/computational_strategy.md). In brief: worlds are synthetic binary propositions rather than natural-language discourse; E0–E2 currently use symmetric reporting channels; `M2` assumes observed provenance unless extended with cross-world dependence inference; and empirical pilot findings do not establish formal safety theorems.
+| Path | Contents |
+| :--- | :--- |
+| [`research/mathematical_specification.md`](research/mathematical_specification.md) | Formal generative models, exact Beta & cluster log-space inference, `O1`–`O4` summary |
+| [`research/audits/AUDIT-002-foundation-integrity.md`](research/audits/AUDIT-002-foundation-integrity.md) | Isolated replay (`0.0` diff) and line-by-line anti-leakage audit (`V1`–`V7`) |
+| [`research/audits/AUDIT-002-information-matching.md`](research/audits/AUDIT-002-information-matching.md) | Repaired `O1`–`O4` hierarchy, double-counting guard, excess Brier $z_{\mathrm{cross}}$ |
+| [`research/audits/AUDIT-002-tail-risk.md`](research/audits/AUDIT-002-tail-risk.md) | Multi-threshold $N=2000$ tail audit, Pinsker bridge/counterexample, 5 mitigations |
+| [`research/preregistration.md`](research/preregistration.md) | Revised confirmatory protocol v2.0 (H1–H3, crossed bootstrap, Holm–Bonferroni) |
+| [`research/protocols/E4-conservative-guardrail-specification.md`](research/protocols/E4-conservative-guardrail-specification.md) | Clean-room conservative Bayesian guardrail evaluation specification (not yet run) |
+| [`research/protocols/E6-language-bridge-specification.md`](research/protocols/E6-language-bridge-specification.md) | Natural-language rendering & lexical-leakage audit protocol (`src/epistemic/language/`) |
+| [`research/literature_review.md`](research/literature_review.md) | Verified bibliographic synthesis, gap matrix, and upstream repository audit |
+| [`src/epistemic/`](src/epistemic/) | Core library (`worlds/`, `oracle/`, `predictors/`, `evaluation/`, `language/`, `visualization/`) |
+| [`results/registry.jsonl`](results/registry.jsonl) | Append-only experiment registry preserving all `FOUNDATION-001` & `AUDIT-002` runs |
 
 ---
 
-## 11. Literature and Attribution
+## 9. Limitations
 
-Verified bibliographic synthesis and gap matrix: [`research/literature_review.md`](research/literature_review.md), [`research/literature_gap_matrix.md`](research/literature_gap_matrix.md), and [`research/upstream_audit.md`](research/upstream_audit.md).
-
-- **Scientist AI & Conservative Bayesian Guardrails:** Bengio et al. (2025a, UAI / PMLR 286; audited upstream `lawzero-org/conservative-bayesian-public` @ `7ab10e0654b8675536e369f5064e58c18cadb582`—no upstream code vendored due to missing `LICENSE` file despite MIT README badge); Bengio et al. (2025b, `arXiv:2502.15657`); Fornasiere, Richardson et al. (2026, LawZero); Bengio, Richardson et al. (2026, `arXiv:2606.29657`); Bengio (2026, *AI Magazine* 47(4), `10.1002/aaai.70117`).
-- **LawZero Empirical Oversight Literature:** St-Charles et al. (2026, PyINE, `arXiv:2610.04737`); Fornasiere et al. (2026, `arXiv:2604.17465`); Merzouk, Carpov et al. (2026, `arXiv:2607.05316`, NeurIPS 2026); Barez et al. (2026, `arXiv:2611.31271`, NeurIPS 2026).
-- **Adjacent Probabilistic ML Foundations:** Dawid & Skene (1979); Yin et al. (2008); Dong, Berti-Equille, & Srivastava (2009); Whitehill et al. (2009); Raykar et al. (2010); Zhao et al. (2012); Zaheer et al. (2017); Geifman & El-Yaniv (2017); Guan et al. (2018); Rodrigues & Pereira (2018); Talts et al. (2018); Lee et al. (2019); Ovadia et al. (2019); Berti-Equille (2026, `arXiv:2611.04805`).
+Full discussion in [`research/limitations.md`](research/limitations.md) and [`research/computational_strategy.md`](research/computational_strategy.md):
+- Worlds are currently synthetic binary propositions with symmetric reporting channels; the E6 natural-language renderer is verified for lexical anti-leakage, while LLM fine-tuning awaits GPU provisioning.
+- Development experiments use $S = 5$ seeds and a single sampled source pool; crossed world $\times$ seed CIs remain wide (`small_seed_warning = True`), motivating the $S = 10$, 3-pool confirmatory design.
+- `O4_latent_partition_exact` scales via Bell numbers ($B_6 = 203, B_7 = 877$) and is tractable only for small worlds ($n \le 7$).
+- Empirical findings on finite neural predictors do not constitute formal safety guarantees.
 
 ---
 
-## 12. Proposed Future Directions
+## 10. Verified References
 
-1. **Confirmatory E1/E2 on Locked Splits (GPU-scaled):** 10 seeds, $N_{\text{train}} = 20,000$, source-ID dropout ablations to cure the `M1_deepsets` shortcut trap, asymmetric error channels, partial/hidden provenance with attention / Set Transformer baselines, and weak-bloc vs. strong-bloc correlated regimes (Berti-Equille, 2026). See draft [`research/preregistration.md`](research/preregistration.md).
-2. **E3 — System-2 Inference under Compute Budgets:** Nontrivial multi-latent factor graphs comparing exact enumeration, importance sampling, direct amortized predictors, and proposal-guided inference (with GFlowNet sampling contingent on simpler baselines).
-3. **E4 — Conservative Bayesian Guardrails Under Approximate & Correlated Posteriors:** Reproduce an `ExplodingBandit` subset from Bengio et al. (2025a) and measure how neural posterior approximation error and correlated evidence degrade safety–utility Pareto frontiers.
+- **Scientist AI & Conservative Bayesian Oversight:** Bengio et al. (2025a, *UAI / PMLR 286*); Bengio et al. (2025b, `arXiv:2502.15657`); Fornasiere, Richardson et al. (2026, LawZero); Bengio, Richardson et al. (2026, `arXiv:2606.29657`); Bengio (2026, *AI Magazine* 47(4), `10.1002/aaai.70117`).
+- **Adjacent Oversight & Probabilistic Foundations:** Dawid & Skene (1979); Dong, Berti-Equille, & Srivastava (2009); Raykar et al. (2010); Zaheer et al. (2017); Geifman & El-Yaniv (2017); Talts et al. (2018); Lee et al. (2019); Ovadia et al. (2019); Berti-Equille (2026, `arXiv:2611.04805`); St-Charles et al. (2026, `arXiv:2610.04737`); Merzouk, Carpov et al. (2026, `arXiv:2607.05316`); Barez et al. (2026, `arXiv:2611.31271`).

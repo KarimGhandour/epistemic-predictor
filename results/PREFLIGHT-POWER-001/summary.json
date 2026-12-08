@@ -1,0 +1,87 @@
+{
+  "epistemic_label": "PRELIMINARY RESULT (Development-Based Power & Precision Assessment - Zero Locked Data)",
+  "expected_hc_events_noisy_k16": {
+    "per_pool_N5000": {
+      "B5_tau90_errors": 60.0,
+      "B5_tau90_preds": 715.0,
+      "M2_tau90_errors": 162.5,
+      "M2_tau90_preds": 1415.0,
+      "M2_tau95_errors": 70.0,
+      "M2_tau95_preds": 737.5,
+      "O2_tau90_errors": 55.0,
+      "O2_tau90_preds": 660.0,
+      "O2_tau95_errors": 10.0,
+      "O2_tau95_preds": 195.0
+    },
+    "pooled_3pools_N15000": {
+      "B5_tau90_errors": 180.0,
+      "B5_tau90_preds": 2145.0,
+      "M2_tau90_errors": 487.5,
+      "M2_tau90_preds": 4245.0,
+      "O2_tau90_errors": 165.0,
+      "O2_tau90_preds": 1980.0
+    }
+  },
+  "experiment_id": "PREFLIGHT-POWER-001",
+  "planned_design": {
+    "n_cal": 2000,
+    "n_eval_worlds_per_pool": 5000,
+    "n_eval_worlds_total": 15000,
+    "n_seeds_per_pool": 10,
+    "n_source_pools": 3,
+    "n_train": 20000,
+    "nesting_structure": "Crossed within each pool (shared 5,000 locked evaluation worlds across all comparators; 10 independent training seeds per neural/hybrid model trained within each of the 3 source pools = 30 total seed-pool fits per model). Source-population variance is reported per-pool and across 3 pools with explicit finite-pool caveat (P = 3 cannot yield tight normal population CIs)."
+  },
+  "primary_test_power_and_precision": {
+    "P1_H1_unseen_kl_drop50_vs_drop00": {
+      "dev_effect_nats": -0.4106666980047395,
+      "dev_seed_sd": 0.24533165874574,
+      "est_power_1pool_holm001": 0.9234164656503229,
+      "est_power_3pools_holm001": 0.9999934933880072,
+      "est_se_1pool_10seeds": 0.0775806823783706,
+      "est_se_3pools_30fits": 0.044791227855067124,
+      "min_meaningful_effect_nats": -0.1,
+      "verdict": "Well-powered (>99% across 3 pools; ~92% single pool) for MME >= 0.10 nats."
+    },
+    "P2_H1_seen_brier_NI_drop50_vs_drop00": {
+      "dev_effect_brier": -0.006004941984485895,
+      "est_se_1pool_10seeds": 0.0007905694150420948,
+      "ni_margin": 0.005,
+      "verdict": "Overwhelmingly powered (>99.9%) for NI margin +0.005."
+    },
+    "P3_H2a_hidden00_nll_M2mixed_vs_M2obs": {
+      "dev_effect_nll": -0.3560854239135089,
+      "dev_seed_sd": 0.1645259312528904,
+      "est_power_1pool_holm001": 0.9995287107922737,
+      "est_se_1pool_10seeds": 0.052027667691941386,
+      "min_meaningful_effect_nll": -0.05,
+      "verdict": "Well-powered (>99.9%) even in a single pool."
+    },
+    "P4_H2b_hidden00_nll_M2mixed_vs_B5": {
+      "dev_effect_nll": -0.17362042819799683,
+      "est_se_1pool_5000w": 0.003567211796347394,
+      "min_meaningful_effect_nll": -0.03,
+      "verdict": "Overwhelmingly powered (>99.9%)."
+    },
+    "P5_H2c_partial50_nll_M2mixed_vs_B5M1fallback": {
+      "dev_effect_nll": -0.02667421528559799,
+      "est_95ci_halfwidth_1pool": 0.005075226891479828,
+      "est_se_1pool_5000w": 0.0025894014752448104,
+      "verdict": "Precisely powered (half-width +/-0.005 nats per pool) to detect either genuine superiority or a tight null result against B5_M1_fallback_hybrid."
+    },
+    "P6_H3_noisy_k16_paired_uncond_hcer_M2_vs_B5": {
+      "conservative_unpaired_se_N5000": 0.0029427792985543444,
+      "dev_rd_m2_minus_b5": 0.0205,
+      "dev_rr_m2_over_b5": 2.7083333333333335,
+      "est_95ci_halfwidth_1pool_paired": 0.004677773136867584,
+      "est_95ci_halfwidth_3pools_paired": 0.0027007135797785,
+      "est_power_1pool_vs_mme001_holm001": 0.9658883686356641,
+      "est_power_1pool_vs_zero_holm001": 0.9999943377733114,
+      "est_power_3pools_vs_mme001_holm001": 0.9999997722984912,
+      "expected_paired_se_N5000": 0.0023866189473814203,
+      "min_meaningful_rd": 0.01,
+      "verdict": "High precision (+/-0.46 pp paired CI half-width per pool; +/-0.27 pp pooled across 3 pools); >99.9% power vs 0 and >97% power vs MME +1.0 pp if dev effect persists at N_train=20k."
+    }
+  },
+  "runtime_seconds": 0.9416913589993783
+}

@@ -49,9 +49,28 @@ class WorldGeneratorConfig:
     partial_provenance_keep_prob: float = 0.5
     max_reports_pad: int | None = None
     locked: bool = False
+    # AUDIT-002 extensions (omitted from to_dict() when at legacy defaults to preserve FOUNDATION-001 hashes)
+    provenance_masking_mode: Literal["legacy_keep_origin", "mcar", "mnar_large_clusters"] = (
+        "legacy_keep_origin"
+    )
+    mask_hidden_provenance_source_ids: bool = False
+    independent_cluster_histories: bool = False
+    misattribute_provenance_prob: float = 0.0
+    history_persistence_mode: Literal["per_world_fresh", "persistent_fixed"] = "per_world_fresh"
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        legacy_defaults = {
+            "provenance_masking_mode": "legacy_keep_origin",
+            "mask_hidden_provenance_source_ids": False,
+            "independent_cluster_histories": False,
+            "misattribute_provenance_prob": 0.0,
+            "history_persistence_mode": "per_world_fresh",
+        }
+        for k, default_val in legacy_defaults.items():
+            if d[k] == default_val:
+                del d[k]
+        return d
 
 
 def _derive_rng(seed: int, salt: str) -> np.random.Generator:
@@ -161,6 +180,14 @@ def generate_world_dataset(
 
     pool_size = len(source_pool.source_ids)
 
+    # Pre-draw fixed persistent histories per source ONLY when history_persistence_mode == "persistent_fixed"
+    fixed_m_hist: np.ndarray | None = None
+    fixed_k_hist: np.ndarray | None = None
+    if config.history_persistence_mode == "persistent_fixed":
+        hist_rng = _derive_rng(seed, f"persistent_history:{source_pool.pool_name}")
+        fixed_m_hist = hist_rng.integers(config.history_min, config.history_max + 1, size=pool_size)
+        fixed_k_hist = hist_rng.binomial(fixed_m_hist, source_pool.true_reliabilities)
+
     for w in range(n_worlds):
         y_w = int(y_true[w])
         if config.mode == "independent":
@@ -171,8 +198,12 @@ def generate_world_dataset(
             # Optional deployment reliability shift: history reflects historical r, current world uses shifted r
             deploy_r = np.clip(hist_r + config.reliability_shift_delta, 0.01, 0.99)
 
-            m_hist = rng.integers(config.history_min, config.history_max + 1, size=n_rep)
-            k_hist = rng.binomial(m_hist, hist_r)
+            if fixed_m_hist is not None and fixed_k_hist is not None:
+                m_hist = fixed_m_hist[chosen]
+                k_hist = fixed_k_hist[chosen]
+            else:
+                m_hist = rng.integers(config.history_min, config.history_max + 1, size=n_rep)
+                k_hist = rng.binomial(m_hist, hist_r)
 
             matches = rng.random(n_rep) < deploy_r
             s_w = np.where(matches, y_w, 1 - y_w).astype(np.int8)
@@ -218,8 +249,12 @@ def generate_world_dataset(
                 hist_q = float(source_pool.true_reliabilities[orig])
                 deploy_q = float(np.clip(hist_q + config.reliability_shift_delta, 0.01, 0.99))
 
-                m_j = int(rng.integers(config.history_min, config.history_max + 1))
-                k_j = int(rng.binomial(m_j, hist_q))
+                if fixed_m_hist is not None and fixed_k_hist is not None:
+                    m_j = int(fixed_m_hist[orig])
+                    k_j = int(fixed_k_hist[orig])
+                else:
+                    m_j = int(rng.integers(config.history_min, config.history_max + 1))
+                    k_j = int(rng.binomial(m_j, hist_q))
 
                 # Latent cluster observation Z_j generated once from Y
                 z_j = y_w if (rng.random() < deploy_q) else (1 - y_w)
@@ -235,32 +270,72 @@ def generate_world_dataset(
                 for ell in range(sz):
                     claims[w, pos] = s_cluster[ell]
                     mask[w, pos] = True
+                    if config.independent_cluster_histories and ell > 0:
+                        m_rep = int(rng.integers(config.history_min, config.history_max + 1))
+                        k_rep = int(rng.binomial(m_rep, hist_q))
+                    else:
+                        m_rep, k_rep = m_j, k_j
                     source_ids[w, pos] = orig_sid
-                    history_correct[w, pos] = float(k_j)
-                    history_total[w, pos] = float(m_j)
+                    history_correct[w, pos] = float(k_rep)
+                    history_total[w, pos] = float(m_rep)
                     true_reliabilities[w, pos] = deploy_q
                     true_cluster_ids[w, pos] = j
                     true_copy_probs[w, pos] = float(c_vals[ell])
                     latent_z[w, pos] = int(z_j)
 
+                    is_obs_prov = False
                     if config.provenance_visibility == "observed":
-                        observed_cluster_ids[w, pos] = j
+                        is_obs_prov = True
+                    elif config.provenance_visibility == "hidden":
+                        is_obs_prov = False
+                    elif config.provenance_visibility == "partial":
+                        if config.provenance_masking_mode == "legacy_keep_origin":
+                            is_obs_prov = (ell == 0) or (
+                                rng.random() < config.partial_provenance_keep_prob
+                            )
+                        elif config.provenance_masking_mode == "mcar":
+                            is_obs_prov = bool(rng.random() < config.partial_provenance_keep_prob)
+                        elif config.provenance_masking_mode == "mnar_large_clusters":
+                            # Informative missingness: larger copied clusters conceal provenance more often
+                            keep_p = float(
+                                np.clip(
+                                    config.partial_provenance_keep_prob / max(1.0, 0.5 * sz),
+                                    0.05,
+                                    0.95,
+                                )
+                            )
+                            is_obs_prov = bool(rng.random() < keep_p)
+                        else:
+                            raise ValueError(
+                                f"Unknown provenance_masking_mode: {config.provenance_masking_mode}"
+                            )
+
+                    if is_obs_prov:
+                        assigned_cid = j
+                        if config.misattribute_provenance_prob > 0.0 and n_clusters > 1:
+                            if rng.random() < config.misattribute_provenance_prob:
+                                other_cids = [c for c in range(n_clusters) if c != j]
+                                assigned_cid = int(rng.choice(other_cids))
+                        observed_cluster_ids[w, pos] = assigned_cid
                         observed_copy_probs[w, pos] = float(c_vals[ell])
                         provenance_known[w, pos] = True
-                    elif config.provenance_visibility == "hidden":
-                        observed_cluster_ids[w, pos] = pos
-                        observed_copy_probs[w, pos] = 1.0
-                        provenance_known[w, pos] = False
-                    elif config.provenance_visibility == "partial":
-                        if ell == 0 or rng.random() < config.partial_provenance_keep_prob:
-                            observed_cluster_ids[w, pos] = j
-                            observed_copy_probs[w, pos] = float(c_vals[ell])
-                            provenance_known[w, pos] = True
+                    else:
+                        if config.provenance_visibility == "hidden":
+                            observed_cluster_ids[w, pos] = pos
                         else:
                             observed_cluster_ids[w, pos] = next_hidden_cid
                             next_hidden_cid += 1
-                            observed_copy_probs[w, pos] = 1.0
-                            provenance_known[w, pos] = False
+                        observed_copy_probs[w, pos] = 1.0
+                        provenance_known[w, pos] = False
+                        if config.mask_hidden_provenance_source_ids:
+                            source_ids[w, pos] = -1
+                            # Also draw independent fresh history noise if not already independent,
+                            # preventing exact (k_j, m_j) equality from leaking hidden clusters.
+                            if not config.independent_cluster_histories and ell > 0:
+                                m_h = int(rng.integers(config.history_min, config.history_max + 1))
+                                k_h = int(rng.binomial(m_h, hist_q))
+                                history_correct[w, pos] = float(k_h)
+                                history_total[w, pos] = float(m_h)
                     pos += 1
 
             # Randomly permute active reports within world w so cluster order is not a positional shortcut!
@@ -277,6 +352,20 @@ def generate_world_dataset(
                 true_cluster_ids[w, :pos] = true_cluster_ids[w, perm]
                 true_copy_probs[w, :pos] = true_copy_probs[w, perm]
                 latent_z[w, :pos] = latent_z[w, perm]
+
+            # Post-permutation anti-leakage relabeling (P0.2): reassign observed_cluster_ids on
+            # unknown-provenance reports strictly in post-permutation order so generation order
+            # cannot be recovered by sorting observed_cluster_ids. Preserves legacy hashes when
+            # mask_hidden_provenance_source_ids is False.
+            if config.mask_hidden_provenance_source_ids and pos > 0:
+                pk_w = provenance_known[w, :pos]
+                if not np.all(pk_w):
+                    known_cids = observed_cluster_ids[w, :pos][pk_w]
+                    next_cid = int(np.max(known_cids)) + 1 if known_cids.size > 0 else 0
+                    for slot in range(pos):
+                        if not pk_w[slot]:
+                            observed_cluster_ids[w, slot] = next_cid
+                            next_cid += 1
         else:
             raise ValueError(f"Unknown mode: {config.mode}")
 
@@ -340,12 +429,18 @@ def generate_duplication_stress_suite(
     prior_pi: float = 0.5,
     history_min: int = 5,
     history_max: int = 25,
+    permute_reports: bool = False,
+    bloc_strength_mode: Literal["random", "weak_bloc", "strong_bloc"] = "random",
 ) -> dict[int, WorldDataset]:
     """Generate matched worlds E^(k) where cluster 0 is duplicated k times.
 
     All underlying latent worlds Y, independent observations Z_{0:C-1}, histories,
     and clusters 1..C-1 are held IDENTICAL across k in copy_counts, isolating pure
     duplication sensitivity D_k = |p(Y=1 | E^(k)) - p(Y=1 | E^(1))|.
+
+    When `bloc_strength_mode` is `"weak_bloc"` (or `"strong_bloc"`), cluster 0's origin
+    is ordered to be the lowest-reliability (or highest-reliability) among the C selected
+    origins per world, directly testing Berti-Equille (2026) correlated-bloc regimes.
     """
     if source_pool is None:
         source_pool = create_source_pool(
@@ -365,6 +460,19 @@ def generate_duplication_stress_suite(
     origin_indices = np.array(
         [rng.choice(pool_size, size=n_independent_clusters, replace=False) for _ in range(base_n_worlds)]
     )
+    if bloc_strength_mode != "random" and n_independent_clusters > 1:
+        for w in range(base_n_worlds):
+            rels_w = source_pool.true_reliabilities[origin_indices[w]]
+            # Rank by distance from 0.5 (informative strength) or raw reliability > 0.5
+            # Use raw reliability in (0, 1) so weak_bloc has lowest r_0 and strong_bloc highest r_0
+            order = np.argsort(rels_w)
+            if bloc_strength_mode == "weak_bloc":
+                origin_indices[w] = origin_indices[w, order]
+            elif bloc_strength_mode == "strong_bloc":
+                origin_indices[w] = origin_indices[w, order[::-1]]
+            else:
+                raise ValueError(f"Unknown bloc_strength_mode: {bloc_strength_mode}")
+
     m_hist = rng.integers(history_min, history_max + 1, size=(base_n_worlds, n_independent_clusters))
     q_true = source_pool.true_reliabilities[origin_indices]
     k_hist = rng.binomial(m_hist, q_true)
@@ -373,7 +481,6 @@ def generate_duplication_stress_suite(
     # Pre-draw up to max_k copies for cluster 0 so E^(k1) is a strict prefix of E^(k2)
     dup_matches = rng.random((base_n_worlds, max_k)) < copy_prob
     dup_claims = np.where(dup_matches, z_latent[:, [0]], 1 - z_latent[:, [0]]).astype(np.int8)
-    # Cluster 0's first report is exact copy if copy_prob == 1.0, otherwise drawn from copy_prob
     other_matches = rng.random((base_n_worlds, n_independent_clusters - 1)) < copy_prob
     other_claims = np.where(other_matches, z_latent[:, 1:], 1 - z_latent[:, 1:]).astype(np.int8)
 
@@ -422,6 +529,22 @@ def generate_duplication_stress_suite(
             true_cprobs[:, k:n_rep] = float(copy_prob)
             lat_z[:, k:n_rep] = z_latent[:, 1:]
 
+        if permute_reports and n_rep > 1:
+            perm_rng = _derive_rng(seed, f"dup_permute_k{k}")
+            for w in range(base_n_worlds):
+                p = perm_rng.permutation(n_rep)
+                claims[w, :n_rep] = claims[w, p]
+                source_ids[w, :n_rep] = source_ids[w, p]
+                history_correct[w, :n_rep] = history_correct[w, p]
+                history_total[w, :n_rep] = history_total[w, p]
+                obs_cids[w, :n_rep] = obs_cids[w, p]
+                obs_cprobs[w, :n_rep] = obs_cprobs[w, p]
+                prov_known[w, :n_rep] = prov_known[w, p]
+                true_r[w, :n_rep] = true_r[w, p]
+                true_cids[w, :n_rep] = true_cids[w, p]
+                true_cprobs[w, :n_rep] = true_cprobs[w, p]
+                lat_z[w, :n_rep] = lat_z[w, p]
+
         world_ids = np.arange(base_n_worlds, dtype=np.int64)
         observable = ObservableBatch(
             world_ids=world_ids,
@@ -446,7 +569,7 @@ def generate_duplication_stress_suite(
             latent_z=lat_z,
             true_prior_pi=prior_pi,
         )
-        cfg_dict = {
+        cfg_dict: dict[str, object] = {
             "type": "duplication_stress",
             "k_copies": k,
             "copy_prob": copy_prob,
@@ -454,6 +577,10 @@ def generate_duplication_stress_suite(
             "base_n_worlds": base_n_worlds,
             "seed": seed,
         }
+        if permute_reports:
+            cfg_dict["permute_reports"] = True
+        if bloc_strength_mode != "random":
+            cfg_dict["bloc_strength_mode"] = bloc_strength_mode
         sha = compute_dataset_hash(observable, privileged, cfg_dict)
         manifest = DatasetManifest(
             dataset_name="duplication_stress",
@@ -476,3 +603,76 @@ def generate_duplication_stress_suite(
             manifest=manifest,
         )
     return suite
+
+
+def concat_world_datasets(
+    datasets: list[WorldDataset],
+    split_name: str,
+    dataset_name: str | None = None,
+) -> WorldDataset:
+    """Concatenate multiple WorldDataset splits (e.g., mixed provenance visibility training)."""
+    if not datasets:
+        raise ValueError("Cannot concatenate empty dataset list.")
+    max_n = max(ds.observable.max_reports for ds in datasets)
+
+    def _pad_2d(arr: np.ndarray, fill_val: object) -> np.ndarray:
+        if arr.shape[1] == max_n:
+            return arr
+        out = np.full((arr.shape[0], max_n), fill_val, dtype=arr.dtype)
+        out[:, : arr.shape[1]] = arr
+        return out
+
+    obs_first = datasets[0].observable
+    priv_first = datasets[0].privileged
+
+    world_ids = np.arange(sum(ds.observable.n_worlds for ds in datasets), dtype=np.int64)
+    observable = ObservableBatch(
+        world_ids=world_ids,
+        claims=np.concatenate([_pad_2d(ds.observable.claims, 0) for ds in datasets], axis=0),
+        mask=np.concatenate([_pad_2d(ds.observable.mask, False) for ds in datasets], axis=0),
+        source_ids=np.concatenate([_pad_2d(ds.observable.source_ids, -1) for ds in datasets], axis=0),
+        history_correct=np.concatenate([_pad_2d(ds.observable.history_correct, 0.0) for ds in datasets], axis=0),
+        history_total=np.concatenate([_pad_2d(ds.observable.history_total, 0.0) for ds in datasets], axis=0),
+        observed_cluster_ids=np.concatenate([_pad_2d(ds.observable.observed_cluster_ids, -1) for ds in datasets], axis=0),
+        observed_copy_probs=np.concatenate([_pad_2d(ds.observable.observed_copy_probs, 1.0) for ds in datasets], axis=0),
+        provenance_known=np.concatenate([_pad_2d(ds.observable.provenance_known, False) for ds in datasets], axis=0),
+        prior_pi=obs_first.prior_pi,
+        beta_alpha=obs_first.beta_alpha,
+        beta_beta=obs_first.beta_beta,
+    )
+    privileged = PrivilegedBatch(
+        world_ids=world_ids,
+        y_true=np.concatenate([ds.privileged.y_true for ds in datasets], axis=0),
+        true_reliabilities=np.concatenate([_pad_2d(ds.privileged.true_reliabilities, 0.5) for ds in datasets], axis=0),
+        true_cluster_ids=np.concatenate([_pad_2d(ds.privileged.true_cluster_ids, -1) for ds in datasets], axis=0),
+        true_copy_probs=np.concatenate([_pad_2d(ds.privileged.true_copy_probs, 1.0) for ds in datasets], axis=0),
+        latent_z=np.concatenate([_pad_2d(ds.privileged.latent_z, 0) for ds in datasets], axis=0),
+        true_prior_pi=priv_first.true_prior_pi,
+    )
+    cfg_dict = {
+        "type": "concat_world_datasets",
+        "component_hashes": [ds.manifest.sha256 for ds in datasets],
+        "component_splits": [ds.split_name for ds in datasets],
+    }
+    sha = compute_dataset_hash(observable, privileged, cfg_dict)
+    manifest = DatasetManifest(
+        dataset_name=dataset_name or datasets[0].manifest.dataset_name,
+        split_name=split_name,
+        generator_version=GENERATOR_VERSION,
+        seed=datasets[0].manifest.seed,
+        n_worlds=observable.n_worlds,
+        max_reports=max_n,
+        world_id_range=(0, observable.n_worlds - 1),
+        source_pool_name=datasets[0].manifest.source_pool_name,
+        n_sources=datasets[0].manifest.n_sources,
+        config=cfg_dict,
+        sha256=sha,
+        locked=any(ds.manifest.locked for ds in datasets),
+    )
+    return WorldDataset(
+        split_name=split_name,
+        observable=observable,
+        privileged=privileged,
+        manifest=manifest,
+    )
+

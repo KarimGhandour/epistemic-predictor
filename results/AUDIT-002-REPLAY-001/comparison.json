@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "E0-ORACLE-001": {
+      "dataset_hashes_exact_match": true,
+      "orig_runtime_s": 63.3927,
+      "per_seed_csv_max_abs_diff": null,
+      "replay_runtime_s": 61.5442,
+      "summary_max_abs_diff": 0.0,
+      "summary_non_numeric_diffs": [],
+      "summary_numeric_diffs_count": 0
+    },
+    "E1-PILOT-002": {
+      "dataset_hashes_exact_match": true,
+      "orig_runtime_s": 228.5931,
+      "per_seed_csv_max_abs_diff": 0.0,
+      "replay_runtime_s": 225.7584,
+      "summary_max_abs_diff": 0.0,
+      "summary_non_numeric_diffs": [],
+      "summary_numeric_diffs_count": 0
+    },
+    "E2-PILOT-002": {
+      "dataset_hashes_exact_match": true,
+      "orig_runtime_s": 254.6696,
+      "per_seed_csv_max_abs_diff": 0.0,
+      "replay_runtime_s": 266.7552,
+      "summary_max_abs_diff": 0.0,
+      "summary_non_numeric_diffs": [],
+      "summary_numeric_diffs_count": 0
+    }
+  },
+  "foundation_commit": "01260aa5e9e045763d73a46fd2ec06a4fd7a225e"
+}

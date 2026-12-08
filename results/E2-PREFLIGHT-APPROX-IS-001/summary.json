@@ -1,0 +1,316 @@
+{
+  "epistemic_label": "PRELIMINARY RESULT (P0.3 Classical Approximate Marginalization Benchmark - Dev Splits Only)",
+  "experiment_id": "E2-PREFLIGHT-APPROX-IS-001",
+  "hybrid_disclosure": "Audit of AUDIT-002 E2-PROVENANCE-003 confirmed B5_fallback_hybrid combined classical B5 (3 params) with neural M1_history_only (8,833 params, seed=0). It is therefore a hybrid classical-neural predictor (contains_neural_component=True), NOT a purely classical baseline. Here we benchmark purely classical B5_approx_partition_is (4 params) and B5_B6_pure_classical_fallback (7 params).",
+  "large_worlds": {
+    "vis_00_hidden": {
+      "B5_B6_pure_classical_fallback": {
+        "brier": 0.14527685679866376,
+        "contains_neural_component": false,
+        "fit_seconds": 0.8422433720006666,
+        "hcer_090": 0.09154929577464789,
+        "inference_seconds": 5.398242229999596,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.47470325017301956,
+        "parameters": 7
+      },
+      "B5_approx_partition_is128": {
+        "brier": 0.14487625717120395,
+        "contains_neural_component": false,
+        "fit_seconds": 0.39076001700050256,
+        "hcer_090": 0.0,
+        "inference_seconds": 3.9726235310008633,
+        "mean_partitions_evaluated": 128.0,
+        "nll": 0.4519477091510113,
+        "parameters": 4
+      },
+      "B5_approx_partition_is32": {
+        "brier": 0.14900438467103413,
+        "contains_neural_component": false,
+        "fit_seconds": 0.3944711969998025,
+        "hcer_090": 0.0,
+        "inference_seconds": 1.5594379670001217,
+        "mean_partitions_evaluated": 32.0,
+        "nll": 0.4625456651314886,
+        "parameters": 4
+      },
+      "B5_classical_cluster_bayes": {
+        "brier": 0.15455566406960042,
+        "contains_neural_component": false,
+        "fit_seconds": 0.41307903099914256,
+        "hcer_090": 0.12256267409470752,
+        "inference_seconds": 5.065047744999902,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.6075593997237612,
+        "parameters": 3
+      }
+    },
+    "vis_100_obs": {
+      "B5_B6_pure_classical_fallback": {
+        "brier": 0.14404584017603708,
+        "contains_neural_component": false,
+        "fit_seconds": 0.8422433720006666,
+        "hcer_090": 0.03888888888888889,
+        "inference_seconds": 2.0581902799985983,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4420774834654147,
+        "parameters": 7
+      },
+      "B5_approx_partition_is128": {
+        "brier": 0.14404584017603708,
+        "contains_neural_component": false,
+        "fit_seconds": 0.39076001700050256,
+        "hcer_090": 0.03888888888888889,
+        "inference_seconds": 2.0256825180003943,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4420774834654147,
+        "parameters": 4
+      },
+      "B5_approx_partition_is32": {
+        "brier": 0.14404584017603708,
+        "contains_neural_component": false,
+        "fit_seconds": 0.3944711969998025,
+        "hcer_090": 0.03888888888888889,
+        "inference_seconds": 2.02408744999957,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4420774834654147,
+        "parameters": 4
+      },
+      "B5_classical_cluster_bayes": {
+        "brier": 0.14404584017603708,
+        "contains_neural_component": false,
+        "fit_seconds": 0.41307903099914256,
+        "hcer_090": 0.03888888888888889,
+        "inference_seconds": 2.160721422000279,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4420774834654147,
+        "parameters": 3
+      }
+    },
+    "vis_50_mcar": {
+      "B5_B6_pure_classical_fallback": {
+        "brier": 0.1405708646466033,
+        "contains_neural_component": false,
+        "fit_seconds": 0.8422433720006666,
+        "hcer_090": 0.09206349206349207,
+        "inference_seconds": 4.088983515999644,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.48898052750327137,
+        "parameters": 7
+      },
+      "B5_approx_partition_is128": {
+        "brier": 0.13255317794810997,
+        "contains_neural_component": false,
+        "fit_seconds": 0.39076001700050256,
+        "hcer_090": 0.023622047244094488,
+        "inference_seconds": 3.5962248430005275,
+        "mean_partitions_evaluated": 126.349,
+        "nll": 0.41547414157983387,
+        "parameters": 4
+      },
+      "B5_approx_partition_is32": {
+        "brier": 0.13027326345479662,
+        "contains_neural_component": false,
+        "fit_seconds": 0.3944711969998025,
+        "hcer_090": 0.024793388429752067,
+        "inference_seconds": 1.507985213000211,
+        "mean_partitions_evaluated": 31.597,
+        "nll": 0.410984354180032,
+        "parameters": 4
+      },
+      "B5_classical_cluster_bayes": {
+        "brier": 0.14238935431764368,
+        "contains_neural_component": false,
+        "fit_seconds": 0.41307903099914256,
+        "hcer_090": 0.10225563909774436,
+        "inference_seconds": 4.082394697001291,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.5223862560130236,
+        "parameters": 3
+      }
+    }
+  },
+  "runtime_seconds": 63.48154229600004,
+  "small_worlds": {
+    "small_vis00": {
+      "B5_B6_pure_classical_fallback": {
+        "brier": 0.13878559978427032,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.010952205288277124,
+        "fit_seconds": 0.8422433720006666,
+        "hcer_090": 0.05714285714285714,
+        "inference_seconds": 0.37382977200104506,
+        "kl_to_latent_exact": 0.04665763452808267,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.43878396230657407,
+        "parameters": 7
+      },
+      "B5_approx_partition_is128": {
+        "brier": 0.15770196665001573,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0005717297424684061,
+        "fit_seconds": 0.39076001700050256,
+        "hcer_090": 0.0,
+        "inference_seconds": 0.3798266619996866,
+        "kl_to_latent_exact": 0.0015189571285495536,
+        "mean_partitions_evaluated": 128.0,
+        "nll": 0.4907028685975339,
+        "parameters": 4
+      },
+      "B5_approx_partition_is32": {
+        "brier": 0.1580494461854668,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0013948382386801453,
+        "fit_seconds": 0.3944711969998025,
+        "hcer_090": 0.125,
+        "inference_seconds": 0.17168736399980844,
+        "kl_to_latent_exact": 0.003805933491013094,
+        "mean_partitions_evaluated": 32.0,
+        "nll": 0.4932950103482555,
+        "parameters": 4
+      },
+      "B5_classical_cluster_bayes": {
+        "brier": 0.13998042982991532,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.03165082640178485,
+        "fit_seconds": 0.41307903099914256,
+        "hcer_090": 0.07894736842105263,
+        "inference_seconds": 0.37436628800060134,
+        "kl_to_latent_exact": 0.19636356017138765,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4614079927886155,
+        "parameters": 3
+      },
+      "O4_latent_partition_exact": {
+        "brier": 0.15819263184686116,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0,
+        "inference_seconds": 8.476029720999577,
+        "kl_to_latent_exact": 0.0,
+        "mean_partitions_evaluated": 34.88,
+        "nll": 0.49244831234363884,
+        "parameters": 0
+      }
+    },
+    "small_vis100": {
+      "B5_B6_pure_classical_fallback": {
+        "brier": 0.1590248226549543,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0008681297805497429,
+        "fit_seconds": 0.8422433720006666,
+        "hcer_090": 0.02631578947368421,
+        "inference_seconds": 0.2592027850005252,
+        "kl_to_latent_exact": 0.0029544600779660745,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4768496763006769,
+        "parameters": 7
+      },
+      "B5_approx_partition_is128": {
+        "brier": 0.1590248226549543,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0008681297805497429,
+        "fit_seconds": 0.39076001700050256,
+        "hcer_090": 0.02631578947368421,
+        "inference_seconds": 0.25889198100048816,
+        "kl_to_latent_exact": 0.002954460077966074,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4768496763006769,
+        "parameters": 4
+      },
+      "B5_approx_partition_is32": {
+        "brier": 0.1590248226549543,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0008681297805497429,
+        "fit_seconds": 0.3944711969998025,
+        "hcer_090": 0.02631578947368421,
+        "inference_seconds": 0.26506073200107494,
+        "kl_to_latent_exact": 0.002954460077966074,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4768496763006769,
+        "parameters": 4
+      },
+      "B5_classical_cluster_bayes": {
+        "brier": 0.1590248226549543,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0008681297805497429,
+        "fit_seconds": 0.41307903099914256,
+        "hcer_090": 0.02631578947368421,
+        "inference_seconds": 0.25270400699992024,
+        "kl_to_latent_exact": 0.002954460077966074,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4768496763006769,
+        "parameters": 3
+      },
+      "O4_latent_partition_exact": {
+        "brier": 0.1619408185427092,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0,
+        "inference_seconds": 0.3849556389995996,
+        "kl_to_latent_exact": 0.0,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4854890922209908,
+        "parameters": 0
+      }
+    },
+    "small_vis50": {
+      "B5_B6_pure_classical_fallback": {
+        "brier": 0.15273019865860007,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.010465829735959374,
+        "fit_seconds": 0.8422433720006666,
+        "hcer_090": 0.046511627906976744,
+        "inference_seconds": 0.3407788550011901,
+        "kl_to_latent_exact": 0.04612748592936849,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4633659453901306,
+        "parameters": 7
+      },
+      "B5_approx_partition_is128": {
+        "brier": 0.15731997741930867,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0007289322459615926,
+        "fit_seconds": 0.39076001700050256,
+        "hcer_090": 0.07692307692307693,
+        "inference_seconds": 0.3353309800004354,
+        "kl_to_latent_exact": 0.002091464551356564,
+        "mean_partitions_evaluated": 113.60666666666667,
+        "nll": 0.48627008935853233,
+        "parameters": 4
+      },
+      "B5_approx_partition_is32": {
+        "brier": 0.15781703134949093,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.001020886018142726,
+        "fit_seconds": 0.3944711969998025,
+        "hcer_090": 0.07142857142857142,
+        "inference_seconds": 0.17735783500029356,
+        "kl_to_latent_exact": 0.0029009066366979877,
+        "mean_partitions_evaluated": 28.486666666666668,
+        "nll": 0.4869860320666,
+        "parameters": 4
+      },
+      "B5_classical_cluster_bayes": {
+        "brier": 0.15500975430504121,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.01704755975742716,
+        "fit_seconds": 0.41307903099914256,
+        "hcer_090": 0.07017543859649122,
+        "inference_seconds": 0.3211127190006664,
+        "kl_to_latent_exact": 0.0935339424185754,
+        "mean_partitions_evaluated": 1.0,
+        "nll": 0.4734006671362229,
+        "parameters": 3
+      },
+      "O4_latent_partition_exact": {
+        "brier": 0.16038167032230577,
+        "contains_neural_component": false,
+        "expected_excess_brier": 0.0,
+        "inference_seconds": 2.5153130889993918,
+        "kl_to_latent_exact": 0.0,
+        "mean_partitions_evaluated": 10.62,
+        "nll": 0.4950301707093077,
+        "parameters": 0
+      }
+    }
+  }
+}
