@@ -19,10 +19,11 @@ This repository is an **independent AI safety research project** inspired by Law
 
 | Property | Status |
 | :--- | :--- |
-| **Campaign** | `EPISTEMIC-AUDIT-002` (branch `research/epistemic-audit-002`, built on tag `foundation-001`) |
-| **Locked Confirmatory Splits** | Sealed (not generated or accessed; preregistration v2.0 awaiting authorization) |
-| **Automated Verification** | `ruff` lint clean; CPU unit, oracle, anti-leakage, language-renderer & docs-math tests |
-| **Reproducibility** | Deterministic CPU pathway (`uv sync --frozen && make reproduce-cpu`); Colab GPU notebook |
+| **Accepted Audit State** | `EPISTEMIC-AUDIT-002` merged into `main` via PR #1 and tagged `audit-002` (`00780da`) |
+| **Active Campaign** | `EPISTEMIC-CONFIRMATORY-003` (branch `research/epistemic-confirmatory-003`, protocol v3.0 frozen) |
+| **Locked Confirmatory Splits** | Sealed (not generated or accessed; protected by dual-factor release gate awaiting authorization) |
+| **Automated Verification** | `ruff` lint clean; 49 pytest tests (exact oracles, anti-leakage, Gate E4-G1, E6 equivalence, docs-math) |
+| **Reproducibility** | Deterministic CPU pathway (`uv sync --frozen && make reproduce-cpu`); Colab GPU/CPU runner |
 | **License** | MIT (`LICENSE`) |
 
 ---
@@ -56,8 +57,8 @@ separating the communicated claim $s_i \in \{0, 1\}$, source identifier $u_i$, d
 ### Finding 1 (C1) — Source-Identity Shortcuts & Pareto Mitigation via ID Dropout
 When neural predictors receive both persistent `source_id` embeddings and verified track records $h_i = (k_i, m_i)$, standard training (`M1_id_dropout_00`) memorizes fixed source identities and collapses zero-shot on unseen sources (`Brier 0.2082`, `KL(O2) = 0.4205` nats). Applying **50% source-ID dropout** (`M1_id_dropout_50`) creates a **strict Pareto improvement**, cutting unseen-source KL by **42×** (`0.4205 → 0.0099`, crossed world $\times$ seed 95% CI `[-0.602, -0.219]`) while *simultaneously* cutting seen-source KL by **3×** (`0.0546 → 0.0184`). By contrast, `M1_id_history_gated` achieves the strongest seen-source score (`Brier 0.0299`) but fails under observable recent reliability shift (`Brier 0.2247`, `HCER@0.90 = 21.0%`) because its gate overrides contradicting recent outcomes with stale seen identities. Under undetectable silent shift, a 4-parameter shift-robust classical mixture (`B6_robust_shift_g30`) cuts high-confidence errors by 58% (`78/274` vs. `185/519` for `B3_EB`).
 
-### Finding 2 (C2) — Uncertain Provenance, Classical Dominance at 100%, and Exact Latent-Graph Approximation
-At **100% observed provenance**, compact 3–4 parameter classical cluster Bayes (`B5_classical_cluster_bayes`, `Brier 0.1634`) beats all neural architectures (`M2_cluster_aware` `0.1683`, `M3_set_attention` `0.1792`). However, under **partial (MCAR/MNAR) and hidden provenance** with strict source-ID anti-leakage masking, observed-only `M2_cluster_aware` collapses (`vis_00` NLL `0.8610`, `HCER@0.90 = 21.8%`) and naive classical `B5` degrades (`NLL 0.6785`, `16.3%`). **Mixed-provenance training (`M2_mixed_provenance`)** cures this collapse (`NLL 0.5049`, `HCER@0.90 = 4.2%`, crossed 95% CI `[-0.509, -0.220]`), while a simple `B5_fallback_hybrid` remains competitive (`NLL 0.5065`). On tractable small worlds ($n \le 6$) with exact Bell-number partition marginalization (`E2-LATENT-GRAPH-001`), `M2_mixed_provenance` tracks the exact latent-graph posterior `O4_latent_partition_exact` **6×–13× more closely** than naive `B5` (`KL = 0.0102` vs. `0.1343` nats at 0% visibility).
+### Finding 2 (C2) — Uncertain Provenance, Strong Classical Baselines, and Exact/Approximate Latent-Graph Inference
+At **100% observed provenance**, compact 3–4 parameter classical cluster Bayes (`B5_classical_cluster_bayes`, `Brier 0.1634`) beats all neural architectures (`M2_cluster_aware` `0.1683`, `M3_set_attention` `0.1792`). Under **partial (MCAR/MNAR) and hidden provenance** with strict anti-leakage masking, observed-only `M2_cluster_aware` collapses (`vis_00` NLL `0.8610`, `HCER@0.90 = 21.8%`) and naive-singleton `B5` degrades (`NLL 0.6785`, `16.3%`). **Mixed-provenance training (`M2_mixed_provenance`)** cures this collapse (`NLL 0.5049`, `HCER@0.90 = 4.2%`, crossed 95% CI `[-0.509, -0.220]`), while the hybrid classical–neural fallback (`B5_M1_fallback_hybrid`, explicitly combining classical `B5` + neural `M1_history_only`) remains competitive (`NLL 0.5065`). Crucially, a newly added **purely classical 4-parameter approximate marginalization baseline** (`B5_approx_partition_is128`, exact conditional CRP Monte Carlo, `E2-PREFLIGHT-APPROX-IS-001`) tracks exact Bell-number latent-partition Bayes (`O4_latent_partition_exact`, $`n \le 6`$) to **`KL = 0.0015–0.0021` nats** and scales cleanly to large hidden-provenance worlds (`N = 1,000`, `NLL 0.4519`, `Brier 0.1449` in `3.97s` CPU)—serving as a demanding non-neural benchmark in confirmatory v3.0.
 
 ### Finding 3 (C3 / C4) — Average KL Does Not Prevent Threshold-Crossing Tail-Error Surges
 Re-auditing `FOUNDATION-001`'s OOD noisy-copying regime ($c = 0.80, k = 16$) on $N = 2,000$ worlds clarifies a critical nuance: the earlier 6.3× *conditional* HCER ratio was inflated by a low-count oracle draw (`1/70` on $N = 500$) and shrinks to `1.38×–1.46×` (`11.48%–12.20%` vs. `8.33%` on $N = 2,000$), with matched-coverage ranking nearly intact (`R@c=0.40`: `13.1%` vs. `12.1%`). What **is** strongly robust is **threshold-crossing overconfidence**: despite low average posterior error (`KL = 0.0320` nats), `M2_cluster_aware` issues $\ge 0.90$ predictions on `28.3%` of worlds vs. `13.2%` for `O2`, producing **3.0×–3.2× as many unconditional high-confidence errors** (`65/2000 = 3.25%` vs. `22/2000 = 1.10%`, non-overlapping Wilson 95% CIs) and **7× as many at $\tau = 0.95$** (`28/295` vs. `4/78`). Stationary calibration-split temperature scaling ($T = 0.960$) **fails** and worsens OOD tail errors (`65 → 74` on noisy $k=16$; `163 → 167` on hidden provenance), whereas `B5`/`B6` eliminate OOD extrapolation errors when provenance is observed and `M2_mixed_provenance` cuts hidden-provenance high-confidence errors by 96% (`163 → 6`).
@@ -88,12 +89,14 @@ Re-auditing `FOUNDATION-001`'s OOD noisy-copying regime ($c = 0.80, k = 16$) on 
 
 | Model | 100% Obs Brier | 50% MCAR Brier | 0% Hidden NLL | MNAR Large Brier | Small-World KL to `O4` (0% Vis) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `O2_single_world` | 0.1630 | 0.1847 | 0.7108 | 0.1676 | 0.1488 |
+| `O2_naive_unknown_singleton` | 0.1630 | 0.1847 | 0.7108 | 0.1676 | 0.1488 |
 | `B5_classical_cluster` | **0.1634** | 0.1828 | 0.6785 | 0.1671 | 0.1343 |
-| `B5_fallback_hybrid` | **0.1634** | 0.1729 | 0.5065 | 0.1584 | — |
+| `B5_M1_fallback_hybrid` *(hybrid)* | **0.1634** | 0.1729 | 0.5065 | 0.1584 | — |
 | `M2_cluster_aware` | 0.1683 | 0.1984 | 0.8610 | 0.1871 | — |
 | `M2_mixed_provenance` | 0.1711 | **0.1698** | **0.5049** | **0.1580** | **0.0102** |
 | `M3_set_attention` | 0.1792 | 0.1715 | 0.5131 | 0.1604 | 0.0175 |
+
+*Preflight Addendum (`E2-PREFLIGHT-APPROX-IS-001`): Purely classical 4-parameter `B5_approx_partition_is128` achieves `KL(O4) = 0.0015` nats on small 0%-visibility worlds and `NLL 0.4519` on `N = 1,000` hidden-provenance worlds.*
 
 ### 6.3 Tail-Risk & Mitigation Audit Under OOD Noisy Copying (`noisy_k16`, $N = 2,000$, $\tau = 0.90$)
 
@@ -119,22 +122,20 @@ Re-auditing `FOUNDATION-001`'s OOD noisy-copying regime ($c = 0.80, k = 16$) on 
 ```bash
 uv sync --frozen        # Install exact locked environment (Python 3.12, CPU PyTorch)
 make lint               # Ruff static analysis
-make test               # Full unit, oracle, anti-leakage, language-renderer & docs-math tests
+make test               # 49 unit, oracle, anti-leakage, Gate E4-G1, E6 equivalence & docs-math tests
 make smoke              # Fast end-to-end smoke checks (<30s)
 make reproduce-cpu      # Reproduce E0, E1, E2 foundation experiments and figures
 ```
 
-To run the `EPISTEMIC-AUDIT-002` experimental suites directly on CPU:
+To verify the frozen confirmatory v3.0 harness on development-only smoke data (never touches locked seeds):
 
 ```bash
-uv run python -m experiments.e1_contextualization.run_source_dropout
-uv run python -m experiments.e2_source_dependence.run_provenance_audit
-uv run python -m experiments.e2_source_dependence.run_tail_risk_and_mitigation
-uv run python -m epistemic.visualization.plots
+uv run python -m experiments.confirmatory.run_confirmatory_v3 --mode dev-smoke --device cpu
+uv run python -m experiments.confirmatory.analyze_confirmatory_v3 --run-dir results/DEV-SMOKE-CONFIRMATORY-V3
 ```
 
-### Cloud GPU Pathway (Google Colab — Confirmatory Scaling)
-For 10-seed, $N_{\mathrm{train}} = 20,000$ GPU runs, open [`notebooks/epistemic_colab_gpu_runner.ipynb`](notebooks/epistemic_colab_gpu_runner.ipynb) in Google Colab with an L4/A100 GPU runtime, pin `REPO_REF` to a verified commit SHA, and execute sequentially (supports stage-level checkpointing and Google Drive export). *Note: Live GPU execution of the notebook has not yet been performed on this CPU-only development VM.*
+### Cloud GPU / CPU Pathway (Google Colab — Confirmatory v3.0)
+Open [`notebooks/epistemic_colab_gpu_runner.ipynb`](notebooks/epistemic_colab_gpu_runner.ipynb) in Google Colab (preferred: L4 or A100), store a read-only GitHub PAT in Colab Secret `GITHUB_TOKEN`, pin `REPO_REF` to the frozen commit SHA (`cb6809115d5904c7b685106c51d4bc5dda228f38`), and run all cells. By safe default (`RELEASE_LOCKED_CONFIRMATORY = False`), only gates, CPU-vs-CUDA compatibility benchmarking, and dev-smoke run until explicit locked release.
 
 ---
 
@@ -142,16 +143,17 @@ For 10-seed, $N_{\mathrm{train}} = 20,000$ GPU runs, open [`notebooks/epistemic_
 
 | Path | Contents |
 | :--- | :--- |
+| [`research/preregistration.md`](research/preregistration.md) | Frozen confirmatory protocol v3.0 (6-row primary ledger, Holm–Bonferroni, SHA-256 hashes) |
+| [`configs/confirmatory_v3.yaml`](configs/confirmatory_v3.yaml) | Authoritative frozen confirmatory configuration & locked-release guard |
 | [`research/mathematical_specification.md`](research/mathematical_specification.md) | Formal generative models, exact Beta & cluster log-space inference, `O1`–`O4` summary |
 | [`research/audits/AUDIT-002-foundation-integrity.md`](research/audits/AUDIT-002-foundation-integrity.md) | Isolated replay (`0.0` diff) and line-by-line anti-leakage audit (`V1`–`V7`) |
 | [`research/audits/AUDIT-002-information-matching.md`](research/audits/AUDIT-002-information-matching.md) | Repaired `O1`–`O4` hierarchy, double-counting guard, excess Brier $z_{\mathrm{cross}}$ |
 | [`research/audits/AUDIT-002-tail-risk.md`](research/audits/AUDIT-002-tail-risk.md) | Multi-threshold $N=2000$ tail audit, Pinsker bridge/counterexample, 5 mitigations |
-| [`research/preregistration.md`](research/preregistration.md) | Revised confirmatory protocol v2.0 (H1–H3, crossed bootstrap, Holm–Bonferroni) |
-| [`research/protocols/E4-conservative-guardrail-specification.md`](research/protocols/E4-conservative-guardrail-specification.md) | Clean-room conservative Bayesian guardrail evaluation specification (not yet run) |
-| [`research/protocols/E6-language-bridge-specification.md`](research/protocols/E6-language-bridge-specification.md) | Natural-language rendering & lexical-leakage audit protocol (`src/epistemic/language/`) |
-| [`research/literature_review.md`](research/literature_review.md) | Verified bibliographic synthesis, gap matrix, and upstream repository audit |
-| [`src/epistemic/`](src/epistemic/) | Core library (`worlds/`, `oracle/`, `predictors/`, `evaluation/`, `language/`, `visualization/`) |
-| [`results/registry.jsonl`](results/registry.jsonl) | Append-only experiment registry preserving all `FOUNDATION-001` & `AUDIT-002` runs |
+| [`research/audits/AUDIT-002-preflight-p0.md`](research/audits/AUDIT-002-preflight-p0.md) | P0 preflight (`M1_id_dropout_100` fix, `B5_approx_partition_is`, dev power analysis) |
+| [`research/protocols/E4-conservative-guardrail-specification.md`](research/protocols/E4-conservative-guardrail-specification.md) | Clean-room E4 guardrail spec (Stages E4-A/B + Gate E4-G1 verified in `src/epistemic/guardrails/`) |
+| [`research/protocols/E6-language-bridge-specification.md`](research/protocols/E6-language-bridge-specification.md) | Natural-language bridge & verified Apache-2.0 LoRA spec (`Qwen2.5-1.5B-Instruct`) |
+| [`src/epistemic/`](src/epistemic/) | Core library (`worlds/`, `oracle/`, `predictors/`, `evaluation/`, `guardrails/`, `language/`, `visualization/`) |
+| [`results/registry.jsonl`](results/registry.jsonl) | Append-only experiment registry preserving all `FOUNDATION-001`, `AUDIT-002` & preflight runs |
 
 ---
 

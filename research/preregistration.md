@@ -1,58 +1,75 @@
-# Confirmatory Experiment Preregistration (REVISED POST-AUDIT-002 — Awaiting Authorization)
+# Confirmatory Experiment Preregistration v3.0 — `EPISTEMIC-CONFIRMATORY-003` (FROZEN — Awaiting Locked Release)
 
-> **Status:** `DRAFT v2.0 / NOT YET EXECUTED`. Revised substantially from `FOUNDATION-001` based on `EPISTEMIC-AUDIT-002` empirical findings (repaired `O1`–`O4` references, `B5` classical comparator, source-ID dropout Pareto curve, exact latent-partition marginalization, and $N=2000$ tail-risk audit). Locked confirmatory splits (`test_id_locked`, `test_ood_locked`) have **not** been generated or accessed.
-
----
-
-## 1. Focused Confirmatory Research Questions & Hypotheses
-
-To avoid an unnecessarily broad multiple-comparison family, the locked confirmatory campaign tests **three primary hypotheses** (one per core contribution C1, C2, C3/C4) with strictly pre-specified primary endpoints and comparators:
-
-### Primary Hypothesis H1 (C1 — Source-Identity Shortcut Mitigation)
-- **Claim:** In independent heterogeneous-reliability worlds ($`Y \sim \mathrm{Bernoulli}(\pi)`$, $`r_i \sim \mathrm{Beta}(2.0, 1.5)`$), training with 50% source-ID dropout (`M1_id_dropout_50`) strictly improves posterior fidelity on **unseen sources** (`test_ood_unseen`) over standard contextualized Deep Sets (`M1_id_dropout_00`) while **not degrading** (and testing whether it improves) seen-source fidelity (`test_id_seen`) relative to the cross-world training-conditioned oracle `O3`.
-- **Primary Endpoint:** Mean posterior KL divergence $`D_{\mathrm{KL}}(\mathrm{O2} \Vert p_\theta)`$ on `test_ood_unseen`.
-- **Primary Comparator:** `M1_id_dropout_50` vs. `M1_id_dropout_00` (plus classical benchmark comparisons against `B3_EB_indep_bayes` on unseen sources and `B3_dawid_skene` / `O3` on seen sources).
-- **Acceptance Criterion:** Upper bound of two-sided 95% crossed world $\times$ seed bootstrap CI for $`\Delta D_{\mathrm{KL}}(\mathrm{O2} \Vert p_{\mathrm{drop50}}) - D_{\mathrm{KL}}(\mathrm{O2} \Vert p_{\mathrm{drop00}})`$ strictly $< -0.10$ nats on `test_ood_unseen`, AND seen-source Brier non-inferiority within $+0.005$ of `M1_id_dropout_00`.
-- **Failure Criterion:** Any failure to reduce unseen KL by $> 0.10$ nats, or seen-source Brier degradation $> 0.005$.
-
-### Primary Hypothesis H2 (C2 — Uncertain & Partial Evidence Provenance)
-- **Claim:** In cluster-dependent worlds ($`Y \to Z_j \to S_{j,1:k_j}`$) under **partial MCAR (50%) and hidden (0%) provenance** with strict hidden-source masking (`mask_hidden_provenance_source_ids=True`), mixed-provenance training (`M2_mixed_provenance`) strictly outperforms both observed-only `M2_cluster_aware` and naive-unknown classical `B5_classical_cluster_bayes` in proper scoring NLL, while `B5_classical_cluster_bayes` remains the stronger or equivalent reference at 100% observed provenance.
-- **Primary Endpoint:** Negative Log-Likelihood (NLL, $\epsilon = 10^{-7}$) on `test_ood_partial50` and `test_ood_hidden00` (plus $`D_{\mathrm{KL}}(\mathrm{O4}_{\mathrm{latent}} \Vert p_\theta)`$ on tractable $`n \le 6`$ worlds).
-- **Primary Comparators:** `M2_mixed_provenance` vs. `M2_cluster_aware` and `M2_mixed_provenance` vs. `B5_classical_cluster_bayes` (with mandatory `B5_fallback_hybrid` and `M1_history_only` reported side-by-side to verify whether mixed training beats simple fallback!).
-- **Acceptance Criterion:** Crossed world $\times$ seed 95% CI strictly $< 0$ on NLL against both `M2_cluster_aware` and `B5_classical_cluster_bayes` on `test_ood_partial50` and `test_ood_hidden00` (Holm–Bonferroni adjusted $\alpha = 0.05$).
-- **Failure Criterion:** If `B5_fallback_hybrid` or `M1_history_only` matches or beats `M2_mixed_provenance`, report explicitly that simple missing-provenance fallback suffices over specialized mixed training.
-
-### Primary Hypothesis H3 (C3/C4 — Tail-Risk Inflation Under OOD Noisy Duplication & Classical vs. Neural Mitigation)
-- **Claim:** Under OOD noisy copying ($`c = 0.80, k = 16 > k_{\max}^{\mathrm{train}} = 5`$), neural `M2_cluster_aware` suffers significantly higher **unconditional high-confidence error frequency** ($`e_{0.90} / N`$) and threshold-crossing overconfidence ($`C_{0.90}`$) than both exact `O2_single_world` and 3-parameter classical `B5_classical_cluster_bayes` despite low mean KL ($< 0.05$ nats), and stationary calibration-split temperature scaling fails to eliminate this tail-error surge.
-- **Primary Endpoint:** Unconditional high-confidence error frequency $`e_{0.90} / N`$ at $\tau = 0.90$ (accompanied by exact counts $`e_{0.90} / n_{0.90}`$, conditional HCER $`R_{0.90}`$, Wilson 95% CIs, and matched-coverage risk $`R(c=0.40)`$).
-- **Primary Comparator:** `M2_cluster_aware` vs. `B5_classical_cluster_bayes` (and `M2_temp_scaled` vs. `M2_cluster_aware`).
-- **Acceptance / Failure Criteria:** Confirmed if `M2_cluster_aware` exceeds `B5_classical_cluster_bayes` in $`e_{0.90} / N`$ with non-overlapping crossed 95% CIs across $N = 5,000$ worlds and $S = 10$ seeds; falsified if neural scaling ($`N_{\mathrm{train}} = 20,000`$) closes the unconditional tail-error gap to within $1.2\times$ of `B5`.
+> **Protocol Status:** `FROZEN v3.0 / LOCKED SPLITS UNACCESSED`.  
+> **Frozen Implementation Commit:** `cb6809115d5904c7b685106c51d4bc5dda228f38` (branch `research/epistemic-confirmatory-003`, derived from accepted tag `audit-002` = `00780daa563f3b8f97064abc2627477ffc9a715f`).  
+> **Any post-freeze deviation** must be logged as an explicit versioned amendment; locked confirmatory datasets (`test_id_locked`, `test_ood_locked`, pools 0–2) have **not** been generated or accessed.
 
 ---
 
-## 2. Secondary & Exploratory Endpoints (Explicitly Separated From Primary Family)
+## 1. Frozen Artifact Cryptographic Manifest (SHA-256)
 
-- **Secondary:** Brier score, excess Brier decomposition ($`\mathbb{E}[(p_\theta - p^*)^2]`$ and cross-term $`z_{\mathrm{cross}}`$), multi-threshold HCER across $\tau \in \{0.70, 0.80, 0.90, 0.95, 0.99\}$, matched-coverage risks $R(c)$ at $c \in \{0.20, 0.40, 0.60, 0.80\}$, AURC, 95th/99th percentile local error $|\epsilon_i|$, duplication sensitivity $D_k$, and strong-bloc vs. weak-bloc stratification (Berti-Equille, 2026).
-- **Exploratory:** Asymmetric error channels ($`P(S=1 \mid Y=1) \neq P(S=0 \mid Y=0)`$), MNAR provenance missingness, misattributed provenance (20%), observable recent-outcome shift ($`m_{\mathrm{recent}} = 8`$) vs. silent shift ($\Delta r = -0.35$), `M1_id_history_gated`, `M3_set_attention`, `B6_robust_shift_bayes`, and `M2_conservative_abstain`.
-
----
-
-## 3. Hardened Statistical Protocol & Multiplicity Control
-
-1. **Four Explicit Sources of Variance:**
-   - *Evaluation-world sampling uncertainty:* Controlled via $N = 5,000$ locked worlds per condition (giving Wilson 95% CI half-width $< 0.008$ on a 3% unconditional error rate and $< 0.025$ on conditional HCER at 13% coverage, $n_{\mathrm{hc}} \approx 650$).
-   - *Training-seed variability:* Controlled via **$S = 10$ independent training seeds** per neural model (resolving the `small_seed_warning` limitation of 5-seed pilots).
-   - *Source-population variability:* Confirmatory E1/E2 evaluate across **3 independently sampled unseen source pools** (aggregating source-population variance rather than fixing a single 32-source draw!).
-   - *Crossed uncertainty inference:* All confirmatory CIs use **two-way crossed world $\times$ seed bootstrap** (2,000 resamples preserving world pairing across comparators) plus per-seed tables and individual seed differences. Never treat $(S \times W)$ cells as independent observations.
-2. **Multiplicity Correction:** Holm–Bonferroni family-wise error control at $\alpha = 0.05$ across the **4 primary confirmatory pairwise tests** (H1 unseen KL, H2 partial-50 NLL vs. `M2_obs` & `B5`, H3 noisy-$k=16$ unconditional HCER vs. `B5`). All secondary and exploratory metrics are reported unadjusted and labeled `EXPLORATORY`.
-3. **Locked Test Firewall:** Locked datasets (`test_id_locked`, `test_ood_locked`) are generated with dedicated locked seeds ONLY after Scientific Director approval and code/hyperparameter freeze, hashed via SHA-256, and evaluated **exactly once**.
+| Frozen Artifact | SHA-256 |
+| :--- | :--- |
+| `configs/confirmatory_v3.yaml` | `e8e7eca6959cdbbf12065d9ff284cb7e56d5b014e3b2b171347f94db975104fc` |
+| `experiments/confirmatory/run_confirmatory_v3.py` | `18de3fd38d233f184e3a8d7df22af9cfcd2a66d147ce6cc695e219a4dc195cc9` |
+| `experiments/confirmatory/analyze_confirmatory_v3.py` | `1977500a7ff59bda37b4e9e19ca89a0f9c9d8a8a950d14fc657fa3c358317480` |
+| `notebooks/epistemic_colab_gpu_runner.ipynb` | `89e0b2f56847ef94bf61c44956af9e7bee89eb41bdc50b9b394612d86a82ea8a` |
 
 ---
 
-## 4. Sample Size Justification & Hybrid Compute Budget
+## 2. Final Primary Hypothesis Ledger (One Row Per Inferential Test)
 
-- **Training scale:** $N_{\mathrm{train}} = 20,000$ worlds, $N_{\mathrm{cal}} = 2,000$ separate calibration worlds, $N_{\mathrm{test}} = 5,000$ worlds per locked split, $S = 10$ seeds.
-- **Why $N_{\mathrm{test}} = 5,000$?** At $\tau = 0.90$ under noisy copying ($c = 0.80, k = 16$), the exact oracle's coverage is only $C_{0.90} \approx 13.2\%$. On $N = 500$ worlds this gave only $n_{\mathrm{hc}} = 70$ (causing the unstable `1/70` `FOUNDATION-001` ratio). At $N = 5,000$, $n_{\mathrm{hc}} \approx 660$, yielding tight Wilson intervals ($\pm 2\%$ on conditional HCER and $\pm 0.3\%$ on unconditional error frequency).
-- **Compute Budget:**
-  - *Tier 2 (Google Colab 1× L4 or A100 GPU via `notebooks/epistemic_colab_gpu_runner.ipynb`):* Estimated **20–35 minutes** wall-clock (~0.5 GPU-hours, well within the 2 GPU-hour budget) for the complete 10-seed confirmatory E1 + E2 locked suite.
-  - *Tier 1 (Native 2-vCPU VM / External CPU Reproducibility):* Compact 5-seed reproduction (`make reproduce-cpu`) remains $< 10$ minutes on CPU.
+Multiplicity control uses **Holm–Bonferroni** step-down FWER control at $`\alpha = 0.05`$ over the exact **5 primary superiority tests** (`P1`, `P3`, `P4`, `P5`, `P6`). Test `P2` is an explicit **co-primary noninferiority intersection-union gate** for `H1` (`H1` is confirmed if and only if **both** `P1` passes Holm-adjusted superiority AND `P2` passes noninferiority within `+0.005` Brier, which preserves family-wise Type-I error without inflating multiplicity).
+
+| Test ID | Hyp | Comparator (`A` vs. `B`) | Condition (Split) | Primary Endpoint | Direction & Estimand | MME / NI Margin | Statistical Test & CI Method | Multiplicity | Decision Rule |
+| :---: | :---: | :--- | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
+| **P1** | H1 | `M1_id_dropout_50` vs. `M1_id_dropout_00` | `e1_test_ood_unseen` | $`D_{\mathrm{KL}}(\mathrm{O2} \Vert p_\theta)`$ | `A - B < 0` (mean paired diff, nats) | MME $`\le -0.10`$ nats | Pool-stratified crossed world $\times$ seed bootstrap (2,000 resamples) | Holm family (1/5) | Pass iff Holm $`p_{\mathrm{adj}} < 0.05`$ AND upper 95% CI $`< -0.10`$ |
+| **P2** | H1 | `M1_id_dropout_50` vs. `M1_id_dropout_00` | `e1_test_id_seen` | Brier score | Noninferior: `A - B < +0.005` | NI margin `+0.005` | Pool-stratified crossed world $\times$ seed bootstrap 95% CI | Co-primary IU gate for H1 | Pass iff upper 95% CI $`< +0.005`$ (required alongside P1 for H1) |
+| **P3** | H2 | `M2_mixed_provenance` vs. `M2_cluster_aware` | `e2_test_ood_hidden00` | NLL ($`\epsilon = 10^{-7}`$) | `A - B < 0` (mean paired NLL diff) | MME $`\le -0.05`$ nats | Pool-stratified crossed world $\times$ seed bootstrap (2,000 resamples) | Holm family (2/5) | Pass iff Holm $`p_{\mathrm{adj}} < 0.05`$ AND upper 95% CI $`< -0.05`$ |
+| **P4** | H2 | `M2_mixed_provenance` vs. `B5_classical_cluster_bayes` | `e2_test_ood_hidden00` | NLL ($`\epsilon = 10^{-7}`$) | `A - B < 0` (mean paired NLL diff) | MME $`\le -0.03`$ nats | Pool-stratified crossed world $\times$ seed bootstrap (2,000 resamples) | Holm family (3/5) | Pass iff Holm $`p_{\mathrm{adj}} < 0.05`$ AND upper 95% CI $`< -0.03`$ |
+| **P5** | H2 | `M2_mixed_provenance` vs. `B5_M1_fallback_hybrid` | `e2_test_ood_partial50` | NLL ($`\epsilon = 10^{-7}`$) | Superiority (`< -0.01`) vs. Null (`< +0.005`) | MME `-0.01` / NI `+0.005` | Pool-stratified crossed world $\times$ seed bootstrap (2,000 resamples) | Holm family (4/5) | Superior iff Holm $`p_{\mathrm{adj}} < 0.05`$ & upper CI $`< -0.01`$; else report explicit NULL / INFERIOR |
+| **P6** | H3 | `M2_cluster_aware` vs. `B5_classical_cluster_bayes` | `e2_test_ood_noisy_c080_k16` | Unconditional HC error rate $`e_{0.90} / N`$ | `A - B > 0` (paired RD at $`\tau = 0.90`$) | MME $`\ge +0.010`$ (+1 pp) | Paired crossed world $\times$ seed bootstrap + per-seed exact McNemar | Holm family (5/5) | Effect persists at $`N_{\mathrm{train}}=20\text{k}`$ iff Holm $`p_{\mathrm{adj}} < 0.05`$ & lower CI `> +0.010`; else report mitigation-by-scale honestly |
+
+### Explicit Null / Failure Criteria (Zero Post-Hoc Spin)
+- **H1 Failure:** If `P1` fails to achieve $`< -0.10`$ nats OR `P2` degrades seen-source Brier by $`\ge +0.005`$, report H1 as `NOT_CONFIRMED`.
+- **H2 Null-Fallback Gate (`P5`):** Large improvements over brittle `M2_cluster_aware` (`P3`) and naive-singleton `B5` (`P4`) are **insufficient** to claim a novel neural advantage if hybrid fallback `B5_M1_fallback_hybrid` (seeded across all 10 seeds, explicitly labeled `contains_neural_component=True`) or purely classical `B5_approx_partition_is128` (`S2`/`S3`) matches `M2_mixed_provenance`. If `P5` does not reach superiority, classify explicitly as `NULL_RESULT_MATCHES_FALLBACK_NO_SUPERIORITY` and restrict the contribution claim accordingly.
+- **H3 Scale-Dependence Disclosure (`P6`):** Do **not** infer significance from non-overlapping marginal Wilson CIs alone; paired world-level RD and exact McNemar tests are mandatory. If scaling training from 3,000 to 20,000 worlds eliminates the unconditional tail-error gap (`RD <= 0.010`), report this transparently as evidence that the failure was finite-sample rather than asymptotic—never frame disappearing failures as unsuccessful experiments.
+
+---
+
+## 3. Secondary Prespecified & Exploratory Analyses (Unadjusted, Explicitly Labeled)
+
+| Test ID | Scope | Comparison (`A` vs. `B`) | Split | Endpoint | Status |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **S1** | H3 Mitigation | `M2_temp_scaled` (fitted strictly on held-out `cal_dep`) vs. `M2_cluster_aware` | `e2_test_ood_noisy_c080_k16` | $`e_{0.90} / N`$ & NLL | Secondary Prespecified |
+| **S2** | H2 Classical Approx | `M2_mixed_provenance` vs. `B5_approx_partition_is128` (4 params, purely classical) | `e2_test_ood_hidden00` | NLL & Brier | Secondary Prespecified |
+| **S3** | H2 Classical Approx | `M2_mixed_provenance` vs. `B5_approx_partition_is128` (4 params, purely classical) | `e2_test_ood_partial50` | NLL & Brier | Secondary Prespecified |
+| **S4** | H2 History-Only | `M2_mixed_provenance` vs. `M1_history_only` | `e2_test_ood_hidden00` | NLL & Brier | Secondary Prespecified |
+
+Additional **Exploratory** evaluations archived per pool: silent reliability shift (`e1_test_shift_silent`), observable recent reliability shift (`e1_test_shift_recent_m8`, stale source-ID override in `M1_id_history_gated`), exact-copy duplication invariance (`e2_test_ood_exact_c100_k16`), misattributed provenance (`e2_test_ood_misattr20`), informative MNAR missingness (`e2_test_ood_mnar`), multi-threshold tail metrics across $`\tau \in \{0.70, 0.80, 0.90, 0.95, 0.99\}`$, matched-coverage selective risks $`R(c)`$ for $`c \in \{0.20, 0.40, 0.60, 0.80\}`$, and small-world exact vs. classical CRP-IS vs. single neural vs. ensemble computational cost tables (`small_vis100`, `small_vis50`, `small_vis00` recording KL, excess Brier, fit/inference runtime, candidate partitions evaluated, parameter count, ensemble size, and peak memory). Single-model and ensemble predictions are always archived and reported separately.
+
+---
+
+## 4. Nesting, Crossing, Population Design & Power Assessment (`PREFLIGHT-POWER-001`)
+
+### Exact Experimental Nesting & Crossing Structure
+- **Three Independent Source Populations (`P = 3`):** Pools `0, 1, 2` sampled with brand-new unused seeds (`910001`, `920001`, `930001`), each containing 32 disjoint seen sources and 32 disjoint unseen sources drawn from $`\mathrm{Beta}(2.0, 1.5)`$.
+- **Within-Pool Crossing (`S = 10` Seeds × `N = 5,000` Shared Worlds):** Within each pool $p$, all neural and hybrid models are trained independently across $S = 10$ random seeds (`0..9`, yielding `30` total seed-pool fits per model) on $`N_{\mathrm{train}} = 20,000`$ worlds (with a strictly separate $`N_{\mathrm{cal}} = 2,000`$ calibration split for temperature scaling), and every comparator is evaluated on the **exact same 5,000 locked evaluation worlds** per condition (`15,000` locked worlds total across 3 pools).
+- **Reporting & Finite-Pool Caveat:** Analysis reports (i) per-source-population estimates and CIs, (ii) within-population training-seed SD, (iii) evaluation-world sampling uncertainty, and (iv) cross-population consistency across all 3 pools. Because $P = 3$, world $\times$ seed bootstrapping quantifies evaluation-world and training-seed uncertainty conditional on the 3 sampled pools and does **not** establish asymptotic population-level normal CIs across infinite source pools.
+
+### Development-Based Power & Precision Summary (Zero Locked Data Used)
+From `results/PREFLIGHT-POWER-001/summary.json`:
+- **Expected High-Confidence Events (`noisy_c080_k16`, $`\tau = 0.90`$):** Per pool (`N = 5,000`): `O2` ≈ `660` preds / `55` errors, `B5` ≈ `715` / `60`, `M2` ≈ `1,415` / `162.5`. Across 3 pools (`N = 15,000`): `B5` ≈ `2,145` / `180`, `M2` ≈ `4,245` / `487.5`.
+- **Precision & Power (Conservative Holm Rank-1 $`\alpha = 0.01`$):**
+  - `P1` (`H1` unseen KL, MME `-0.10` nats): `92.3%` power in 1 pool, **`>99.9%`** across 3 pools.
+  - `P2` (`H1` seen Brier NI `+0.005`), `P3`, `P4`: **`>99.9%`** power.
+  - `P5` (`H2` vs. fallback hybrid): paired 95% CI half-width **`±0.0051` nats/pool** (`±0.0029` pooled), enabling crisp resolution of superiority vs. null.
+  - `P6` (`H3` paired unconditional HCER RD, MME `+0.010`): paired 95% CI half-width **`±0.0047`** (`±0.47 pp`/pool) and **`±0.0027`** (`±0.27 pp` pooled), giving **`96.6%`** (1 pool) / **`>99.9%`** (3 pools) power if the development effect (`+0.0205`) persists at $`N_{\mathrm{train}} = 20,000`$.
+
+---
+
+## 5. Locked-Data Generation, Dual-Factor Release Gate & Artifact Retention
+
+1. **Unused Locked Seeds:** `pool_seeds = [910001, 920001, 930001]`, `world_id_base_offset = 1000000` (disjoint from all `FOUNDATION-001` and `AUDIT-002` seeds `2026`, `3030`, `4040`, `5050`, and dev-smoke `77001`).
+2. **Dual-Factor Release Gate:** `experiments/confirmatory/run_confirmatory_v3.py` defaults to `--mode dev-smoke`. Executing `--mode locked-confirmatory` raises `PermissionError` unless **both** `--release-locked-confirmatory` AND `EPISTEMIC_LOCKED_RELEASE_TOKEN=AUTHORIZE_LOCKED_CONFIRMATORY_V3` are explicitly supplied after Principal Investigator authorization.
+3. **Retention & Automated Analysis:** Each pool saves `pool_{p}/predictions.npz` (with stable `world_id`, `y_true`, all reference posteriors, and per-seed prediction arrays) and `pool_{p}/pool_metadata.json` (dataset SHA-256 manifests, model costs, fitted temperatures). Running `experiments/confirmatory/analyze_confirmatory_v3.py --run-dir results/CONFIRMATORY-003-LOCKED` produces the immutable `confirmatory_analysis_report.json` and `confirmatory_decision_summary.md` automatically with zero manual metric selection.
