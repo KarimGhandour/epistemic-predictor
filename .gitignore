@@ -1,0 +1,38 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Large model checkpoints & raw binary caches
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.h5
+*.parquet
+data/
+results/**/raw_arrays/
+results/**/checkpoints/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

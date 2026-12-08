@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or research protocol, please cite it as below."
+title: "EPISTEMIC: Epistemically Contextualized Predictors for Safe Probabilistic Inference"
+type: software
+authors:
+  - family-names: "Ghandour"
+    given-names: "Karim"
+repository-code: "https://github.com/KarimGhandour/epistemic-predictor"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-08"
+keywords:
+  - epistemic contextualization
+  - Bayesian inference
+  - source reliability
+  - correlated evidence
+  - calibration
+  - AI safety
