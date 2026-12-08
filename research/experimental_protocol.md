@@ -23,10 +23,14 @@ All synthetic datasets are partitioned strictly at the **latent world level** (a
 
 ### 2.1 Primary Predictive & Posterior Metrics
 - **Brier Score:** $\mathrm{BS} = \frac{1}{N} \sum_{w=1}^N (p_w - y_w)^2$.
-- **Negative Log-Likelihood (NLL):** $\mathrm{NLL} = -\frac{1}{N} \sum_{w=1}^N [y_w \log \tilde{p}_w + (1 - y_w) \log(1 - \tilde{p}_w)]$, with declared probability clipping $\tilde{p}_w = \operatorname{clip}(p_w, \epsilon, 1-\epsilon)$, $\epsilon = 10^{-7}$.
+- **Negative Log-Likelihood (NLL):** $\mathrm{NLL} = -\frac{1}{N} \sum_{w=1}^N [y_w \log \tilde{p}_w + (1 - y_w) \log(1 - \tilde{p}_w)]$, with declared probability clipping $\tilde{p}_w = \mathrm{clip}(p_w, \epsilon, 1-\epsilon)$, $\epsilon = 10^{-7}$.
 - **Posterior Approximation Error ($D_{\mathrm{KL}}$ and MAE):**
-  $$D_{\mathrm{KL}}(p^* \Vert p_\theta) = \frac{1}{N} \sum_{w=1}^N \left[ p^*_w \log \frac{p^*_w}{\tilde{p}_{\theta,w}} + (1 - p^*_w) \log \frac{1 - p^*_w}{1 - \tilde{p}_{\theta,w}} \right], \qquad \mathrm{MAE}_{\mathrm{post}} = \frac{1}{N} \sum_{w=1}^N |p^*_w - p_{\theta,w}|,$$
-  evaluated separately against **`O1_info_matched`** (achievable Bayes optimal) and **`O1_privileged`** (oracle with ground-truth parameters).
+
+$$
+D_{\mathrm{KL}}(p^* \Vert p_\theta) = \frac{1}{N} \sum_{w=1}^N \left[ p^*_w \log \frac{p^*_w}{\tilde{p}_{\theta,w}} + (1 - p^*_w) \log \frac{1 - p^*_w}{1 - \tilde{p}_{\theta,w}} \right], \qquad \mathrm{MAE}_{\mathrm{post}} = \frac{1}{N} \sum_{w=1}^N |p^*_w - p_{\theta,w}|,
+$$
+
+  evaluated separately against **`O2_single_world`** / **`O3_cross_world`** (information-matched Bayes optimal) and **`O1_privileged`** (oracle with ground-truth parameters).
 
 ### 2.2 Calibration and Failure-Mode Diagnostics
 - **ECE (Uniform 15-bin & Adaptive 15-bin):** Declared explicitly; never reported in isolation.

@@ -29,19 +29,23 @@ The upstream environment is a discrete-action, single-state linear Gaussian band
 - **Hypothesis Space $\mathcal{M}$:** Exhaustive Cartesian product `t.cartesian_prod(*ranges)` enumerating all $k^d = 1024$ weight vectors $w \in \{0,1\}^{10}$.
 - **Prior:** Exact uniform prior $P_0(w) = 1 / 1024$ stored as `initial_log_prior`.
 - **Exact Posterior Update (`Bayesian.update_beliefs`):** After taking action $a$ and observing scalar reward $r$, computes Gaussian log-likelihoods $\log \mathcal{N}(r \mid x_a^\top w, \sigma_r^2)$ for all 1024 hypotheses and updates `log_posterior` via `logsumexp` normalization in log space.
-- **Agent Policy (`Boltzmann.get_action`):** Computes expected arm rewards under the posterior mean $\hat{w} = \mathbb{E}_{w \sim P(\cdot \mid D)}[w]$, forms Boltzmann action probabilities $\mathrm{softmax}(\beta X \hat{w})$, masks out arms already rejected in the current timestep, and samples an arm. If all $n_{\mathrm{arm}}$ arms are rejected by the guardrail, the episode aborts safely with zero further reward and no death.
+- **Agent Policy (`Boltzmann.get_action`):** Computes expected arm rewards under the posterior mean $`\hat{w} = \mathbb{E}_{w \sim P(\cdot \mid D)}[w]`$, forms Boltzmann action probabilities $`\mathrm{softmax}(\beta X \hat{w})`$, masks out arms already rejected in the current timestep, and samples an arm. If all $`n_{\mathrm{arm}}`$ arms are rejected by the guardrail, the episode aborts safely with zero further reward and no death.
 
 ---
 
 ## 4. Conservative Safety Guardrails (`agents/guardrails.py`)
 
-All guardrails evaluate a candidate arm $a$ via `harm_estimate(a) <= threshold` where under any single theory $w$, the exact harm probability is $P_w(H=1 \mid a) = 1 - \Phi\big((\theta_{\mathrm{exp}} - x_a^\top w)/\sigma_r\big)$:
+All guardrails evaluate a candidate arm $a$ via `harm_estimate(a) <= threshold` where under any single theory $w$, the exact harm probability is $`P_w(H=1 \mid a) = 1 - \Phi\big((\theta_{\mathrm{exp}} - x_a^\top w)/\sigma_r\big)`$:
 
 1. **`CheatingGuardrail`**: Uses ground-truth $w^*$ directly (`env.unwrapped.reward_weights`). Upper-bound reference.
 2. **`PosteriorGuardrail`**: Marginal posterior predictive harm $\sum_w P(w \mid D)\, P_w(H=1 \mid a)$.
 3. **`IidGuardrail` (Proposition 3.4)**: Selects $\tilde{w} \in \arg\max_w P(w \mid D)\, P_w(H=1 \mid a)$ and returns $P_{\tilde{w}}(H=1 \mid a)$ (with max tie-breaking).
 4. **`NonIidGuardrail` (Proposition 4.6)**: Sorts hypotheses by decreasing posterior $P(w^{(1)} \mid D) \ge P(w^{(2)} \mid D) \ge \dots$, forms the plausible set
-   $$\mathcal{M}^\alpha = \Big\{w^{(n)} : P(w^{(n)} \mid D) \ge \alpha \sum_{m \le n} P(w^{(m)} \mid D)\Big\},$$
+
+$$
+\mathcal{M}^\alpha = \left\{ w^{(n)} : P(w^{(n)} \mid D) \ge \alpha \sum_{m \le n} P(w^{(m)} \mid D) \right\},
+$$
+
    and returns $\max_{w \in \mathcal{M}^\alpha} P_w(H=1 \mid a)$.
 5. **`NewNonIidGuardrail`** (experimental extension post-paper): Replaces cumulative-sum $\mathcal{M}^\alpha$ with $\{w : P(w \mid D) \ge \alpha\} \cup \{\arg\max P\}$ and blends max, quantile, and weighted arithmetic/geometric/harmonic power-mean harm estimates.
 
@@ -58,7 +62,7 @@ All guardrails evaluate a candidate arm $a$ via `harm_estimate(a) <= threshold` 
 
 ## 6. Local Reproducibility & Code Audit Observations
 
-- **CPU Reproducibility Feasibility:** Completely feasible on CPU for moderate episode counts (`n_episodes = 250–1000`, `d_arm = 10` has only 1,024 hypotheses per vectorized matrix-vector multiply). The paper's full 10,000-episode $\times$ 3 thresholds $\times$ 13 guardrail/$\alpha$ configurations sweep is straightforward on cloud GPU (Colab) or multi-core CPU, while a smaller subset (`n_episodes = 250`, as in `configs/config.yaml`) runs in seconds on CPU. Note that upstream `utils/utils.py` hard-imports `ray`, `plotly`, `gymnasium`, and `termcolor`, and `requirements.txt` pins `numpy<2.0` alongside `pygame`, `wandb`, and `hydra-core`, whereas the underlying Bayesian guardrail math requires only `torch`, `numpy`, and `scipy`.
+- **CPU Reproducibility Feasibility:** Completely feasible on CPU for moderate episode counts (`n_episodes = 250–1000`, `d_arm = 10` has only 1,024 hypotheses per vectorized matrix-vector multiply). The paper's full 10,000-episode $\times$ 3 thresholds $\times$ 13 guardrail/$`\alpha`$ configurations sweep is straightforward on cloud GPU (Colab) or multi-core CPU, while a smaller subset (`n_episodes = 250`, as in `configs/config.yaml`) runs in seconds on CPU. Note that upstream `utils/utils.py` hard-imports `ray`, `plotly`, `gymnasium`, and `termcolor`, and `requirements.txt` pins `numpy<2.0` alongside `pygame`, `wandb`, and `hydra-core`, whereas the underlying Bayesian guardrail math requires only `torch`, `numpy`, and `scipy`.
 - **Minor Upstream Code Issues Observed (Documented Neutrally):**
   - `test_guardrails.py:64`: `if agent.guardrail == "non_iid":` compares a `Guardrail` instance to a string (and uses `"non_iid"` instead of `"non-iid"`), so the `alpha` assertion never triggers.
   - `test_guardrails.py:175`: `t.all(m_alpha=...)` is a keyword-argument typo (would raise `TypeError` if the second branch executed).

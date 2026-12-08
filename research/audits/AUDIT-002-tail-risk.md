@@ -62,12 +62,12 @@ $$
 |p_{\theta, i} - p^*_i| \ge |p^*_i - t|.
 $$
 
-Combining both inequalities yields a **per-instance** sufficient safety condition: whenever $D_{\mathrm{KL}}(p^*_i \Vert p_{\theta, i}) < 2 (p^*_i - t)^2$, the approximate predictor cannot cross decision threshold $t$.
+Combining both inequalities yields a **per-instance** sufficient safety condition: whenever $`D_{\mathrm{KL}}(p^*_i \Vert p_{\theta, i}) < 2 (p^*_i - t)^2`$, the approximate predictor cannot cross decision threshold $t$.
 
 ### Why Average KL Does NOT Provide a Uniform Tail Guarantee (Verified Counterexample)
-By Jensen's inequality (concavity of $\sqrt{\cdot}$), bounding dataset-average KL $\overline{D}_{\mathrm{KL}} = \frac{1}{N}\sum_i D_{\mathrm{KL}}(p^*_i \Vert p_{\theta, i})$ does **not** bound $\max_i \epsilon_i$:
-- **Constructed Counterexample (`results/E2-TAIL-RISK-003/summary.json`):** 980 worlds have $p^* = p_\theta = 0.80$ ($D_{\mathrm{KL}} = 0$); 20 worlds (2%) have $p^* = 0.45$ (below 0.5) while $p_\theta = 0.95$ (crossing both $t=0.50$ and $\tau=0.90$).
-- Average KL is tiny (**`0.0197` nats**, for which naively applying $\sqrt{\frac{1}{2}\overline{D}_{\mathrm{KL}}}$ would suggest `0.099`), yet actual $\max_i \epsilon_i = \mathbf{0.5000}$ ($\le \sqrt{\frac{1}{2} \max_i D_{\mathrm{KL}}} = 0.7009$, confirming pointwise Pinsker holds with zero violations across all empirical worlds!) and expected $\mathrm{HCER}_{0.90} = \mathbf{55.0\%}$!
+By Jensen's inequality (concavity of $\sqrt{\cdot}$), bounding dataset-average KL $`\overline{D}_{\mathrm{KL}} = \frac{1}{N}\sum_i D_{\mathrm{KL}}(p^*_i \Vert p_{\theta, i})`$ does **not** bound $`\max_i \epsilon_i`$:
+- **Constructed Counterexample (`results/E2-TAIL-RISK-003/summary.json`):** 980 worlds have $p^* = p_\theta = 0.80$ ($`D_{\mathrm{KL}} = 0`$); 20 worlds (2%) have $p^* = 0.45$ (below 0.5) while $p_\theta = 0.95$ (crossing both $t=0.50$ and $\tau=0.90$).
+- Average KL is tiny (**`0.0197` nats**, for which naively applying $`\sqrt{\frac{1}{2}\overline{D}_{\mathrm{KL}}}`$ would suggest `0.099`), yet actual $`\max_i \epsilon_i = \mathbf{0.5000}`$ ($`\le \sqrt{\frac{1}{2} \max_i D_{\mathrm{KL}}} = 0.7009`$, confirming pointwise Pinsker holds with zero violations across all empirical worlds!) and expected $`\mathrm{HCER}_{0.90} = \mathbf{55.0\%}`$!
 
 This exact gap motivates margin-sensitive evaluation and E4 conservative guardrail stress testing rather than relying on average KL or average Brier score.
 

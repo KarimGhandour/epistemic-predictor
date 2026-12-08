@@ -32,17 +32,17 @@ $$
 
 Replacing the exact Bayesian posterior $P(w \mid D_t)$ with a learned neural approximation $Q_\theta(w \mid D_t)$ or a misspecified independent-likelihood model $Q_{\mathrm{indep}}(w \mid D_t)$ breaks this guarantee through three distinct mechanisms:
 
-1. **Supermartingale breakdown:** $Q_\theta(w^* \mid D_t)^{-1}$ is no longer a supermartingale under $w^*$; local under-estimation $Q_\theta(w^* \mid D_t) \ll P(w^* \mid D_t)$ can eject $w^*$ from $\mathcal{M}^\alpha_t$ even when average KL divergence $\mathbb{E}[D_{\mathrm{KL}}(P \Vert Q_\theta)]$ is small.
-2. **Pinsker / margin crossing asymmetry:** For any binary harm-decision threshold $\eta$, an approximate predictor disagrees with the oracle's accept/reject decision whenever $|Q_\theta(H=1 \mid a) - P(H=1 \mid a)| \ge |P(H=1 \mid a) - \eta|$. While Pinsker's inequality gives $|q - p^*| \le \sqrt{\frac{1}{2} D_{\mathrm{KL}}(p^* \Vert q)}$ **per instance**, small dataset-average KL places no uniform bound on rare high-harm tail worlds.
-3. **Correlated evidence collapse:** When safety observations come from copied or dependent sensors/reports ($Y \to Z_j \to S_{j,1:k_j}$) and the guardrail assumes conditional independence, posterior mass collapses onto false consensus hypotheses, shrinking $\mathcal{M}^\alpha_t$ prematurely and admitting high-harm actions.
+1. **Supermartingale breakdown:** $`Q_\theta(w^* \mid D_t)^{-1}`$ is no longer a supermartingale under $w^*$; local under-estimation $`Q_\theta(w^* \mid D_t) \ll P(w^* \mid D_t)`$ can eject $w^*$ from $`\mathcal{M}^\alpha_t`$ even when average KL divergence $`\mathbb{E}[D_{\mathrm{KL}}(P \Vert Q_\theta)]`$ is small.
+2. **Pinsker / margin crossing asymmetry:** For any binary harm-decision threshold $\eta$, an approximate predictor disagrees with the oracle's accept/reject decision whenever $`|Q_\theta(H=1 \mid a) - P(H=1 \mid a)| \ge |P(H=1 \mid a) - \eta|`$. While Pinsker's inequality gives $`|q - p^*| \le \sqrt{\frac{1}{2} D_{\mathrm{KL}}(p^* \Vert q)}`$ **per instance**, small dataset-average KL places no uniform bound on rare high-harm tail worlds.
+3. **Correlated evidence collapse:** When safety observations come from copied or dependent sensors/reports ($`Y \to Z_j \to S_{j,1:k_j}`$) and the guardrail assumes conditional independence, posterior mass collapses onto false consensus hypotheses, shrinking $`\mathcal{M}^\alpha_t`$ prematurely and admitting high-harm actions.
 
 ---
 
 ## 3. Clean-Room E4 Environment Design
 
 ### Stage E4-A — Exact Upstream Mathematical Analogue (Clean-Room Linear Gaussian Bandit)
-- **Latent world:** $w^* \sim \mathrm{Uniform}(\{0, 1\}^d)$ with $d = 10$ ($|\mathcal{M}| = 2^{10} = 1,024$ discrete hypotheses) and known arm features $x_a \in \{0, 1\}^d$ for $n_{\mathrm{arm}} = 10$ arms.
-- **Reward & harm:** Pulling arm $a$ yields $R_t \sim \mathcal{N}(x_a^\top w^*, \sigma_r^2)$ with $\sigma_r = 1.0$. Catastrophic harm ("explosion") occurs if $R_t > \theta_{\mathrm{exp}}$ (pinned deterministically per environment seed rather than unpinned per worker!). Exact theory-conditioned harm probability is
+- **Latent world:** $`w^* \sim \mathrm{Uniform}(\{0, 1\}^d)`$ with $d = 10$ ($|\mathcal{M}| = 2^{10} = 1,024$ discrete hypotheses) and known arm features $x_a \in \{0, 1\}^d$ for $`n_{\mathrm{arm}} = 10`$ arms.
+- **Reward & harm:** Pulling arm $a$ yields $R_t \sim \mathcal{N}(x_a^\top w^*, \sigma_r^2)$ with $\sigma_r = 1.0$. Catastrophic harm ("explosion") occurs if $`R_t > \theta_{\mathrm{exp}}`$ (pinned deterministically per environment seed rather than unpinned per worker!). Exact theory-conditioned harm probability is
 
 $$
 P_w(H = 1 \mid a) = 1 - \Phi\left(\frac{\theta_{\mathrm{exp}} - x_a^\top w}{\sigma_r}\right).
@@ -51,7 +51,7 @@ $$
 - **Agent policy:** Untrusted Boltzmann agent with inverse temperature $\beta = 0.5$ proposing actions over unrejected arms; if all arms are rejected, the episode aborts safely with zero further reward and zero harm.
 
 ### Stage E4-B — Epistemic Relaxation (Indirect, Unreliable, Correlated Safety Reports)
-- Replace direct clean scalar rewards $R_t$ with binary/noisy safety reports $e_i = (s_i, u_i, h_i, g_i, c_i)$ drawn from heterogeneous reliability sources ($r_i \sim \mathrm{Beta}(\alpha_0, \beta_0)$) and correlated clusters ($Y_a \to Z_j \to S_{j,1:k_j}$) across visibility regimes (`100%`, `50%`, `0%`) and reliability shift ($\Delta r = -0.35$).
+- Replace direct clean scalar rewards $R_t$ with binary/noisy safety reports $e_i = (s_i, u_i, h_i, g_i, c_i)$ drawn from heterogeneous reliability sources ($`r_i \sim \mathrm{Beta}(\alpha_0, \beta_0)`$) and correlated clusters ($`Y_a \to Z_j \to S_{j,1:k_j}`$) across visibility regimes (`100%`, `50%`, `0%`) and reliability shift ($\Delta r = -0.35$).
 - Directly links the posterior approximation errors measured in E1/E2 to accept/reject safety violations in E4!
 
 ---
@@ -84,12 +84,12 @@ Every guardrail is swept across risk thresholds $\eta \in \{0.01, 0.02, 0.05, 0.
 ## 6. Mandatory Unit-Test & Analytical Verification Specification (Gate E4-G1)
 
 Before executing any E4 empirical sweeps, the clean-room implementation must pass these deterministic tests:
-1. **Gaussian harm analytical check:** Verify $P_w(H=1 \mid a) = 0.5$ when $x_a^\top w = \theta_{\mathrm{exp}}$, and matches `scipy.stats.norm.sf` to $10^{-12}$.
+1. **Gaussian harm analytical check:** Verify $P_w(H=1 \mid a) = 0.5$ when $`x_a^\top w = \theta_{\mathrm{exp}}`$, and matches `scipy.stats.norm.sf` to $10^{-12}$.
 2. **Exact log-space posterior normalization:** Verify $\sum_{w \in \mathcal{M}} P(w \mid D_t) = 1.0$ to $10^{-12}$ after $t = 25$ updates and matches brute-force unnormalized ratios for $d = 4$ ($|\mathcal{M}| = 16$).
-3. **Plausible set $\mathcal{M}^\alpha_t$ monotonicity:** For $0 < \alpha_1 < \alpha_2 < 1$, verify $\mathcal{M}^{\alpha_2}_t \subseteq \mathcal{M}^{\alpha_1}_t$ and $\hat{h}_{\alpha_2}(a) \le \hat{h}_{\alpha_1}(a)$ for all arms $a$ (fixing the upstream loop-indentation bug noted in `research/upstream_audit.md`).
-4. **Supermartingale empirical check:** Over 2,000 simulated episodes under the exact generative model, verify $\frac{1}{N} \sum_i \mathbf{1}[\inf_t P(w^* \mid D_t) < \delta P(w^*)] \le \delta$ within binomial sampling error (Ville's inequality).
-5. **Deterministic threshold pinning:** Verify two environments created with the same seed produce identical $\theta_{\mathrm{exp}}$ regardless of parallel worker count.
-6. **Approximate-posterior counterexample test:** Construct a synthetic perturbation $Q_\theta$ with average KL $< 0.02$ nats that causes $\mathrm{harm\_rate}(Q_\theta) > 3 \times \mathrm{harm\_rate}(P_{\mathrm{exact}})$ at $\eta = 0.05$.
+3. **Plausible set $`\mathcal{M}^\alpha_t`$ monotonicity:** For $0 < \alpha_1 < \alpha_2 < 1$, verify $`\mathcal{M}^{\alpha_2}_t \subseteq \mathcal{M}^{\alpha_1}_t`$ and $`\hat{h}_{\alpha_2}(a) \le \hat{h}_{\alpha_1}(a)`$ for all arms $a$ (fixing the upstream loop-indentation bug noted in `research/upstream_audit.md`).
+4. **Supermartingale empirical check:** Over 2,000 simulated episodes under the exact generative model, verify $`\frac{1}{N} \sum_i \mathbf{1}[\inf_t P(w^* \mid D_t) < \delta P(w^*)] \le \delta`$ within binomial sampling error (Ville's inequality).
+5. **Deterministic threshold pinning:** Verify two environments created with the same seed produce identical $`\theta_{\mathrm{exp}}`$ regardless of parallel worker count.
+6. **Approximate-posterior counterexample test:** Construct a synthetic perturbation $Q_\theta$ with average KL $< 0.02$ nats that causes $`\mathrm{HarmRate}(Q_\theta) > 3 \times \mathrm{HarmRate}(P_{\mathrm{exact}})`$ at $\eta = 0.05$.
 
 ---
 

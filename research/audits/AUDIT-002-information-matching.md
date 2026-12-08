@@ -8,7 +8,7 @@
 
 In `FOUNDATION-001`, every model in `E1` was compared primarily against the single-world observable oracle (`O1_info_matched`), which conditions strictly on the current evaluation world's track record $h_i = (k_i, m_i)$ and population prior $\mathrm{Beta}(\alpha_0, \beta_0)$. However, models receiving persistent `source_id`s during training (`B2_source_id_neural`, `B3_dawid_skene`, `M1_deepsets`, `M1_flat_concat`) legitimately pool information about each of the 32 seen sources across all 3,000 training worlds (~750 observations per source).
 
-Consequently, on the `dev` (seen-source) split, `B3_dawid_skene` achieved Brier `0.0238` vs. `O1_info_matched` `0.0547`, causing $D_{\mathrm{KL}}(\mathrm{O1}_{\mathrm{info}} \Vert p_{\mathrm{DS}}) = 0.1600$ nats to *penalize* a legitimately more informed predictor!
+Consequently, on the `dev` (seen-source) split, `B3_dawid_skene` achieved Brier `0.0238` vs. `O1_info_matched` `0.0547`, causing $`D_{\mathrm{KL}}(\mathrm{O1}_{\mathrm{info}} \Vert p_{\mathrm{DS}}) = 0.1600`$ nats to *penalize* a legitimately more informed predictor!
 
 ---
 
@@ -23,7 +23,7 @@ Conditions on exact simulator latent parameters ($r_i$ or $q_j$, true cluster as
 Conditions strictly on the current world's observable reports $S$, independently obtained current-world histories $h_i = (k_i, m_i)$, observed provenance (enforcing `respect_provenance_known=True` so hidden-provenance reports are **never** secretly grouped via `source_ids`), and declared population prior $(\pi, \alpha_0, \beta_0)$.
 
 ### `O3` — Cross-World Training-Conditioned Oracle (`o3_cross_world_*_predict`)
-Conditions on the observable training dataset $\mathcal{D}_{\mathrm{train}}$ plus current-world observables $E_{\mathrm{eval}}$:
+Conditions on the observable training dataset $`\mathcal{D}_{\mathrm{train}}`$ plus current-world observables $`E_{\mathrm{eval}}`$:
 
 1. **Independent sources (`o3_cross_world_independent_predict`):**
    Let $(a_s, b_s)$ denote correct and incorrect claims emitted by persistent source $s$ across labeled training worlds, and $(k_s^{\mathrm{eval}}, m_s^{\mathrm{eval}})$ denote source $s$'s disjoint verified history at evaluation time. Under conditional independence given $r_s$:
@@ -39,8 +39,8 @@ $$
 
 ### `O4` — Information-Restricted Oracle Family
 Provides exact (or explicitly bounded) Bayes-optimal references matched to each predictor's true observable information set:
-- **`O4_claims_only_prior` / `O4_claims_only_train`:** Marginalizes $r_i \sim \mathrm{Beta}(\alpha_0, \beta_0)$ (or conditions on finite seen-pool mean accuracy from $\mathcal{D}_{\mathrm{train}}$). Exact reference for `B0b` and `B1_raw_neural`.
-- **`O4_claims_and_id`:** Conditions on $(a_s, b_s)$ from $\mathcal{D}_{\mathrm{train}}$ and current claims + `source_id` ONLY (no histories). Exact reference for `B2_source_id_neural` and supervised upper bound for unsupervised `B3_dawid_skene`.
+- **`O4_claims_only_prior` / `O4_claims_only_train`:** Marginalizes $r_i \sim \mathrm{Beta}(\alpha_0, \beta_0)$ (or conditions on finite seen-pool mean accuracy from $`\mathcal{D}_{\mathrm{train}}`$). Exact reference for `B0b` and `B1_raw_neural`.
+- **`O4_claims_and_id`:** Conditions on $(a_s, b_s)$ from $`\mathcal{D}_{\mathrm{train}}`$ and current claims + `source_id` ONLY (no histories). Exact reference for `B2_source_id_neural` and supervised upper bound for unsupervised `B3_dawid_skene`.
 - **`O4_claims_and_history`:** Equivalent to independent `O2`. Exact reference for `B3_EB`, `M1_history_only`, and `M1_randomized_source_identity`.
 - **`O4_claims_history_observed_prov`:** Equivalent to dependent `O2` with `respect_provenance_known=True`. Exact reference for `M2_cluster_aware` and `B5_classical_cluster_bayes` under 100% observed provenance.
 - **`O4_latent_partition_exact` (`src/epistemic/oracle/latent_graph.py`):** Exact marginalization $P(Y \mid E) = \sum_G P(Y \mid E, G) P(G \mid E)$ over all set partitions $G$ consistent with observed provenance constraints under a $\mathrm{CRP}(\theta)$ prior for tractable small worlds ($n \le 7$; Bell numbers $B_4=15, B_5=52, B_6=203$).
@@ -55,7 +55,7 @@ $$
 \frac{1}{N} \sum_{i=1}^{N} (Y_i - p_{\theta, i})^2 = \frac{1}{N} \sum_{i=1}^{N} (Y_i - p^*_i)^2 + \frac{1}{N} \sum_{i=1}^{N} (p_{\theta, i} - p^*_i)^2 + \frac{2}{N} \sum_{i=1}^{N} (Y_i - p^*_i)(p^*_i - p_{\theta, i}).
 $$
 
-If $p^*$ conditions on all information available to $p_\theta$ and is well-specified, the finite-sample cross term has mean zero and standardized $z$-score $z_{\mathrm{cross}} \approx \mathcal{N}(0, 1)$. A strongly negative $z_{\mathrm{cross}} \ll -2$ detects either an unmodeled information advantage in $p_\theta$ or misspecification in $p^*$.
+If $p^*$ conditions on all information available to $p_\theta$ and is well-specified, the finite-sample cross term has mean zero and standardized $z$-score $`z_{\mathrm{cross}} \approx \mathcal{N}(0, 1)`$. A strongly negative $`z_{\mathrm{cross}} \ll -2`$ detects either an unmodeled information advantage in $p_\theta$ or misspecification in $p^*$.
 
 Verified on `E1-SOURCE-DROPOUT-003` (`dev` seen sources, $N = 1,000$ worlds):
 
