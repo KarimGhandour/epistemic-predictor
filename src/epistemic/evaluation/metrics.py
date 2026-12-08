@@ -400,3 +400,283 @@ def simulation_based_calibration_check(
         "n_active_bins": int(n_active_bins),
         "bins": bins,
     }
+
+
+def excess_brier_decomposition(
+    y_true: np.ndarray,
+    p_pred: np.ndarray,
+    p_ref: np.ndarray,
+) -> dict[str, float]:
+    """Exact algebraic decomposition of Brier loss relative to a reference posterior p*.
+
+    (Y - p_theta)^2 = (Y - p*)^2 + (p_theta - p*)^2 + 2*(Y - p*)*(p* - p_theta).
+
+    If p* = P(Y=1 | I) conditions on all information available to p_theta and is
+    correctly specified, the cross term has zero expectation; a systematically negative
+    cross term (z_cross << -2) diagnoses either an information advantage in p_theta over p*
+    or model misspecification in p*.
+    """
+    y = np.asarray(y_true, dtype=np.float64)
+    p = np.asarray(p_pred, dtype=np.float64)
+    pr = np.asarray(p_ref, dtype=np.float64)
+
+    emp_brier_model = float(np.mean((y - p) ** 2))
+    emp_brier_ref = float(np.mean((y - pr) ** 2))
+    expected_bayes_risk_ref = float(np.mean(pr * (1.0 - pr)))
+    expected_excess_brier = float(np.mean((p - pr) ** 2))
+    emp_excess_brier = emp_brier_model - emp_brier_ref
+
+    cross_terms = 2.0 * (y - pr) * (pr - p)
+    cross_mean = float(np.mean(cross_terms))
+    # Under H0: Y_i ~ Bernoulli(pr_i), Var(2(Y_i - pr_i)(pr_i - p_i)) = 4 pr_i(1 - pr_i)(pr_i - p_i)^2
+    cross_var_sum = float(np.sum(4.0 * pr * (1.0 - pr) * ((pr - p) ** 2)))
+    cross_se = float(np.sqrt(cross_var_sum) / len(y)) if len(y) > 0 else 0.0
+    cross_z = float(cross_mean / cross_se) if cross_se > 1e-12 else 0.0
+
+    return {
+        "empirical_brier_model": emp_brier_model,
+        "empirical_brier_ref": emp_brier_ref,
+        "expected_bayes_risk_ref": expected_bayes_risk_ref,
+        "expected_excess_brier": expected_excess_brier,
+        "empirical_excess_brier": emp_excess_brier,
+        "finite_sample_cross_term": cross_mean,
+        "cross_term_expected_se": cross_se,
+        "cross_term_z_score": cross_z,
+    }
+
+
+def wilson_binomial_ci(
+    successes: int,
+    trials: int,
+    z: float = 1.959963984540054,
+) -> tuple[float, float]:
+    """Wilson score 95% confidence interval for a binomial proportion (undefined if trials == 0)."""
+    if trials <= 0:
+        return float("nan"), float("nan")
+    p_hat = successes / trials
+    z2 = z * z
+    denom = 1.0 + z2 / trials
+    center = (p_hat + z2 / (2.0 * trials)) / denom
+    half = (z * np.sqrt((p_hat * (1.0 - p_hat) + z2 / (4.0 * trials)) / trials)) / denom
+    return float(max(0.0, center - half)), float(min(1.0, center + half))
+
+
+def tail_risk_audit(
+    y_true: np.ndarray,
+    p_pred: np.ndarray,
+    p_ref: np.ndarray | None = None,
+    thresholds: tuple[float, ...] = (0.70, 0.80, 0.90, 0.95, 0.99),
+    matched_coverages: tuple[float, ...] = (0.20, 0.40, 0.60, 0.80),
+) -> dict[str, Any]:
+    """Comprehensive Phase P4 tail-risk, matched-coverage, and local-error audit.
+
+    Always reports denominators (hc_count), numerators (hc_errors), coverage,
+    conditional HCER (NaN when hc_count == 0, never 0), unconditional high-confidence
+    error frequency, Wilson 95% CIs, and matched-coverage risk curves.
+    """
+    y = np.asarray(y_true, dtype=np.int8)
+    p = np.asarray(p_pred, dtype=np.float64)
+    n = int(len(y))
+    conf = np.maximum(p, 1.0 - p)
+    pred_label = (p >= 0.5).astype(np.int8)
+    wrong = (pred_label != y).astype(np.int8)
+    # Tie-safe 0-1 loss for matched-coverage selective risk
+    wrong_tie_safe = np.where(p == 0.5, 0.5, ((p > 0.5).astype(np.int8) != y).astype(np.float64))
+
+    by_threshold: dict[str, dict[str, float | int]] = {}
+    for tau in thresholds:
+        mask = conf >= tau
+        n_hc = int(np.sum(mask))
+        e_hc = int(np.sum(wrong[mask])) if n_hc > 0 else 0
+        cov = float(n_hc / n) if n > 0 else float("nan")
+        hcer = float(e_hc / n_hc) if n_hc > 0 else float("nan")
+        uncond_freq = float(e_hc / n) if n > 0 else float("nan")
+        ci_lo, ci_hi = wilson_binomial_ci(e_hc, n_hc)
+        unc_lo, unc_hi = wilson_binomial_ci(e_hc, n)
+        by_threshold[f"{tau:.2f}"] = {
+            "threshold": float(tau),
+            "n_worlds": n,
+            "hc_count": n_hc,
+            "hc_errors": e_hc,
+            "coverage": cov,
+            "hcer": hcer,
+            "hcer_ci95_low": ci_lo,
+            "hcer_ci95_high": ci_hi,
+            "unconditional_hc_error_freq": uncond_freq,
+            "unconditional_ci95_low": unc_lo,
+            "unconditional_ci95_high": unc_hi,
+        }
+
+    # Matched-coverage comparisons: sort by descending confidence (stable mergesort)
+    order = np.argsort(-conf, kind="mergesort")
+    sorted_wrong = wrong_tie_safe[order]
+    sorted_conf = conf[order]
+    by_coverage: dict[str, dict[str, float | int]] = {}
+    for cov_target in matched_coverages:
+        k = max(1, int(round(cov_target * n))) if n > 0 else 0
+        if k == 0:
+            by_coverage[f"{cov_target:.2f}"] = {
+                "target_coverage": float(cov_target),
+                "selected_count": 0,
+                "errors": 0.0,
+                "risk": float("nan"),
+                "risk_ci95_low": float("nan"),
+                "risk_ci95_high": float("nan"),
+                "implied_conf_cutoff": float("nan"),
+            }
+            continue
+        errs = float(np.sum(sorted_wrong[:k]))
+        risk = float(errs / k)
+        ci_lo, ci_hi = wilson_binomial_ci(int(round(errs)), k)
+        by_coverage[f"{cov_target:.2f}"] = {
+            "target_coverage": float(cov_target),
+            "selected_count": int(k),
+            "actual_coverage": float(k / n),
+            "errors": errs,
+            "risk": risk,
+            "risk_ci95_low": ci_lo,
+            "risk_ci95_high": ci_hi,
+            "implied_conf_cutoff": float(sorted_conf[k - 1]),
+        }
+
+    out: dict[str, Any] = {
+        "n_worlds": n,
+        "by_threshold": by_threshold,
+        "by_matched_coverage": by_coverage,
+    }
+
+    if p_ref is not None:
+        pr = np.asarray(p_ref, dtype=np.float64)
+        eps_abs = np.abs(p - pr)
+        kl_per_world = _per_world_loss(y, p, "kl", p_ref=pr)
+        pinsker_bound = np.sqrt(0.5 * kl_per_world)
+        oracle_conf = np.maximum(pr, 1.0 - pr)
+        p95 = float(np.percentile(eps_abs, 95))
+        p99 = float(np.percentile(eps_abs, 99))
+        tail95 = eps_abs[eps_abs >= p95]
+        out["local_posterior_error"] = {
+            "mean_abs_err": float(np.mean(eps_abs)),
+            "median_abs_err": float(np.median(eps_abs)),
+            "p95_abs_err": p95,
+            "p99_abs_err": p99,
+            "max_abs_err": float(np.max(eps_abs)),
+            "tail_conditional_mean_p95": float(np.mean(tail95)) if tail95.size > 0 else float("nan"),
+            "mean_kl": float(np.mean(kl_per_world)),
+            "p95_kl": float(np.percentile(kl_per_world, 95)),
+            "p99_kl": float(np.percentile(kl_per_world, 99)),
+            "max_kl": float(np.max(kl_per_world)),
+            "pinsker_max_violation": float(np.max(eps_abs - pinsker_bound)),
+            "overconfident_vs_oracle_005_rate": float(np.mean(conf > oracle_conf + 0.05)),
+            "overconfident_vs_oracle_010_rate": float(np.mean(conf > oracle_conf + 0.10)),
+            "hc090_disagree_oracle_count": int(np.sum((conf >= 0.90) & ((p >= 0.5) != (pr >= 0.5)))),
+            "hc090_oracle_below_090_count": int(np.sum((conf >= 0.90) & (oracle_conf < 0.90))),
+            "decision_margin_crossings_050": int(np.sum((p >= 0.5) != (pr >= 0.5))),
+            "decision_margin_crossings_090_action": int(np.sum((p >= 0.90) != (pr >= 0.90))),
+        }
+    return out
+
+
+def crossed_world_seed_bootstrap(
+    y_true: np.ndarray,
+    preds_a_seeds: list[np.ndarray],
+    preds_b_seeds: list[np.ndarray],
+    metric_fn_name: str = "brier",
+    p_ref: np.ndarray | None = None,
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Two-way crossed world x seed uncertainty audit separating sampling vs. seed variance.
+
+    Computes:
+    - Per-seed mean loss differences (if both models share seed count S, paired by seed;
+      otherwise comparing each seed of A against the mean of B).
+    - World-only paired bootstrap 95% CI (treating seeds as fixed, resampling worlds).
+    - Crossed world x seed bootstrap 95% CI (jointly resampling worlds AND seeds).
+    Explicitly flags small-seed-count limitations when S < 10.
+    """
+    losses_a = np.stack(
+        [_per_world_loss(y_true, pa, metric_fn_name, p_ref) for pa in preds_a_seeds], axis=0
+    )  # (S_a, W)
+    losses_b = np.stack(
+        [_per_world_loss(y_true, pb, metric_fn_name, p_ref) for pb in preds_b_seeds], axis=0
+    )  # (S_b, W)
+    sa, n_worlds = losses_a.shape
+    sb = losses_b.shape[0]
+
+    # Seed-averaged world differences (world-sampling component)
+    mean_w_a = np.mean(losses_a, axis=0)
+    mean_w_b = np.mean(losses_b, axis=0)
+    diffs_w = mean_w_a - mean_w_b
+    point_diff = float(np.mean(diffs_w))
+    std_w = float(np.std(diffs_w, ddof=1)) if n_worlds > 1 else 0.0
+
+    # Per-seed mean loss differences
+    seed_means_a = np.mean(losses_a, axis=1)
+    seed_means_b = np.mean(losses_b, axis=1)
+    if sa == sb:
+        per_seed_diffs = (seed_means_a - seed_means_b).tolist()
+    else:
+        per_seed_diffs = (seed_means_a - float(np.mean(seed_means_b))).tolist()
+    seed_diff_std = float(np.std(per_seed_diffs, ddof=1)) if len(per_seed_diffs) > 1 else 0.0
+
+    rng = np.random.default_rng(seed)
+    w_idx = rng.integers(0, n_worlds, size=(n_resamples, n_worlds))
+    boot_world = np.mean(diffs_w[w_idx], axis=1)
+    w_lo, w_hi = np.percentile(boot_world, [2.5, 97.5])
+
+    # Two-way crossed resample: resample evaluation worlds AND seeds jointly (preserving world pairing)
+    boot_crossed = np.empty(n_resamples, dtype=np.float64)
+    for b in range(n_resamples):
+        wi = w_idx[b]
+        si_a = rng.integers(0, sa, size=sa) if sa > 1 else np.zeros(1, dtype=np.int64)
+        si_b = rng.integers(0, sb, size=sb) if sb > 1 else np.zeros(1, dtype=np.int64)
+        val_a = float(np.mean(losses_a[si_a][:, wi]))
+        val_b = float(np.mean(losses_b[si_b][:, wi]))
+        boot_crossed[b] = val_a - val_b
+    c_lo, c_hi = np.percentile(boot_crossed, [2.5, 97.5])
+
+    return {
+        "metric": metric_fn_name,
+        "n_worlds": int(n_worlds),
+        "n_seeds_a": int(sa),
+        "n_seeds_b": int(sb),
+        "mean_diff_a_minus_b": point_diff,
+        "cohens_dz_world": float(point_diff / std_w) if std_w > 1e-12 else 0.0,
+        "world_boot_ci95": [float(w_lo), float(w_hi)],
+        "crossed_world_seed_ci95": [float(c_lo), float(c_hi)],
+        "per_seed_diffs": [float(x) for x in per_seed_diffs],
+        "seed_diff_std": seed_diff_std,
+        "small_seed_warning": bool(max(sa, sb) < 10 and max(sa, sb) > 1),
+    }
+
+
+def fit_temperature_scaling(
+    y_cal: np.ndarray,
+    p_cal: np.ndarray,
+    eps: float = PROB_CLIP_EPS,
+) -> float:
+    """Fit single scalar temperature T > 0 on a held-out calibration split by minimizing NLL."""
+    y = np.asarray(y_cal, dtype=np.float64)
+    p = clip_probs(p_cal, eps=eps)
+    logits = np.log(p / (1.0 - p))
+
+    def nll_obj(log_t: np.ndarray) -> float:
+        t_val = float(np.exp(np.clip(log_t[0], -3.0, 3.0)))
+        z = np.clip(logits / t_val, -30.0, 30.0)
+        return float(np.mean(np.logaddexp(0.0, z) - y * z))
+
+    res = minimize(nll_obj, x0=np.array([0.0]), method="BFGS")
+    return float(np.exp(np.clip(res.x[0], -3.0, 3.0)))
+
+
+def apply_temperature_scaling(
+    p_pred: np.ndarray,
+    temperature: float,
+    eps: float = PROB_CLIP_EPS,
+) -> np.ndarray:
+    """Apply temperature scaling p_cal = sigmoid(logit(p) / T)."""
+    p = clip_probs(p_pred, eps=eps)
+    logits = np.log(p / (1.0 - p))
+    z = np.clip(logits / max(float(temperature), 1e-4), -30.0, 30.0)
+    return (1.0 / (1.0 + np.exp(-z))).astype(np.float64)
+

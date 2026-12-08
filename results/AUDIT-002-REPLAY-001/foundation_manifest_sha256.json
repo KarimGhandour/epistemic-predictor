@@ -1,0 +1,253 @@
+{
+  "files": {
+    ".github/workflows/ci.yml": {
+      "bytes": 706,
+      "sha256": "df1c59ea037147d5b7616faf49c8fe8ad79de5d88574aa25d6afe9e0cc73db00"
+    },
+    ".gitignore": {
+      "bytes": 429,
+      "sha256": "3c2b25eed9895e6cc101bd9260360ececc7060182094316a9c429dd160c85ddd"
+    },
+    "CITATION.cff": {
+      "bytes": 545,
+      "sha256": "4bedbe722599959fe374b608028ebaee3ffceb326f5288056f7b3f7c2206e951"
+    },
+    "LICENSE": {
+      "bytes": 1071,
+      "sha256": "c4e3a65ffb05464287b006e145132ae9f5c7753003df2c9bfffedf415bea506e"
+    },
+    "Makefile": {
+      "bytes": 745,
+      "sha256": "ee2edcc8368faba8ce27972219f7b567e4f07f8498c37e7e22c672a578a89022"
+    },
+    "README.md": {
+      "bytes": 19594,
+      "sha256": "fe2eba66eb19f99e12754c7a0d66c65c8e88187bda89db3ab164c91ce6996b39"
+    },
+    "configs/experiments/e1_pilot.yaml": {
+      "bytes": 515,
+      "sha256": "e22581306db0f664dca15dd1115cd7276061f7d8a81e4ea461df21b4261185fa"
+    },
+    "configs/experiments/e2_pilot.yaml": {
+      "bytes": 695,
+      "sha256": "f5ce4eb0b470a4a6342eec736167478726c013a87c233c1f47eaf3b96ff33d3d"
+    },
+    "configs/models/default_predictors.yaml": {
+      "bytes": 1766,
+      "sha256": "296b62d648b3fe1edcdeb97b893ae30cef9353a45162262218926aa6a2a9b1d7"
+    },
+    "configs/worlds/default_dependent.yaml": {
+      "bytes": 324,
+      "sha256": "1fad45d71cd936ee6186e46834e0dfc419042df6d90ab919c4d1c60f58f6965a"
+    },
+    "configs/worlds/default_independent.yaml": {
+      "bytes": 214,
+      "sha256": "b397e9212eb2481fe486a6632ad211d44ea611f8c5ed834be570bca9c56365c0"
+    },
+    "experiments/__init__.py": {
+      "bytes": 34,
+      "sha256": "2807c161b12b6941585ad8e86b0de9c75a80d605b0b3fb988aa4c6bcff202236"
+    },
+    "experiments/e0_oracle_validation/__init__.py": {
+      "bytes": 40,
+      "sha256": "bbb458b252689fe06b42a114328ce785c0a09fea4ad75f88dfb16ec06e9dc4b2"
+    },
+    "experiments/e0_oracle_validation/run.py": {
+      "bytes": 9226,
+      "sha256": "1993d5412ed1cc4662ae390813aad8cdd19243ba38ed4d660afbc44619aaa67e"
+    },
+    "experiments/e1_contextualization/__init__.py": {
+      "bytes": 46,
+      "sha256": "ee4a52a3528c86e3e1ae058c8d81eb72a7f51043707673005c557b4dc1273dff"
+    },
+    "experiments/e1_contextualization/run_pilot.py": {
+      "bytes": 15610,
+      "sha256": "84a5e7d06f1ff5addc8a3f2db1347e7b62934c1c7608461581a1da73c3c3e6eb"
+    },
+    "experiments/e2_source_dependence/__init__.py": {
+      "bytes": 46,
+      "sha256": "52f62c486e451065486e20ddb1a14b9e627130e3709103304c46e38698cf07e9"
+    },
+    "experiments/e2_source_dependence/run_pilot.py": {
+      "bytes": 20576,
+      "sha256": "9dd5151ec12b2b296c95b6c36c02791c37cab2fd9ddbede9b8f02cd2ad0a46fe"
+    },
+    "figures/e0_oracle_validation.png": {
+      "bytes": 177684,
+      "sha256": "d8bf07a7c8a04f4208010159773cb77a1805e915c83b4c49abd130800436bf42"
+    },
+    "figures/e1_pilot_contextualization.png": {
+      "bytes": 310421,
+      "sha256": "71e6c9c58e2324fd2b2d89f86e9d08f3f14b89d1fb6cb5fbb669a781a407abe0"
+    },
+    "figures/e2_pilot_duplication.png": {
+      "bytes": 272170,
+      "sha256": "e5d1efe33136a9655294b519e77fad5b9b4b280aede9b850b24419dea2d12e31"
+    },
+    "notebooks/epistemic_colab_gpu_runner.ipynb": {
+      "bytes": 8201,
+      "sha256": "4207ca49c3383b3e6c236da30955d4e6df665c4d34b43ce1053d02b1ae60f4c6"
+    },
+    "pyproject.toml": {
+      "bytes": 1099,
+      "sha256": "a2dfc947a550bd2ba5cd0834e2f00e8c3ec99d9d359456496c25e2a9adffcc97"
+    },
+    "research/charter.md": {
+      "bytes": 7259,
+      "sha256": "ae07f1309b2ad363ca41f748f936da6bfdd91a83ce48cbd9f5f0c391f643b869"
+    },
+    "research/computational_strategy.md": {
+      "bytes": 4541,
+      "sha256": "ff41553bed5a0d9dfa8cf2360364a03528dfee6f024c93c1b7878d3074897f42"
+    },
+    "research/experimental_protocol.md": {
+      "bytes": 5524,
+      "sha256": "a6cd39605cc8cea869a92bb9c59a8a4b2f7ab623326592dcb4cf1191861e5eb3"
+    },
+    "research/limitations.md": {
+      "bytes": 4032,
+      "sha256": "0c3c4ad8681829077ac499914de474abf0043c17d591bfe06dd858c909bbb57d"
+    },
+    "research/literature_gap_matrix.md": {
+      "bytes": 9063,
+      "sha256": "483e97c6429fa75c313da18d3191746fa551dbd38951b7de759d5255d67898f4"
+    },
+    "research/literature_review.md": {
+      "bytes": 19088,
+      "sha256": "d849a07ff1e4a02a07d24dcf72ea2065dd9284fdfcfbcd8ba71ca5502ebc5e10"
+    },
+    "research/mathematical_specification.md": {
+      "bytes": 12919,
+      "sha256": "ce02f4540a2be288c795ba9cd2e5fcd3f302e7f5a034e39768e85ad8f706c81e"
+    },
+    "research/preregistration.md": {
+      "bytes": 4762,
+      "sha256": "d594311627881d85dc19d674f894a618c17a3771edaa3b29d0567aa1b5923276"
+    },
+    "research/upstream_audit.md": {
+      "bytes": 9093,
+      "sha256": "0162ffd42f3df39f000f2ead414acc269076cb5b287387969281f6aa484ca58c"
+    },
+    "results/E0-ORACLE-001/summary.json": {
+      "bytes": 30076,
+      "sha256": "5cf49449507b43e9d2da15d7fadf5aa27af1f296624cade6f8ddcc4721381e98"
+    },
+    "results/E1-PILOT-001/per_seed.csv": {
+      "bytes": 27603,
+      "sha256": "3d6a9667a3c119160dcc3173ee7e8e989214222e325184b239a83d380b71ea17"
+    },
+    "results/E1-PILOT-001/summary.json": {
+      "bytes": 159681,
+      "sha256": "f8e9e6c2d2236a0f863e4be5fab270564b10379a6414a4ab14a7be1a3ed597fc"
+    },
+    "results/E1-PILOT-002/per_seed.csv": {
+      "bytes": 27599,
+      "sha256": "99cbabaf0683ba21da4c95159590f5d77515898706055b126a2dd0c8e489ce8c"
+    },
+    "results/E1-PILOT-002/summary.json": {
+      "bytes": 159980,
+      "sha256": "2973d696ad036547420e9d8547b0bc30ffa410c26cb73c08c186afc8657d01ca"
+    },
+    "results/E2-PILOT-001/per_seed.csv": {
+      "bytes": 14179,
+      "sha256": "9234e2b4f6db46c75269794f4706b94f0af07d671e716c22c67ceb5d550f57aa"
+    },
+    "results/E2-PILOT-001/summary.json": {
+      "bytes": 118287,
+      "sha256": "254a8e407d4b527d874c89399c751ca3e69fd6111b7203e02ec6f60223781ede"
+    },
+    "results/E2-PILOT-002/per_seed.csv": {
+      "bytes": 14181,
+      "sha256": "4b606db96ac76a4623549e69134ae024fd676cf06021834eb1dc04e08717b5bd"
+    },
+    "results/E2-PILOT-002/summary.json": {
+      "bytes": 118278,
+      "sha256": "4a39cfa3d92a6bf2112fd51e46322f4df2b7021fb236ada32c12348224a701c0"
+    },
+    "results/registry.jsonl": {
+      "bytes": 21721,
+      "sha256": "c6d38eba6d08d23f20d847030752dc60fff468bb51ce2cfcc88de48c8ce2b4a5"
+    },
+    "src/epistemic/__init__.py": {
+      "bytes": 114,
+      "sha256": "1080897823b2667babda923b650e5e7af0ec69956cad23b7c8ffc4db2a398f4f"
+    },
+    "src/epistemic/evaluation/__init__.py": {
+      "bytes": 47,
+      "sha256": "363b2cf44f09616444f0bd2a24609460e37d18076647f978318149cc7faeaf83"
+    },
+    "src/epistemic/evaluation/metrics.py": {
+      "bytes": 14717,
+      "sha256": "1432caecc23f239c5d804b274e5d5c56d53b1bae83abcc8a381d3b3bee6b5ae5"
+    },
+    "src/epistemic/evaluation/registry.py": {
+      "bytes": 3044,
+      "sha256": "07d82966487b4a3a3b6a15ba25fcb48edd97627580fba786b75ea9522e577f61"
+    },
+    "src/epistemic/oracle/__init__.py": {
+      "bytes": 37,
+      "sha256": "5db5fef1e52e87e510a82556680d9bb782566b4ae93a86bdf70cf854d0beac73"
+    },
+    "src/epistemic/oracle/exact.py": {
+      "bytes": 15993,
+      "sha256": "f7aa31f89379ee54b40b066642ca4ca2c5fd5cc1e8074db3011e8de97a838eb0"
+    },
+    "src/epistemic/predictors/__init__.py": {
+      "bytes": 49,
+      "sha256": "ee8415238de2375b2839f9ee5724ff08086dbda06ec3476b866d87c66e64f05e"
+    },
+    "src/epistemic/predictors/classical.py": {
+      "bytes": 11327,
+      "sha256": "4a50aba0a236dbb393f3b6efbe1044579e1f2bd4eee114b7754f8e3d3e0e8de4"
+    },
+    "src/epistemic/predictors/neural.py": {
+      "bytes": 19403,
+      "sha256": "8f16843ef373ff0e0cdac0675c4214a34da130795901e3574d4041ef060bd3cc"
+    },
+    "src/epistemic/visualization/__init__.py": {
+      "bytes": 76,
+      "sha256": "6cfbed321b500fd5defdae835ce876cb518f22e1a68c6e8e3bfb0c5042e308ed"
+    },
+    "src/epistemic/visualization/plots.py": {
+      "bytes": 11551,
+      "sha256": "7fb3e33f63973e216af1835443fbf3887ccfa8e269edbfdee7da6b028fe92ccd"
+    },
+    "src/epistemic/worlds/__init__.py": {
+      "bytes": 22,
+      "sha256": "9102f00b8c8539182c002d60cb5ff94712db55f1a8710b7e9bad9db11249baf0"
+    },
+    "src/epistemic/worlds/generator.py": {
+      "bytes": 20165,
+      "sha256": "1a54e2b0e532b2ec4a9265e741ffc3e4dd56df885a34edced1978d9be5d6502c"
+    },
+    "src/epistemic/worlds/schemas.py": {
+      "bytes": 9518,
+      "sha256": "e4509a3b2109251b31f6a9fc2a1f686113b791b4d05e254d0091a280941ff84c"
+    },
+    "tests/test_generator.py": {
+      "bytes": 3568,
+      "sha256": "7cb229f60f21689d72326a64aed811ca4485e3b64bb98a3a94bf4b1ea9ef8865"
+    },
+    "tests/test_metrics.py": {
+      "bytes": 2770,
+      "sha256": "4a339aa5c0a105db6a5839b3f0ecdac9249c8c12c59e276a668a9d59f3cf7ad9"
+    },
+    "tests/test_oracle.py": {
+      "bytes": 10868,
+      "sha256": "06afcb7ff20bf539fb99e30253b49c0b5a2c5cb463956bda0a26470a81d4e440"
+    },
+    "tests/test_predictors.py": {
+      "bytes": 5075,
+      "sha256": "b7aeb2597ab4671f4f90599c89359130a5937dcb315333741740607f14c381a9"
+    },
+    "tests/test_registry.py": {
+      "bytes": 1382,
+      "sha256": "9d529232cd23f544f8b3bc7c86ee1f74d72458c9b52e8d9103ec795c7fb8ca66"
+    },
+    "uv.lock": {
+      "bytes": 351950,
+      "sha256": "b9166df1b6145abcb77f29e0255d792e6f19eec3984dcb98bfa73be59edb1e5d"
+    }
+  },
+  "foundation_commit": "01260aa5e9e045763d73a46fd2ec06a4fd7a225e"
+}
