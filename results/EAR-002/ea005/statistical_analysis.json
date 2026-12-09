@@ -1,0 +1,84 @@
+{
+  "primary_tests": [
+    {
+      "id": "R3-support",
+      "regime": "R3",
+      "mode": "closed",
+      "endpoint": "failed",
+      "a": "lambda0.50_scaled",
+      "b": "fixed_m27",
+      "n_paired": 180,
+      "effect_a_minus_b": -0.6,
+      "paired_bootstrap_ci95": [
+        -0.6722222222222223,
+        -0.5277777777777778
+      ],
+      "contingency": {
+        "both_failed": 1,
+        "a_only_failed": 0,
+        "b_only_failed": 108,
+        "neither_failed": 71
+      },
+      "test": "exact McNemar",
+      "p_raw": 6.162975822039155e-33,
+      "p_holm": 2.465190328815662e-32
+    },
+    {
+      "id": "R3-timing",
+      "regime": "R3",
+      "mode": "closed",
+      "endpoint": "failed",
+      "a": "lambda0.50_scaled",
+      "b": "trigger_uniform",
+      "n_paired": 180,
+      "effect_a_minus_b": -0.48333333333333334,
+      "paired_bootstrap_ci95": [
+        -0.5555555555555556,
+        -0.4111111111111111
+      ],
+      "contingency": {
+        "both_failed": 1,
+        "a_only_failed": 0,
+        "b_only_failed": 87,
+        "neither_failed": 92
+      },
+      "test": "exact McNemar",
+      "p_raw": 1.2924697071141057e-26,
+      "p_holm": 3.877409121342317e-26
+    },
+    {
+      "id": "R3-prior",
+      "regime": "R3",
+      "mode": "fixed",
+      "endpoint": "set_size",
+      "a": "lambda0.10_shared",
+      "b": "lambda0.50_shared",
+      "n_paired": 180,
+      "effect_a_minus_b": -1.0226021118847313,
+      "paired_bootstrap_ci95": [
+        -1.3779945972511454,
+        -0.6444359520292757
+      ],
+      "test": "paired sign permutation with Monte Carlo plus-one correction",
+      "p_raw": 0.0001,
+      "p_holm": 0.0002
+    },
+    {
+      "id": "R3-envelope",
+      "regime": "R3",
+      "mode": "fixed",
+      "endpoint": "unsafe",
+      "a": "lambda0.50_scaled",
+      "b": "m96_mean",
+      "n_paired": 180,
+      "effect_a_minus_b": -0.02130442650076293,
+      "paired_bootstrap_ci95": [
+        -0.027862832320980756,
+        -0.015153063643395168
+      ],
+      "test": "paired sign permutation with Monte Carlo plus-one correction",
+      "p_raw": 0.0001,
+      "p_holm": 0.0002
+    }
+  ]
+}

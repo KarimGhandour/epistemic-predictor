@@ -134,3 +134,16 @@ def test_raw_episode_pairs_and_oracle_boundary(tmp_path):
     save_npz(path, outcomes=episodes)
     with np.load(path, allow_pickle=False) as data:
         np.testing.assert_array_equal(data["outcomes"]["seed"], seeds)
+
+
+def test_paired_failure_analysis_uses_discordant_pairs():
+    from experiments.ear002.analyze_ea005 import bootstrap_indices, paired_test
+
+    a = np.array([1, 1, 0, 0, 0], dtype=bool)
+    b = np.array([1, 0, 1, 1, 0], dtype=bool)
+    result = paired_test(a, b, {"endpoint": "failed"}, bootstrap_indices(5, 50), 0)
+    assert result["contingency"] == {
+        "both_failed": 1, "a_only_failed": 1, "b_only_failed": 2, "neither_failed": 1,
+    }
+    assert result["effect_a_minus_b"] == pytest.approx(-0.2)
+    assert result["p_raw"] == 1.0

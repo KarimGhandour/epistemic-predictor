@@ -1,10 +1,10 @@
 {
   "campaign": "EAR002-P0-EA005-001",
-  "phase": "prospective protocol frozen",
-  "last_valid_checkpoint": "results/EAR-002/ea005/pilot",
-  "completed": ["P0-A", "P0-B", "P0-C", "P0-D", "EA-005A/B pilot"],
-  "pending": ["EA-005 prospective evaluation", "EA-005 analysis and report"],
-  "next_command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.run_ea005 --stage prospective",
-  "required_artifacts": ["configs/ear002.yaml", "research/ear002/EA005_PROTOCOL.md"],
+  "phase": "prospective evidence analyzed",
+  "last_valid_checkpoint": "results/EAR-002/ea005/prospective_summary.json",
+  "completed": ["P0-A", "P0-B", "P0-C", "P0-D", "EA-005A/B pilot", "EA-005A/B frozen evaluation", "analysis and figure validation"],
+  "pending": ["complete scientific handover"],
+  "next_command": ".venv/bin/python -m experiments.ear002.analyze_ea005 --stage prospective",
+  "required_artifacts": ["configs/ear002.yaml", "results/EAR-002/ea005/prospective"],
   "known_blockers": []
 }

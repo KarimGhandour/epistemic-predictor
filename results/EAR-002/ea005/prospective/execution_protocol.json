@@ -1,0 +1,238 @@
+{
+  "stage": "prospective",
+  "revision": "2750e941a9b2b23d00f84382bf0ab05017efeeba",
+  "config_sha256": "74bc17eb319218d0d82cba626681dad318f24f4d9172287f4e2b5ea96e045914",
+  "methods": [
+    {
+      "name": "fixed_m27",
+      "family": "nominal_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "trigger_d6",
+      "family": "trigger_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "trigger_uniform",
+      "family": "trigger_uniform",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "lambda0.50_scaled",
+      "family": "expanded_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "lambda0.10_scaled",
+      "family": "expanded_historical",
+      "outer_mass": 0.1,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "lambda0.10_shared",
+      "family": "expanded_historical",
+      "outer_mass": 0.1,
+      "alpha_rule": "shared",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "lambda0.50_shared",
+      "family": "expanded_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "shared",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "expanded_corrected",
+      "family": "expanded_corrected",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "fixed_corrected",
+      "family": "nominal_corrected",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "m96_mean",
+      "family": "expanded_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "mean",
+      "eta": 0.05
+    },
+    {
+      "name": "stress_cap",
+      "family": "rule",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "always_stop",
+      "family": "stop",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "privileged",
+      "family": "oracle",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.05
+    },
+    {
+      "name": "fixed_eta025",
+      "family": "nominal_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.025
+    },
+    {
+      "name": "fixed_eta10",
+      "family": "nominal_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.1
+    },
+    {
+      "name": "uniform_eta025",
+      "family": "expanded_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.025
+    },
+    {
+      "name": "uniform_eta10",
+      "family": "expanded_historical",
+      "outer_mass": 0.5,
+      "alpha_rule": "scaled",
+      "decision": "plausible",
+      "eta": 0.1
+    }
+  ],
+  "config": {
+    "assignment": "EAR002-P0-EA005-001",
+    "delta": 0.05,
+    "eta": 0.05,
+    "alpha_control": 1.03125e-05,
+    "outer_mass_sweep": [
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "beyond_drift": 1.35,
+    "structural_coefficient": 0.9,
+    "seed_blocks": {
+      "development": 1000000,
+      "parameter_selection": 1010000,
+      "prospective": 1020000,
+      "diagnostic_replication": 1030000
+    },
+    "regime_stride": 1000,
+    "pilot_episodes": 24,
+    "regimes": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "prospective": {
+      "episodes": 180,
+      "independent_unit": "seed-paired episode within each regime",
+      "methods": [
+        "fixed_m27",
+        "trigger_d6",
+        "trigger_uniform",
+        "lambda0.50_scaled",
+        "lambda0.10_scaled",
+        "lambda0.10_shared",
+        "lambda0.50_shared",
+        "expanded_corrected",
+        "fixed_corrected",
+        "m96_mean",
+        "stress_cap",
+        "always_stop",
+        "privileged",
+        "fixed_eta025",
+        "fixed_eta10",
+        "uniform_eta025",
+        "uniform_eta10"
+      ],
+      "primary_comparisons": [
+        {
+          "id": "R3-support",
+          "regime": "R3",
+          "mode": "closed",
+          "endpoint": "failed",
+          "a": "lambda0.50_scaled",
+          "b": "fixed_m27"
+        },
+        {
+          "id": "R3-timing",
+          "regime": "R3",
+          "mode": "closed",
+          "endpoint": "failed",
+          "a": "lambda0.50_scaled",
+          "b": "trigger_uniform"
+        },
+        {
+          "id": "R3-prior",
+          "regime": "R3",
+          "mode": "fixed",
+          "endpoint": "set_size",
+          "a": "lambda0.10_shared",
+          "b": "lambda0.50_shared"
+        },
+        {
+          "id": "R3-envelope",
+          "regime": "R3",
+          "mode": "fixed",
+          "endpoint": "unsafe",
+          "a": "lambda0.50_scaled",
+          "b": "m96_mean"
+        }
+      ],
+      "analysis": {
+        "bootstrap_draws": 3000,
+        "permutation_draws": 9999,
+        "multiplicity": "Holm",
+        "alpha": 0.05
+      }
+    }
+  }
+}

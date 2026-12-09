@@ -1,0 +1,24 @@
+{
+  "support.png": {
+    "script": "experiments/ear002/plot_ea005.py",
+    "inputs": {
+      "prospective/episode_outcomes_R3.npz": "292c0b2e07d18d2c3ad3d1a85c004a9f662b7da33010ec6eb48e6f4f8e323c21"
+    },
+    "sha256": "764e2a1aedc54777b8981ecab1df1104caf37afeeb471e86bc0b46c26b633c20"
+  },
+  "robustness_ladder.png": {
+    "script": "experiments/ear002/plot_ea005.py",
+    "inputs": {
+      "prospective_summary.json": "af987d85a2bab93967850a12e90938804c672a91e5210e48693ed1c4cf960654"
+    },
+    "sha256": "d7137b589d635ef859e462a100adf939ad59638442224182d0c0c0af410e16e7"
+  },
+  "prior_and_utility.png": {
+    "script": "experiments/ear002/plot_ea005.py",
+    "inputs": {
+      "pilot_summary.json": "8a0037a4c79499d83a02288ec8abac32f12c4c17ce82f5bb225b3431218996fd",
+      "prospective_summary.json": "af987d85a2bab93967850a12e90938804c672a91e5210e48693ed1c4cf960654"
+    },
+    "sha256": "20e29b19845cf9cc9457187c65b9259787769a75a3b0a84b2b062db7891766ca"
+  }
+}
