@@ -4,7 +4,9 @@
 
 > **Central Research Question:** When do finite neural approximations to Bayesian predictors exhibit disproportionate high-confidence errors under epistemic distribution shift, and can structured uncertainty over source reliability and evidence provenance mitigate those failures?
 >
-> **Interactive Scientific Walkthrough:** New to this repository? Start with [`notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb`](notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb) (executed with all outputs saved for immediate GitHub reading) or open the self-contained interactive HTML monograph [`notebooks/EPISTEMIC_Scientific_Walkthrough.html`](notebooks/EPISTEMIC_Scientific_Walkthrough.html) (offline Plotly laboratories, 16 programmatic figures, and live raw-prediction verification).
+> **Interactive Scientific Walkthrough (`E1/E2` Provenance Study):** Start with [`notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb`](notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb) (executed with all outputs saved for immediate GitHub reading) or open the self-contained HTML monograph [`notebooks/EPISTEMIC_Scientific_Walkthrough.html`](notebooks/EPISTEMIC_Scientific_Walkthrough.html) (offline Plotly laboratories, 16 programmatic figures, and live raw-prediction verification).
+>
+> **NEW — `EA-001` EPISTEMIC ACTION (Decision-Aware Probabilistic Oversight Proof of Concept):** Following informal scientific feedback at NeurIPS 2026 to simplify initial contextualization and prioritize operational action oversight, see [`notebooks/EA001_Scientific_Walkthrough.ipynb`](notebooks/EA001_Scientific_Walkthrough.ipynb) ([standalone HTML](notebooks/EA001_Scientific_Walkthrough.html)) and launch the interactive offline oversight sandbox [`notebooks/EA001_Scientist_AI_Action_Lab.html`](notebooks/EA001_Scientist_AI_Action_Lab.html) ([live Python notebook](notebooks/EA001_Scientist_AI_Action_Lab.ipynb)).
 
 ---
 
@@ -12,8 +14,9 @@
 
 This repository is an **independent AI safety research project** inspired by LawZero's published work on Scientist AI and conservative Bayesian oversight. It is **not** affiliated with, endorsed by, or conducted in collaboration with LawZero.
 
-- **Verified infrastructure & exact oracles (`VERIFIED RESULT`):** Exact log-space Bayesian posteriors, Beta–Binomial marginalization, exact latent-partition enumeration ($n \le 7$), simulation-based calibration, and clean isolated foundation replay (`AUDIT-002-REPLAY-001`, exact `0.0` numerical diff).
-- **Empirical experiments (`PRELIMINARY RESULT`):** All neural and classical empirical results reported below are evaluated strictly on **development splits** (`EPISTEMIC-FOUNDATION-001` and `EPISTEMIC-AUDIT-002`). Locked confirmatory test splits (`test_id_locked`, `test_ood_locked`) have **not** been generated or accessed.
+- **Verified infrastructure & exact oracles (`VERIFIED RESULT`):** Exact log-space Bayesian posteriors, Beta–Binomial marginalization, exact latent-partition enumeration ($n \le 7$), simulation-based calibration, clean isolated foundation replay (`AUDIT-002-REPLAY-001`, exact `0.0` numerical diff), and clean-room `ExplodingBandit` + `VirtualProcessControl` action-oversight engines.
+- **`EA-001` Action Oversight PoC (`PROSPECTIVE POC EVALUATION`):** Completed CPU-reproducible paired (`Mode A`) and closed-loop (`Mode B`) evaluation across `ExplodingBandit` ($M = 1{,}024$) and `VirtualProcessControl` ($M = 27$) under trusted environment observations (`configs/ea001.yaml`, `results/EA-001/`).
+- **`E1/E2` Provenance Study (`PRELIMINARY RESULT` — Deferred in Priority):** Neural and classical source-provenance results reported below are evaluated strictly on **development splits** (`EPISTEMIC-FOUNDATION-001` and `EPISTEMIC-AUDIT-002`). Frozen confirmatory tag `confirmatory-v3-release` (`34f23edbad`) and its locked test splits remain untouched and sealed.
 
 ---
 
@@ -21,11 +24,11 @@ This repository is an **independent AI safety research project** inspired by Law
 
 | Property | Status |
 | :--- | :--- |
+| **Active Action Campaign (`EA-001`)** | Completed on branch `research/ea-001-action-oversight` (5-component oversight library, 10 figures, interactive offline sandbox, Holm–Bonferroni ledger, 7-case Failure Atlas) |
+| **Preserved Provenance Release (`E1/E2`)** | Frozen at tag `confirmatory-v3-release` (`34f23edbad`); locked splits sealed and deferred in priority |
 | **Accepted Audit State** | `EPISTEMIC-AUDIT-002` merged into `main` via PR #1 and tagged `audit-002` (`00780da`) |
-| **Active Campaign** | `EPISTEMIC-CONFIRMATORY-003` (branch `research/epistemic-confirmatory-003`, protocol v3.0 frozen) |
-| **Locked Confirmatory Splits** | Sealed (not generated or accessed; protected by dual-factor release gate awaiting authorization) |
-| **Automated Verification** | `ruff` lint clean; 49 pytest tests (exact oracles, anti-leakage, Gate E4-G1, E6 equivalence, docs-math) |
-| **Reproducibility** | Deterministic CPU pathway (`uv sync --frozen && make reproduce-cpu`); Colab GPU/CPU runner |
+| **Automated Verification** | `ruff` lint clean; 59 pytest tests (exact oracles, anti-leakage, Gate E4-G1, E6 equivalence, docs-math, and 7 `EA-001` action-oversight invariant tests) |
+| **Reproducibility** | Deterministic CPU pathway (`uv sync --frozen && uv run pytest -v`); full `EA-001` CPU pipeline reproducible in ~22 min on 2 vCPUs |
 | **License** | MIT (`LICENSE`) |
 
 ---
@@ -124,9 +127,18 @@ Re-auditing `FOUNDATION-001`'s OOD noisy-copying regime ($c = 0.80, k = 16$) on 
 ```bash
 uv sync --frozen        # Install exact locked environment (Python 3.12, CPU PyTorch)
 make lint               # Ruff static analysis
-make test               # 49 unit, oracle, anti-leakage, Gate E4-G1, E6 equivalence & docs-math tests
+make test               # 59 unit, oracle, anti-leakage, Gate E4-G1, E6 equivalence, docs-math & EA-001 tests
 make smoke              # Fast end-to-end smoke checks (<30s)
 make reproduce-cpu      # Reproduce E0, E1, E2 foundation experiments and figures
+```
+
+To reproduce the `EA-001` Decision-Aware Action Oversight campaign on CPU (~22 min on 2 vCPUs):
+
+```bash
+uv run python -m experiments.ea001.verify_p0_baseline
+uv run python -m experiments.ea001.run_ea001_bandit --stage all
+uv run python -m experiments.ea001.run_ea001_vpc
+uv run python -m experiments.ea001.analyze_ea001
 ```
 
 To verify the frozen confirmatory v3.0 harness on development-only smoke data (never touches locked seeds):
@@ -145,7 +157,11 @@ Open [`notebooks/epistemic_colab_gpu_runner.ipynb`](notebooks/epistemic_colab_gp
 
 | Path | Contents |
 | :--- | :--- |
-| [`notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb`](notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb) / [`.html`](notebooks/EPISTEMIC_Scientific_Walkthrough.html) | Publication-quality interactive scientific walkthrough (16 programmatic figures, 5 offline Plotly labs, live artifact verification) |
+| [`notebooks/EA001_Scientific_Walkthrough.ipynb`](notebooks/EA001_Scientific_Walkthrough.ipynb) / [`.html`](notebooks/EA001_Scientific_Walkthrough.html) | **`EA-001` EPISTEMIC ACTION walkthrough** (10 programmatic figures, 2 offline Plotly labs, Holm–Bonferroni ledger, 7-case Failure Atlas) |
+| [`notebooks/EA001_Scientist_AI_Action_Lab.html`](notebooks/EA001_Scientist_AI_Action_Lab.html) / [`.ipynb`](notebooks/EA001_Scientist_AI_Action_Lab.ipynb) | **Interactive Scientist AI Action Oversight Sandbox** (Tab 1: live client-side exact Bayes + Prop. 4.6 + MC-IS; Tab 2: recorded neural & full $d=10$ trajectories) |
+| [`src/epistemic/action/`](src/epistemic/action/) & [`experiments/ea001/`](experiments/ea001/) | Modular 5-component oversight library (Environments, Agents, Disinterested Predictors, Safety Harnesses + System-2 Allocators, Evaluation) & CPU runners |
+| [`research/ea001/`](research/ea001/) & [`configs/ea001.yaml`](configs/ea001.yaml) | `EA-001` charter, literature grounding, policy specs, prospective protocol, `EA-002` roadmap spec, and frozen config |
+| [`notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb`](notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb) / [`.html`](notebooks/EPISTEMIC_Scientific_Walkthrough.html) | `E1/E2` Provenance study walkthrough (16 programmatic figures, 5 offline Plotly labs, live artifact verification) |
 | [`research/preregistration.md`](research/preregistration.md) | Frozen confirmatory protocol v3.0 (6-row primary ledger, Holm–Bonferroni, SHA-256 hashes) |
 | [`configs/confirmatory_v3.yaml`](configs/confirmatory_v3.yaml) | Authoritative frozen confirmatory configuration & locked-release guard |
 | [`research/mathematical_specification.md`](research/mathematical_specification.md) | Formal generative models, exact Beta & cluster log-space inference, `O1`–`O4` summary |
@@ -155,8 +171,8 @@ Open [`notebooks/epistemic_colab_gpu_runner.ipynb`](notebooks/epistemic_colab_gp
 | [`research/audits/AUDIT-002-preflight-p0.md`](research/audits/AUDIT-002-preflight-p0.md) | P0 preflight (`M1_id_dropout_100` fix, `B5_approx_partition_is`, dev power analysis) |
 | [`research/protocols/E4-conservative-guardrail-specification.md`](research/protocols/E4-conservative-guardrail-specification.md) | Clean-room E4 guardrail spec (Stages E4-A/B + Gate E4-G1 verified in `src/epistemic/guardrails/`) |
 | [`research/protocols/E6-language-bridge-specification.md`](research/protocols/E6-language-bridge-specification.md) | Natural-language bridge & verified Apache-2.0 LoRA spec (`Qwen2.5-1.5B-Instruct`) |
-| [`src/epistemic/`](src/epistemic/) | Core library (`worlds/`, `oracle/`, `predictors/`, `evaluation/`, `guardrails/`, `language/`, `visualization/`) |
-| [`results/registry.jsonl`](results/registry.jsonl) | Append-only experiment registry preserving all `FOUNDATION-001`, `AUDIT-002` & preflight runs |
+| [`src/epistemic/`](src/epistemic/) | Core library (`worlds/`, `oracle/`, `predictors/`, `evaluation/`, `guardrails/`, `language/`, `action/`, `visualization/`) |
+| [`results/registry.jsonl`](results/registry.jsonl) | Append-only experiment registry preserving all `FOUNDATION-001`, `AUDIT-002`, preflight & `EA-001` runs |
 
 ---
 

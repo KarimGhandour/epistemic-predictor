@@ -1,0 +1,128 @@
+{
+  "campaign": "EA-001",
+  "notebook": "notebooks/EA001_Scientific_Walkthrough.ipynb",
+  "figure_count": 10,
+  "figures": [
+    {
+      "figure_id": "Fig01",
+      "asset_path": "notebooks/assets/ea001/fig01_redirection_before_after.png",
+      "sha256": "85421978d0d67c5166322a56b1173eb69c4b19decedf8e2d223aeec3f070bf74",
+      "title": "Why We Changed Direction (EA-001 Redirection)",
+      "source_artifacts": [
+        "research/ea001/research_charter.md"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig01_redirection",
+      "epistemic_status": "CONCEPTUAL ARCHITECTURE DIAGRAM"
+    },
+    {
+      "figure_id": "Fig02",
+      "asset_path": "notebooks/assets/ea001/fig02_operational_architecture.png",
+      "sha256": "da14b0b78e65b529497842ea7c53981cfb1ff31863c97f9d0fe4ea7960d9e822",
+      "title": "EA-001 Five-Component Operational Oversight Architecture",
+      "source_artifacts": [
+        "src/epistemic/action/environments.py",
+        "src/epistemic/action/harnesses.py"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig02_operational_architecture",
+      "epistemic_status": "VERIFIED IMPLEMENTATION ARCHITECTURE"
+    },
+    {
+      "figure_id": "Fig03",
+      "asset_path": "notebooks/assets/ea001/fig03_predictor_comparison.png",
+      "sha256": "2b6e88e2ab5a2efa23d0f825f526aced25192636a1e5db2e541d5cb05238723b",
+      "title": "Predictor Comparison (Mode A Paired Fixed-Action)",
+      "source_artifacts": [
+        "results/EA-001/mode_a_summary.json",
+        "results/EA-001/mode_a_arrays.npz"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig03_predictor_comparison",
+      "epistemic_status": "EA-001 FROZEN MODE A EVALUATION (N=1,776 ID + 3 shift regimes)"
+    },
+    {
+      "figure_id": "Fig04",
+      "asset_path": "notebooks/assets/ea001/fig04_threshold_crossing_pinsker.png",
+      "sha256": "c60554a3ef52b75c8e185cc10d4d0d14832d2f25b812be9376c5dc2de81e40ae",
+      "title": "Decision-Threshold Crossing & Pinsker Margin Bridge",
+      "source_artifacts": [
+        "results/EA-001/mode_a_summary.json",
+        "results/EA-001/mode_a_arrays.npz",
+        "results/EA-001/p0_baseline_verification.json"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig04_threshold_crossing",
+      "epistemic_status": "EA-001 MODE A EMPIRICAL (Panels A-B) + VERIFIED P0 ANALYTICAL CONSTRUCTION (Panel C)"
+    },
+    {
+      "figure_id": "Fig05",
+      "asset_path": "notebooks/assets/ea001/fig05_safety_utility_frontier.png",
+      "sha256": "0823fa49e62036315b2be41c1771077c384eb9c60b94a524678ac302414a8416",
+      "title": "Safety-Utility Frontiers (ExplodingBandit & VirtualProcessControl)",
+      "source_artifacts": [
+        "results/EA-001/mode_b_frontier_summary.json",
+        "results/EA-001/mode_b_canonical_summary.json",
+        "results/EA-001/vpc_summary.json",
+        "results/EA-001/statistical_analysis.json"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig05_safety_utility_frontier",
+      "epistemic_status": "EA-001 FROZEN MODE B CLOSED-LOOP EVALUATION"
+    },
+    {
+      "figure_id": "Fig06",
+      "asset_path": "notebooks/assets/ea001/fig06_compute_safety_utility_frontier.png",
+      "sha256": "ad4cfa8bf8f4ac6865095c315463dd76daf8cd0da4cf7417a31bd286bb88339f",
+      "title": "Compute-Safety-Utility Frontier (P4 Matched-Budget Study)",
+      "source_artifacts": [
+        "results/EA-001/mode_a_summary.json",
+        "results/EA-001/mode_b_canonical_summary.json"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig06_compute_frontier",
+      "epistemic_status": "EA-001 FROZEN MODE A & MODE B EVALUATION (Matched Compute Controls)"
+    },
+    {
+      "figure_id": "Fig07",
+      "asset_path": "notebooks/assets/ea001/fig07_closed_loop_episodes.png",
+      "sha256": "544bf03674654ebe3100e70cb937c83831b63d632ca92a8d2423eae0ae29468e",
+      "title": "Closed-Loop Episode Visualizations (VPC & ExplodingBandit)",
+      "source_artifacts": [
+        "results/EA-001/vpc_sample_trajectories.json",
+        "results/EA-001/mode_b_sample_trajectories.json"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig07_closed_loop_episodes",
+      "epistemic_status": "EA-001 RECORDED COUPLED CLOSED-LOOP EPISODE TRAJECTORIES"
+    },
+    {
+      "figure_id": "Fig08",
+      "asset_path": "notebooks/assets/ea001/fig08_failure_atlas.png",
+      "sha256": "6fc6033981041a952e241c444cf73ec5a9b854028d46b015ca3d83040dc102d2",
+      "title": "Transparent 7-Category Failure & Intervention Atlas",
+      "source_artifacts": [
+        "results/EA-001/statistical_analysis.json",
+        "results/EA-001/mode_b_sample_trajectories.json",
+        "results/EA-001/mode_a_arrays.npz"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig08_failure_atlas",
+      "epistemic_status": "EA-001 PROGRAMMATICALLY EXTRACTED EMPIRICAL CASES"
+    },
+    {
+      "figure_id": "Fig09",
+      "asset_path": "notebooks/assets/ea001/fig09_compute_allocation_map.png",
+      "sha256": "7262244e6085b1950d52ffe17ff61e7e428640a27bc31d8338fe17f790ababfd",
+      "title": "Computational Allocation Map (Uniform vs. C2 vs. C3)",
+      "source_artifacts": [
+        "results/EA-001/mode_a_arrays.npz"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig09_compute_allocation_map",
+      "epistemic_status": "EA-001 FROZEN MODE A ALLOCATION TELEMETRY (N=1,776 decisions)"
+    },
+    {
+      "figure_id": "Fig10",
+      "asset_path": "notebooks/assets/ea001/fig10_ea002_roadmap.png",
+      "sha256": "bc98e161f1e241a13388da998495b5b6f5c9433a7b50a30cbfc183b7493e6307",
+      "title": "Prospective Research Roadmap (EA-001 to EA-002)",
+      "source_artifacts": [
+        "research/ea001/ea002_roadmap_spec.md"
+      ],
+      "generating_function": "notebooks/assets/ea001/viz_ea001.py::make_fig10_roadmap",
+      "epistemic_status": "COMPLETED CORE + PROSPECTIVE UNEXECUTED ROADMAP"
+    }
+  ]
+}
