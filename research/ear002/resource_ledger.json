@@ -20,7 +20,47 @@
       "wall_seconds": 42.67337124299979,
       "cpu_seconds": 42.56241891,
       "peak_rss_mib": 295.7890625
+    },
+    "pilot_analysis": {
+      "wall_seconds": 1.9853902290001315,
+      "cpu_seconds": 1.9817624529999995,
+      "peak_rss_mib": 289.19140625
+    },
+    "prospective": {
+      "wall_seconds": 233.26560149400007,
+      "cpu_seconds": 232.79889181199997,
+      "peak_rss_mib": 357.0234375
+    },
+    "prospective_analysis": {
+      "wall_seconds": 4.189582015999804,
+      "cpu_seconds": 4.184577407,
+      "peak_rss_mib": 325.22265625
+    },
+    "post_implementation_focused_recheck": {
+      "wall_seconds": 4.193,
+      "cpu_seconds": 4.178,
+      "passed": 6
+    },
+    "full_suite_before_doc_correction": {
+      "wall_seconds": 26.331,
+      "cpu_seconds": 28.819,
+      "passed": 77,
+      "failed": 1
+    },
+    "final_full_suite": {
+      "wall_seconds": 24.969,
+      "cpu_seconds": 27.306,
+      "passed": 78,
+      "failed": 0
+    },
+    "plot_recheck": {
+      "wall_seconds": 5.204,
+      "cpu_seconds": 5.187
     }
   },
-  "nominal_remaining_cpu_core_hours": 13.767268772525002
+  "nominal_remaining_cpu_core_hours": 13.682697874838334,
+  "total_measured_wall_seconds": 372.26894498199977,
+  "total_measured_cpu_core_hours": 0.10520212516166666,
+  "nominal_initial_assignment_remaining_cpu_core_hours": 1.8947978748383334,
+  "unmetered_overhead": "Small inspections, initial focused test invocation and first plot invocation were not independently timed. Prior cloud setup and pilot consumption remains unknown. Totals sum unit wall times, even where units overlapped."
 }

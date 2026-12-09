@@ -1,10 +1,32 @@
 {
   "campaign": "EAR002-P0-EA005-001",
-  "phase": "prospective evidence analyzed",
+  "phase": "first commission complete",
+  "starting_commit": "930079a50fe745aba6cceb9d29bff2f172d04f03",
+  "prospective_protocol_commit": "2750e941a9b2b23d00f84382bf0ab05017efeeba",
+  "evidence_checkpoint_commit": "6d9fa70",
   "last_valid_checkpoint": "results/EAR-002/ea005/prospective_summary.json",
-  "completed": ["P0-A", "P0-B", "P0-C", "P0-D", "EA-005A/B pilot", "EA-005A/B frozen evaluation", "analysis and figure validation"],
-  "pending": ["complete scientific handover"],
-  "next_command": ".venv/bin/python -m experiments.ear002.analyze_ea005 --stage prospective",
-  "required_artifacts": ["configs/ear002.yaml", "results/EAR-002/ea005/prospective"],
-  "known_blockers": []
+  "completed": [
+    "P0-A through P0-D",
+    "EA-005A/B exploratory pilot",
+    "four locked primary contrasts",
+    "six prospective regimes",
+    "paired statistics",
+    "failure atlas",
+    "figure provenance",
+    "scientific handover"
+  ],
+  "pending": [
+    "Scientific Director review and next commission"
+  ],
+  "next_command": "cd /workspace/epistemic-predictor && cat research/ear002/EA005_INITIAL_REPORT.md",
+  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea005 --stage prospective",
+  "required_artifacts": [
+    "configs/ear002.yaml",
+    "results/EAR-002/ea005/pilot",
+    "results/EAR-002/ea005/prospective"
+  ],
+  "known_blockers": [
+    "Prior workspace uncommitted pilot and its CPU accounting were unavailable.",
+    "Full historical paired D6 outcomes were not published."
+  ]
 }
