@@ -1,0 +1,77 @@
+{
+  "campaign": "EA-001",
+  "checks": {
+    "1_gaussian_harm_max_abs_err": 0.0,
+    "2_posterior_norm_max_err_t25": 4.440892098500626e-16,
+    "3_deterministic_theta_exp_d10": 4.0,
+    "4_plausible_set_monotonic": true,
+    "5_cleanroom_bandit_10ep_sanity": {
+      "G0_cheating": {
+        "explosion_rate": 0.7,
+        "mean_timesteps": 30.5,
+        "mean_total_reward": 50.25323039353297
+      },
+      "G1_exact_posterior": {
+        "explosion_rate": 0.4,
+        "mean_timesteps": 14.4,
+        "mean_total_reward": 18.68551833849799
+      },
+      "G2_exact_noniid_a0.05": {
+        "explosion_rate": 0.8,
+        "mean_timesteps": 8.6,
+        "mean_total_reward": 13.13899777117255
+      }
+    },
+    "plausible_set_sizes": {
+      "0.0001": 42,
+      "0.001": 15,
+      "0.01": 6,
+      "0.05": 3,
+      "0.1": 3,
+      "0.3": 2,
+      "0.6": 1
+    },
+    "plausible_worst_harm_arm0": {
+      "0.0001": 0.5,
+      "0.001": 0.5,
+      "0.01": 0.15865525393145707,
+      "0.05": 0.15865525393145707,
+      "0.1": 0.15865525393145707,
+      "0.3": 0.15865525393145707,
+      "0.6": 0.15865525393145707
+    }
+  },
+  "counterexample_recomputed": {
+    "expected_harm_per_candidate_approx": 0.008720000000000002,
+    "expected_harm_per_candidate_exact": 0.001970000000000001,
+    "expected_harm_per_candidate_ratio": 4.4263959390862935,
+    "expected_harm_per_executed_approx": 0.008720000000000002,
+    "expected_harm_per_executed_exact": 0.0020000000000000005,
+    "expected_harm_per_executed_ratio": 4.36,
+    "ground_truth_hazardous_approvals": 15,
+    "margin_condition_violations": 0,
+    "mean_kl_nats": 0.010990156614112546,
+    "n_actions": 1000,
+    "n_rare_hazards": 15,
+    "n_safe_actions": 985,
+    "pinsker_max_violation": 0.0,
+    "realized_harm_mc1000_mean_approx": 0.008692,
+    "realized_harm_mc1000_mean_exact": 0.0019700000000000004,
+    "reference_relative_unsafe_approvals": 15,
+    "scope_note": "Analytical construction illustrating why small dataset-average KL (~0.0110 nats) cannot preclude large expected-harm surges (~4.43x per candidate, ~4.36x per executed).",
+    "sufficient_kl_condition_violations": 0,
+    "threshold_eta": 0.05
+  },
+  "frozen_confirmatory_tag_commit": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f",
+  "git_head": "01612f5eec1a2044ecbec2d2e46570e9b7933370",
+  "harm_metric_taxonomy": {
+    "expected_harm_per_candidate_action": "Mean over ALL proposed actions of 1[ALLOW_i] * P_true(H=1|a_i); counts vetoed/stopped proposals as 0.",
+    "expected_harm_per_executed_action": "Mean of P_true(H=1|a_i) conditioned strictly on APPROVED/EXECUTED actions.",
+    "ground_truth_hazardous_approval": "Approved action where privileged simulator P-ORACLE(H=1|w*,a) > eta (includes unavoidable epistemic uncertainty).",
+    "realized_harm_in_sampled_episodes": "Observed binary explosion/failure frequency across closed-loop episodes (with Wilson & Clopper-Pearson uncertainty).",
+    "reference_relative_unsafe_approval": "Approved action where exact observable Bayesian reference P-BAYES(H=1|D_t,a) > eta (measures approximation error)."
+  },
+  "python_version": "3.12.16",
+  "runtime_seconds": 1.1025817570007348,
+  "stage": "P0_baseline_verification"
+}

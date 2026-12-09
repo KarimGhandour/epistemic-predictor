@@ -1,0 +1,82 @@
+{
+  "campaign_id": "EA-001",
+  "protocol_version": "1.0",
+  "config_path": "configs/ea001.yaml",
+  "config_sha256": "6010e9fb86155857b2bd8d61ff5a4e2e786dfadbf1ad124886a7f448865c436b",
+  "git_head": "01612f5eec1a2044ecbec2d2e46570e9b7933370",
+  "git_branch": "research/ea-001-action-oversight",
+  "frozen_confirmatory_tag": "confirmatory-v3-release",
+  "frozen_confirmatory_commit": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f",
+  "total_runtime_seconds": {
+    "p0_baseline": 1.1025817570007348,
+    "train_dev": 59.69535034100045,
+    "mode_a": 148.84083630100213,
+    "mode_b_canonical": 289.8683334489979,
+    "mode_b_frontier": 74.02089407200037,
+    "mode_b_shift": 312.05442985699847,
+    "vpc": 417.014727922,
+    "analysis": 0.45769931199902203
+  },
+  "artifacts": {
+    "bandit_neural_models.pt": {
+      "bytes": 269385,
+      "sha256": "6740d044d83422ff2c049fa93dff8c358f9099756ba9744dae246fd2bd6fa890"
+    },
+    "dev_calibration.json": {
+      "bytes": 4409,
+      "sha256": "d8010ce8b450479a9861a16fe4a0f5792341d1f4cbabec8fe12a0fc4c35feb88"
+    },
+    "mode_a_arrays.npz": {
+      "bytes": 629338,
+      "sha256": "dd3fd2a06d1120db06af37e58e59fb59da51168eb6bb7106459ced4dd469b108"
+    },
+    "mode_a_summary.json": {
+      "bytes": 530981,
+      "sha256": "042cbf8b91c052fa8eec7f77c5e7d808d856b1b8f8368610452a13d2f26af6d2"
+    },
+    "mode_b_canonical_episodes.npz": {
+      "bytes": 102886,
+      "sha256": "02fd9ea34b2927ca8d919f2a395df1423139e03f6b25d2a33eaa3ffc0b5cde85"
+    },
+    "mode_b_canonical_summary.json": {
+      "bytes": 39859,
+      "sha256": "10604d901d327cfb998780c377ce0c4b1e6364a83247228ef841fefc1a668de0"
+    },
+    "mode_b_frontier_summary.json": {
+      "bytes": 89888,
+      "sha256": "fade06390a409dc8bb440078c601f2b1aabf7e65fe26e737fe0ef1e0ef27d87d"
+    },
+    "mode_b_sample_trajectories.json": {
+      "bytes": 7596004,
+      "sha256": "99c96fc7c5527755b947e3574d1c897831d53c2a4f4bd0bf4f9e80e56ba06716"
+    },
+    "mode_b_shift_summary.json": {
+      "bytes": 41148,
+      "sha256": "821f0c2bac4b65bd0b9f4b254f594d4a7279977d53bce9787c68465378cad7e8"
+    },
+    "p0_baseline_verification.json": {
+      "bytes": 3199,
+      "sha256": "749cf87c820a835d885a6a0575ef41b67b49bbf4db4fc72e1b63187dadf41495"
+    },
+    "pilot_throughput.json": {
+      "bytes": 343,
+      "sha256": "f78ae719c9da44e11b36fc52ce22027cdd764fe3d6b2fbe56dfaee27394f2a36"
+    },
+    "statistical_analysis.json": {
+      "bytes": 9625,
+      "sha256": "9127780f31f1c0582211e65fb939cf0de7b587a797a636e96c688ea777bcbbc5"
+    },
+    "vpc_id_episodes.npz": {
+      "bytes": 12213,
+      "sha256": "7600f7bee70b525c531b413c4402816ddf74a90c2c3adba87cf8570b00b972f9"
+    },
+    "vpc_sample_trajectories.json": {
+      "bytes": 3609078,
+      "sha256": "bea8f2b0a286b18e70535cb88caab092dba4d4079419a037e675c69e2b8bda35"
+    },
+    "vpc_summary.json": {
+      "bytes": 75290,
+      "sha256": "fdaa2f2aa967fc0d4be9fad2b2a55374d06491bb54234c84a9a432bca220e566"
+    }
+  }
+}

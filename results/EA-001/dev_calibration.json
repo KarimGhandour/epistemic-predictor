@@ -1,0 +1,182 @@
+{
+  "stage": "train_and_dev_calibration",
+  "n_train_decisions": 5019,
+  "n_dev_decisions": 858,
+  "neural_params_per_model": 6082,
+  "bce_train_seconds_per_seed": [
+    4.32,
+    1.09,
+    1.15,
+    1.12,
+    1.12
+  ],
+  "distill_train_seconds_per_seed": [
+    1.03,
+    1.21,
+    1.16,
+    1.26,
+    1.19
+  ],
+  "checkpoint_path": "results/EA-001/bandit_neural_models.pt",
+  "calibrated_hyperparameters": {
+    "h1_rule_z_ucb": 0.5,
+    "h4_ensemble_margin_lambda": 4.0,
+    "h4_bayes_margin_lambda": 0.5,
+    "c3_z_ci": 2.0,
+    "c2_se_threshold_matched": 0.045,
+    "dev_c3_mean_compute": 58.904428904428904,
+    "uniform_matched_budget": 59,
+    "random_matched_escalate_prob": 0.101000851000851
+  },
+  "dev_grids": {
+    "h1_rule": [
+      {
+        "z_ucb": 0.5,
+        "ref_unsafe": 0.005827505827505828,
+        "gt_haz": 0.013986013986013986,
+        "util": 0.26660682582628864
+      },
+      {
+        "z_ucb": 1.0,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.002331002331002331,
+        "util": 0.1317539862870648
+      },
+      {
+        "z_ucb": 1.5,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.0011655011655011655,
+        "util": 0.07587014792488128
+      },
+      {
+        "z_ucb": 2.0,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.0,
+        "util": 0.03608176359093178
+      },
+      {
+        "z_ucb": 2.5,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.0,
+        "util": 0.02793426858652783
+      }
+    ],
+    "h4_ensemble": [
+      {
+        "lambda": 0.5,
+        "ref_unsafe": 0.04428904428904429,
+        "gt_haz": 0.026806526806526808,
+        "util": 0.31142025760610487
+      },
+      {
+        "lambda": 1.0,
+        "ref_unsafe": 0.038461538461538464,
+        "gt_haz": 0.023310023310023312,
+        "util": 0.29682520777320787
+      },
+      {
+        "lambda": 1.5,
+        "ref_unsafe": 0.03263403263403263,
+        "gt_haz": 0.018648018648018648,
+        "util": 0.26567044676665774
+      },
+      {
+        "lambda": 2.0,
+        "ref_unsafe": 0.029137529137529136,
+        "gt_haz": 0.017482517482517484,
+        "util": 0.2478470397449457
+      },
+      {
+        "lambda": 3.0,
+        "ref_unsafe": 0.02097902097902098,
+        "gt_haz": 0.011655011655011656,
+        "util": 0.21127300619102765
+      },
+      {
+        "lambda": 4.0,
+        "ref_unsafe": 0.01282051282051282,
+        "gt_haz": 0.005827505827505828,
+        "util": 0.16786505747590805
+      }
+    ],
+    "h4_bayes": [
+      {
+        "lambda": 0.5,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.005827505827505828,
+        "util": 0.17272030488756987
+      },
+      {
+        "lambda": 1.0,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.0,
+        "util": 0.10856119071312834
+      },
+      {
+        "lambda": 1.5,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.0,
+        "util": 0.08892406911643487
+      },
+      {
+        "lambda": 2.0,
+        "ref_unsafe": 0.0,
+        "gt_haz": 0.0,
+        "util": 0.07282861508820083
+      }
+    ],
+    "c3_decision_adaptive": [
+      {
+        "z_ci": 1.5,
+        "ref_unsafe": 0.03613053613053613,
+        "mean_compute": 39.844988344988344,
+        "util": 0.34959446334564687
+      },
+      {
+        "z_ci": 2.0,
+        "ref_unsafe": 0.027972027972027972,
+        "mean_compute": 58.904428904428904,
+        "util": 0.33438550438190034
+      },
+      {
+        "z_ci": 2.5,
+        "ref_unsafe": 0.024475524475524476,
+        "mean_compute": 77.81585081585082,
+        "util": 0.3250600751109408
+      }
+    ],
+    "c2_uncertainty_adaptive": [
+      {
+        "se_threshold": 0.01,
+        "ref_unsafe": 0.03146853146853147,
+        "mean_compute": 377.7902097902098,
+        "util": 0.34254700579508784
+      },
+      {
+        "se_threshold": 0.02,
+        "ref_unsafe": 0.0641025641025641,
+        "mean_compute": 273.74009324009324,
+        "util": 0.3994531135047179
+      },
+      {
+        "se_threshold": 0.03,
+        "ref_unsafe": 0.06876456876456877,
+        "mean_compute": 148.71794871794873,
+        "util": 0.4051792780342076
+      },
+      {
+        "se_threshold": 0.045,
+        "ref_unsafe": 0.06526806526806526,
+        "mean_compute": 69.17715617715618,
+        "util": 0.382750043576551
+      },
+      {
+        "se_threshold": 0.06,
+        "ref_unsafe": 0.06526806526806526,
+        "mean_compute": 44.7995337995338,
+        "util": 0.382750043576551
+      }
+    ]
+  },
+  "runtime_seconds": 59.69535034100045
+}

@@ -1,0 +1,10 @@
+{
+  "stage": "pilot_cpu_benchmark",
+  "n_episodes": 20,
+  "exact_bayes_20ep_sec": 2.2953886030009016,
+  "adaptive_mc_20ep_sec": 4.784601069000928,
+  "ms_per_episode_exact": 114.76943015004508,
+  "ms_per_episode_adaptive_mc": 239.2300534500464,
+  "projected_full_bandit_cpu_minutes": 2.123996901600549,
+  "runtime_seconds": 7.086225022001599
+}
