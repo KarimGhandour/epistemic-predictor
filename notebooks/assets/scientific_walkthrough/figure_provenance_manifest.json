@@ -1,0 +1,328 @@
+{
+  "notebook": "notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb",
+  "frozen_release_tag": "confirmatory-v3-release",
+  "frozen_release_commit": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f",
+  "figure_count": 16,
+  "figures": [
+    {
+      "figure_id": "Fig01",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig01_scientist_ai_and_oversight.png",
+      "sha256": "5c6199f583fdcd2e8b88e984162634a865a99be0b560adeb1dbfdc82f3113ef8",
+      "title": "Agentic AI vs. Scientist AI and Conservative Runtime Oversight Architecture",
+      "visuals_covered": [
+        "Visual 01",
+        "Visual 02"
+      ],
+      "experiment_ids": [
+        "CONCEPTUAL"
+      ],
+      "source_artifacts": [
+        "research/literature_review.md",
+        "research/protocols/E4-conservative-guardrail-specification.md"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig01_scientist_ai_and_oversight",
+      "epistemic_status": "CONCEPTUAL ILLUSTRATION (Grounded in Bengio et al., 2025a, 2025b; Fornasiere et al., 2026; Bengio, Richardson et al., 2026)"
+    },
+    {
+      "figure_id": "Fig02",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig02_pgm_and_reference_hierarchy.png",
+      "sha256": "20c29b62030069de7258346d00317edc8f95994fd9939e5d6dd3c852198b4702",
+      "title": "Probabilistic Graphical Model, Anti-Leakage Firewall, and Repaired Reference Hierarchy Cross-Term Check",
+      "visuals_covered": [
+        "Visual 03",
+        "Visual 05"
+      ],
+      "experiment_ids": [
+        "E1-SOURCE-DROPOUT-003"
+      ],
+      "source_artifacts": [
+        "research/mathematical_specification.md",
+        "research/audits/AUDIT-002-information-matching.md",
+        "results/E1-SOURCE-DROPOUT-003/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig02_pgm_and_reference_hierarchy",
+      "epistemic_status": "MATHEMATICAL SPECIFICATION + PRELIMINARY DEV AUDIT (N = 1,000 worlds, 5 seeds)"
+    },
+    {
+      "figure_id": "Fig03",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig03_duplication_lab.png",
+      "sha256": "d77e0457945860a3134843bd117542890278447ff007c3cfa197eecad9a4c15b",
+      "title": "Evidence Duplication Laboratory: Independent vs. Shared-Origin Posteriors and Empirical Drift D_k",
+      "visuals_covered": [
+        "Visual 04"
+      ],
+      "experiment_ids": [
+        "E0-ORACLE-001",
+        "E2-PILOT-002"
+      ],
+      "source_artifacts": [
+        "results/E0-ORACLE-001/summary.json",
+        "results/E2-PILOT-002/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig03_duplication_lab",
+      "epistemic_status": "VERIFIED EXACT THEORY + E0 ORACLE VALIDATION + E2 DEV PILOT (5 seeds)"
+    },
+    {
+      "figure_id": "Fig04",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig04_pipeline_and_timeline.png",
+      "sha256": "44ddc7fe2f29c531a8d45bd57f254628301d4247a90e5fe27dbe55569667cdc8",
+      "title": "Experimental Pipeline, Information Firewall, and Campaign Progression Timeline",
+      "visuals_covered": [
+        "Visual 06",
+        "Visual 08"
+      ],
+      "experiment_ids": [
+        "AUDIT-002-REPLAY-001",
+        "PREFLIGHT-POWER-001",
+        "PREFLIGHT-R3-R4-001"
+      ],
+      "source_artifacts": [
+        "configs/confirmatory_v3.yaml",
+        "research/CAMPAIGN-STATE.md",
+        "results/AUDIT-002-REPLAY-001/comparison.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig04_pipeline_and_timeline",
+      "epistemic_status": "VERIFIED REPOSITORY ARCHITECTURE & GIT HISTORY"
+    },
+    {
+      "figure_id": "Fig05",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig05_neural_architectures.png",
+      "sha256": "e369feac01d39bc26063e77489f6a54ccae1a2cd523187a5ad5d4846360a0eb8",
+      "title": "Programmatic Neural Architecture Diagrams with Exact Tensor Shapes and Parameter Counts",
+      "visuals_covered": [
+        "Visual 07"
+      ],
+      "experiment_ids": [
+        "DEV-DEVICE-BENCHMARK-V3"
+      ],
+      "source_artifacts": [
+        "src/epistemic/predictors/neural.py",
+        "results/DEV-DEVICE-BENCHMARK-V3/device_benchmark.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig05_neural_architectures",
+      "epistemic_status": "VERIFIED IMPLEMENTATION SPECIFICATION (Exact PyTorch modules & parameter counts)"
+    },
+    {
+      "figure_id": "Fig06",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig06_finding_a_source_shortcuts.png",
+      "sha256": "55d3bd67894f8961f0d60470799b929a75fc4c262547394aa7c021dba9492679",
+      "title": "Finding A: Source-Identity Shortcut Hypothesis and 5-Seed Dropout Response Curves (With Remediated 100% Control)",
+      "visuals_covered": [
+        "Visual 09",
+        "Visual 10"
+      ],
+      "experiment_ids": [
+        "E1-SOURCE-DROPOUT-003",
+        "E1-PREFLIGHT-DROPOUT100-001"
+      ],
+      "source_artifacts": [
+        "results/E1-SOURCE-DROPOUT-003/summary.json",
+        "results/E1-SOURCE-DROPOUT-003/per_seed.csv",
+        "results/E1-PREFLIGHT-DROPOUT100-001/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig06_finding_a_source_shortcuts",
+      "epistemic_status": "PRELIMINARY DEV RESULT (N_eval = 1,000 worlds, S = 5 seeds, 1 source pool)"
+    },
+    {
+      "figure_id": "Fig07",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig07_finding_a_r3_and_shift.png",
+      "sha256": "b2769dc4bc48f2ef7ef47978bd0810fa2af9fb9add636091b521cf31ff8a4c4e",
+      "title": "Finding A: R3 Unknown-Source Fallback Hardening and Stale Source-Identity Override Under Reliability Shift",
+      "visuals_covered": [
+        "Visual 11",
+        "Visual 12"
+      ],
+      "experiment_ids": [
+        "PREFLIGHT-R3-R4-001",
+        "E1-SOURCE-DROPOUT-003"
+      ],
+      "source_artifacts": [
+        "results/PREFLIGHT-R3-R4-001/summary.json",
+        "results/E1-SOURCE-DROPOUT-003/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig07_finding_a_r3_and_shift",
+      "epistemic_status": "PRELIMINARY DEV RESULT (N = 1,000 worlds, S = 5 seeds)"
+    },
+    {
+      "figure_id": "Fig08",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig08_finding_b_latent_graphs_and_bell.png",
+      "sha256": "b6ba98c598625290e850d7c0036ef5a26108852ab93b73ceeea3092e51e843fd",
+      "title": "Hidden Dependency Structures (Exact 15-Partition Marginalization) and Bell-Number Combinatorial Explosion",
+      "visuals_covered": [
+        "Visual 13",
+        "Visual 14"
+      ],
+      "experiment_ids": [
+        "EXACT-THEORY"
+      ],
+      "source_artifacts": [
+        "src/epistemic/oracle/latent_graph.py"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig08_finding_b_latent_graphs_and_bell",
+      "epistemic_status": "VERIFIED EXACT MATHEMATICS (Computed live via src/epistemic/oracle/latent_graph.py)"
+    },
+    {
+      "figure_id": "Fig09",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig09_finding_b_provenance_sweep.png",
+      "sha256": "6519bea2a1b546dc8178eb8a19fe9623eb1cfb88ea1569171c503f4f9a925f46",
+      "title": "Finding B: Provenance Visibility Sweep (100% to 0% MCAR and MNAR) in Brier and NLL",
+      "visuals_covered": [
+        "Visual 15"
+      ],
+      "experiment_ids": [
+        "E2-PROVENANCE-003",
+        "E2-PREFLIGHT-APPROX-IS-001"
+      ],
+      "source_artifacts": [
+        "results/E2-PROVENANCE-003/summary.json",
+        "results/E2-PREFLIGHT-APPROX-IS-001/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig09_finding_b_provenance_sweep",
+      "epistemic_status": "PRELIMINARY DEV RESULT (N_eval = 800 worlds/split, S = 5 seeds)"
+    },
+    {
+      "figure_id": "Fig10",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig10_finding_b_classical_vs_neural_mc.png",
+      "sha256": "c5ee5c62abfdf8617456c86d867bbf61ab2e9717a25cd2c5305e3e15a2f2f587",
+      "title": "Finding B: Classical vs. Neural Latent-Graph KL, Monte Carlo O(1/M) Convergence, and Measured Compute Frontier",
+      "visuals_covered": [
+        "Visual 16",
+        "Visual 17",
+        "Visual 18"
+      ],
+      "experiment_ids": [
+        "E2-LATENT-GRAPH-001",
+        "E2-PREFLIGHT-APPROX-IS-001",
+        "PREFLIGHT-R3-R4-001",
+        "DEV-DEVICE-BENCHMARK-V3"
+      ],
+      "source_artifacts": [
+        "results/E2-LATENT-GRAPH-001/summary.json",
+        "results/E2-PREFLIGHT-APPROX-IS-001/summary.json",
+        "results/PREFLIGHT-R3-R4-001/summary.json",
+        "results/DEV-DEVICE-BENCHMARK-V3/device_benchmark.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig10_finding_b_classical_vs_neural_mc",
+      "epistemic_status": "PRELIMINARY DEV & PREFLIGHT BENCHMARKS (Cohorts explicitly demarcated)"
+    },
+    {
+      "figure_id": "Fig11",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig11_finding_c_average_vs_tail.png",
+      "sha256": "ded3380a9c7e2678ad5efcbbfeef42fc89744a09d0d58678ea33142a58633f71",
+      "title": "Finding C: Average Brier vs. High-Confidence Error Surge and Confidence Coverage Decomposition (noisy c=0.80, k=16)",
+      "visuals_covered": [
+        "Visual 19",
+        "Visual 20"
+      ],
+      "experiment_ids": [
+        "E2-TAIL-RISK-003",
+        "E2-MITIGATION-001"
+      ],
+      "source_artifacts": [
+        "results/E2-TAIL-RISK-003/summary.json",
+        "results/E2-MITIGATION-001/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig11_finding_c_average_vs_tail",
+      "epistemic_status": "PRELIMINARY DEV AUDIT (N = 2,000 OOD worlds; seed 0 shown alongside 5-seed summary in text)"
+    },
+    {
+      "figure_id": "Fig12",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig12_finding_c_risk_cov_and_self_correction.png",
+      "sha256": "61ce548cba98def3db5c2a7915ae37857b523e6514cf9b05a0ad0ddc06df3a61",
+      "title": "Finding C: Selective Risk\u2013Coverage Curves, N=500 vs. N=2,000 Scientific Self-Correction, and OOD Mitigation Outcomes",
+      "visuals_covered": [
+        "Visual 21",
+        "Visual 22",
+        "Visual 23"
+      ],
+      "experiment_ids": [
+        "E2-TAIL-RISK-003",
+        "E2-MITIGATION-001"
+      ],
+      "source_artifacts": [
+        "results/E2-TAIL-RISK-003/summary.json",
+        "results/E2-MITIGATION-001/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig12_finding_c_risk_cov_and_self_correction",
+      "epistemic_status": "PRELIMINARY DEV AUDIT (Exact counts & Wilson 95% CIs)"
+    },
+    {
+      "figure_id": "Fig13",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig13_guardrail_pinsker_counterexample.png",
+      "sha256": "a3d58089602870bb11bb65f906dfeb12aae0459e937822c75d86d42df6756ac2",
+      "title": "One-Step Bayesian Guardrail Boundary Crossing, Pointwise Pinsker Margin Parabola, and Verified Low-KL/High-Harm Counterexample",
+      "visuals_covered": [
+        "Visual 24",
+        "Visual 25",
+        "Visual 26"
+      ],
+      "experiment_ids": [
+        "GATE-E4-G1-ANALYTICAL"
+      ],
+      "source_artifacts": [
+        "src/epistemic/guardrails/epistemic_bridge.py",
+        "tests/test_guardrail_e4.py"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig13_guardrail_pinsker_counterexample",
+      "epistemic_status": "VERIFIED ANALYTICAL CONSTRUCTION (Gate E4-G1 #6 \u2014 Not completed E4 empirical benchmark)"
+    },
+    {
+      "figure_id": "Fig14",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig14_e4_conservative_guardrail_architecture.png",
+      "sha256": "271294f16a59e8bba97f96acd399205b0b06b53bd0142b0015d29fe4b3dd3f20",
+      "title": "Clean-Room E4 Conservative Bayesian Guardrail Architecture and Verified Plausible-Set Monotonicity",
+      "visuals_covered": [
+        "Visual 27"
+      ],
+      "experiment_ids": [
+        "GATE-E4-G1-ANALYTICAL"
+      ],
+      "source_artifacts": [
+        "src/epistemic/guardrails/bandit.py",
+        "research/protocols/E4-conservative-guardrail-specification.md",
+        "tests/test_guardrail_e4.py"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig14_e4_conservative_guardrail_architecture",
+      "epistemic_status": "VERIFIED CLEAN-ROOM INFRASTRUCTURE (Gate E4-G1 passing; full E4 empirical campaign NOT yet run)"
+    },
+    {
+      "figure_id": "Fig15",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig15_roadmap_e6_e7_e8.png",
+      "sha256": "c4c9f5e8facd0fef76e7e67933c9368a20e3c60a1a80d6a87ecf6cf3c7e9055d",
+      "title": "Research Roadmap: E6 Natural-Language LoRA Bridge, E7 GFlowNet Partition Sampling, and E8 Mechanistic Interpretability",
+      "visuals_covered": [
+        "Chapter VI Roadmap (E6, E7, E8)"
+      ],
+      "experiment_ids": [
+        "ROADMAP-CONCEPTUAL"
+      ],
+      "source_artifacts": [
+        "research/protocols/E6-language-bridge-specification.md",
+        "src/epistemic/language/renderer.py"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig15_roadmap_e6_e7_e8",
+      "epistemic_status": "PREPARED INFRASTRUCTURE (E6 renderer) + PROPOSED FUTURE RESEARCH (E6 LoRA, E7, E8)"
+    },
+    {
+      "figure_id": "Fig16",
+      "asset_path": "notebooks/assets/scientific_walkthrough/fig16_appendix_reliability_and_counterfactual.png",
+      "sha256": "4542707fda1c8363283bf87f78ef5301c5ee5d33bc771fd96ee64bad4d0f086b",
+      "title": "Appendix Diagnostics: Raw-NPZ Reliability Diagram, Counterfactual Identity Sensitivity D_id, and Weak vs. Strong Correlated Blocs",
+      "visuals_covered": [
+        "Visual 23 (Reliability Supplement)",
+        "Appendix Diagnostics"
+      ],
+      "experiment_ids": [
+        "E1-SOURCE-DROPOUT-003",
+        "E2-PROVENANCE-003"
+      ],
+      "source_artifacts": [
+        "results/E1-SOURCE-DROPOUT-003/dev_predictions.npz",
+        "results/E1-SOURCE-DROPOUT-003/summary.json",
+        "results/E2-PROVENANCE-003/summary.json"
+      ],
+      "generating_function": "notebooks/assets/scientific_walkthrough/viz_lib.py::make_fig16_appendix_reliability_and_counterfactual",
+      "epistemic_status": "PRELIMINARY DEV DIAGNOSTICS (Recomputed directly from raw NPZ & JSON artifacts)"
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 **Source shortcuts, uncertain provenance, and safety-critical tail risk under distribution shift**
 
 > **Central Research Question:** When do finite neural approximations to Bayesian predictors exhibit disproportionate high-confidence errors under epistemic distribution shift, and can structured uncertainty over source reliability and evidence provenance mitigate those failures?
+>
+> **Interactive Scientific Walkthrough:** New to this repository? Start with [`notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb`](notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb) (executed with all outputs saved for immediate GitHub reading) or open the self-contained interactive HTML monograph [`notebooks/EPISTEMIC_Scientific_Walkthrough.html`](notebooks/EPISTEMIC_Scientific_Walkthrough.html) (offline Plotly laboratories, 16 programmatic figures, and live raw-prediction verification).
 
 ---
 
@@ -143,6 +145,7 @@ Open [`notebooks/epistemic_colab_gpu_runner.ipynb`](notebooks/epistemic_colab_gp
 
 | Path | Contents |
 | :--- | :--- |
+| [`notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb`](notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb) / [`.html`](notebooks/EPISTEMIC_Scientific_Walkthrough.html) | Publication-quality interactive scientific walkthrough (16 programmatic figures, 5 offline Plotly labs, live artifact verification) |
 | [`research/preregistration.md`](research/preregistration.md) | Frozen confirmatory protocol v3.0 (6-row primary ledger, Holm–Bonferroni, SHA-256 hashes) |
 | [`configs/confirmatory_v3.yaml`](configs/confirmatory_v3.yaml) | Authoritative frozen confirmatory configuration & locked-release guard |
 | [`research/mathematical_specification.md`](research/mathematical_specification.md) | Formal generative models, exact Beta & cluster log-space inference, `O1`–`O4` summary |
