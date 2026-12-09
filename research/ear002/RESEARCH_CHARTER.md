@@ -3,9 +3,9 @@
 
 **Commission:** EAR-002 v2.0 — Scientist-Directed Research  
 **Principal Investigator:** Karim Ghandour  
-**Scientific Director:** ChatGPT GPT-6.2  
+**Scientific Director:** ChatGPT
 **Lead Research Engineer:** Codex  
-**Previous Research Engineer:** Gemini Neon  
+**Previous Research Engineer:** the previous research engineer
 **Repository:** https://github.com/KarimGhandour/epistemic-predictor  
 **Execution environment:** Native Codex CPU cloud environment
 
@@ -15,7 +15,7 @@
 
 You are joining an established experimental AI research program as its lead computational research engineer.
 
-You are replacing Gemini Neon, which exhausted its weekly inference quota after successfully completing a substantial research campaign. Claude briefly assumed responsibility for initialization but subsequently exhausted its available quota as well.
+You are replacing the previous research engineer, which exhausted its weekly inference quota after successfully completing a substantial research campaign. Claude briefly assumed responsibility for initialization but subsequently exhausted its available quota as well.
 
 Your appointment is intended to support multiple research sessions over the coming days.
 
@@ -30,7 +30,7 @@ The research team operates as follows:
 - Allocates computational resources.
 - Coordinates research communication.
 
-**ChatGPT GPT-6.2 — Scientific Director**
+**Scientific Director — Scientific Director**
 
 - Develops scientific hypotheses.
 - Designs experimental protocols.
@@ -301,7 +301,7 @@ Use precise terminology.
 
 ## 5.3 Contextualization scope
 
-Karim previously discussed the research direction informally with Dmitri, a LawZero research engineer, at NeurIPS.
+The current proof of concept uses the following trusted-observation scope.
 
 The feedback was to avoid spending excessive effort on complicated source-trust and provenance graphs at this experimental stage.
 
@@ -394,7 +394,7 @@ EAR-001 subsequently investigated these limitations.
 
 # 7. Previous research: completed EAR-001
 
-Gemini Neon completed five directed campaigns and six autonomous discovery studies.
+the previous research engineer completed five directed campaigns and six autonomous discovery studies.
 
 The research manifest reports successful completion, approximately 2.2121 CPU-core-hours consumed, twelve generated scientific figures and a seventy-one-test regression target.
 
@@ -796,7 +796,7 @@ Do not reconstruct nonexistent paired observations from marginal totals.
 
 Use the native Codex CPU execution environment.
 
-Do not assume it matches the previous Antigravity environment.
+Do not assume it matches the previous prior cloud environment.
 
 Measure:
 

@@ -2,7 +2,7 @@
 
 ## Baseline
 
-The EAR-002 branch starts at `930079a50fe745aba6cceb9d29bff2f172d04f03`, descended from recovered EAR-001 `e3acc315d47e86b33493da5b499dac6d9c023b57`. The remote annotated tag `confirmatory-v3-release` peels to `34f23edbad610d13c41d1e7d0c85c4ecf42b672f`. The baseline diff changes imports, formatting, UTC spelling and targeted lint settings in result-producing code. The test fixture changes an isotropic perturbation into a rank-at-most-three perturbation. Centering removes the constant direction, so the new fixture tests the stated low-rank invariant. Ruff was clean and all 71 baseline tests passed. No historical files or locked evaluation were changed or run. The screenshot shows uncommitted Antigravity work and an empty pilot log. The verified cloud checkout and remote commit contain neither the files nor pilot results.
+The EAR-002 branch starts at `930079a50fe745aba6cceb9d29bff2f172d04f03`, descended from recovered EAR-001 `e3acc315d47e86b33493da5b499dac6d9c023b57`. The remote annotated tag `confirmatory-v3-release` peels to `34f23edbad610d13c41d1e7d0c85c4ecf42b672f`. The baseline diff changes imports, formatting, UTC spelling and targeted lint settings in result-producing code. The test fixture changes an isotropic perturbation into a rank-at-most-three perturbation. Centering removes the constant direction, so the new fixture tests the stated low-rank invariant. Ruff was clean and all 71 baseline tests passed. No historical files or locked evaluation were changed or run. The screenshot shows uncommitted work in the prior cloud workspace and an empty pilot log. The verified cloud checkout and remote commit contain neither the files nor pilot results.
 
 ## Mathematics
 
