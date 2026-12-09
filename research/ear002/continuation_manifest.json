@@ -1,0 +1,8 @@
+{
+  "campaign": "EAR002-P0-EA005-001",
+  "phase": "P0 complete",
+  "last_valid_checkpoint": "P0_scientific_verification.md",
+  "completed": ["P0-A", "P0-B", "P0-C", "P0-D"],
+  "pending": ["EA-005A and EA-005B implementation, pilot, frozen evaluation and analysis"],
+  "next_command": "git status --short && cat research/ear002/P0_scientific_verification.md"
+}
