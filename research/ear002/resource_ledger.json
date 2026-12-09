@@ -58,9 +58,77 @@
       "cpu_seconds": 5.187
     }
   },
-  "nominal_remaining_cpu_core_hours": 13.682697874838334,
+  "nominal_remaining_cpu_core_hours": 13.6481510470075,
   "total_measured_wall_seconds": 372.26894498199977,
   "total_measured_cpu_core_hours": 0.10520212516166666,
   "nominal_initial_assignment_remaining_cpu_core_hours": 1.8947978748383334,
-  "unmetered_overhead": "Small inspections, initial focused test invocation and first plot invocation were not independently timed. Prior cloud setup and pilot consumption remains unknown. Totals sum unit wall times, even where units overlapped."
+  "unmetered_overhead": "Small inspections, initial focused test invocation and first plot invocation were not independently timed. Prior cloud setup and pilot consumption remains unknown. Totals sum unit wall times, even where units overlapped.",
+  "ear005c": {
+    "authorized_additional_cpu_core_hours": 0.5,
+    "previous_nominal_remaining_cpu_core_hours": 13.682697874838334,
+    "units": {
+      "development": {
+        "wall_seconds": 0.8793852610001522,
+        "cpu_seconds": 0.8791709549999998,
+        "peak_rss_mib": 280.9453125
+      },
+      "calibration": {
+        "wall_seconds": 4.64636790700024,
+        "cpu_seconds": 4.6373849719999996,
+        "peak_rss_mib": 284.90625
+      },
+      "prospective": {
+        "wall_seconds": 14.264375772999756,
+        "cpu_seconds": 14.248611559,
+        "peak_rss_mib": 292.23046875
+      },
+      "transfer": {
+        "wall_seconds": 0.6008113540001432,
+        "cpu_seconds": 0.5988883230000002,
+        "peak_rss_mib": 284.078125
+      },
+      "identifiability": {
+        "wall_seconds": 0.17041011999981492,
+        "cpu_seconds": 0.17031855900000004,
+        "peak_rss_mib": 281.18359375
+      },
+      "fitting": {
+        "wall_seconds": 0.1393022550000751,
+        "cpu_seconds": 0.13881979099999997,
+        "peak_rss_mib": 284.33984375
+      },
+      "thresholds": {
+        "wall_seconds": 0.08041953900010412,
+        "cpu_seconds": 0.08042037600000018,
+        "peak_rss_mib": 281.8828125
+      },
+      "operational": {
+        "wall_seconds": 25.22422403099972,
+        "cpu_seconds": 25.177016168,
+        "peak_rss_mib": 283.546875
+      },
+      "analysis": {
+        "wall_seconds": 9.345429145000253,
+        "cpu_seconds": 9.334949488,
+        "peak_rss_mib": 341.2421875
+      },
+      "first_test_suite": {
+        "wall_seconds": 28.04,
+        "cpu_seconds": 30.585
+      },
+      "final_test_suite": {
+        "wall_seconds": 28.633,
+        "cpu_seconds": 31.197,
+        "tests_passed": 86
+      },
+      "plots": {
+        "wall_seconds": 7.357,
+        "cpu_seconds": 7.321
+      }
+    },
+    "measured_cpu_core_hours": 0.034546827830833335,
+    "total_metered_unit_wall_seconds": 119.38072538500026,
+    "assignment_nominal_remaining_cpu_core_hours": 0.46545317216916665,
+    "unmetered_overhead": "Small P0 exploratory check, failed pre-analysis pass, focused tests and Git packaging were not timed. Prior expenditure remains unknown."
+  }
 }

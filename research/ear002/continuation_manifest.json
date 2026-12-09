@@ -1,32 +1,38 @@
 {
-  "campaign": "EAR002-P0-EA005-001",
-  "phase": "first commission complete",
-  "starting_commit": "930079a50fe745aba6cceb9d29bff2f172d04f03",
-  "prospective_protocol_commit": "2750e941a9b2b23d00f84382bf0ab05017efeeba",
-  "evidence_checkpoint_commit": "6d9fa70",
-  "last_valid_checkpoint": "results/EAR-002/ea005/prospective_summary.json",
+  "campaign": "EAR002-EA005C-001",
+  "phase": "commission complete",
+  "starting_commit": "777de1785e39e88d078883b2b458ed17ef8004e4",
+  "prospective_protocol_commit": "ed67a186a9263c318e86a8a758c19d3c9e156566",
+  "evidence_checkpoint_commit": "5b7fe12",
+  "last_valid_checkpoint": "results/EAR-002/ea005c/statistics.json",
   "completed": [
-    "P0-A through P0-D",
-    "EA-005A/B exploratory pilot",
-    "four locked primary contrasts",
-    "six prospective regimes",
-    "paired statistics",
-    "failure atlas",
-    "figure provenance",
-    "scientific handover"
+    "matched reset and inspection verification",
+    "development and independent calibration",
+    "frozen diagnostic and temporal tests",
+    "structural transfer",
+    "bounded paired operational pilot",
+    "failure atlas and figures",
+    "scientific report"
   ],
   "pending": [
-    "Scientific Director review and next commission"
+    "scientific review and next commission"
   ],
-  "next_command": "cd /workspace/epistemic-predictor && cat research/ear002/EA005_INITIAL_REPORT.md",
-  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea005 --stage prospective",
+  "next_command": "cat research/ear002/EA005C_REPORT.md",
+  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea005c",
   "required_artifacts": [
-    "configs/ear002.yaml",
-    "results/EAR-002/ea005/pilot",
-    "results/EAR-002/ea005/prospective"
+    "configs/ear002_ea005c.yaml",
+    "results/EAR-002/ea005c/calibration.json",
+    "results/EAR-002/ea005c/prospective",
+    "results/EAR-002/ea005c/transfer",
+    "results/EAR-002/ea005c/operational"
   ],
   "known_blockers": [
-    "Prior workspace uncommitted pilot and its CPU accounting were unavailable.",
-    "Full historical paired D6 outcomes were not published."
-  ]
+    "No useful prospective advantage on timely alarm endpoint demonstrated.",
+    "Earliest misses can be observationally ambiguous."
+  ],
+  "previous_checkpoint": {
+    "campaign": "EAR002-P0-EA005-001",
+    "commit": "777de17",
+    "artifact": "results/EAR-002/ea005/prospective_summary.json"
+  }
 }
