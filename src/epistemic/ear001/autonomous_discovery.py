@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Literal
 
 import numpy as np
 from scipy.special import logsumexp
@@ -35,7 +35,6 @@ from epistemic.ear001.sequential_safety import (
     plausible_upper_bound,
 )
 from epistemic.ear001.text_bridge import ActionTextExample, render_example
-
 
 # =============================================================================
 # EAR-DISCOVERY-001: Embedding Anisotropy & Whitened Probing Diagnostics

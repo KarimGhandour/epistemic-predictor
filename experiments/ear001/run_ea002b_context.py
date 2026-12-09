@@ -19,7 +19,6 @@ from typing import Any
 import numpy as np
 
 from epistemic.action.environments import (
-    VPC_CONTROL_ACTIONS,
     VirtualProcessControlConfig,
     VirtualProcessControlEnv,
 )
@@ -361,7 +360,7 @@ def run_stage_smollm_b(which: str = "all") -> dict[str, Any]:
             "timestamp_utc": utc_now(),
             "epistemic_label": "PROSPECTIVE_DIRECTED_EVALUATION",
             "summary": (
-                f"SmolLM2-135M R0..R3 FrozenLast_Distill KL: "
+                "SmolLM2-135M R0..R3 FrozenLast_Distill KL: "
                 + ", ".join(f"{r[:2]}={rep_results[r]['FrozenLast_Distill']['kl_to_exact_bayes']:.4f}" for r in REPS)
                 + f" | CF monotonic R0={100*cf_results['R0_raw_prose_FrozenDistill']['monotonic_ordering_rate']:.1f}% "
                 + f"vs R2={100*cf_results['R2_epistemic_typed_FrozenDistill']['monotonic_ordering_rate']:.1f}%."

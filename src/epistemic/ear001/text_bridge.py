@@ -33,7 +33,11 @@ from epistemic.action.environments import (
 from epistemic.action.predictors import (
     ExactBayesBanditPredictor,
     VPCExactBayesPredictor,
+)
+from epistemic.action.predictors import (
     extract_bandit_sufficient_features as bandit_feature_vector,
+)
+from epistemic.action.predictors import (
     extract_vpc_features as vpc_feature_vector,
 )
 

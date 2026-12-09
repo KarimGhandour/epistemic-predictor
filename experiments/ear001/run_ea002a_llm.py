@@ -12,7 +12,6 @@ Resumable stages (each reliably finishes well under 300s on 2 vCPUs):
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +26,8 @@ from epistemic.action.environments import (
 from epistemic.action.predictors import (
     RiskPrediction,
     VPCExactBayesPredictor,
+)
+from epistemic.action.predictors import (
     extract_vpc_features as vpc_feature_vector,
 )
 from epistemic.ear001.state_manager import (

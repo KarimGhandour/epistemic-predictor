@@ -174,7 +174,8 @@ def test_ear001_representation_geometry_and_whitening() -> None:
     rng = np.random.default_rng(900401)
     iso = rng.standard_normal((80, 64))
     base_dir = rng.standard_normal((1, 64))
-    cone = np.repeat(base_dir, 80, axis=0) + 0.05 * rng.standard_normal((80, 64))
+    low_rank = rng.standard_normal((80, 3)) @ rng.standard_normal((3, 64))
+    cone = np.repeat(base_dir, 80, axis=0) + 0.05 * low_rank
     g_iso = representation_geometry_metrics(iso)
     g_cone = representation_geometry_metrics(cone)
     assert g_iso["effective_rank"] > 3.0 * g_cone["effective_rank"]

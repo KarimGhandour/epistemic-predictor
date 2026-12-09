@@ -51,9 +51,7 @@ from epistemic.ear001.sequential_safety import (
     plausible_upper_bound,
 )
 from epistemic.ear001.state_manager import (
-    AUTO_DIR,
     UnitTimer,
-    append_jsonl,
     atomic_write_json,
     log_resource_usage,
     utc_now,

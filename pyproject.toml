@@ -53,3 +53,8 @@ src = ["src", "tests", "experiments"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP", "B"]
 ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# EAR-001 result-producing scripts are preserved verbatim for provenance.
+"experiments/ear001/*" = ["B023", "B905", "F841", "E731"]
+"src/epistemic/ear001/gflownet_inference.py" = ["E702"]
