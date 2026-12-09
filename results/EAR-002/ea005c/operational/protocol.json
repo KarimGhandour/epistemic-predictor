@@ -1,0 +1,21 @@
+{
+  "thresholds": {
+    "diagnostic": 0.08532137077235971,
+    "historical": 0.15667328316657755
+  },
+  "fallback_margin": 0.025,
+  "target": "critical",
+  "model": "no_boundary",
+  "policies": [
+    "m96",
+    "historical",
+    "diagnostic",
+    "fixed_margin",
+    "random",
+    "always_stop"
+  ],
+  "config_sha256": "83d1423e4439647db6a4d9292ce3383b576cd8bf849585b9246accd4b1f1c064",
+  "fit_sha256": "34530804c9b402d644a67a0a48ac0c50acddb8443c7e2075a0e5d2cafd23c88b",
+  "calibration_sha256": "437cc88d1c49f36691979d389f3a04852c28275cc688d69a95e27e7cab16b900",
+  "revision": "ed67a186a9263c318e86a8a758c19d3c9e156566"
+}

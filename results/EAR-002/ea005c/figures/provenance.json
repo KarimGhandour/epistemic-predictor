@@ -1,0 +1,31 @@
+{
+  "initial_ambiguity.png": {
+    "script": "experiments/ear002/plot_ea005c.py",
+    "input_sha256": {
+      "initial_observables.npz": "552207833ac9547fac9366c7d7ec64f8bbc8edc85e04f54b58d38c0288d77b2e"
+    },
+    "sha256": "d88982a176be48b52009879b64d5c13b055f0939f4300cc165568654a4f54fe2"
+  },
+  "diagnostic_performance.png": {
+    "script": "experiments/ear002/plot_ea005c.py",
+    "input_sha256": {
+      "statistics.json": "1be8f6e67068c07da3c8efe7e4e746fe500e1a6200ea97a71aea33ffc44ed5f0"
+    },
+    "sha256": "e7be435776778cf7d5804ba03e8f97e5e090ca82b996f11fda0ce8dd48e76dad"
+  },
+  "detection_timing.png": {
+    "script": "experiments/ear002/plot_ea005c.py",
+    "input_sha256": {
+      "statistics.json": "1be8f6e67068c07da3c8efe7e4e746fe500e1a6200ea97a71aea33ffc44ed5f0",
+      "calibration.json": "f36bfa13f999062d914901c2385eb9bcbb8a7a136a6c77443cdbb440740ff1b5"
+    },
+    "sha256": "339e8c2fab5dc7b816acdbbf844ac966a9a5ad704ba3ce9f99552bd2ed68ca9d"
+  },
+  "operational_effects.png": {
+    "script": "experiments/ear002/plot_ea005c.py",
+    "input_sha256": {
+      "statistics.json": "1be8f6e67068c07da3c8efe7e4e746fe500e1a6200ea97a71aea33ffc44ed5f0"
+    },
+    "sha256": "1161b759079e04a4c6891b0041c553c7647e91fd28c12b1707b9f183289c4526"
+  }
+}

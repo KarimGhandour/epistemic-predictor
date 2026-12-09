@@ -1,0 +1,97 @@
+{
+  "stage": "prospective",
+  "config_sha256": "83d1423e4439647db6a4d9292ce3383b576cd8bf849585b9246accd4b1f1c064",
+  "configuration": {
+    "assignment": "EAR002-EA005C-001",
+    "delta": 0.05,
+    "eta": 0.05,
+    "material_margin": 0.025,
+    "tolerance": 1e-12,
+    "alpha_targets": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "primary_false_alarm": 0.1,
+    "structural_coefficient": 0.9,
+    "beyond_drift": 1.35,
+    "regime_stride": 1000,
+    "regimes": {
+      "development": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "calibration": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "prospective": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "transfer": [
+        "R6"
+      ],
+      "operational": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    "blocks": {
+      "development": [
+        1100000,
+        36
+      ],
+      "calibration": [
+        1110000,
+        72
+      ],
+      "prospective": [
+        1120000,
+        160
+      ],
+      "transfer": [
+        1130000,
+        120
+      ],
+      "identifiability": [
+        1140000,
+        64
+      ],
+      "operational": [
+        1150000,
+        100
+      ]
+    },
+    "fallback_margin": 0.025,
+    "freeze": {
+      "material_model": "no_recent",
+      "critical_model": "no_boundary",
+      "operational_target": "critical",
+      "operational_model": "no_boundary",
+      "primary_regimes": [
+        "R4",
+        "R5"
+      ],
+      "bootstrap_seed": 1160000,
+      "bootstrap_draws": 500,
+      "primary": [
+        "material_timely_episode_no_recent_vs_outlier",
+        "critical_timely_episode_full_vs_global",
+        "critical_reset_brier_no_boundary_vs_context"
+      ]
+    }
+  },
+  "revision": "ed67a186a9263c318e86a8a758c19d3c9e156566",
+  "fit_sha256": "34530804c9b402d644a67a0a48ac0c50acddb8443c7e2075a0e5d2cafd23c88b",
+  "calibration_sha256": "437cc88d1c49f36691979d389f3a04852c28275cc688d69a95e27e7cab16b900"
+}
