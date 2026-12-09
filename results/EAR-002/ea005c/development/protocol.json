@@ -1,0 +1,78 @@
+{
+  "stage": "development",
+  "config_sha256": "2d8a228c74f00c39398c504c9a2c00cbdd7231c42ef4c0ff449c41ba57516704",
+  "configuration": {
+    "assignment": "EAR002-EA005C-001",
+    "delta": 0.05,
+    "eta": 0.05,
+    "material_margin": 0.025,
+    "tolerance": 1e-12,
+    "alpha_targets": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "primary_false_alarm": 0.1,
+    "structural_coefficient": 0.9,
+    "beyond_drift": 1.35,
+    "regime_stride": 1000,
+    "regimes": {
+      "development": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "calibration": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "prospective": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "transfer": [
+        "R6"
+      ],
+      "operational": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    "blocks": {
+      "development": [
+        1100000,
+        36
+      ],
+      "calibration": [
+        1110000,
+        72
+      ],
+      "prospective": [
+        1120000,
+        160
+      ],
+      "transfer": [
+        1130000,
+        120
+      ],
+      "identifiability": [
+        1140000,
+        64
+      ],
+      "operational": [
+        1150000,
+        100
+      ]
+    },
+    "fallback_margin": 0.025
+  },
+  "revision": "777de1785e39e88d078883b2b458ed17ef8004e4"
+}

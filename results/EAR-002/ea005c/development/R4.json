@@ -1,0 +1,12 @@
+{
+  "n_decisions": 357,
+  "n_episodes": 36,
+  "seeds": [
+    1102000,
+    1102035
+  ],
+  "scoring_cpu_seconds": {},
+  "wall_seconds": 0.15260017000036896,
+  "cpu_seconds": 0.15251052200000004,
+  "peak_rss_mib": 280.9453125
+}
