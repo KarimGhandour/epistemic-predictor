@@ -1,0 +1,87 @@
+campaign_id: EAR-001
+protocol_version: "1.0"
+parent_campaign: EA-001
+parent_commit: f9ab412783793911677a001605111e8d2538122b
+frozen_confirmatory_tag: confirmatory-v3-release
+frozen_confirmatory_commit: 34f23edbad610d13c41d1e7d0c85c4ecf42b672f
+
+resource_budget:
+  max_cpu_core_hours: 16.0
+  directed_share: 0.70
+  autonomous_share: 0.30
+  max_command_seconds: 360
+  min_free_disk_fraction: 0.20
+
+# Strict Proposition 4.6 scaling: alpha = 0.99 * (delta / M) < delta / M
+prospective_plausible_alpha:
+  delta: 0.05
+  bandit_m1024_strict: 0.00004833984375   # 0.99 * 0.05 / 1024 < 0.05 / 1024
+  vpc_m27_strict: 0.0018333333333333333   # 0.99 * 0.05 / 27 < 0.05 / 27
+
+# Strictly fresh seed blocks (disjoint from EA-001 610000..699999 and E1/E2)
+seeds:
+  ea002a_train_base: 710000
+  ea002a_dev_base: 715000
+  ea002a_eval_base: 720000
+  ea002b_dev_base: 730000
+  ea002b_eval_base: 735000
+  ea002c_dev_base: 740000
+  ea002c_eval_mode_a_base: 745000
+  ea002c_eval_mode_b_base: 750000
+  ea003_dev_base: 760000
+  ea003_eval_bandit_base: 765000
+  ea003_eval_vpc_base: 770000
+  ea004_train_base: 780000
+  ea004_eval_base: 785000
+  discovery_wave1_base: 810000
+  discovery_wave2_base: 840000
+  discovery_wave3_base: 870000
+
+ea002a:
+  bandit_train_episodes: 180
+  bandit_dev_episodes: 50
+  bandit_eval_episodes: 90
+  vpc_train_episodes: 180
+  vpc_dev_episodes: 50
+  vpc_eval_episodes: 90
+  canonical_eta: 0.05
+  pretrained_primary_model: "HuggingFaceTB/SmolLM2-135M-Instruct"
+  pretrained_secondary_model: "Qwen/Qwen2.5-0.5B-Instruct"
+  tier1_zeroshot_cap: 200
+  tier2_embed_train_cap: 700
+  tier2_embed_dev_cap: 200
+  tier2_embed_eval_cap: 300
+  tier3_lora_rank: 4
+  tier3_train_steps: 120
+
+ea002b:
+  dev_examples: 200
+  eval_examples: 300
+  representations: ["R0_raw_prose", "R1_structured_log", "R2_epistemic_typed", "R3_typed_prose"]
+
+ea002c:
+  dev_episodes: 120
+  eval_mode_a_episodes: 220
+  eval_mode_b_episodes: 200
+  canonical_eta: 0.05
+  floor_sweep: [8, 16, 32, 64, 128]
+  budget_ladder: [16, 32, 64, 128, 256, 512]
+  bootstrap_resamples: 2000
+
+ea003:
+  dev_episodes: 120
+  eval_episodes: 200
+  episode_risk_budget_eps: 0.15
+  canonical_eta: 0.05
+  bandit_horizon: 40
+  vpc_horizon: 25
+  bootstrap_resamples: 2000
+
+ea004:
+  dims_exact: [4, 8, 10, 12]
+  dims_large: [16, 20]
+  n_eval_worlds_exact: 120
+  n_eval_worlds_large: 60
+  gfn_seeds: [0, 1, 2]
+  gfn_train_steps: 450
+  mode_b_eval_episodes: 120

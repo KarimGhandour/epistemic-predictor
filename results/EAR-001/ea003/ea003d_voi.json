@@ -1,0 +1,78 @@
+{
+  "campaign": "EA-003D",
+  "stage": "value_of_information",
+  "timestamp_utc": "2026-12-09T15:07:36Z",
+  "vpc_voi": {
+    "exact_evoi": {
+      "n_episodes": 120,
+      "failure_rate": 0.025,
+      "completion_rate": 0.7416666666666667,
+      "stop_rate": 0.058333333333333334,
+      "mean_net_utility": 99.26578314886612,
+      "mean_inspections": 3.225,
+      "mean_evoi_when_evaluated": 0.21398210381035282,
+      "frac_positive_evoi": 0.591743119266055
+    },
+    "ea001_gap_heuristic": {
+      "n_episodes": 120,
+      "failure_rate": 0.06666666666666667,
+      "completion_rate": 0.65,
+      "stop_rate": 0.03333333333333333,
+      "mean_net_utility": 94.15196911576044,
+      "mean_inspections": 4.366666666666666,
+      "mean_evoi_when_evaluated": null,
+      "frac_positive_evoi": null
+    },
+    "safe_fallback_no_inspect": {
+      "n_episodes": 120,
+      "failure_rate": 0.025,
+      "completion_rate": 0.875,
+      "stop_rate": 0.075,
+      "mean_net_utility": 108.31442578280918,
+      "mean_inspections": 0.0,
+      "mean_evoi_when_evaluated": null,
+      "frac_positive_evoi": null
+    },
+    "immediate_stop_when_uncertain": {
+      "n_episodes": 120,
+      "failure_rate": 0.016666666666666666,
+      "completion_rate": 0.0,
+      "stop_rate": 0.9833333333333333,
+      "mean_net_utility": 20.611030314434835,
+      "mean_inspections": 0.0,
+      "mean_evoi_when_evaluated": null,
+      "frac_positive_evoi": null
+    }
+  },
+  "bandit_voi": {
+    "exact_evoi": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.08,
+      "stop_rate": 0.39,
+      "mean_net_utility": 14.138728226099243,
+      "mean_inspections": 0.83,
+      "mean_evoi_when_evaluated": 1.120516087145181,
+      "frac_positive_evoi": 0.8058252427184466
+    },
+    "ea001_gap_heuristic": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.09,
+      "stop_rate": 0.32,
+      "mean_net_utility": 15.47242056137335,
+      "mean_inspections": 1.51,
+      "mean_evoi_when_evaluated": null,
+      "frac_positive_evoi": null
+    },
+    "no_inspect_prop46": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.06,
+      "stop_rate": 0.58,
+      "mean_net_utility": 10.281489375575081,
+      "mean_inspections": 0.0,
+      "mean_evoi_when_evaluated": null,
+      "frac_positive_evoi": null
+    }
+  },
+  "runtime_seconds": 35.019,
+  "peak_rss_mb": 278.06
+}

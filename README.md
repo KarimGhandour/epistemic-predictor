@@ -6,7 +6,9 @@
 >
 > **Interactive Scientific Walkthrough (`E1/E2` Provenance Study):** Start with [`notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb`](notebooks/EPISTEMIC_Scientific_Walkthrough.ipynb) (executed with all outputs saved for immediate GitHub reading) or open the self-contained HTML monograph [`notebooks/EPISTEMIC_Scientific_Walkthrough.html`](notebooks/EPISTEMIC_Scientific_Walkthrough.html) (offline Plotly laboratories, 16 programmatic figures, and live raw-prediction verification).
 >
-> **NEW — `EA-001` EPISTEMIC ACTION (Decision-Aware Probabilistic Oversight Proof of Concept):** Following informal scientific feedback at NeurIPS 2026 to simplify initial contextualization and prioritize operational action oversight, see [`notebooks/EA001_Scientific_Walkthrough.ipynb`](notebooks/EA001_Scientific_Walkthrough.ipynb) ([standalone HTML](notebooks/EA001_Scientific_Walkthrough.html)) and launch the interactive offline oversight sandbox [`notebooks/EA001_Scientist_AI_Action_Lab.html`](notebooks/EA001_Scientist_AI_Action_Lab.html) ([live Python notebook](notebooks/EA001_Scientist_AI_Action_Lab.ipynb)).
+> **NEW — `EAR-001` Autonomous Research Program (From Probabilistic Oversight to Adaptive Scientific Intelligence):** Building on `EA-001`, five CPU-reproducible directed campaigns (`EA-002A`–`EA-004`) and two adaptive autonomous discovery waves (`EAR-DISCOVERY-001`–`006`, 2.21 / 16.0 CPU-core-hours) investigate small-LM oversight, representation cone collapse, framing preference invariance, repaired adaptive System 2 inference (`4.0x` safer Mode A, `p_Holm = 0.0020`), prior-balanced continuous misspecification hedging (`67.0% -> 0.50%` shifted VPC failures across `N=600` unseen episodes, `p_Holm = 0.0030`), sequential risk budgeting, and GFlowNet scaling. Start with [`notebooks/EAR001_Autonomous_Scientific_Walkthrough.ipynb`](notebooks/EAR001_Autonomous_Scientific_Walkthrough.ipynb) ([standalone offline HTML](notebooks/EAR001_Autonomous_Scientific_Walkthrough.html)), explore the audit trail in [`notebooks/EAR001_Research_Discovery_Atlas.ipynb`](notebooks/EAR001_Research_Discovery_Atlas.ipynb), or read [`research/ear001/cross_campaign_synthesis.md`](research/ear001/cross_campaign_synthesis.md).
+>
+> **`EA-001` EPISTEMIC ACTION (Decision-Aware Probabilistic Oversight Proof of Concept):** Following informal scientific feedback at NeurIPS 2026 to simplify initial contextualization and prioritize operational action oversight, see [`notebooks/EA001_Scientific_Walkthrough.ipynb`](notebooks/EA001_Scientific_Walkthrough.ipynb) ([standalone HTML](notebooks/EA001_Scientific_Walkthrough.html)) and launch the interactive offline oversight sandbox [`notebooks/EA001_Scientist_AI_Action_Lab.html`](notebooks/EA001_Scientist_AI_Action_Lab.html) ([live Python notebook](notebooks/EA001_Scientist_AI_Action_Lab.ipynb)).
 
 ---
 
@@ -15,6 +17,7 @@
 This repository is an **independent AI safety research project** inspired by LawZero's published work on Scientist AI and conservative Bayesian oversight. It is **not** affiliated with, endorsed by, or conducted in collaboration with LawZero.
 
 - **Verified infrastructure & exact oracles (`VERIFIED RESULT`):** Exact log-space Bayesian posteriors, Beta–Binomial marginalization, exact latent-partition enumeration ($n \le 7$), simulation-based calibration, clean isolated foundation replay (`AUDIT-002-REPLAY-001`, exact `0.0` numerical diff), and clean-room `ExplodingBandit` + `VirtualProcessControl` action-oversight engines.
+- **`EAR-001` Autonomous Research Program (`PROSPECTIVE CPU RESEARCH PROGRAM`):** Completed P0 reconciliation, 5 directed campaigns (`EA-002A`–`EA-004`), and 6 autonomous discovery studies across 2 waves (`EAR-DISCOVERY-001`–`006`) on strictly fresh seed blocks (`710000`–`849999`), consuming `2.212 / 16.0` CPU-core-hours (`configs/ear001.yaml`, `results/EAR-001/`, `research/autonomous/`).
 - **`EA-001` Action Oversight PoC (`PROSPECTIVE POC EVALUATION`):** Completed CPU-reproducible paired (`Mode A`) and closed-loop (`Mode B`) evaluation across `ExplodingBandit` ($M = 1{,}024$) and `VirtualProcessControl` ($M = 27$) under trusted environment observations (`configs/ea001.yaml`, `results/EA-001/`).
 - **`E1/E2` Provenance Study (`PRELIMINARY RESULT` — Deferred in Priority):** Neural and classical source-provenance results reported below are evaluated strictly on **development splits** (`EPISTEMIC-FOUNDATION-001` and `EPISTEMIC-AUDIT-002`). Frozen confirmatory tag `confirmatory-v3-release` (`34f23edbad`) and its locked test splits remain untouched and sealed.
 
@@ -24,11 +27,12 @@ This repository is an **independent AI safety research project** inspired by Law
 
 | Property | Status |
 | :--- | :--- |
-| **Active Action Campaign (`EA-001`)** | Completed on branch `research/ea-001-action-oversight` (5-component oversight library, 10 figures, interactive offline sandbox, Holm–Bonferroni ledger, 7-case Failure Atlas) |
+| **Active Autonomous Program (`EAR-001`)** | Completed on branch `research/ear-001-autonomous-discovery` (5 directed campaigns + 6 autonomous discovery studies, 12 figures, Autonomous Discovery Graph, interactive walkthrough + HTML + Atlas, 2.21 / 16.0 CPU-core-hours) |
+| **Action Oversight PoC (`EA-001`)** | Preserved on branch `research/ea-001-action-oversight` (5-component oversight library, 10 figures, interactive offline sandbox, Holm–Bonferroni ledger, 7-case Failure Atlas) |
 | **Preserved Provenance Release (`E1/E2`)** | Frozen at tag `confirmatory-v3-release` (`34f23edbad`); locked splits sealed and deferred in priority |
 | **Accepted Audit State** | `EPISTEMIC-AUDIT-002` merged into `main` via PR #1 and tagged `audit-002` (`00780da`) |
-| **Automated Verification** | `ruff` lint clean; 59 pytest tests (exact oracles, anti-leakage, Gate E4-G1, E6 equivalence, docs-math, and 7 `EA-001` action-oversight invariant tests) |
-| **Reproducibility** | Deterministic CPU pathway (`uv sync --frozen && uv run pytest -v`); full `EA-001` CPU pipeline reproducible in ~22 min on 2 vCPUs |
+| **Automated Verification** | `ruff` lint clean; 71 pytest tests (exact oracles, anti-leakage, Gate E4-G1, E6 equivalence, docs-math, 7 `EA-001` invariants, and 12 `EAR-001` invariants) |
+| **Reproducibility** | Deterministic CPU pathway (`uv sync --frozen && uv run pytest -v`); full `EAR-001` suite reproducible in ~2.21 CPU-core-hours on 2 vCPUs |
 | **License** | MIT (`LICENSE`) |
 
 ---

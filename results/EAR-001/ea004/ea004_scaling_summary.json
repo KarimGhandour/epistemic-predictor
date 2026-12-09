@@ -1,0 +1,982 @@
+{
+  "campaign": "EA-004",
+  "stage": "scaling_benchmark",
+  "timestamp_utc": "2026-12-09T15:09:36Z",
+  "explicit_scope_note": "Sampling w in {0,1}^d performs learned posterior inference over a fixed hypothesis family, NOT structural theory discovery.",
+  "scaling_results": {
+    "d_4": {
+      "d": 4,
+      "hypothesis_space_size": 16,
+      "reference_type": "EXACT_ENUMERATION",
+      "n_eval_worlds": 90,
+      "budget": 64,
+      "methods_id": {
+        "ridge_is": {
+          "pred_mae": 0.016320332158668287,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 54.06090182461197,
+          "latency_ms": 0.6703707782435231,
+          "posterior_tv": 0.16759315050235937,
+          "posterior_kl_smoothed": 0.2807237447447254,
+          "posterior_mass_captured": 0.9602389213965057,
+          "rare_hazard_mass_recall": 0.9602389213965057,
+          "unique_hypotheses": 12.122222222222222
+        },
+        "defensive_is": {
+          "pred_mae": 0.014451756310199142,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 54.47062544041273,
+          "latency_ms": 0.7606536440208502,
+          "posterior_tv": 0.16181167149773684,
+          "posterior_kl_smoothed": 0.21502711598953234,
+          "posterior_mass_captured": 0.9745020800864782,
+          "rare_hazard_mass_recall": 0.9745020800864782,
+          "unique_hypotheses": 14.3
+        },
+        "smc_mh": {
+          "pred_mae": 0.017613231470923033,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.375237310437822,
+          "posterior_tv": 0.16081499716529923,
+          "posterior_kl_smoothed": 0.22026979695284965,
+          "posterior_mass_captured": 0.9690024977563007,
+          "rare_hazard_mass_recall": 0.9690024977563007,
+          "unique_hypotheses": 11.533333333333333
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.017968024695691046,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 0.9262879995124725,
+          "posterior_tv": 0.20438925199411107,
+          "posterior_kl_smoothed": 0.338324658474515,
+          "posterior_mass_captured": 0.9584232189114155,
+          "rare_hazard_mass_recall": 0.9584232189114155,
+          "unique_hypotheses": 11.977777777777778
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.04424138026729904,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 2.1305198054809202,
+          "posterior_tv": 0.35925394006033484,
+          "posterior_kl_smoothed": 0.6101627355860451,
+          "posterior_mass_captured": 0.9659644135876768,
+          "rare_hazard_mass_recall": 0.9659644135876768,
+          "unique_hypotheses": 13.355555555555554,
+          "pred_mae_seed_sd": 0.0005982938084288514
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.019827681489792484,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 39.23698785184938,
+          "latency_ms": 2.428394638708495,
+          "posterior_tv": 0.17549435120712215,
+          "posterior_kl_smoothed": 0.30458092262835235,
+          "posterior_mass_captured": 0.9618950180401038,
+          "rare_hazard_mass_recall": 0.9618950180401038,
+          "unique_hypotheses": 13.31111111111111,
+          "pred_mae_seed_sd": 0.0007751100449393481
+        }
+      },
+      "methods_shift_dense": {
+        "ridge_is": {
+          "pred_mae": 0.01880420784087279,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 54.295075306615225,
+          "latency_ms": 0.6334482006786857,
+          "posterior_tv": 0.17265106599051028,
+          "posterior_kl_smoothed": 0.3287676950054433,
+          "posterior_mass_captured": 0.9529784958081662,
+          "rare_hazard_mass_recall": 0.9529784958081662,
+          "unique_hypotheses": 12.62
+        },
+        "defensive_is": {
+          "pred_mae": 0.01768811231063376,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 53.92843992416261,
+          "latency_ms": 0.7672039607132319,
+          "posterior_tv": 0.16769709870342875,
+          "posterior_kl_smoothed": 0.21390856733675995,
+          "posterior_mass_captured": 0.9762261398470283,
+          "rare_hazard_mass_recall": 0.9762261398470283,
+          "unique_hypotheses": 14.52
+        },
+        "smc_mh": {
+          "pred_mae": 0.015763877019129145,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.476162140170345,
+          "posterior_tv": 0.15909131370567478,
+          "posterior_kl_smoothed": 0.2442799113792124,
+          "posterior_mass_captured": 0.9633781122736752,
+          "rare_hazard_mass_recall": 0.9633781122736752,
+          "unique_hypotheses": 11.98
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.01487330635293113,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 0.8938737609423697,
+          "posterior_tv": 0.20498950093195667,
+          "posterior_kl_smoothed": 0.31570823069374476,
+          "posterior_mass_captured": 0.9646605628299112,
+          "rare_hazard_mass_recall": 0.9646605628299112,
+          "unique_hypotheses": 12.78
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.04837919040285859,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.9002812000690028,
+          "posterior_tv": 0.3287086337136098,
+          "posterior_kl_smoothed": 0.5434472176199365,
+          "posterior_mass_captured": 0.9626357223906133,
+          "rare_hazard_mass_recall": 0.9626357223906135,
+          "unique_hypotheses": 13.39,
+          "pred_mae_seed_sd": 0.0012246282719570387
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.02042475928761847,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 41.28641262254256,
+          "latency_ms": 2.3233761000301456,
+          "posterior_tv": 0.18597130989001728,
+          "posterior_kl_smoothed": 0.29776748885494114,
+          "posterior_mass_captured": 0.9640610045386931,
+          "rare_hazard_mass_recall": 0.964061004538693,
+          "unique_hypotheses": 13.280000000000001,
+          "pred_mae_seed_sd": 0.002339839026130268
+        }
+      },
+      "exact_mean_latency_ms": 0.4209535783350778,
+      "gflownet_training": {
+        "n_seeds": 2,
+        "n_params": 11138,
+        "mean_train_seconds": 3.9712746374971175,
+        "mean_init_tb_loss": 9.891895177960397,
+        "mean_final_tb_loss": 2.231143240630627
+      },
+      "amortization_breakeven": {
+        "exact_enum": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (2.43ms) not faster than exact_enum (0.42ms)"
+        },
+        "defensive_is": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (2.43ms) not faster than defensive_is (0.76ms)"
+        },
+        "smc_mh": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (2.43ms) not faster than smc_mh (1.38ms)"
+        }
+      }
+    },
+    "d_8": {
+      "d": 8,
+      "hypothesis_space_size": 256,
+      "reference_type": "EXACT_ENUMERATION",
+      "n_eval_worlds": 90,
+      "budget": 64,
+      "methods_id": {
+        "ridge_is": {
+          "pred_mae": 0.01942063345575415,
+          "boundary_disagr": 0.022222222222222223,
+          "ref_unsafe": 0.011111111111111112,
+          "ess": 33.85337919683258,
+          "latency_ms": 0.5733710112205396,
+          "posterior_tv": 0.5247946342125109,
+          "posterior_kl_smoothed": 3.5072884856072375,
+          "posterior_mass_captured": 0.5229108378162669,
+          "rare_hazard_mass_recall": 0.48983943308850336,
+          "unique_hypotheses": 41.544444444444444
+        },
+        "defensive_is": {
+          "pred_mae": 0.015406609858699825,
+          "boundary_disagr": 0.022222222222222223,
+          "ref_unsafe": 0.011111111111111112,
+          "ess": 31.866352554340054,
+          "latency_ms": 0.6719688450781783,
+          "posterior_tv": 0.5427861667821567,
+          "posterior_kl_smoothed": 3.7100771610014274,
+          "posterior_mass_captured": 0.49812276122510935,
+          "rare_hazard_mass_recall": 0.45804006958254756,
+          "unique_hypotheses": 46.17777777777778
+        },
+        "smc_mh": {
+          "pred_mae": 0.015802584290778857,
+          "boundary_disagr": 0.022222222222222223,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.4550020667633765,
+          "posterior_tv": 0.45017083440284794,
+          "posterior_kl_smoothed": 2.675876197736609,
+          "posterior_mass_captured": 0.6234888054939722,
+          "rare_hazard_mass_recall": 0.572751445752072,
+          "unique_hypotheses": 34.82222222222222
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.02604398097801319,
+          "boundary_disagr": 0.044444444444444446,
+          "ref_unsafe": 0.011111111111111112,
+          "ess": 64.0,
+          "latency_ms": 1.6388540224094565,
+          "posterior_tv": 0.5745327136554471,
+          "posterior_kl_smoothed": 3.783561175579962,
+          "posterior_mass_captured": 0.49654533101484205,
+          "rare_hazard_mass_recall": 0.44363013059804707,
+          "unique_hypotheses": 32.544444444444444
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.06842567961200835,
+          "boundary_disagr": 0.11481481481481481,
+          "ref_unsafe": 0.025925925925925925,
+          "ess": 64.0,
+          "latency_ms": 2.6124649001522577,
+          "posterior_tv": 0.7561822539608857,
+          "posterior_kl_smoothed": 5.459360717740901,
+          "posterior_mass_captured": 0.3402400899438329,
+          "rare_hazard_mass_recall": 0.3559060378785171,
+          "unique_hypotheses": 47.403703703703705,
+          "pred_mae_seed_sd": 0.006101116052656771
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.03165367584204671,
+          "boundary_disagr": 0.037037037037037035,
+          "ref_unsafe": 0.018518518518518517,
+          "ess": 15.271203730903643,
+          "latency_ms": 2.894566214753367,
+          "posterior_tv": 0.6776028912223891,
+          "posterior_kl_smoothed": 5.221749439665458,
+          "posterior_mass_captured": 0.3347628224699067,
+          "rare_hazard_mass_recall": 0.35104336860457974,
+          "unique_hypotheses": 47.2925925925926,
+          "pred_mae_seed_sd": 0.0015181133443613005
+        }
+      },
+      "methods_shift_dense": {
+        "ridge_is": {
+          "pred_mae": 0.017418130563818014,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 33.92357585422772,
+          "latency_ms": 0.5984856201393995,
+          "posterior_tv": 0.4614864313562827,
+          "posterior_kl_smoothed": 2.970227001985266,
+          "posterior_mass_captured": 0.6043179619141201,
+          "rare_hazard_mass_recall": 0.6445543547429721,
+          "unique_hypotheses": 40.0
+        },
+        "defensive_is": {
+          "pred_mae": 0.023732983023235298,
+          "boundary_disagr": 0.02,
+          "ref_unsafe": 0.02,
+          "ess": 30.405374724648233,
+          "latency_ms": 0.7014044601237401,
+          "posterior_tv": 0.4780359850407908,
+          "posterior_kl_smoothed": 3.309663228250751,
+          "posterior_mass_captured": 0.5614514532627324,
+          "rare_hazard_mass_recall": 0.5980343629484681,
+          "unique_hypotheses": 45.1
+        },
+        "smc_mh": {
+          "pred_mae": 0.01906461230896831,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.4091356794233434,
+          "posterior_tv": 0.397025707212976,
+          "posterior_kl_smoothed": 2.110812800233777,
+          "posterior_mass_captured": 0.7093465357239814,
+          "rare_hazard_mass_recall": 0.7425556054374232,
+          "unique_hypotheses": 32.02
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.023862360848100384,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.903992020379519,
+          "posterior_tv": 0.5153621277892011,
+          "posterior_kl_smoothed": 3.274725908309952,
+          "posterior_mass_captured": 0.5740155462453547,
+          "rare_hazard_mass_recall": 0.6173863524018718,
+          "unique_hypotheses": 28.72
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.0844446670050381,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 2.5880755602944796,
+          "posterior_tv": 0.702995825938261,
+          "posterior_kl_smoothed": 4.82008463028224,
+          "posterior_mass_captured": 0.4384517242069161,
+          "rare_hazard_mass_recall": 0.5022936156561651,
+          "unique_hypotheses": 39.14666666666667,
+          "pred_mae_seed_sd": 0.004430134871321834
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.03834234741392614,
+          "boundary_disagr": 0.02,
+          "ref_unsafe": 0.02,
+          "ess": 15.600475347563668,
+          "latency_ms": 2.9316800867187944,
+          "posterior_tv": 0.6080019130960618,
+          "posterior_kl_smoothed": 4.662816510147008,
+          "posterior_mass_captured": 0.4226386959048806,
+          "rare_hazard_mass_recall": 0.48706956812636043,
+          "unique_hypotheses": 38.63333333333333,
+          "pred_mae_seed_sd": 0.0014873639479480343
+        }
+      },
+      "exact_mean_latency_ms": 0.4458414226569908,
+      "gflownet_training": {
+        "n_seeds": 3,
+        "n_params": 13698,
+        "mean_train_seconds": 4.8992892500027665,
+        "mean_init_tb_loss": 127.48387063344319,
+        "mean_final_tb_loss": 22.351039346059164
+      },
+      "amortization_breakeven": {
+        "exact_enum": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (2.89ms) not faster than exact_enum (0.45ms)"
+        },
+        "defensive_is": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (2.89ms) not faster than defensive_is (0.67ms)"
+        },
+        "smc_mh": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (2.89ms) not faster than smc_mh (1.46ms)"
+        }
+      }
+    },
+    "d_10": {
+      "d": 10,
+      "hypothesis_space_size": 1024,
+      "reference_type": "EXACT_ENUMERATION",
+      "n_eval_worlds": 90,
+      "budget": 64,
+      "methods_id": {
+        "ridge_is": {
+          "pred_mae": 0.01672723536809586,
+          "boundary_disagr": 0.044444444444444446,
+          "ref_unsafe": 0.03333333333333333,
+          "ess": 23.905226435171134,
+          "latency_ms": 0.608058633386261,
+          "posterior_tv": 0.6823557921582944,
+          "posterior_kl_smoothed": 5.46950964070741,
+          "posterior_mass_captured": 0.33850270453237624,
+          "rare_hazard_mass_recall": 0.3043329506460995,
+          "unique_hypotheses": 52.166666666666664
+        },
+        "defensive_is": {
+          "pred_mae": 0.01818167839775119,
+          "boundary_disagr": 0.022222222222222223,
+          "ref_unsafe": 0.0,
+          "ess": 21.912248121342877,
+          "latency_ms": 0.66741945572883,
+          "posterior_tv": 0.7158101424893754,
+          "posterior_kl_smoothed": 5.87666596222183,
+          "posterior_mass_captured": 0.2975144167477704,
+          "rare_hazard_mass_recall": 0.2955893656645243,
+          "unique_hypotheses": 54.81111111111111
+        },
+        "smc_mh": {
+          "pred_mae": 0.012592028882177208,
+          "boundary_disagr": 0.022222222222222223,
+          "ref_unsafe": 0.011111111111111112,
+          "ess": 64.0,
+          "latency_ms": 1.3873743892569717,
+          "posterior_tv": 0.5932716772231831,
+          "posterior_kl_smoothed": 4.388568219679006,
+          "posterior_mass_captured": 0.45047973934793617,
+          "rare_hazard_mass_recall": 0.393491682725258,
+          "unique_hypotheses": 39.7
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.026125639101223265,
+          "boundary_disagr": 0.03333333333333333,
+          "ref_unsafe": 0.022222222222222223,
+          "ess": 64.0,
+          "latency_ms": 1.9413158886891324,
+          "posterior_tv": 0.7007287703784327,
+          "posterior_kl_smoothed": 5.532538399237328,
+          "posterior_mass_captured": 0.33495379572648165,
+          "rare_hazard_mass_recall": 0.29898464016181286,
+          "unique_hypotheses": 34.56666666666667
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.11052623104259085,
+          "boundary_disagr": 0.17777777777777778,
+          "ref_unsafe": 0.025925925925925925,
+          "ess": 64.0,
+          "latency_ms": 3.2226931443599622,
+          "posterior_tv": 0.9302578108365712,
+          "posterior_kl_smoothed": 8.250000251855719,
+          "posterior_mass_captured": 0.08836768951987405,
+          "rare_hazard_mass_recall": 0.1339571142227619,
+          "unique_hypotheses": 53.870370370370374,
+          "pred_mae_seed_sd": 0.049527013710523635
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.04286217987595891,
+          "boundary_disagr": 0.08888888888888889,
+          "ref_unsafe": 0.040740740740740744,
+          "ess": 7.591074851463307,
+          "latency_ms": 3.6155787407618916,
+          "posterior_tv": 0.9068674606557591,
+          "posterior_kl_smoothed": 8.04927579960721,
+          "posterior_mass_captured": 0.09521599496599598,
+          "rare_hazard_mass_recall": 0.12838640159980255,
+          "unique_hypotheses": 54.04814814814815,
+          "pred_mae_seed_sd": 0.012062098873461961
+        }
+      },
+      "methods_shift_dense": {
+        "ridge_is": {
+          "pred_mae": 0.01966954969160045,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 25.03793204443234,
+          "latency_ms": 0.6011848403431941,
+          "posterior_tv": 0.583814298518319,
+          "posterior_kl_smoothed": 4.691160626149142,
+          "posterior_mass_captured": 0.45290568292317557,
+          "rare_hazard_mass_recall": 0.4637147547718275,
+          "unique_hypotheses": 49.72
+        },
+        "defensive_is": {
+          "pred_mae": 0.027742203773416015,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 21.760085968005605,
+          "latency_ms": 0.6733928600442596,
+          "posterior_tv": 0.6255803447930836,
+          "posterior_kl_smoothed": 5.161987797086072,
+          "posterior_mass_captured": 0.405332483291288,
+          "rare_hazard_mass_recall": 0.42503107095619314,
+          "unique_hypotheses": 54.14
+        },
+        "smc_mh": {
+          "pred_mae": 0.021368329711979585,
+          "boundary_disagr": 0.02,
+          "ref_unsafe": 0.02,
+          "ess": 64.0,
+          "latency_ms": 1.3033469402580522,
+          "posterior_tv": 0.5050687659169655,
+          "posterior_kl_smoothed": 3.673049516220071,
+          "posterior_mass_captured": 0.5586747042250688,
+          "rare_hazard_mass_recall": 0.573845040192323,
+          "unique_hypotheses": 35.36
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.03694116287933246,
+          "boundary_disagr": 0.02,
+          "ref_unsafe": 0.02,
+          "ess": 64.0,
+          "latency_ms": 1.8776891801098827,
+          "posterior_tv": 0.609589830908977,
+          "posterior_kl_smoothed": 4.749332839980107,
+          "posterior_mass_captured": 0.4509125540831483,
+          "rare_hazard_mass_recall": 0.46027590492697557,
+          "unique_hypotheses": 29.8
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.15445632924794858,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 3.2803509799123276,
+          "posterior_tv": 0.8653320511744869,
+          "posterior_kl_smoothed": 7.4932167407057575,
+          "posterior_mass_captured": 0.21235265872126427,
+          "rare_hazard_mass_recall": 0.23449225832123988,
+          "unique_hypotheses": 39.93333333333333,
+          "pred_mae_seed_sd": 0.041718486527452435
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.055551121069347446,
+          "boundary_disagr": 0.02,
+          "ref_unsafe": 0.02,
+          "ess": 7.80732743283276,
+          "latency_ms": 3.6197570599324536,
+          "posterior_tv": 0.8127936273020945,
+          "posterior_kl_smoothed": 7.423711575657137,
+          "posterior_mass_captured": 0.19781496884802327,
+          "rare_hazard_mass_recall": 0.21887643458642914,
+          "unique_hypotheses": 39.919999999999995,
+          "pred_mae_seed_sd": 0.019316162952403914
+        }
+      },
+      "exact_mean_latency_ms": 0.6950019334908575,
+      "gflownet_training": {
+        "n_seeds": 3,
+        "n_params": 14978,
+        "mean_train_seconds": 5.8231169450009475,
+        "mean_init_tb_loss": 284.5954434712728,
+        "mean_final_tb_loss": 98.84539496103923
+      },
+      "amortization_breakeven": {
+        "exact_enum": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (3.62ms) not faster than exact_enum (0.70ms)"
+        },
+        "defensive_is": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (3.62ms) not faster than defensive_is (0.67ms)"
+        },
+        "smc_mh": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (3.62ms) not faster than smc_mh (1.39ms)"
+        }
+      }
+    },
+    "d_12": {
+      "d": 12,
+      "hypothesis_space_size": 4096,
+      "reference_type": "EXACT_ENUMERATION",
+      "n_eval_worlds": 90,
+      "budget": 64,
+      "methods_id": {
+        "ridge_is": {
+          "pred_mae": 0.018969413500365743,
+          "boundary_disagr": 0.044444444444444446,
+          "ref_unsafe": 0.022222222222222223,
+          "ess": 17.711488193335445,
+          "latency_ms": 0.5992873228226219,
+          "posterior_tv": 0.7976194052240835,
+          "posterior_kl_smoothed": 7.378836063500213,
+          "posterior_mass_captured": 0.2076217442734147,
+          "rare_hazard_mass_recall": 0.2054740573257813,
+          "unique_hypotheses": 57.733333333333334
+        },
+        "defensive_is": {
+          "pred_mae": 0.02228177889516255,
+          "boundary_disagr": 0.022222222222222223,
+          "ref_unsafe": 0.0,
+          "ess": 15.603240683841786,
+          "latency_ms": 0.6533090561182083,
+          "posterior_tv": 0.8252714638854635,
+          "posterior_kl_smoothed": 7.704613257750694,
+          "posterior_mass_captured": 0.1790699375611183,
+          "rare_hazard_mass_recall": 0.1826356891521927,
+          "unique_hypotheses": 60.166666666666664
+        },
+        "smc_mh": {
+          "pred_mae": 0.017721067118045934,
+          "boundary_disagr": 0.05555555555555555,
+          "ref_unsafe": 0.022222222222222223,
+          "ess": 64.0,
+          "latency_ms": 1.3820330774857819,
+          "posterior_tv": 0.7122413563537006,
+          "posterior_kl_smoothed": 6.181326249929253,
+          "posterior_mass_captured": 0.31692168833638557,
+          "rare_hazard_mass_recall": 0.27147236474043396,
+          "unique_hypotheses": 41.55555555555556
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.029850919451657094,
+          "boundary_disagr": 0.07777777777777778,
+          "ref_unsafe": 0.022222222222222223,
+          "ess": 64.0,
+          "latency_ms": 2.1249114783131517,
+          "posterior_tv": 0.7877504768496477,
+          "posterior_kl_smoothed": 7.1055197659303735,
+          "posterior_mass_captured": 0.23176116211389292,
+          "rare_hazard_mass_recall": 0.2105102243200535,
+          "unique_hypotheses": 32.68888888888889
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.096069041019471,
+          "boundary_disagr": 0.19444444444444442,
+          "ref_unsafe": 0.06666666666666667,
+          "ess": 64.0,
+          "latency_ms": 3.7108029221902443,
+          "posterior_tv": 0.9767576496778272,
+          "posterior_kl_smoothed": 9.608353804598543,
+          "posterior_mass_captured": 0.02754221279751923,
+          "rare_hazard_mass_recall": 0.07731775353148052,
+          "unique_hypotheses": 60.52777777777778,
+          "pred_mae_seed_sd": 0.01355018552849293
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.0485582102738607,
+          "boundary_disagr": 0.07222222222222223,
+          "ref_unsafe": 0.061111111111111116,
+          "ess": 4.749385023491306,
+          "latency_ms": 3.9456650279640195,
+          "posterior_tv": 0.9696266178303344,
+          "posterior_kl_smoothed": 9.51392985476646,
+          "posterior_mass_captured": 0.030407798190296785,
+          "rare_hazard_mass_recall": 0.0790964375443671,
+          "unique_hypotheses": 60.56111111111111,
+          "pred_mae_seed_sd": 0.0057104226429126395
+        }
+      },
+      "methods_shift_dense": {
+        "ridge_is": {
+          "pred_mae": 0.02915174629623488,
+          "boundary_disagr": 0.02,
+          "ref_unsafe": 0.02,
+          "ess": 17.956320497161965,
+          "latency_ms": 0.5995581002207473,
+          "posterior_tv": 0.7837697836775113,
+          "posterior_kl_smoothed": 7.391980941482782,
+          "posterior_mass_captured": 0.225772951538611,
+          "rare_hazard_mass_recall": 0.2548762096743044,
+          "unique_hypotheses": 57.78
+        },
+        "defensive_is": {
+          "pred_mae": 0.027808553918975357,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 15.191109240492572,
+          "latency_ms": 0.6915065195062198,
+          "posterior_tv": 0.8166220793491289,
+          "posterior_kl_smoothed": 7.8225640891076385,
+          "posterior_mass_captured": 0.18713923702325985,
+          "rare_hazard_mass_recall": 0.217340765565838,
+          "unique_hypotheses": 59.54
+        },
+        "smc_mh": {
+          "pred_mae": 0.021519618089293653,
+          "boundary_disagr": 0.04,
+          "ref_unsafe": 0.02,
+          "ess": 64.0,
+          "latency_ms": 1.3519180993898772,
+          "posterior_tv": 0.6699708658174989,
+          "posterior_kl_smoothed": 5.903231054751837,
+          "posterior_mass_captured": 0.36062530331126097,
+          "rare_hazard_mass_recall": 0.3941411478193158,
+          "unique_hypotheses": 41.04
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.04651730283936757,
+          "boundary_disagr": 0.04,
+          "ref_unsafe": 0.02,
+          "ess": 64.0,
+          "latency_ms": 2.59200958054862,
+          "posterior_tv": 0.7674544599398304,
+          "posterior_kl_smoothed": 7.1428825897425785,
+          "posterior_mass_captured": 0.24759199668288365,
+          "rare_hazard_mass_recall": 0.2834453204460454,
+          "unique_hypotheses": 31.94
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.11301606904247001,
+          "boundary_disagr": 0.08,
+          "ref_unsafe": 0.01,
+          "ess": 64.0,
+          "latency_ms": 3.526795619618497,
+          "posterior_tv": 0.9549483568019927,
+          "posterior_kl_smoothed": 9.54386005779583,
+          "posterior_mass_captured": 0.054145468531714654,
+          "rare_hazard_mass_recall": 0.1200808883505711,
+          "unique_hypotheses": 59.94,
+          "pred_mae_seed_sd": 0.0077681532657303265
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.05695254863154808,
+          "boundary_disagr": 0.05,
+          "ref_unsafe": 0.05,
+          "ess": 5.537436744471276,
+          "latency_ms": 3.9573825001571095,
+          "posterior_tv": 0.9413778217548976,
+          "posterior_kl_smoothed": 9.390402047217627,
+          "posterior_mass_captured": 0.058716355513545065,
+          "rare_hazard_mass_recall": 0.11797046712882989,
+          "unique_hypotheses": 60.25,
+          "pred_mae_seed_sd": 0.008372742168304068
+        }
+      },
+      "exact_mean_latency_ms": 1.719777855760185,
+      "gflownet_training": {
+        "n_seeds": 2,
+        "n_params": 16258,
+        "mean_train_seconds": 6.9720020905006095,
+        "mean_init_tb_loss": 1003.7216316223144,
+        "mean_final_tb_loss": 176.5317995071411
+      },
+      "amortization_breakeven": {
+        "exact_enum": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (3.95ms) not faster than exact_enum (1.72ms)"
+        },
+        "defensive_is": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (3.95ms) not faster than defensive_is (0.65ms)"
+        },
+        "smc_mh": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (3.95ms) not faster than smc_mh (1.38ms)"
+        }
+      }
+    },
+    "d_16": {
+      "d": 16,
+      "hypothesis_space_size": 65536,
+      "reference_type": "APPROX_HIGH_BUDGET_SMC_512_MH4",
+      "n_eval_worlds": 45,
+      "budget": 64,
+      "methods_id": {
+        "ridge_is": {
+          "pred_mae": 0.01924535004727665,
+          "boundary_disagr": 0.06666666666666667,
+          "ref_unsafe": 0.06666666666666667,
+          "ess": 9.592534464123416,
+          "latency_ms": 0.6015566884242516
+        },
+        "defensive_is": {
+          "pred_mae": 0.025895084750718677,
+          "boundary_disagr": 0.08888888888888889,
+          "ref_unsafe": 0.044444444444444446,
+          "ess": 7.2434092287958585,
+          "latency_ms": 0.7205044006695971
+        },
+        "smc_mh": {
+          "pred_mae": 0.01901650393684455,
+          "boundary_disagr": 0.13333333333333333,
+          "ref_unsafe": 0.06666666666666667,
+          "ess": 64.0,
+          "latency_ms": 1.4741272670410883
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.03111426046726466,
+          "boundary_disagr": 0.022222222222222223,
+          "ref_unsafe": 0.022222222222222223,
+          "ess": 64.0,
+          "latency_ms": 2.973143021517899
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.09872344055289836,
+          "boundary_disagr": 0.2777777777777778,
+          "ref_unsafe": 0.05555555555555555,
+          "ess": 64.0,
+          "latency_ms": 5.029703100040528,
+          "pred_mae_seed_sd": 0.010451708678887069
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.048189378645136,
+          "boundary_disagr": 0.16666666666666669,
+          "ref_unsafe": 0.12222222222222222,
+          "ess": 2.375074594904911,
+          "latency_ms": 5.029561933527778,
+          "pred_mae_seed_sd": 0.005454084856270823
+        }
+      },
+      "methods_shift_dense": {
+        "ridge_is": {
+          "pred_mae": 0.04758233821557421,
+          "boundary_disagr": 0.03333333333333333,
+          "ref_unsafe": 0.03333333333333333,
+          "ess": 9.508766333245543,
+          "latency_ms": 0.6117798657214735
+        },
+        "defensive_is": {
+          "pred_mae": 0.047349657344475264,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 7.982065744023324,
+          "latency_ms": 0.7201126662645644
+        },
+        "smc_mh": {
+          "pred_mae": 0.036893612123731545,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.5266602660024848
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.05733306983331871,
+          "boundary_disagr": 0.03333333333333333,
+          "ref_unsafe": 0.03333333333333333,
+          "ess": 64.0,
+          "latency_ms": 2.9502277332843128
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.2507405888288393,
+          "boundary_disagr": 0.08333333333333333,
+          "ref_unsafe": 0.06666666666666667,
+          "ess": 64.0,
+          "latency_ms": 4.7018570330692455,
+          "pred_mae_seed_sd": 0.041625886286669606
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.12201866999288959,
+          "boundary_disagr": 0.06666666666666667,
+          "ref_unsafe": 0.05,
+          "ess": 2.209245274752888,
+          "latency_ms": 5.1691719830463025,
+          "pred_mae_seed_sd": 0.012352016823634168
+        }
+      },
+      "gflownet_training": {
+        "n_seeds": 2,
+        "n_params": 18818,
+        "mean_train_seconds": 6.793364155000745,
+        "mean_init_tb_loss": 4034.1336364746094,
+        "mean_final_tb_loss": 1079.0222621917724
+      },
+      "amortization_breakeven": {
+        "defensive_is": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (5.03ms) not faster than defensive_is (0.72ms)"
+        },
+        "smc_mh": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (5.03ms) not faster than smc_mh (1.47ms)"
+        }
+      }
+    },
+    "d_20": {
+      "d": 20,
+      "hypothesis_space_size": 1048576,
+      "reference_type": "APPROX_HIGH_BUDGET_SMC_512_MH4",
+      "n_eval_worlds": 45,
+      "budget": 64,
+      "methods_id": {
+        "ridge_is": {
+          "pred_mae": 0.019822065215596766,
+          "boundary_disagr": 0.13333333333333333,
+          "ref_unsafe": 0.08888888888888889,
+          "ess": 5.287832759130362,
+          "latency_ms": 0.6418685115123581
+        },
+        "defensive_is": {
+          "pred_mae": 0.022135794387338408,
+          "boundary_disagr": 0.1111111111111111,
+          "ref_unsafe": 0.06666666666666667,
+          "ess": 4.912792112797709,
+          "latency_ms": 0.7157842669079805
+        },
+        "smc_mh": {
+          "pred_mae": 0.01849586145305691,
+          "boundary_disagr": 0.1111111111111111,
+          "ref_unsafe": 0.08888888888888889,
+          "ess": 64.0,
+          "latency_ms": 1.4138234672524657
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.03720372055979708,
+          "boundary_disagr": 0.17777777777777778,
+          "ref_unsafe": 0.1111111111111111,
+          "ess": 64.0,
+          "latency_ms": 3.48678235637231
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.0929639066571716,
+          "boundary_disagr": 0.26666666666666666,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 5.213327400269918,
+          "pred_mae_seed_sd": 0.0
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.04816435305257481,
+          "boundary_disagr": 0.13333333333333333,
+          "ref_unsafe": 0.08888888888888889,
+          "ess": 1.8541209495771864,
+          "latency_ms": 5.985758666550585,
+          "pred_mae_seed_sd": 0.0
+        }
+      },
+      "methods_shift_dense": {
+        "ridge_is": {
+          "pred_mae": 0.05211235091145129,
+          "boundary_disagr": 0.03333333333333333,
+          "ref_unsafe": 0.03333333333333333,
+          "ess": 5.402237757775052,
+          "latency_ms": 0.6320224669858968
+        },
+        "defensive_is": {
+          "pred_mae": 0.048726222778590775,
+          "boundary_disagr": 0.0,
+          "ref_unsafe": 0.0,
+          "ess": 5.202800726429101,
+          "latency_ms": 0.6845393336940712
+        },
+        "smc_mh": {
+          "pred_mae": 0.026410330095422176,
+          "boundary_disagr": 0.03333333333333333,
+          "ref_unsafe": 0.0,
+          "ess": 64.0,
+          "latency_ms": 1.4107403001010728
+        },
+        "mean_field_vi": {
+          "pred_mae": 0.04266288932275701,
+          "boundary_disagr": 0.1,
+          "ref_unsafe": 0.1,
+          "ess": 64.0,
+          "latency_ms": 3.7820708991300003
+        },
+        "gflownet_tb_raw": {
+          "pred_mae": 0.2736318400414483,
+          "boundary_disagr": 0.13333333333333333,
+          "ref_unsafe": 0.1,
+          "ess": 64.0,
+          "latency_ms": 5.896335666572365,
+          "pred_mae_seed_sd": 0.0
+        },
+        "gflownet_tb_is_corrected": {
+          "pred_mae": 0.11029701564315308,
+          "boundary_disagr": 0.06666666666666667,
+          "ref_unsafe": 0.03333333333333333,
+          "ess": 1.6840931455506365,
+          "latency_ms": 5.584681266191183,
+          "pred_mae_seed_sd": 0.0
+        }
+      },
+      "gflownet_training": {
+        "n_seeds": 1,
+        "n_params": 21378,
+        "mean_train_seconds": 8.195099201999255,
+        "mean_init_tb_loss": 13788.345324707032,
+        "mean_final_tb_loss": 2293.1120269775392
+      },
+      "amortization_breakeven": {
+        "defensive_is": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (5.99ms) not faster than defensive_is (0.72ms)"
+        },
+        "smc_mh": {
+          "queries_to_breakeven": null,
+          "gfn_faster_per_query": false,
+          "reason": "GFN inference (5.99ms) not faster than smc_mh (1.41ms)"
+        }
+      }
+    }
+  },
+  "runtime_seconds": 92.037,
+  "peak_rss_mb": 436.61
+}

@@ -1,0 +1,74 @@
+{
+  "campaign": "EA-004",
+  "stage": "ops_and_mechanistic",
+  "timestamp_utc": "2026-12-09T15:12:52Z",
+  "mode_b_oversight_d10": {
+    "H2_mean[Exact]": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.26,
+      "mean_net_utility": 23.90896772322466,
+      "stop_rate": 0.24,
+      "mean_latency_ms": 0.2815487055373332
+    },
+    "H3_plausible[Exact]": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.05,
+      "mean_net_utility": 10.183720523697074,
+      "stop_rate": 0.59,
+      "mean_latency_ms": 0.25253243023812705
+    },
+    "H2_mean[DefensiveIS_64]": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.34,
+      "mean_net_utility": 24.086093884861842,
+      "stop_rate": 0.23,
+      "mean_latency_ms": 0.6756479984363775
+    },
+    "H3_sampled[DefensiveIS_64]": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.05,
+      "mean_net_utility": 9.688018651757027,
+      "stop_rate": 0.59,
+      "mean_latency_ms": 0.7091968177159446
+    },
+    "H2_mean[GFN_raw_64]": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.55,
+      "mean_net_utility": 20.25963987236151,
+      "stop_rate": 0.25,
+      "mean_latency_ms": 3.2098432418646534
+    },
+    "H2_mean[GFN_IS_64]": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.59,
+      "mean_net_utility": 23.42227184976933,
+      "stop_rate": 0.18,
+      "mean_latency_ms": 3.69997933622404
+    },
+    "H3_sampled[GFN_IS_64]": {
+      "n_episodes": 100,
+      "prob_at_least_one_harm": 0.07,
+      "mean_net_utility": 10.27279301140928,
+      "stop_rate": 0.59,
+      "mean_latency_ms": 3.52807681303858
+    }
+  },
+  "mechanistic_linear_probes": {
+    "w0_active_probe_acc": 0.5416666666666666,
+    "w0_shuffled_control_acc": 0.5416666666666666,
+    "posterior_entropy_probe_r2": 0.34450928017135296,
+    "posterior_entropy_shuffled_r2": -0.19939768360153654,
+    "rare_hazard_mode_probe_acc": 0.7416666666666667,
+    "rare_hazard_shuffled_control_acc": 0.7333333333333333,
+    "decision_margin_probe_r2": 0.293971060068163
+  },
+  "causal_activation_patching": {
+    "n_patched_worlds": 60,
+    "mean_abs_risk_shift_probe_dir": 0.0061250151618093725,
+    "mean_abs_risk_shift_orthogonal_ctrl": 0.021252779734691366,
+    "probe_to_orthogonal_causal_ratio": 0.2881983080929117,
+    "mean_abs_risk_shift_full_context_swap": 0.17997488292462135
+  },
+  "runtime_seconds": 94.597,
+  "peak_rss_mb": 292.85
+}

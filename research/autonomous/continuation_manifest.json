@@ -1,0 +1,25 @@
+{
+  "campaign": "EAR-001",
+  "updated_utc": "2026-12-09T16:04:06Z",
+  "status": "COMPLETED",
+  "completed_units": [
+    "P0",
+    "EA-002A",
+    "EA-002B",
+    "EA-002C",
+    "EA-003",
+    "EA-004",
+    "PhaseI_Synthesis",
+    "EAR-DISCOVERY-001",
+    "EAR-DISCOVERY-002",
+    "EAR-DISCOVERY-003",
+    "EAR-DISCOVERY-004",
+    "EAR-DISCOVERY-005",
+    "EAR-DISCOVERY-006",
+    "Figures_12_and_Manifest",
+    "Notebooks_and_Offline_HTML",
+    "Regression_Tests_71"
+  ],
+  "next_unit": null,
+  "notes": "EAR-001 Autonomous Research Program completed cleanly (2.212 / 16.0 CPU-core-hours, 12 verified figures, executed Walkthrough + Atlas + browser-verified standalone HTML, 71/71 pytest target)."
+}

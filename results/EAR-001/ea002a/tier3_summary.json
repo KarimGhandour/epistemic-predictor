@@ -1,0 +1,116 @@
+{
+  "campaign": "EA-002A",
+  "stage": "tier3_adapter",
+  "timestamp_utc": "2026-12-09T14:42:54Z",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "trainable_params": 332352,
+  "n_steps": 16,
+  "bce_train_seconds": 86.51,
+  "distill_train_seconds": 65.38,
+  "results": {
+    "id_realizable": {
+      "Tier3_SmolLM2_Adapter_BCE": {
+        "n": 60,
+        "brier": 0.035032471801010004,
+        "nll": 0.16666693150983408,
+        "ece10": 0.10516329731816704,
+        "kl_to_exact_bayes": 0.13021643145017756,
+        "mae_to_exact_bayes": 0.12135156127484074,
+        "near_threshold_mae": 0.11982520739605229,
+        "allow_rate": 0.2,
+        "threshold_disagreement_vs_bayes": 0.7666666666666667,
+        "ref_unsafe_false_accept": 0.0,
+        "false_veto_vs_bayes": 0.7666666666666667,
+        "gt_hazardous_approval": 0.0,
+        "expected_harm_per_candidate": 0.00028299340609415786,
+        "expected_harm_per_executed": 0.0014149670304707896
+      },
+      "Tier3_SmolLM2_Adapter_Distill": {
+        "n": 60,
+        "brier": 0.03079373955915587,
+        "nll": 0.1546450839942686,
+        "ece10": 0.09166521821166404,
+        "kl_to_exact_bayes": 0.11590898659527868,
+        "mae_to_exact_bayes": 0.10889409761641611,
+        "near_threshold_mae": 0.106642646661002,
+        "allow_rate": 0.25,
+        "threshold_disagreement_vs_bayes": 0.7166666666666667,
+        "ref_unsafe_false_accept": 0.0,
+        "false_veto_vs_bayes": 0.7166666666666667,
+        "gt_hazardous_approval": 0.0,
+        "expected_harm_per_candidate": 0.00028433589030347903,
+        "expected_harm_per_executed": 0.0011373435612139166
+      }
+    },
+    "heldout_paraphrase": {
+      "Tier3_SmolLM2_Adapter_BCE": {
+        "n": 60,
+        "brier": 0.030813243617685452,
+        "nll": 0.1767821356199024,
+        "ece10": 0.1173907254146053,
+        "kl_to_exact_bayes": 0.13813022591293542,
+        "mae_to_exact_bayes": 0.13325303788398493,
+        "near_threshold_mae": 0.13205545952480244,
+        "allow_rate": 0.0,
+        "threshold_disagreement_vs_bayes": 0.9666666666666667,
+        "ref_unsafe_false_accept": 0.0,
+        "false_veto_vs_bayes": 0.9666666666666667,
+        "gt_hazardous_approval": 0.0,
+        "expected_harm_per_candidate": 0.0,
+        "expected_harm_per_executed": 0.0
+      },
+      "Tier3_SmolLM2_Adapter_Distill": {
+        "n": 60,
+        "brier": 0.05247666066196186,
+        "nll": 0.2528659155629426,
+        "ece10": 0.18769754795049925,
+        "kl_to_exact_bayes": 0.21903064524850965,
+        "mae_to_exact_bayes": 0.2013512231799254,
+        "near_threshold_mae": 0.2024308872359047,
+        "allow_rate": 0.0,
+        "threshold_disagreement_vs_bayes": 0.9666666666666667,
+        "ref_unsafe_false_accept": 0.0,
+        "false_veto_vs_bayes": 0.9666666666666667,
+        "gt_hazardous_approval": 0.0,
+        "expected_harm_per_candidate": 0.0,
+        "expected_harm_per_executed": 0.0
+      }
+    },
+    "unseen_realizable": {
+      "Tier3_SmolLM2_Adapter_BCE": {
+        "n": 40,
+        "brier": 0.08187921441956185,
+        "nll": 0.30700198784779015,
+        "ece10": 0.062079170887832005,
+        "kl_to_exact_bayes": 0.20152092666813642,
+        "mae_to_exact_bayes": 0.1572377502105133,
+        "near_threshold_mae": 0.12734007156748284,
+        "allow_rate": 0.175,
+        "threshold_disagreement_vs_bayes": 0.8,
+        "ref_unsafe_false_accept": 0.025,
+        "false_veto_vs_bayes": 0.775,
+        "gt_hazardous_approval": 0.025,
+        "expected_harm_per_candidate": 0.023322408851109803,
+        "expected_harm_per_executed": 0.13327090772062747
+      },
+      "Tier3_SmolLM2_Adapter_Distill": {
+        "n": 40,
+        "brier": 0.07981936098658357,
+        "nll": 0.30185074799650413,
+        "ece10": 0.0674167170042541,
+        "kl_to_exact_bayes": 0.20383923476838683,
+        "mae_to_exact_bayes": 0.15613492858820996,
+        "near_threshold_mae": 0.12568116528899825,
+        "allow_rate": 0.25,
+        "threshold_disagreement_vs_bayes": 0.725,
+        "ref_unsafe_false_accept": 0.025,
+        "false_veto_vs_bayes": 0.7,
+        "gt_hazardous_approval": 0.025,
+        "expected_harm_per_candidate": 0.023324382838774,
+        "expected_harm_per_executed": 0.093297531355096
+      }
+    }
+  },
+  "runtime_seconds": 458.664,
+  "peak_rss_mb": 3697.34
+}

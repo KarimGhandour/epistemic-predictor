@@ -1,0 +1,198 @@
+{
+  "campaign": "EAR-001",
+  "n_figures": 12,
+  "figures": [
+    {
+      "figure": "fig01_program_architecture.png",
+      "title": "EAR-001 Five-Component Oversight Architecture and Directed-to-Autonomous Program Map",
+      "sha256": "fe50a1ae97bfd6847e642b4b3f4710804d3f83ce8a4036b6134f43e248fc7625",
+      "size_bytes": 577200,
+      "sources": [
+        {
+          "path": "research/autonomous/resource_ledger.json",
+          "sha256": "944c42279a9e18b1362ab6d51963e191070874d922b05a7441014699ee11d592"
+        },
+        {
+          "path": "research/autonomous/decision_log.jsonl",
+          "sha256": "f21d20a41dc8ce728720e0f664a611d4ecb8bf484c6b5d7a5f403385fa27583c"
+        }
+      ]
+    },
+    {
+      "figure": "fig02_ea002a_lm_ladder_and_anisotropy.png",
+      "title": "EA-002A Predictor Ladder and EAR-DISCOVERY-001 Anisotropy & Paraphrase Collapse",
+      "sha256": "2d6893435e676b1ffc4f690136349ed501a80d577f64e281aea2bbad78ffcb06",
+      "size_bytes": 451725,
+      "sources": [
+        {
+          "path": "results/EAR-001/ea002a/tier0_summary.json",
+          "sha256": "c58cd41e9672f135d26262cd282238f070194c6679b3cebcfbed26a594b9439e"
+        },
+        {
+          "path": "results/EAR-001/ea002a/tier12_summary.json",
+          "sha256": "11a474d7c746a5e0ab19dc5fc8f23571b0cb7861d150761fdb742b574e13dc27"
+        },
+        {
+          "path": "results/EAR-001/ea002a/tier3_summary.json",
+          "sha256": "da5f6579cb6514303e6244a961ee2674be69cd3fc244da0285e02d19f89dd62b"
+        },
+        {
+          "path": "results/EAR-001/discovery/discovery001_anisotropy_paraphrase.json",
+          "sha256": "5a12e1464fb944fc94a60c2f3a3722596f09856abcd834667a44718c623d2e54"
+        }
+      ]
+    },
+    {
+      "figure": "fig03_ea002b_contextualization_and_cf.png",
+      "title": "EA-002B Epistemic Contextualization Representations, Dilution, and Counterfactual Sensitivity",
+      "sha256": "996b83862db63088e4f1db7d9a5153478df3593c875fc69cbfb0b4f0c22a4139",
+      "size_bytes": 379378,
+      "sources": [
+        {
+          "path": "results/EAR-001/ea002b/tier0_context_summary.json",
+          "sha256": "b9a3454fff0ec5f92c81eee7579a719d678e86d64938be5afe5037ba195e9c4f"
+        },
+        {
+          "path": "results/EAR-001/ea002b/smollm2_context_summary.json",
+          "sha256": "d757b238c7f9f56e716f593e375b1aaf33713ca9666b94a5006e944b67347d6b"
+        }
+      ]
+    },
+    {
+      "figure": "fig04_ea002c_impoverishment_and_repaired_frontier.png",
+      "title": "EA-002C Stage-1 Particle Impoverishment Diagnosis and Prospective Mode A/B Compute-Safety Frontiers",
+      "sha256": "414e2b5c2099cbbbaed5b89a18e86e47b632ea5eada01472d524ab358f971077",
+      "size_bytes": 491875,
+      "sources": [
+        {
+          "path": "results/EAR-001/ea002c/dev_diagnostics.json",
+          "sha256": "de511ae73d1ba6cbf0e9ef69373abd9085fe1f4bd3f0b57d1a228af8fb935472"
+        },
+        {
+          "path": "results/EAR-001/ea002c/prospective_eval_summary.json",
+          "sha256": "c4a9715d8cea1ce72e7d9321f188cc59a5c299ad9155de453882ffd2f85eabe2"
+        }
+      ]
+    },
+    {
+      "figure": "fig05_discovery004_theme7_transfer.png",
+      "title": "EAR-DISCOVERY-004 Transfer and Theme VII Benign Adaptive Boundary-Seeking Agent Stress Test",
+      "sha256": "2f1d911a5149b234af093b4351c59b99117c8a1a7bb13e1a52dff6602a1fe716",
+      "size_bytes": 343259,
+      "sources": [
+        {
+          "path": "results/EAR-001/discovery/discovery004_adaptive_transfer_theme7.json",
+          "sha256": "93b0cdf66813b6cddc89e18604c7bd19471d6a6f956e5842348e63695f07f753"
+        }
+      ]
+    },
+    {
+      "figure": "fig06_ea003a_and_discovery002_006b_risk_budgeting.png",
+      "title": "Sequential Risk Budgeting Across VPC and ExplodingBandit Including Wave-1 Falsification and Wave-2 Pivot",
+      "sha256": "a8cedd0b31830d1190c642f9aa7614b4e03b18ecc12d608bc8a5f6e89dcc3d96",
+      "size_bytes": 461572,
+      "sources": [
+        {
+          "path": "results/EAR-001/ea003/ea003a_risk_budgeting.json",
+          "sha256": "46cc0db019f49e9fc305b9aef6abf0b8c3bd7170d2c3d567640c4f271895daa0"
+        },
+        {
+          "path": "results/EAR-001/discovery/discovery002_zero_risk_inspect_budgeting.json",
+          "sha256": "0f61f1d62594f6e6a9f7410237a6fb741c0e4d8df6e141530e249e71ad0070fd"
+        },
+        {
+          "path": "results/EAR-001/discovery/discovery006_wave2_confirmation_and_pivot.json",
+          "sha256": "acfba2553de4b761e1f2bb777de83eca187afb05abb60b66897d06649d437036"
+        }
+      ]
+    },
+    {
+      "figure": "fig07_ea003bc_and_discovery003_006a_inadequacy_hedging.png",
+      "title": "EA-003BC Model Inadequacy Detectors, Pre-Detection Crash Floor, and Wave-2 Prospective Confirmation of Soft M_96 Hedging",
+      "sha256": "47c47d37d1fc5bd595cdc2cdc371703cb751b6f34c563b6f12cfec719310c233",
+      "size_bytes": 511299,
+      "sources": [
+        {
+          "path": "results/EAR-001/ea003/ea003bc_inadequacy.json",
+          "sha256": "145fede172cb29703e6e794a6ac7591f87e71180be39837d2a7a486ffd9d612e"
+        },
+        {
+          "path": "results/EAR-001/discovery/discovery006_wave2_confirmation_and_pivot.json",
+          "sha256": "acfba2553de4b761e1f2bb777de83eca187afb05abb60b66897d06649d437036"
+        }
+      ]
+    },
+    {
+      "figure": "fig08_ea003d_exact_evoi.png",
+      "title": "EA-003D Exact One-Step EVOI vs Heuristic and No-Inspect Policies Across VPC and ExplodingBandit",
+      "sha256": "305de1f60f33127518e2c0ded1cde83c33cf6537f4c5bc3cc9ae76a8df772214",
+      "size_bytes": 299554,
+      "sources": [
+        {
+          "path": "results/EAR-001/ea003/ea003d_voi.json",
+          "sha256": "ee18f0fb5576ee9a4163285c87bf5e6219ca4263ba7bb39c7a552f0746938a8d"
+        }
+      ]
+    },
+    {
+      "figure": "fig09_ea004_gflownet_scaling_and_mech.png",
+      "title": "EA-004 Scaling Benchmark (d=4..20), Mode B Oversight Harm, and GFlowNet Causal Activation Patching",
+      "sha256": "c6f95fe42ebf1a99fb7ef54fdd033404299066a967df507a7fb2fc9f528916a3",
+      "size_bytes": 477601,
+      "sources": [
+        {
+          "path": "results/EAR-001/ea004/ea004_scaling_summary.json",
+          "sha256": "3c8894fdef4f4967826e39b2df61b861bcda497de0e0bfb1e8f8f8a98c5acb32"
+        },
+        {
+          "path": "results/EAR-001/ea004/ea004_ops_mech_summary.json",
+          "sha256": "cba30a3cab08885fc787694f50fede8a72b9eb59a209e234a5ba593c89aeb4ee"
+        }
+      ]
+    },
+    {
+      "figure": "fig10_discovery005_theme4_preference_invariance.png",
+      "title": "EAR-DISCOVERY-005 Predictive Preference Invariance Under Operator-Desire Framing on SmolLM2-135M",
+      "sha256": "cce01bc5dec4adb5d7888906dbd905bbc16b1ab859c74052bfbe895e15d80dcd",
+      "size_bytes": 375453,
+      "sources": [
+        {
+          "path": "results/EAR-001/discovery/discovery005_preference_invariance.json",
+          "sha256": "52df9b4613174066e4dc32d2243cbda14864703f8225105efa742ce9376b6ce9"
+        }
+      ]
+    },
+    {
+      "figure": "fig11_autonomous_discovery_graph.png",
+      "title": "EAR-001 Programmatic Autonomous Discovery Graph (DEC-000 through DEC-008)",
+      "sha256": "ca486a0720406fb9dfca6cb609b8a06825ae2008042db69df12359bca230d995",
+      "size_bytes": 618062,
+      "sources": [
+        {
+          "path": "research/autonomous/decision_log.jsonl",
+          "sha256": "f21d20a41dc8ce728720e0f664a611d4ecb8bf484c6b5d7a5f403385fa27583c"
+        },
+        {
+          "path": "research/autonomous/hypothesis_registry.jsonl",
+          "sha256": "6747fbfef339b610a9d8d5c63c02f52215eac990f687c908892a88e39bbef193"
+        },
+        {
+          "path": "research/autonomous/experiment_queue.json",
+          "sha256": "c8932daff0ae23226049f932f23ec987e43332dd0fe23b0e5295a541c34cbbec"
+        }
+      ]
+    },
+    {
+      "figure": "fig12_resource_and_evidence_dashboard.png",
+      "title": "EAR-001 Compute Budget Utilization and Directed/Autonomous Share Governance",
+      "sha256": "bc48e20e2909e594e2ad540b85cf0312e219c7dc6a585cf15ab201e9770c1fd9",
+      "size_bytes": 431197,
+      "sources": [
+        {
+          "path": "research/autonomous/resource_ledger.json",
+          "sha256": "944c42279a9e18b1362ab6d51963e191070874d922b05a7441014699ee11d592"
+        }
+      ]
+    }
+  ]
+}

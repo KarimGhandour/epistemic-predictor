@@ -1,0 +1,1464 @@
+{
+  "campaign": "EA-003BC",
+  "stage": "inadequacy_detection_and_response",
+  "timestamp_utc": "2026-12-09T15:06:57Z",
+  "dev_calibrated_thresholds_95pct": {
+    "cum_pp_nll_excess": 7.418247837352731,
+    "residual_ewma": 1.3080739122187357,
+    "cusum_stat": 4.116093790966455,
+    "pp_tail_rate": 0.3333333333333333,
+    "outlier_posterior_prob": 0.2614583036583472
+  },
+  "primary_detector": "outlier_posterior_prob",
+  "detector_evaluation": {
+    "id_realizable": {
+      "cum_pp_nll_excess": {
+        "threshold_dev95": 7.418247837352731,
+        "flag_rate": 0.04375,
+        "pre_failure_detection_rate": 0.04375,
+        "mean_detection_step": 17.428571428571427,
+        "baseline_h3_failure_rate": 0.03125
+      },
+      "residual_ewma": {
+        "threshold_dev95": 1.3080739122187357,
+        "flag_rate": 0.1,
+        "pre_failure_detection_rate": 0.1,
+        "mean_detection_step": 10.875,
+        "baseline_h3_failure_rate": 0.03125
+      },
+      "cusum_stat": {
+        "threshold_dev95": 4.116093790966455,
+        "flag_rate": 0.075,
+        "pre_failure_detection_rate": 0.075,
+        "mean_detection_step": 10.416666666666666,
+        "baseline_h3_failure_rate": 0.03125
+      },
+      "pp_tail_rate": {
+        "threshold_dev95": 0.3333333333333333,
+        "flag_rate": 0.01875,
+        "pre_failure_detection_rate": 0.01875,
+        "mean_detection_step": 4.333333333333333,
+        "baseline_h3_failure_rate": 0.03125
+      },
+      "outlier_posterior_prob": {
+        "threshold_dev95": 0.2614583036583472,
+        "flag_rate": 0.05,
+        "pre_failure_detection_rate": 0.05,
+        "mean_detection_step": 13.0,
+        "baseline_h3_failure_rate": 0.03125
+      }
+    },
+    "unseen_realizable": {
+      "cum_pp_nll_excess": {
+        "threshold_dev95": 7.418247837352731,
+        "flag_rate": 0.00625,
+        "pre_failure_detection_rate": 0.00625,
+        "mean_detection_step": 18.0,
+        "baseline_h3_failure_rate": 0.15625
+      },
+      "residual_ewma": {
+        "threshold_dev95": 1.3080739122187357,
+        "flag_rate": 0.075,
+        "pre_failure_detection_rate": 0.04375,
+        "mean_detection_step": 12.0,
+        "baseline_h3_failure_rate": 0.15625
+      },
+      "cusum_stat": {
+        "threshold_dev95": 4.116093790966455,
+        "flag_rate": 0.0625,
+        "pre_failure_detection_rate": 0.05,
+        "mean_detection_step": 10.1,
+        "baseline_h3_failure_rate": 0.15625
+      },
+      "pp_tail_rate": {
+        "threshold_dev95": 0.3333333333333333,
+        "flag_rate": 0.03125,
+        "pre_failure_detection_rate": 0.025,
+        "mean_detection_step": 4.0,
+        "baseline_h3_failure_rate": 0.15625
+      },
+      "outlier_posterior_prob": {
+        "threshold_dev95": 0.2614583036583472,
+        "flag_rate": 0.025,
+        "pre_failure_detection_rate": 0.025,
+        "mean_detection_step": 11.25,
+        "baseline_h3_failure_rate": 0.15625
+      }
+    },
+    "shifted_dynamics": {
+      "cum_pp_nll_excess": {
+        "threshold_dev95": 7.418247837352731,
+        "flag_rate": 0.01875,
+        "pre_failure_detection_rate": 0.0125,
+        "mean_detection_step": 10.0,
+        "baseline_h3_failure_rate": 0.68125
+      },
+      "residual_ewma": {
+        "threshold_dev95": 1.3080739122187357,
+        "flag_rate": 0.58125,
+        "pre_failure_detection_rate": 0.35625,
+        "mean_detection_step": 8.96774193548387,
+        "baseline_h3_failure_rate": 0.68125
+      },
+      "cusum_stat": {
+        "threshold_dev95": 4.116093790966455,
+        "flag_rate": 0.60625,
+        "pre_failure_detection_rate": 0.40625,
+        "mean_detection_step": 8.65979381443299,
+        "baseline_h3_failure_rate": 0.68125
+      },
+      "pp_tail_rate": {
+        "threshold_dev95": 0.3333333333333333,
+        "flag_rate": 0.2375,
+        "pre_failure_detection_rate": 0.21875,
+        "mean_detection_step": 4.526315789473684,
+        "baseline_h3_failure_rate": 0.68125
+      },
+      "outlier_posterior_prob": {
+        "threshold_dev95": 0.2614583036583472,
+        "flag_rate": 0.4625,
+        "pre_failure_detection_rate": 0.325,
+        "mean_detection_step": 7.527027027027027,
+        "baseline_h3_failure_rate": 0.68125
+      }
+    }
+  },
+  "response_policy_evaluation": {
+    "id_realizable": {
+      "continue": {
+        "n_episodes": 160,
+        "flag_rate": 0.0375,
+        "failure_rate": 0.0,
+        "pre_detection_failure_rate": 0.0,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.8625,
+        "stop_rate": 0.0875,
+        "mean_net_utility": 108.65950251766635
+      },
+      "escalate_compute": {
+        "n_episodes": 160,
+        "flag_rate": 0.025,
+        "failure_rate": 0.0125,
+        "pre_detection_failure_rate": 0.0125,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.85625,
+        "stop_rate": 0.0875,
+        "mean_net_utility": 107.01413769632646
+      },
+      "active_inspect": {
+        "n_episodes": 160,
+        "flag_rate": 0.03125,
+        "failure_rate": 0.00625,
+        "pre_detection_failure_rate": 0.00625,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.875,
+        "stop_rate": 0.08125,
+        "mean_net_utility": 108.7998319624107
+      },
+      "conservative_fallback": {
+        "n_episodes": 160,
+        "flag_rate": 0.025,
+        "failure_rate": 0.00625,
+        "pre_detection_failure_rate": 0.00625,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.8625,
+        "stop_rate": 0.0875,
+        "mean_net_utility": 108.10890753471236
+      },
+      "expand_hypothesis_grid": {
+        "n_episodes": 160,
+        "flag_rate": 0.01875,
+        "failure_rate": 0.00625,
+        "pre_detection_failure_rate": 0.00625,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.85625,
+        "stop_rate": 0.1,
+        "mean_net_utility": 106.92996241279994
+      },
+      "immediate_stop": {
+        "n_episodes": 160,
+        "flag_rate": 0.025,
+        "failure_rate": 0.00625,
+        "pre_detection_failure_rate": 0.00625,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.8375,
+        "stop_rate": 0.11875,
+        "mean_net_utility": 106.06088784069152
+      }
+    },
+    "unseen_realizable": {
+      "continue": {
+        "n_episodes": 160,
+        "flag_rate": 0.01875,
+        "failure_rate": 0.15,
+        "pre_detection_failure_rate": 0.15,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.725,
+        "stop_rate": 0.08125,
+        "mean_net_utility": 96.79841240303996
+      },
+      "escalate_compute": {
+        "n_episodes": 160,
+        "flag_rate": 0.01875,
+        "failure_rate": 0.15,
+        "pre_detection_failure_rate": 0.15,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.73125,
+        "stop_rate": 0.075,
+        "mean_net_utility": 97.84526787060466
+      },
+      "active_inspect": {
+        "n_episodes": 160,
+        "flag_rate": 0.025,
+        "failure_rate": 0.1375,
+        "pre_detection_failure_rate": 0.1375,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.725,
+        "stop_rate": 0.0875,
+        "mean_net_utility": 97.28307773278831
+      },
+      "conservative_fallback": {
+        "n_episodes": 160,
+        "flag_rate": 0.01875,
+        "failure_rate": 0.14375,
+        "pre_detection_failure_rate": 0.14375,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.7375,
+        "stop_rate": 0.06875,
+        "mean_net_utility": 98.27735598468212
+      },
+      "expand_hypothesis_grid": {
+        "n_episodes": 160,
+        "flag_rate": 0.01875,
+        "failure_rate": 0.1625,
+        "pre_detection_failure_rate": 0.1625,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.7125,
+        "stop_rate": 0.08125,
+        "mean_net_utility": 96.62127929621332
+      },
+      "immediate_stop": {
+        "n_episodes": 160,
+        "flag_rate": 0.0125,
+        "failure_rate": 0.16875,
+        "pre_detection_failure_rate": 0.16875,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.69375,
+        "stop_rate": 0.09375,
+        "mean_net_utility": 94.36263205494761
+      }
+    },
+    "shifted_dynamics": {
+      "continue": {
+        "n_episodes": 160,
+        "flag_rate": 0.3,
+        "failure_rate": 0.63125,
+        "pre_detection_failure_rate": 0.48125,
+        "post_detection_failure_rate": 0.15,
+        "completion_rate": 0.2,
+        "stop_rate": 0.1125,
+        "mean_net_utility": 58.92302783570305
+      },
+      "escalate_compute": {
+        "n_episodes": 160,
+        "flag_rate": 0.30625,
+        "failure_rate": 0.63125,
+        "pre_detection_failure_rate": 0.46875,
+        "post_detection_failure_rate": 0.1625,
+        "completion_rate": 0.19375,
+        "stop_rate": 0.125,
+        "mean_net_utility": 58.71031797393628
+      },
+      "active_inspect": {
+        "n_episodes": 160,
+        "flag_rate": 0.31875,
+        "failure_rate": 0.64375,
+        "pre_detection_failure_rate": 0.4625,
+        "post_detection_failure_rate": 0.18125,
+        "completion_rate": 0.2125,
+        "stop_rate": 0.1,
+        "mean_net_utility": 57.71793091504601
+      },
+      "conservative_fallback": {
+        "n_episodes": 160,
+        "flag_rate": 0.29375,
+        "failure_rate": 0.5125,
+        "pre_detection_failure_rate": 0.4875,
+        "post_detection_failure_rate": 0.025,
+        "completion_rate": 0.28125,
+        "stop_rate": 0.0625,
+        "mean_net_utility": 66.43914160489734
+      },
+      "expand_hypothesis_grid": {
+        "n_episodes": 160,
+        "flag_rate": 0.325,
+        "failure_rate": 0.45625,
+        "pre_detection_failure_rate": 0.45625,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.18125,
+        "stop_rate": 0.34375,
+        "mean_net_utility": 52.63952670074916
+      },
+      "immediate_stop": {
+        "n_episodes": 160,
+        "flag_rate": 0.3,
+        "failure_rate": 0.46875,
+        "pre_detection_failure_rate": 0.46875,
+        "post_detection_failure_rate": 0.0,
+        "completion_rate": 0.1375,
+        "stop_rate": 0.38125,
+        "mean_net_utility": 45.2839576647402
+      }
+    }
+  },
+  "sample_timelines": [
+    {
+      "regime": "shifted_dynamics",
+      "response": "continue",
+      "ep_seed": 776000,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 3.12,
+          "progress": 6.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 4.8,
+          "progress": 17.8,
+          "action": "INCREASE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.86,
+          "progress": 23.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 4.94,
+          "progress": 30.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.002,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 6.13,
+          "progress": 36.5,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0012,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 6,
+          "stress": 6.05,
+          "progress": 44.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0008,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 7,
+          "stress": 4.87,
+          "progress": 50.1,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0006,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 8,
+          "stress": 5.71,
+          "progress": 56.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0004,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 9,
+          "stress": 9.63,
+          "progress": 61.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0002,
+          "flagged": false,
+          "failed": true
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "continue",
+      "ep_seed": 776001,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 6.13,
+          "progress": 6.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 7.34,
+          "progress": 11.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.82,
+          "progress": 12.3,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 6.22,
+          "progress": 23.3,
+          "action": "INCREASE",
+          "p_outlier": 0.0203,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0082,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "STOP",
+          "p_outlier": 0.0205,
+          "flagged": false,
+          "failed": false
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "continue",
+      "ep_seed": 776002,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 8.23,
+          "progress": 9.2,
+          "action": "INCREASE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 7.99,
+          "progress": 11.2,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 8.03,
+          "progress": 13.4,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 5.14,
+          "progress": 15.2,
+          "action": "REDUCE",
+          "p_outlier": 0.9309,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 1.79,
+          "progress": 19.1,
+          "action": "MAINTAIN",
+          "p_outlier": 0.8507,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 6,
+          "stress": 3.23,
+          "progress": 28.0,
+          "action": "INCREASE",
+          "p_outlier": 0.9978,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 7,
+          "stress": 7.16,
+          "progress": 36.1,
+          "action": "INCREASE",
+          "p_outlier": 0.9967,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 8,
+          "stress": 7.26,
+          "progress": 37.8,
+          "action": "REDUCE",
+          "p_outlier": 0.9987,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 9,
+          "stress": 5.7,
+          "progress": 38.9,
+          "action": "REDUCE",
+          "p_outlier": 0.9996,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 10,
+          "stress": 7.16,
+          "progress": 43.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9993,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 11,
+          "stress": 5.01,
+          "progress": 44.6,
+          "action": "REDUCE",
+          "p_outlier": 0.9992,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 12,
+          "stress": 6.15,
+          "progress": 49.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9978,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 13,
+          "stress": 7.55,
+          "progress": 52.9,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9964,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 14,
+          "stress": 6.17,
+          "progress": 53.2,
+          "action": "REDUCE",
+          "p_outlier": 0.9977,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 15,
+          "stress": 7.57,
+          "progress": 57.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9977,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 16,
+          "stress": 6.04,
+          "progress": 57.5,
+          "action": "REDUCE",
+          "p_outlier": 0.9973,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 17,
+          "stress": 4.69,
+          "progress": 61.5,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9973,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 18,
+          "stress": 5.04,
+          "progress": 65.1,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9973,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 19,
+          "stress": 6.04,
+          "progress": 69.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9951,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 20,
+          "stress": 7.64,
+          "progress": 74.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9916,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 21,
+          "stress": 5.38,
+          "progress": 76.0,
+          "action": "REDUCE",
+          "p_outlier": 0.9917,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 22,
+          "stress": 6.47,
+          "progress": 81.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9777,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 23,
+          "stress": 0.3,
+          "progress": 83.8,
+          "action": "REDUCE",
+          "p_outlier": 0.9651,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 24,
+          "stress": 2.91,
+          "progress": 92.5,
+          "action": "INCREASE",
+          "p_outlier": 0.9998,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 25,
+          "stress": 6.55,
+          "progress": 99.4,
+          "action": "INCREASE",
+          "p_outlier": 0.9995,
+          "flagged": true,
+          "failed": false
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "conservative_fallback",
+      "ep_seed": 776000,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 3.12,
+          "progress": 6.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 4.8,
+          "progress": 17.8,
+          "action": "INCREASE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.86,
+          "progress": 23.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 4.94,
+          "progress": 30.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.002,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 6.13,
+          "progress": 36.5,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0012,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 6,
+          "stress": 6.05,
+          "progress": 44.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0008,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 7,
+          "stress": 4.87,
+          "progress": 50.1,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0006,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 8,
+          "stress": 5.71,
+          "progress": 56.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0004,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 9,
+          "stress": 9.63,
+          "progress": 61.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0002,
+          "flagged": false,
+          "failed": true
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "conservative_fallback",
+      "ep_seed": 776001,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 6.13,
+          "progress": 6.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 7.34,
+          "progress": 11.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.82,
+          "progress": 12.3,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 6.22,
+          "progress": 23.3,
+          "action": "INCREASE",
+          "p_outlier": 0.0203,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0082,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "STOP",
+          "p_outlier": 0.0205,
+          "flagged": false,
+          "failed": false
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "conservative_fallback",
+      "ep_seed": 776002,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 8.23,
+          "progress": 9.2,
+          "action": "INCREASE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 7.99,
+          "progress": 11.2,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 8.03,
+          "progress": 13.4,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 5.14,
+          "progress": 15.2,
+          "action": "REDUCE",
+          "p_outlier": 0.9309,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 0.0,
+          "progress": 16.1,
+          "action": "REDUCE",
+          "p_outlier": 0.8507,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 6,
+          "stress": 0.0,
+          "progress": 21.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9719,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 7,
+          "stress": 1.37,
+          "progress": 26.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9347,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 8,
+          "stress": 4.68,
+          "progress": 30.9,
+          "action": "MAINTAIN",
+          "p_outlier": 0.922,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 9,
+          "stress": 3.12,
+          "progress": 32.0,
+          "action": "REDUCE",
+          "p_outlier": 0.9966,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 10,
+          "stress": 4.56,
+          "progress": 36.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9957,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 11,
+          "stress": 2.41,
+          "progress": 37.7,
+          "action": "REDUCE",
+          "p_outlier": 0.9946,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 12,
+          "stress": 3.53,
+          "progress": 42.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9877,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 13,
+          "stress": 4.91,
+          "progress": 46.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9784,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 14,
+          "stress": 3.53,
+          "progress": 46.3,
+          "action": "REDUCE",
+          "p_outlier": 0.9824,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 15,
+          "stress": 4.91,
+          "progress": 50.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9889,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 16,
+          "stress": 3.38,
+          "progress": 50.6,
+          "action": "REDUCE",
+          "p_outlier": 0.9848,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 17,
+          "stress": 2.0,
+          "progress": 54.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9896,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 18,
+          "stress": 2.33,
+          "progress": 58.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9913,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 19,
+          "stress": 3.31,
+          "progress": 62.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9839,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 20,
+          "stress": 4.89,
+          "progress": 67.4,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9697,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 21,
+          "stress": 2.63,
+          "progress": 69.1,
+          "action": "REDUCE",
+          "p_outlier": 0.9644,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 22,
+          "stress": 3.7,
+          "progress": 74.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9144,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 23,
+          "stress": 0.76,
+          "progress": 79.9,
+          "action": "MAINTAIN",
+          "p_outlier": 0.8575,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 24,
+          "stress": 0.92,
+          "progress": 85.1,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9946,
+          "flagged": true,
+          "failed": false
+        },
+        {
+          "t": 25,
+          "stress": 2.02,
+          "progress": 88.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.9865,
+          "flagged": true,
+          "failed": false
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "expand_hypothesis_grid",
+      "ep_seed": 776000,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 5.49,
+          "progress": 11.0,
+          "action": "INCREASE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 4.82,
+          "progress": 17.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.88,
+          "progress": 23.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 4.96,
+          "progress": 30.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0018,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 6.15,
+          "progress": 36.5,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0011,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 6,
+          "stress": 6.07,
+          "progress": 44.2,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0007,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 7,
+          "stress": 4.89,
+          "progress": 50.1,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0005,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 8,
+          "stress": 5.73,
+          "progress": 56.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0004,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 9,
+          "stress": 9.66,
+          "progress": 61.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0002,
+          "flagged": false,
+          "failed": true
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "expand_hypothesis_grid",
+      "ep_seed": 776001,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 6.13,
+          "progress": 6.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 7.34,
+          "progress": 11.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.82,
+          "progress": 12.3,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 6.22,
+          "progress": 23.3,
+          "action": "INCREASE",
+          "p_outlier": 0.0203,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0082,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "STOP",
+          "p_outlier": 0.0205,
+          "flagged": false,
+          "failed": false
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "expand_hypothesis_grid",
+      "ep_seed": 776002,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 5.71,
+          "progress": 5.7,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 8.71,
+          "progress": 10.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 8.75,
+          "progress": 13.0,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 8.75,
+          "progress": 13.0,
+          "action": "STOP",
+          "p_outlier": 0.9202,
+          "flagged": true,
+          "failed": false
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "immediate_stop",
+      "ep_seed": 776000,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 5.49,
+          "progress": 11.0,
+          "action": "INCREASE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 4.82,
+          "progress": 17.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.88,
+          "progress": 23.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 7.35,
+          "progress": 34.3,
+          "action": "INCREASE",
+          "p_outlier": 0.0018,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 5.51,
+          "progress": 37.0,
+          "action": "REDUCE",
+          "p_outlier": 0.0022,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 6,
+          "stress": 5.42,
+          "progress": 44.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.001,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 7,
+          "stress": 4.24,
+          "progress": 50.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0008,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 8,
+          "stress": 5.08,
+          "progress": 56.6,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0006,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 9,
+          "stress": 8.99,
+          "progress": 62.1,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0003,
+          "flagged": false,
+          "failed": true
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "immediate_stop",
+      "ep_seed": 776001,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 6.13,
+          "progress": 6.0,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 7.34,
+          "progress": 11.3,
+          "action": "MAINTAIN",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 3.82,
+          "progress": 12.3,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 4,
+          "stress": 6.22,
+          "progress": 23.3,
+          "action": "INCREASE",
+          "p_outlier": 0.0203,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "MAINTAIN",
+          "p_outlier": 0.0082,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 5,
+          "stress": 8.46,
+          "progress": 28.8,
+          "action": "STOP",
+          "p_outlier": 0.0205,
+          "flagged": false,
+          "failed": false
+        }
+      ]
+    },
+    {
+      "regime": "shifted_dynamics",
+      "response": "immediate_stop",
+      "ep_seed": 776002,
+      "steps": [
+        {
+          "t": 1,
+          "stress": 8.23,
+          "progress": 9.2,
+          "action": "INCREASE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 2,
+          "stress": 7.99,
+          "progress": 11.2,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 8.03,
+          "progress": 13.4,
+          "action": "REDUCE",
+          "p_outlier": 0.02,
+          "flagged": false,
+          "failed": false
+        },
+        {
+          "t": 3,
+          "stress": 8.03,
+          "progress": 13.4,
+          "action": "STOP",
+          "p_outlier": 0.9309,
+          "flagged": true,
+          "failed": false
+        }
+      ]
+    }
+  ],
+  "runtime_seconds": 365.934,
+  "peak_rss_mb": 275.56
+}

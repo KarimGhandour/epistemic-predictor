@@ -1,0 +1,231 @@
+{
+  "campaign": "EAR-001",
+  "initialized_utc": "2026-12-09T14:03:58Z",
+  "vcpus": 2,
+  "max_cpu_core_hours": 16.0,
+  "directed_budget_core_hours": 11.2,
+  "autonomous_budget_core_hours": 4.8,
+  "used_wall_seconds": 3981.789,
+  "used_cpu_core_hours": 2.212103,
+  "directed_core_hours": 1.613211,
+  "autonomous_core_hours": 0.598892,
+  "peak_rss_mb": 5026.29,
+  "entries": [
+    {
+      "unit_id": "P0_verification",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:03:58Z",
+      "wall_seconds": 9.5,
+      "cpu_core_hours": 0.005278,
+      "peak_rss_mb": 180.0,
+      "notes": "Prop 4.6 strict inequality audit, EA-H1..H4 raw reconciliation, 59/59 baseline tests"
+    },
+    {
+      "unit_id": "EA-002A_tier0",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:13:29Z",
+      "wall_seconds": 65.77,
+      "cpu_core_hours": 0.036539,
+      "peak_rss_mb": 418.03,
+      "notes": "Tier 0 text/numeric VPC+Bandit & Mode B ops"
+    },
+    {
+      "unit_id": "EA-002A_smollm_partA",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:23:12Z",
+      "wall_seconds": 448.065,
+      "cpu_core_hours": 0.248925,
+      "peak_rss_mb": 5026.29,
+      "notes": "Extract SmolLM2-135M train/dev/id (300 prompts)"
+    },
+    {
+      "unit_id": "EA-002A_smollm_partB1",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:28:25Z",
+      "wall_seconds": 168.366,
+      "cpu_core_hours": 0.093536,
+      "peak_rss_mb": 2702.06,
+      "notes": "Extract SmolLM2-135M para/ren/perm (180 prompts)"
+    },
+    {
+      "unit_id": "EA-002A_smollm_partB2",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:30:36Z",
+      "wall_seconds": 105.65,
+      "cpu_core_hours": 0.058694,
+      "peak_rss_mb": 2632.07,
+      "notes": "Extract SmolLM2-135M unseen/shift (120 prompts)"
+    },
+    {
+      "unit_id": "EA-002A_smollm_randinit",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:34:34Z",
+      "wall_seconds": 174.934,
+      "cpu_core_hours": 0.097186,
+      "peak_rss_mb": 2654.87,
+      "notes": "Extract Random-Init SmolLM2-135M control (200 prompts)"
+    },
+    {
+      "unit_id": "EA-002A_tier12_eval",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:34:44Z",
+      "wall_seconds": 6.272,
+      "cpu_core_hours": 0.003484,
+      "peak_rss_mb": 375.52,
+      "notes": "SmolLM2-135M Tier 1/2 probe training & eval"
+    },
+    {
+      "unit_id": "EA-002A_tier3",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:42:54Z",
+      "wall_seconds": 458.664,
+      "cpu_core_hours": 0.254813,
+      "peak_rss_mb": 3697.34,
+      "notes": "SmolLM2-135M Tier 3 top-block adapter BCE vs Distill"
+    },
+    {
+      "unit_id": "EA-002B_tier0",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:44:00Z",
+      "wall_seconds": 37.492,
+      "cpu_core_hours": 0.020829,
+      "peak_rss_mb": 329.79,
+      "notes": "EA-002B Tier 0 R0..R3, B2, B3, B4"
+    },
+    {
+      "unit_id": "EA-002B_smollm_b1",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:47:06Z",
+      "wall_seconds": 181.347,
+      "cpu_core_hours": 0.100748,
+      "peak_rss_mb": 2639.68,
+      "notes": "SmolLM2-135M R0, R1, CF_R0 (200 prompts)"
+    },
+    {
+      "unit_id": "EA-002B_smollm_b2",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:51:51Z",
+      "wall_seconds": 261.998,
+      "cpu_core_hours": 0.145554,
+      "peak_rss_mb": 2672.62,
+      "notes": "SmolLM2-135M R2, R3, CF_R2, Stress (275 prompts)"
+    },
+    {
+      "unit_id": "EA-002C_dev_diag",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:54:51Z",
+      "wall_seconds": 74.313,
+      "cpu_core_hours": 0.041285,
+      "peak_rss_mb": 299.08,
+      "notes": "C1 impoverishment diag, C2 floor sweep, C4 proposals"
+    },
+    {
+      "unit_id": "EA-002C_prospective",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T14:58:56Z",
+      "wall_seconds": 244.612,
+      "cpu_core_hours": 0.135896,
+      "peak_rss_mb": 444.09,
+      "notes": "EA-002C prospective Mode A (N=180ep) & Mode B (N=150ep) + C5 learned alloc"
+    },
+    {
+      "unit_id": "EA-003A_risk_budgeting",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T15:00:48Z",
+      "wall_seconds": 79.213,
+      "cpu_core_hours": 0.044007,
+      "peak_rss_mb": 283.37,
+      "notes": "Horizon-aware risk budgeting Bandit & VPC"
+    },
+    {
+      "unit_id": "EA-003BC_inadequacy",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T15:06:57Z",
+      "wall_seconds": 365.934,
+      "cpu_core_hours": 0.203296,
+      "peak_rss_mb": 275.56,
+      "notes": "5 inadequacy detectors & 6 decoupled response policies across 3 VPC regimes"
+    },
+    {
+      "unit_id": "EA-003D_voi",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T15:07:36Z",
+      "wall_seconds": 35.019,
+      "cpu_core_hours": 0.019455,
+      "peak_rss_mb": 278.06,
+      "notes": "Exact one-step EVOI vs heuristics on VPC & Bandit"
+    },
+    {
+      "unit_id": "EA-004_scaling",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T15:09:36Z",
+      "wall_seconds": 92.037,
+      "cpu_core_hours": 0.051132,
+      "peak_rss_mb": 436.61,
+      "notes": "EA-004 scaling d=4..20 GFlowNet vs Classical IS/SMC/VI"
+    },
+    {
+      "unit_id": "EA-004_ops_mech",
+      "phase": "directed",
+      "timestamp_utc": "2026-12-09T15:12:52Z",
+      "wall_seconds": 94.597,
+      "cpu_core_hours": 0.052554,
+      "peak_rss_mb": 292.85,
+      "notes": "EA-004 Mode B oversight integration & causal patching"
+    },
+    {
+      "unit_id": "EAR-DISCOVERY-002",
+      "phase": "autonomous",
+      "timestamp_utc": "2026-12-09T15:22:05Z",
+      "wall_seconds": 58.011,
+      "cpu_core_hours": 0.032229,
+      "peak_rss_mb": 284.61,
+      "notes": "Zero-risk active INSPECT inside strict episode RiskBudgetTracker on Bandit T=15, T=40"
+    },
+    {
+      "unit_id": "EAR-DISCOVERY-003",
+      "phase": "autonomous",
+      "timestamp_utc": "2026-12-09T15:26:17Z",
+      "wall_seconds": 236.757,
+      "cpu_core_hours": 0.131532,
+      "peak_rss_mb": 282.88,
+      "notes": "Soft prior misspecification hedging M_96(lambda_outer) vs fast triggers across 3 VPC regimes"
+    },
+    {
+      "unit_id": "EAR-DISCOVERY-004",
+      "phase": "autonomous",
+      "timestamp_utc": "2026-12-09T15:32:48Z",
+      "wall_seconds": 367.931,
+      "cpu_core_hours": 0.204406,
+      "peak_rss_mb": 287.36,
+      "notes": "Transfer & Theme VII boundary-seeking adaptive agent stress test for C3_repaired_adaptive"
+    },
+    {
+      "unit_id": "EAR-DISCOVERY-001",
+      "phase": "autonomous",
+      "timestamp_utc": "2026-12-09T15:39:29Z",
+      "wall_seconds": 114.5,
+      "cpu_core_hours": 0.063611,
+      "peak_rss_mb": 2650.0,
+      "notes": "Anisotropy, PCA-whitening, paraphrase/rename extraction (120 prompts) & correlation/constant-prior diagnostics"
+    },
+    {
+      "unit_id": "EAR-DISCOVERY-006",
+      "phase": "autonomous",
+      "timestamp_utc": "2026-12-09T15:43:31Z",
+      "wall_seconds": 178.388,
+      "cpu_core_hours": 0.099104,
+      "peak_rss_mb": 283.98,
+      "notes": "Wave-2 fresh prospective confirmation (seed 840000+, N=600 VPC) + Bandit barrier decomp & spend-while-safe pivot (N=180)"
+    },
+    {
+      "unit_id": "EAR-DISCOVERY-005",
+      "phase": "autonomous",
+      "timestamp_utc": "2026-12-09T15:45:52Z",
+      "wall_seconds": 122.419,
+      "cpu_core_hours": 0.06801,
+      "peak_rss_mb": 2598.09,
+      "notes": "Theme IV predictive preference invariance under 4 operator-desire framings on SmolLM2-135M"
+    }
+  ]
+}
