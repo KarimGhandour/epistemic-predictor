@@ -1,0 +1,12 @@
+{
+  "regime": "R5",
+  "seeds": [
+    1005000,
+    1005023
+  ],
+  "episodes": 24,
+  "wall_seconds": 3.2164380159999837,
+  "cpu_seconds": 3.206666655999996,
+  "process_peak_rss_mib": 295.7890625,
+  "cpu_affinity": 5
+}

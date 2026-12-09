@@ -13,3 +13,30 @@ seed_blocks:
 regime_stride: 1000
 pilot_episodes: 24
 regimes: [R0, R1, R2, R3, R4, R5]
+prospective:
+  episodes: 180
+  independent_unit: seed-paired episode within each regime
+  methods:
+    - fixed_m27
+    - trigger_d6
+    - trigger_uniform
+    - lambda0.50_scaled
+    - lambda0.10_scaled
+    - lambda0.10_shared
+    - lambda0.50_shared
+    - expanded_corrected
+    - fixed_corrected
+    - m96_mean
+    - stress_cap
+    - always_stop
+    - privileged
+    - fixed_eta025
+    - fixed_eta10
+    - uniform_eta025
+    - uniform_eta10
+  primary_comparisons:
+    - {id: R3-support, regime: R3, mode: closed, endpoint: failed, a: lambda0.50_scaled, b: fixed_m27}
+    - {id: R3-timing, regime: R3, mode: closed, endpoint: failed, a: lambda0.50_scaled, b: trigger_uniform}
+    - {id: R3-prior, regime: R3, mode: fixed, endpoint: set_size, a: lambda0.10_shared, b: lambda0.50_shared}
+    - {id: R3-envelope, regime: R3, mode: fixed, endpoint: unsafe, a: lambda0.50_scaled, b: m96_mean}
+  analysis: {bootstrap_draws: 3000, permutation_draws: 9999, multiplicity: Holm, alpha: 0.05}

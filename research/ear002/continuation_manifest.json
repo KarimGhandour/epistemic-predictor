@@ -1,8 +1,10 @@
 {
   "campaign": "EAR002-P0-EA005-001",
-  "phase": "P0 complete",
-  "last_valid_checkpoint": "P0_scientific_verification.md",
-  "completed": ["P0-A", "P0-B", "P0-C", "P0-D"],
-  "pending": ["EA-005A and EA-005B implementation, pilot, frozen evaluation and analysis"],
-  "next_command": "git status --short && cat research/ear002/P0_scientific_verification.md"
+  "phase": "prospective protocol frozen",
+  "last_valid_checkpoint": "results/EAR-002/ea005/pilot",
+  "completed": ["P0-A", "P0-B", "P0-C", "P0-D", "EA-005A/B pilot"],
+  "pending": ["EA-005 prospective evaluation", "EA-005 analysis and report"],
+  "next_command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.run_ea005 --stage prospective",
+  "required_artifacts": ["configs/ear002.yaml", "research/ear002/EA005_PROTOCOL.md"],
+  "known_blockers": []
 }

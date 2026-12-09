@@ -1,0 +1,12 @@
+{
+  "regime": "R0",
+  "seeds": [
+    1000000,
+    1000023
+  ],
+  "episodes": 24,
+  "wall_seconds": 13.447270259999868,
+  "cpu_seconds": 13.418238170999999,
+  "process_peak_rss_mib": 295.1875,
+  "cpu_affinity": 5
+}

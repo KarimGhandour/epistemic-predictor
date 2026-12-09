@@ -1,0 +1,26 @@
+{
+  "original_authorized_cpu_core_hours": 16,
+  "ear001_reported_cpu_core_hours": 2.2121,
+  "unknown_previous_spend": "Claude initialization and Antigravity pilot logs unavailable",
+  "initial_assignment_ceiling_cpu_core_hours": 2,
+  "cpus_visible": 5,
+  "cgroup_cpu_quota": 4,
+  "cgroup_ram_gib": 32,
+  "free_disk_gib_at_baseline": 58,
+  "python": "3.12.14",
+  "torch": "2.15.0+cpu",
+  "numeric_threads_per_experiment_process": 1,
+  "units": {
+    "p0_baseline_tests": {
+      "wall_seconds": 29.458,
+      "cpu_seconds": 31.71,
+      "tests": 71
+    },
+    "pilot": {
+      "wall_seconds": 42.67337124299979,
+      "cpu_seconds": 42.56241891,
+      "peak_rss_mib": 295.7890625
+    }
+  },
+  "nominal_remaining_cpu_core_hours": 13.767268772525002
+}
