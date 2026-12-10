@@ -1,38 +1,38 @@
 {
-  "campaign": "EAR002-EA005C-001",
+  "campaign": "EAR002-EA005D-001",
   "phase": "commission complete",
-  "starting_commit": "777de1785e39e88d078883b2b458ed17ef8004e4",
-  "prospective_protocol_commit": "ed67a186a9263c318e86a8a758c19d3c9e156566",
-  "evidence_checkpoint_commit": "5b7fe12",
-  "last_valid_checkpoint": "results/EAR-002/ea005c/statistics.json",
+  "starting_commit": "2c6cdcb001240b5a294e0ef64debeaff7b5c97ca",
+  "prospective_protocol_commit": "ff82e7594350af717b5d0a382e09977b16c12c95",
+  "evidence_checkpoint_commit": "3738a5d",
+  "last_valid_checkpoint": "results/EAR-002/ea005d/statistics.json",
   "completed": [
-    "matched reset and inspection verification",
-    "development and independent calibration",
-    "frozen diagnostic and temporal tests",
-    "structural transfer",
-    "bounded paired operational pilot",
-    "failure atlas and figures",
+    "EA-005C exposure reanalysis",
+    "analytical binary reference",
+    "development and calibration",
+    "matched reset and sensing intervention",
+    "29-policy prospective study",
+    "paired analysis and visualizations",
     "scientific report"
   ],
   "pending": [
-    "scientific review and next commission"
+    "scientific review and decision on next commission"
   ],
-  "next_command": "cat research/ear002/EA005C_REPORT.md",
-  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea005c",
+  "next_command": "cat research/ear002/EA005D_REPORT.md",
+  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea005d",
   "required_artifacts": [
-    "configs/ear002_ea005c.yaml",
-    "results/EAR-002/ea005c/calibration.json",
-    "results/EAR-002/ea005c/prospective",
-    "results/EAR-002/ea005c/transfer",
-    "results/EAR-002/ea005c/operational"
+    "configs/ear002_ea005d.yaml",
+    "results/EAR-002/ea005d/ea005c_exposure.json",
+    "results/EAR-002/ea005d/prospective",
+    "results/EAR-002/ea005d/reset_probe.npz"
   ],
-  "known_blockers": [
-    "No useful prospective advantage on timely alarm endpoint demonstrated.",
-    "Earliest misses can be observationally ambiguous."
+  "known_limitations": [
+    "Misspecified estimates can undercharge risk despite numerical compliance.",
+    "Matched synthetic sensing did not improve episode harm or completion.",
+    "Greedy oracle and one-step EVSI do not identify globally optimal feasibility."
   ],
   "previous_checkpoint": {
-    "campaign": "EAR002-P0-EA005-001",
-    "commit": "777de17",
-    "artifact": "results/EAR-002/ea005/prospective_summary.json"
+    "campaign": "EAR002-EA005C-001",
+    "commit": "2c6cdcb",
+    "artifact": "results/EAR-002/ea005c/statistics.json"
   }
 }

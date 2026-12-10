@@ -58,7 +58,7 @@
       "cpu_seconds": 5.187
     }
   },
-  "nominal_remaining_cpu_core_hours": 13.6481510470075,
+  "nominal_remaining_cpu_core_hours": 13.545458939434722,
   "total_measured_wall_seconds": 372.26894498199977,
   "total_measured_cpu_core_hours": 0.10520212516166666,
   "nominal_initial_assignment_remaining_cpu_core_hours": 1.8947978748383334,
@@ -130,5 +130,62 @@
     "total_metered_unit_wall_seconds": 119.38072538500026,
     "assignment_nominal_remaining_cpu_core_hours": 0.46545317216916665,
     "unmetered_overhead": "Small P0 exploratory check, failed pre-analysis pass, focused tests and Git packaging were not timed. Prior expenditure remains unknown."
+  },
+  "ea005d": {
+    "units": {
+      "development": {
+        "wall_seconds": 40.97686921599961,
+        "cpu_seconds": 40.953574059000005,
+        "peak_rss_mib": 283.04296875
+      },
+      "calibration": {
+        "wall_seconds": 14.899379761999626,
+        "cpu_seconds": 14.870072458999998,
+        "peak_rss_mib": 277.25
+      },
+      "prospective": {
+        "wall_seconds": 253.62503118999848,
+        "cpu_seconds": 253.157719123,
+        "peak_rss_mib": 325.765625
+      },
+      "p0_reanalysis": {
+        "wall_seconds": 0.11038838999957079,
+        "cpu_seconds": 0.11037545699999995,
+        "peak_rss_mib": 277.2578125
+      },
+      "reset_probe": {
+        "wall_seconds": 1.5320253630006846,
+        "cpu_seconds": 1.5318086099999997,
+        "peak_rss_mib": 275.36328125
+      },
+      "final_analysis": {
+        "wall_seconds": 6.726436540000577,
+        "cpu_seconds": 6.723037553999999,
+        "peak_rss_mib": 471.83984375
+      },
+      "initial_analysis_approximate": {
+        "wall_seconds": 6.965,
+        "cpu_seconds": 6.957
+      },
+      "suite": {
+        "wall_seconds": 29.569,
+        "cpu_seconds": 31.944000000000003,
+        "tests_passed": 93
+      },
+      "plots_initial": {
+        "wall_seconds": 8.015,
+        "cpu_seconds": 7.879
+      },
+      "plots_final": {
+        "wall_seconds": 5.58,
+        "cpu_seconds": 5.5649999999999995
+      }
+    },
+    "authorized_additional_cpu_core_hours": 0.5,
+    "previous_nominal_remaining_cpu_core_hours": 13.6481510470075,
+    "measured_cpu_core_hours": 0.10269210757277777,
+    "assignment_nominal_remaining_cpu_core_hours": 0.3973078924272222,
+    "total_metered_unit_wall_seconds": 367.9991304609986,
+    "unmetered_overhead": "Short inspections, isolated focused tests, the analytical enumeration, QA and Git packaging were not independently timed. Earlier expenditure remains unknown."
   }
 }
