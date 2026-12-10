@@ -1,0 +1,33 @@
+{
+  "sequential_frontier.png": {
+    "script": "experiments/ear002/plot_ea005d.py",
+    "sha256": "fc87a93e9aeb6a0cc16c7444e8f08eb9fcc1f07840c9b5b242320732960ce09a",
+    "inputs": {
+      "statistics.json": "98635e511712bcc896693e9a39d49c37cfc55353f40504cddfaa73eeb3c74d11"
+    }
+  },
+  "exposure_feasibility.png": {
+    "script": "experiments/ear002/plot_ea005d.py",
+    "sha256": "87cfaf4c674c4bf2c7a863d412ac5751bee0a8157bf4d239fd8478820fcc1ca5",
+    "inputs": {
+      "statistics.json": "98635e511712bcc896693e9a39d49c37cfc55353f40504cddfaa73eeb3c74d11",
+      "ea005c_exposure.json": "692d7d79c01cc58a058beef53305b144fb011bef073bfa620b82d6fc6e68cd09"
+    }
+  },
+  "information_value.png": {
+    "script": "experiments/ear002/plot_ea005d.py",
+    "sha256": "dd48261f20fd93201cb096a82ebd897c02eb5a5040903fada3566fd7831153da",
+    "inputs": {
+      "statistics.json": "98635e511712bcc896693e9a39d49c37cfc55353f40504cddfaa73eeb3c74d11",
+      "binary_reference.json": "ca3e78a40061f71276589962837217b51ba2baf80a4f1215e9426ed5871151e4",
+      "reset_probe.npz": "4de511bb969c6517c092ba7cdc1099a7f70e26421e3f8449c9c0b71ee89dad77"
+    }
+  },
+  "trajectory_cases.png": {
+    "script": "experiments/ear002/plot_ea005d.py",
+    "sha256": "ab2f350f4aedc0138b90a1ee257804edbd7bb8788c1a3c70c55e143f8181f97d",
+    "inputs": {
+      "failure_atlas.json": "704580c1cc30fccc57fc39853c40bcccbb0e45014dfae5725c11aec26fd692e1"
+    }
+  }
+}

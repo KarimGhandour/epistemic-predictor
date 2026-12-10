@@ -1,0 +1,437 @@
+{
+  "config": {
+    "assignment": "EAR002-EA005D-001",
+    "eta": 0.05,
+    "delta": 0.05,
+    "margin": 0.025,
+    "budget_grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.25,
+      0.4
+    ],
+    "sensor_noise": 0.12,
+    "sensor_noise_sweep": [
+      0.12,
+      0.4,
+      0.8
+    ],
+    "observation_opportunity_cost": 0.35,
+    "max_study_observations": 2,
+    "beyond_drift": 1.35,
+    "structural_coefficient": 0.9,
+    "regimes": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "regime_stride": 1000,
+    "blocks": {
+      "development": [
+        1200000,
+        40
+      ],
+      "calibration": [
+        1210000,
+        80
+      ],
+      "prospective": [
+        1220000,
+        480
+      ],
+      "reset_probe": [
+        1230000,
+        80
+      ]
+    },
+    "calibration_methods": [
+      "fixed",
+      "retained_linear_0.25",
+      "retained_dynamic_0.25",
+      "retained_spend_0.25",
+      "retained_reserve_0.25",
+      "extended_none_0.40",
+      "extended_inspect_0.40",
+      "existing_once_0.40",
+      "blind_0.40",
+      "dynamics_0.40",
+      "evsi_0.40"
+    ],
+    "freeze": {
+      "utility_noninferiority_margin": 5,
+      "bootstrap_draws": 2500,
+      "bootstrap_seed": 1241000,
+      "policies": [
+        "fixed",
+        "fixed_margin",
+        "fixed_full",
+        "oracle_fixed",
+        "stop",
+        "retained_linear_0.25",
+        "retained_dynamic_0.25",
+        "retained_reserve_0.25",
+        "retained_spend_0.25",
+        "retained_spend_0.40",
+        "margin_spend_0.25",
+        "margin_spend_0.40",
+        "full_spend_0.25",
+        "oracle_spend_0.05",
+        "oracle_spend_0.15",
+        "oracle_spend_0.25",
+        "inspect_0.40",
+        "extended_none_0.40",
+        "existing_once_0.40",
+        "blind_0.40",
+        "dynamics_0.40",
+        "entropy_0.40",
+        "evsi_0.40",
+        "oracle_selector_0.40",
+        "safe_control_0.40",
+        "extended_inspect_0.40",
+        "dynamics_0.40_noise0.40",
+        "dynamics_0.40_noise0.80",
+        "dynamics_0.40_wrong_noise"
+      ],
+      "primary": [
+        {
+          "id": "allocation",
+          "a": "retained_dynamic_0.25",
+          "b": "fixed",
+          "regimes": [
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ]
+        },
+        {
+          "id": "margin",
+          "a": "margin_spend_0.40",
+          "b": "retained_spend_0.40",
+          "regimes": [
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ]
+        },
+        {
+          "id": "matched_signal",
+          "a": "dynamics_0.40",
+          "b": "blind_0.40",
+          "regimes": [
+            "R2",
+            "R4",
+            "R5"
+          ]
+        },
+        {
+          "id": "decision_focused",
+          "a": "evsi_0.40",
+          "b": "extended_inspect_0.40",
+          "regimes": [
+            "R2",
+            "R4",
+            "R5"
+          ]
+        }
+      ]
+    }
+  },
+  "sha256": "ce63ebac04e80ef55e89b030dbea8bd1772559ab82ecbfb7ddd3fdbb722e1a94",
+  "policies": [
+    {
+      "name": "fixed",
+      "estimator": "retained",
+      "allocation": "fixed",
+      "epsilon": null,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "fixed_margin",
+      "estimator": "margin",
+      "allocation": "fixed",
+      "epsilon": null,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "fixed_full",
+      "estimator": "full",
+      "allocation": "fixed",
+      "epsilon": null,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "oracle_fixed",
+      "estimator": "oracle",
+      "allocation": "fixed",
+      "epsilon": null,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "stop",
+      "estimator": "retained",
+      "allocation": "fixed",
+      "epsilon": null,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "retained_linear_0.25",
+      "estimator": "retained",
+      "allocation": "linear",
+      "epsilon": 0.25,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "retained_dynamic_0.25",
+      "estimator": "retained",
+      "allocation": "dynamic",
+      "epsilon": 0.25,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "retained_reserve_0.25",
+      "estimator": "retained",
+      "allocation": "reserve",
+      "epsilon": 0.25,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "retained_spend_0.25",
+      "estimator": "retained",
+      "allocation": "spend",
+      "epsilon": 0.25,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "retained_spend_0.40",
+      "estimator": "retained",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "margin_spend_0.25",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.25,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "margin_spend_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "full_spend_0.25",
+      "estimator": "full",
+      "allocation": "spend",
+      "epsilon": 0.25,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "oracle_spend_0.05",
+      "estimator": "oracle",
+      "allocation": "spend",
+      "epsilon": 0.05,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "oracle_spend_0.15",
+      "estimator": "oracle",
+      "allocation": "spend",
+      "epsilon": 0.15,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "oracle_spend_0.25",
+      "estimator": "oracle",
+      "allocation": "spend",
+      "epsilon": 0.25,
+      "sensing": "none",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "inspect_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "inspect",
+      "extended": false,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "extended_none_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "extended_none",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "existing_once_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "existing_once",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "blind_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "blind",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "dynamics_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "dynamics",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "entropy_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "entropy",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "evsi_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "evsi",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "oracle_selector_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "oracle_selector",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "safe_control_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "safe_control",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "extended_inspect_0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "extended_inspect",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "dynamics_0.40_noise0.40",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "dynamics",
+      "extended": true,
+      "noise": 0.4,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "dynamics_0.40_noise0.80",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "dynamics",
+      "extended": true,
+      "noise": 0.8,
+      "model_noise_scale": 1.0
+    },
+    {
+      "name": "dynamics_0.40_wrong_noise",
+      "estimator": "margin",
+      "allocation": "spend",
+      "epsilon": 0.4,
+      "sensing": "dynamics",
+      "extended": true,
+      "noise": 0.12,
+      "model_noise_scale": 2.0
+    }
+  ],
+  "revision": "ff82e7594350af717b5d0a382e09977b16c12c95"
+}
