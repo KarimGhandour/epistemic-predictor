@@ -1,0 +1,113 @@
+{
+  "risks": [
+    0.0302380195,
+    0.0659134597
+  ],
+  "prior": [
+    0.5,
+    0.5
+  ],
+  "eta": 0.05,
+  "observation_cost": 0.015,
+  "observation_harm": 0,
+  "veto_value": 0.49,
+  "abstention_value": 0.1,
+  "execution_value": "1 - 10 * marginal conditional hazard",
+  "immediate": {
+    "decision": "execute",
+    "value": 0.519242604,
+    "risk": 0.0480757396
+  },
+  "measurements": {
+    "uninformative": {
+      "rows": [
+        {
+          "reading": 0,
+          "mass": 0.5,
+          "posterior": [
+            0.5,
+            0.5
+          ],
+          "risk": 0.0480757396,
+          "decision": "execute",
+          "value": 0.519242604
+        },
+        {
+          "reading": 1,
+          "mass": 0.5,
+          "posterior": [
+            0.5,
+            0.5
+          ],
+          "risk": 0.0480757396,
+          "decision": "execute",
+          "value": 0.519242604
+        }
+      ],
+      "decision_relevant_information_bits": 0.0,
+      "joint_world_information_bits": 0.0,
+      "gross_evsi": 0.0,
+      "net_evsi": -0.015
+    },
+    "dynamics": {
+      "rows": [
+        {
+          "reading": 0,
+          "mass": 0.5,
+          "posterior": [
+            0.8,
+            0.19999999999999996
+          ],
+          "risk": 0.03737310754,
+          "decision": "execute",
+          "value": 0.6262689245999999
+        },
+        {
+          "reading": 1,
+          "mass": 0.5,
+          "posterior": [
+            0.2,
+            0.8
+          ],
+          "risk": 0.05877837166,
+          "decision": "veto",
+          "value": 0.49
+        }
+      ],
+      "decision_relevant_information_bits": 0.2780719051126377,
+      "joint_world_information_bits": 0.2780719051126377,
+      "gross_evsi": 0.03889185829999997,
+      "net_evsi": 0.02389185829999997
+    },
+    "nuisance_bit": {
+      "rows": [
+        {
+          "reading": 0,
+          "mass": 0.5,
+          "posterior": [
+            0.5,
+            0.5
+          ],
+          "risk": 0.0480757396,
+          "decision": "execute",
+          "value": 0.519242604
+        },
+        {
+          "reading": 1,
+          "mass": 0.5,
+          "posterior": [
+            0.5,
+            0.5
+          ],
+          "risk": 0.0480757396,
+          "decision": "execute",
+          "value": 0.519242604
+        }
+      ],
+      "decision_relevant_information_bits": 0.0,
+      "joint_world_information_bits": 1.0,
+      "gross_evsi": 0.0,
+      "net_evsi": -0.015
+    }
+  }
+}

@@ -1,0 +1,30 @@
+assignment: EAR002-EA005D-001
+eta: 0.05
+delta: 0.05
+margin: 0.025
+budget_grid: [0.05, 0.10, 0.15, 0.25, 0.40]
+sensor_noise: 0.12
+sensor_noise_sweep: [0.12, 0.40, 0.80]
+observation_opportunity_cost: 0.35
+max_study_observations: 2
+beyond_drift: 1.35
+structural_coefficient: 0.9
+regimes: [R2, R3, R4, R5]
+regime_stride: 1000
+blocks:
+  development: [1200000, 40]
+  calibration: [1210000, 80]
+  prospective: [1220000, 480]
+  reset_probe: [1230000, 80]
+calibration_methods:
+  - fixed
+  - retained_linear_0.25
+  - retained_dynamic_0.25
+  - retained_spend_0.25
+  - retained_reserve_0.25
+  - extended_none_0.40
+  - extended_inspect_0.40
+  - existing_once_0.40
+  - blind_0.40
+  - dynamics_0.40
+  - evsi_0.40
