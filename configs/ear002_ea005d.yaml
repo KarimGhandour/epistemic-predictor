@@ -28,3 +28,42 @@ calibration_methods:
   - blind_0.40
   - dynamics_0.40
   - evsi_0.40
+freeze:
+  utility_noninferiority_margin: 5
+  bootstrap_draws: 2500
+  bootstrap_seed: 1241000
+  policies:
+    - fixed
+    - fixed_margin
+    - fixed_full
+    - oracle_fixed
+    - stop
+    - retained_linear_0.25
+    - retained_dynamic_0.25
+    - retained_reserve_0.25
+    - retained_spend_0.25
+    - retained_spend_0.40
+    - margin_spend_0.25
+    - margin_spend_0.40
+    - full_spend_0.25
+    - oracle_spend_0.05
+    - oracle_spend_0.15
+    - oracle_spend_0.25
+    - inspect_0.40
+    - extended_none_0.40
+    - existing_once_0.40
+    - blind_0.40
+    - dynamics_0.40
+    - entropy_0.40
+    - evsi_0.40
+    - oracle_selector_0.40
+    - safe_control_0.40
+    - extended_inspect_0.40
+    - dynamics_0.40_noise0.40
+    - dynamics_0.40_noise0.80
+    - dynamics_0.40_wrong_noise
+  primary:
+    - {id: allocation, a: retained_dynamic_0.25, b: fixed, regimes: [R2, R3, R4, R5]}
+    - {id: margin, a: margin_spend_0.40, b: retained_spend_0.40, regimes: [R2, R3, R4, R5]}
+    - {id: matched_signal, a: dynamics_0.40, b: blind_0.40, regimes: [R2, R4, R5]}
+    - {id: decision_focused, a: evsi_0.40, b: extended_inspect_0.40, regimes: [R2, R4, R5]}

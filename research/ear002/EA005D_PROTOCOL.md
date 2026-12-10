@@ -23,3 +23,29 @@ The reset probe pairs regimes across identical seeds and varies noise at .12/.40
 ## Execution and inference
 
 The 40-episode development block per regime screens operating points. Independent 80-episode calibration compares a limited allocation set and matched simple sensing policies. The freeze records selected controls, endpoints and comparator choices before prospective evaluation. Exact McNemar, paired episode bootstrap, Holm correction, exact marginal risk bounds, and paired utility differences are used. See the frozen protocol record and final report for selected operating points and precision calculations.
+
+## Prospective freeze
+
+The development sweep used 40 seeds per regime. Independent calibration used 80 more per regime and ranked the cumulative .25 rules by mean utility while requiring observed pooled failure ≤ the fixed baseline. Dynamic allocation was selected (utility 40.62, failure 6/320), ahead of reserve (40.13, 9/320), spending (39.73, 18/320) and linear (39.53, 3/320). Fixed M96 obtained 40.18 utility and 20/320 failures. For sensing, .40 was retained because .25 imposes a floor of .025 charged per control and therefore allows at most 10 controls regardless of risk. The strongest simple matched-family comparator on calibration utility was the blocked existing inspection (36.43), ahead of forced informative (28.42), blind (27.08), forced existing (26.59) and no sensor (25.15). The selected EVSI policy is compared against that blocked-inspection rule. The calibration did not use prospective seeds.
+
+The fresh design uses 480 episodes in each of R2–R5, paired by seed across 29 policies. The four primary tests concern (1) dynamic-.25 versus fixed M96, (2) margin versus raw retained risk at common capped-.40, (3) one dynamics bit versus a blind bit at identical sensor operating conditions, and (4) EVSI versus blocked legacy inspection at the same charged-risk constraint. For tests 3–4 the matched initial-ambiguity regimes R2/R4/R5 are pooled, with R3 reported separately. Use two-sided exact matched binary tests, Holm adjustment across the four harm tests, and regime-stratified episode-bootstrap 95% intervals. Report utility jointly, defining noninferiority as a simultaneous conservative one-sided 98.75% lower bootstrap bound above −5 utility units. Additional descriptive outcomes do not enter the four primary tests.
+
+Calibration showed 22/320 discordant harm pairs for the allocation contrast. A rough normal paired planning calculation with four-comparison Bonferroni protection and 80% power yields a detectable effect near 2.0 percentage points at n=1,920 if discordance is comparable. The information contrasts had one and zero calibration discordances. Those estimates are unstable, and sparse harm pairs can remain uninformative with larger n. At zero failures the exact one-sided 95% upper bound is about .62% within a 480-episode regime. The 29-policy sample fits the single-thread CPU budget based on development runtime, and will not resolve subtle rare-event differences.
+
+Development ran from the implementation later preserved at `e72fe91`. Its original snapshot records the parent HEAD. Changes between execution and that checkpoint affected only stage selection and provenance outside development simulation.
+
+## Reproduce
+
+From the repository root and locked CPU environment:
+
+```bash
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+out=$(mktemp -d /tmp/ea005d-replay.XXXXXX)
+.venv/bin/python -m experiments.ear002.reanalyze_ea005c_exposure --output "$out"
+for stage in references development calibration prospective; do
+  .venv/bin/python -m experiments.ear002.run_ea005d --stage "$stage" --output "$out"
+done
+.venv/bin/python -m experiments.ear002.analyze_ea005d --output "$out"
+XDG_CACHE_HOME="$out/.cache" MPLCONFIGDIR="$out/.mplconfig" \
+  .venv/bin/python -m experiments.ear002.plot_ea005d --output "$out"
+```
