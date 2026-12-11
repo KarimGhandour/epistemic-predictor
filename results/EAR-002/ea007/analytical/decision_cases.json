@@ -1,0 +1,244 @@
+{
+  "decision_preserving": {
+    "actual": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.82,
+        0.15,
+        0.02
+      ],
+      [
+        0.52,
+        0.33,
+        0.04
+      ]
+    ],
+    "forecast": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.94,
+        0.3,
+        0.15
+      ],
+      [
+        0.18,
+        0.21,
+        0.19
+      ]
+    ],
+    "choice": 1,
+    "oracle": 1,
+    "regret": 0.0,
+    "alternate_choices": [
+      1,
+      1
+    ],
+    "squared_error": 0.022922222222222226
+  },
+  "boundary_sensitive": {
+    "actual": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.82,
+        0.201,
+        0.04
+      ]
+    ],
+    "forecast": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.82,
+        0.199,
+        0.04
+      ]
+    ],
+    "choice": 1,
+    "oracle": 0,
+    "regret": 0.15,
+    "alternate_choices": [
+      1,
+      1
+    ],
+    "squared_error": 6.666666666666679e-07
+  },
+  "correct_utility_wrong_feasibility": {
+    "actual": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.6,
+        0.22,
+        0.06
+      ]
+    ],
+    "forecast": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.58,
+        0.18,
+        0.06
+      ]
+    ],
+    "choice": 1,
+    "oracle": 0,
+    "regret": 0.15,
+    "alternate_choices": [
+      1,
+      1
+    ],
+    "squared_error": 0.00033333333333333354
+  },
+  "changed_objective": {
+    "actual": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.67,
+        0.27,
+        0.08
+      ],
+      [
+        0.45,
+        0.025,
+        0.03
+      ]
+    ],
+    "forecast": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.76,
+        0.27,
+        0.08
+      ],
+      [
+        0.45,
+        0.025,
+        0.03
+      ]
+    ],
+    "choice": 1,
+    "oracle": 1,
+    "regret": 0.0,
+    "alternate_choices": [
+      2,
+      1
+    ],
+    "squared_error": 0.0008999999999999993
+  },
+  "wrong_preserved": {
+    "actual": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.82,
+        0.201,
+        0.04
+      ]
+    ],
+    "initial": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.82,
+        0.199,
+        0.04
+      ]
+    ],
+    "recovered": [
+      [
+        0.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.82,
+        0.2,
+        0.04
+      ]
+    ],
+    "initial_choice": 1,
+    "recovered_choice": 1,
+    "oracle": 0,
+    "conflicting_exact_constraint_feasible": false
+  },
+  "closer_same_decision": {
+    "initial_error": 0.022922222222222226,
+    "corrected_error": 0.003667555555555556,
+    "choices": [
+      1,
+      1,
+      1
+    ]
+  },
+  "lower_average_error_worse_decision": {
+    "squared_error": [
+      0.007655555555555554,
+      5.444444444444454e-06
+    ],
+    "choices": [
+      2,
+      1
+    ],
+    "regrets": [
+      0.0,
+      0.38
+    ]
+  },
+  "joint_tail": {
+    "same_marginal": 0.25,
+    "both_independent": 0.0625,
+    "both_common_shock": 0.25,
+    "either_independent": 0.4375,
+    "either_common_shock": 0.25,
+    "both_risk_cap": 0.15
+  },
+  "horizon": {
+    "one_action": 0.06,
+    "four_independent_opportunities": 0.21925104000000017,
+    "risk_cap": 0.15
+  },
+  "weighted_score": {
+    "q": 0.2,
+    "outcome_weights": [
+      1,
+      3
+    ],
+    "pointwise_optimum": 0.4285714285714286
+  }
+}

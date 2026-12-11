@@ -1,0 +1,13 @@
+assignment: EAR002-EA007-002
+starting_milestone: a473a68d030321ba6508345ded05a5f76c51ae82
+seeds:
+  development: {data: 6010000, init: 6020000, calibration: 6030000, evaluation: 6040000, mechanism: 6050000}
+  prospective: {data: 6110000, init: 6120000, calibration: 6130000, evaluation: 6140000, mechanism: 6150000}
+  inference: 6200000
+development: {pairs: 3, cases: 320, training_contexts: 640, updates: 168, labels_per_candidate: 16}
+prospective: {pairs: 8, cases: 640, training_contexts: 960, updates: 240, labels_per_candidate: 16}
+learning: {width: 40, batch: 112, lr: .004, factual_weight: .65, temperature: .12, tail_alpha: .75, correction_rows: 160}
+audits: {warm: 96, extra: 96, interactions: 1600}
+identification: {eta: .23, monitor_horizon: 12, first_decision: 5, calibration_episodes: 4096, alpha: .05}
+investigation: {eta: .16, default_utility: .16, active_success: .55, penalty: 2.5, budget: [2, 2, 1, 1, 1]}
+statistics: {draws: 2000, utility_margin: .025}
