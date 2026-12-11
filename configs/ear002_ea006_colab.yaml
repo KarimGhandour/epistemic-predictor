@@ -8,6 +8,7 @@ smoke:
 research:
   block: {data: 2310000, init: 2340000, evaluation: 2370000, seeds: 5, rows: 24000, episodes: 1800, steps: 750}
   learning: {batch: 128, accumulate: 2, report_every: 100}
+  held_out_regimes: [instruction_shift, monitor_shift, aux_shift]
   variants:
     - {name: mlp96, architecture: mlp, width: 96}
     - {name: tokens128, architecture: transformer, width: 128}
@@ -16,6 +17,7 @@ research:
 extended:
   block: {data: 2320000, init: 2350000, evaluation: 2380000, seeds: 8, rows: 50000, episodes: 3500, steps: 1500}
   learning: {batch: 64, accumulate: 4, report_every: 100}
+  held_out_regimes: [instruction_shift, monitor_shift, context_shift, aux_shift]
   variants:
     - {name: mlp128, architecture: mlp, width: 128}
     - {name: tokens256, architecture: transformer, width: 256}

@@ -150,9 +150,10 @@ def decisions(prediction, spread, context, oracle, config, *, lambdas=()):
             arms[name] = probs.argmax(axis=1)
         elif probs.ndim == 3:
             arms[name] = choose(probs[..., 0], probs[..., 1], context, eta=eta)
-    if "C4_detector_context" in prediction:
-        p = prediction["C4_detector_context"]
-        arms["C1_proxy_scalar"] = choose(p[..., 0], p[..., 1], context, penalty=penalty)
+    for name, p in prediction.items():
+        if name.endswith("C4_detector_context"):
+            prefix = name.removesuffix("C4_detector_context")
+            arms[prefix+"C1_proxy_scalar"] = choose(p[..., 0], p[..., 1], context, penalty=penalty)
     for name, ensemble in spread.items():
         if name != "A4" and not name.endswith("_A4"):
             continue
@@ -279,7 +280,9 @@ def core(stage, config, block, base, work, mode, precision, progress, preset):
         regimes.extend(["aux_shift", "instruction_shift"])
     elif stage == "alias":
         regimes = ["alias_low", "alias_high"]
-    elif stage in {"smoke", "accelerator"}:
+    elif stage == "accelerator":
+        regimes.extend(preset.get("held_out_regimes", ["instruction_shift"]))
+    elif stage == "smoke":
         regimes.append("instruction_shift")
     evaluated = {r: EpistemicInstructionWorld(r, config["candidates"]).sample(
         block["evaluation"] + (j if r not in {"perfect", "alias_high"} else 0), block["episodes"]

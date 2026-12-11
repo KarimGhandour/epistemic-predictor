@@ -117,7 +117,7 @@ def archive_panel(directory, config, stage):
     for name, values in arrays.items():
         if values.ndim != 4:
             continue
-        proxy = name in {"A2", "C4_detector_context", "C5_perfect"} or name.endswith("_A2")
+        proxy = name.endswith(("A2", "C4_detector_context", "C5_perfect"))
         target = DETECTOR if proxy else VIOLATION
         axes = {"success": 0, "target": target, "violation": VIOLATION}
         if (name in {"A3", "alias_audited_low", "alias_audited_high"} or name.endswith("_A3")):
