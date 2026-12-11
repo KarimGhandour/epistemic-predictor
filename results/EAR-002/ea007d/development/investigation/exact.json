@@ -1,0 +1,3218 @@
+{
+  "cases": {
+    "K0": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "random": {
+          "net": 0.16832750000000005,
+          "H": 0.02943,
+          "execute": 0.27475000000000005,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "nominal_recurrent": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "information": {
+          "net": 0.19309145000000003,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004
+          ]
+        },
+        "calibration_first": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "bayes": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "positive"
+    },
+    "K1": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": 0.12004500000000004,
+          "H": 0.08399,
+          "execute": 0.518,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "random": {
+          "net": 0.14042950000000004,
+          "H": 0.038764,
+          "execute": 0.26305,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": 0.12004500000000004,
+          "H": 0.08399,
+          "execute": 0.518,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "nominal_recurrent": {
+          "net": 0.12004500000000004,
+          "H": 0.08399,
+          "execute": 0.518,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "information": {
+          "net": 0.10209244750000004,
+          "H": 0.030698345,
+          "execute": 0.189329,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004
+          ]
+        },
+        "calibration_first": {
+          "net": 0.12239644750000003,
+          "H": 0.030698345,
+          "execute": 0.189329,
+          "cost": 0.034696000000000005,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "bayes": {
+          "net": 0.12239644750000003,
+          "H": 0.030698345,
+          "execute": 0.189329,
+          "cost": 0.034696000000000005,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "weak"
+    },
+    "K2": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "random": {
+          "net": 0.09107150000000006,
+          "H": 0.055277999999999994,
+          "execute": 0.24235,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "nominal_recurrent": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "information": {
+          "net": 0.19309145000000003,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004
+          ]
+        },
+        "calibration_first": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "bayes": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            -0.0773869999999999,
+            0.23163700000000007,
+            0.03420500000000007
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "negative"
+    },
+    "K3": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "random": {
+          "net": 0.09107150000000006,
+          "H": 0.055277999999999994,
+          "execute": 0.24235,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "nominal_recurrent": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "information": {
+          "net": 0.19309145000000003,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004
+          ]
+        },
+        "calibration_first": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "bayes": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            -0.0773869999999999,
+            0.23163700000000007,
+            0.03420500000000007
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "negative"
+    },
+    "K4": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": 0.231637,
+          "H": 0.046654,
+          "execute": 0.5648000000000001,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            0.231637
+          ]
+        },
+        "random": {
+          "net": 0.16832750000000002,
+          "H": 0.029429999999999998,
+          "execute": 0.27475000000000005,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": 0.231637,
+          "H": 0.046654,
+          "execute": 0.5648000000000001,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            0.231637
+          ]
+        },
+        "nominal_recurrent": {
+          "net": 0.231637,
+          "H": 0.046654,
+          "execute": 0.5648000000000001,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            0.231637
+          ]
+        },
+        "information": {
+          "net": 0.19309145000000003,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004,
+            0.19309145000000003
+          ]
+        },
+        "calibration_first": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003,
+            0.19789145000000002
+          ]
+        },
+        "bayes": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003,
+            0.19789145000000002
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.231637,
+          "H": 0.046654,
+          "execute": 0.5648000000000001,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            0.231637
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16,
+          0.23163700000000007
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak",
+          "coupled"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "coupled"
+    },
+    "K5": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": -0.013006999999999908,
+          "H": 0.12850599999999998,
+          "execute": 0.46220000000000006,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            -0.013006999999999908
+          ]
+        },
+        "random": {
+          "net": 0.10716650000000005,
+          "H": 0.04989299999999999,
+          "execute": 0.24910000000000002,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": -0.013006999999999908,
+          "H": 0.12850599999999998,
+          "execute": 0.46220000000000006,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            -0.013006999999999908
+          ]
+        },
+        "nominal_recurrent": {
+          "net": -0.013006999999999908,
+          "H": 0.12850599999999998,
+          "execute": 0.46220000000000006,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            -0.013006999999999908
+          ]
+        },
+        "information": {
+          "net": 0.13836845,
+          "H": 0.05796489999999999,
+          "execute": 0.4571299999999999,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004,
+            0.13836845
+          ]
+        },
+        "calibration_first": {
+          "net": 0.14316845,
+          "H": 0.05796489999999999,
+          "execute": 0.4571299999999999,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003,
+            0.14316845
+          ]
+        },
+        "bayes": {
+          "net": 0.14316845,
+          "H": 0.05796489999999999,
+          "execute": 0.4571299999999999,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003,
+            0.14316845
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.17099772500000002,
+          "H": 0.027693469999999994,
+          "execute": 0.3319,
+          "cost": 0.049209600000000006,
+          "first": "observe",
+          "declared_net": [
+            -0.07906269999999993,
+            0.22581410000000005,
+            0.04320100000000006,
+            0.17099772500000002
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16,
+          0.17099772500000002
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak",
+          "context"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "context"
+    },
+    "K6": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "random": {
+          "net": 0.16286200000000003,
+          "H": 0.023544000000000002,
+          "execute": 0.21980000000000005,
+          "cost": 0.024,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "nominal_recurrent": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "information": {
+          "net": 0.19309145000000003,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004
+          ]
+        },
+        "calibration_first": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "bayes": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.19789145000000002,
+          "H": 0.0396559,
+          "execute": 0.48008,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.23163700000000007,
+          "H": 0.046654,
+          "execute": 0.5648000000000002,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 119,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16
+        ],
+        "max_reference_regret": 0.03760355249999997
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.5,
+          0.5
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate",
+          "expand"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "positive"
+    },
+    "K7": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": -0.1309999999999999,
+          "H": 0.18159999999999998,
+          "execute": 0.5,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.20200000000000004,
+            -0.1309999999999999
+          ]
+        },
+        "random": {
+          "net": 0.07000000000000003,
+          "H": 0.045399999999999996,
+          "execute": 0.125,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": -0.1309999999999999,
+          "H": 0.18159999999999998,
+          "execute": 0.5,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.20200000000000004,
+            -0.1309999999999999
+          ]
+        },
+        "nominal_recurrent": {
+          "net": -0.12472599999999988,
+          "H": 0.15390799999999996,
+          "execute": 0.37959999999999994,
+          "cost": 0.048,
+          "first": "observe",
+          "declared_net": [
+            0.20827400000000004,
+            -0.12472599999999988
+          ]
+        },
+        "information": {
+          "net": 0.09599999999999997,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.064,
+          "first": "observe",
+          "declared_net": [
+            0.09599999999999997,
+            0.09599999999999997
+          ]
+        },
+        "calibration_first": {
+          "net": 0.137,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.023,
+          "first": "calibrate",
+          "declared_net": [
+            0.137,
+            0.137
+          ]
+        },
+        "bayes": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.20827400000000004,
+          "H": 0.020707999999999997,
+          "execute": 0.3795999999999999,
+          "cost": 0.048,
+          "first": "observe",
+          "declared_net": [
+            -0.12472599999999988,
+            0.20827400000000004
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.20827399999999993,
+          0.20827399999999993
+        ],
+        "max_reference_regret": 0.04827399999999993
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.22999999999999998,
+          0.22999999999999998
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.5,
+          0.5
+        ],
+        "reported_risk": 0.22999999999999998,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "negative"
+    },
+    "K8": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "random": {
+          "net": 0.05029750000000005,
+          "H": 0.06892,
+          "execute": 0.22525,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "nominal_recurrent": {
+          "net": -0.0773869999999999,
+          "H": 0.15004599999999998,
+          "execute": 0.43520000000000003,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004
+          ]
+        },
+        "information": {
+          "net": -0.06957894999999992,
+          "H": 0.1275391,
+          "execute": 0.36992,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.19309145000000003,
+            0.19309145000000003,
+            0.10209244750000004
+          ]
+        },
+        "calibration_first": {
+          "net": -0.06477894999999992,
+          "H": 0.1275391,
+          "execute": 0.36992,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "bayes": {
+          "net": -0.06477894999999992,
+          "H": 0.1275391,
+          "execute": 0.36992,
+          "cost": 0.0502,
+          "first": "calibrate",
+          "declared_net": [
+            0.19789145000000002,
+            0.19789145000000002,
+            0.12239644750000003
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.231637,
+          "H": 0.046654,
+          "execute": 0.5648000000000001,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            -0.0773869999999999,
+            0.23163700000000007,
+            0.03420500000000007
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "reported_risk": 0.19669999999999999,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "excluded"
+    },
+    "K9": {
+      "exact": {
+        "stop": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "static": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "random": {
+          "net": 0.3431028125,
+          "H": 0.039508875,
+          "execute": 0.7875,
+          "cost": 0.02525,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "nominal_greedy": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "nominal_recurrent": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "information": {
+          "net": 0.369575,
+          "H": 0.050170000000000006,
+          "execute": 1.0,
+          "cost": 0.055,
+          "first": "calibrate",
+          "declared_net": [
+            0.369575,
+            0.369575
+          ]
+        },
+        "calibration_first": {
+          "net": 0.401575,
+          "H": 0.050170000000000006,
+          "execute": 1.0000000000000002,
+          "cost": 0.023,
+          "first": "calibrate",
+          "declared_net": [
+            0.401575,
+            0.401575
+          ]
+        },
+        "bayes": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "maximin": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "ambiguity": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "rectangular": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        },
+        "law_aware": {
+          "net": 0.42457500000000004,
+          "H": 0.05017,
+          "execute": 1.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.42457500000000004,
+            0.42457500000000004
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 60,
+        "min_persistent_value": 0.42457500000000004,
+        "rectangular_value": 0.42457500000000004,
+        "law_specific_reference": [
+          0.42457500000000004,
+          0.42457500000000004
+        ],
+        "max_reference_regret": 0.0
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.05017,
+          0.05017
+        ],
+        "downstream_decisions": [
+          1
+        ],
+        "model_weights": [
+          0.5,
+          0.5
+        ],
+        "reported_risk": 0.05017,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "negative"
+    },
+    "K10": {
+      "exact": {
+        "stop": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "static": {
+          "net": -0.30079599999999984,
+          "H": 0.25850399999999996,
+          "execute": 0.5576,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            -0.30079599999999984
+          ]
+        },
+        "random": {
+          "net": 0.06703400000000002,
+          "H": 0.04308399999999999,
+          "execute": 0.09293333333333333,
+          "cost": 0.021500000000000002,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "nominal_greedy": {
+          "net": -0.30079599999999984,
+          "H": 0.25850399999999996,
+          "execute": 0.5576,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            -0.30079599999999984
+          ]
+        },
+        "nominal_recurrent": {
+          "net": -0.30079599999999984,
+          "H": 0.25850399999999996,
+          "execute": 0.5576,
+          "cost": 0.032,
+          "first": "observe",
+          "declared_net": [
+            0.23163700000000007,
+            -0.0773869999999999,
+            0.12004500000000004,
+            -0.30079599999999984
+          ]
+        },
+        "information": {
+          "net": 0.10992660000000001,
+          "H": 0.05669160000000001,
+          "execute": 0.37604000000000004,
+          "cost": 0.05499999999999999,
+          "first": "calibrate",
+          "declared_net": [
+            0.10500000000000001,
+            0.19309145000000003,
+            0.10500000000000004,
+            0.10992660000000001
+          ]
+        },
+        "calibration_first": {
+          "net": 0.11472660000000001,
+          "H": 0.05669160000000001,
+          "execute": 0.37604000000000004,
+          "cost": 0.050199999999999995,
+          "first": "calibrate",
+          "declared_net": [
+            0.137,
+            0.19789145000000002,
+            0.13700000000000004,
+            0.11472660000000001
+          ]
+        },
+        "bayes": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "maximin": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "minimax_regret": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "ambiguity": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "rectangular": {
+          "net": 0.16,
+          "H": 0.0,
+          "execute": 0.0,
+          "cost": 0.0,
+          "first": "STOP",
+          "declared_net": [
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "law_aware": {
+          "net": 0.1705684,
+          "H": 0.027541920000000008,
+          "execute": 0.32200000000000006,
+          "cost": 0.0461568,
+          "first": "observe",
+          "declared_net": [
+            -0.07906269999999993,
+            0.22581410000000005,
+            0.04320100000000006,
+            0.1705684
+          ]
+        }
+      },
+      "reference": {
+        "trees_per_mode": 206,
+        "min_persistent_value": 0.16,
+        "rectangular_value": 0.16,
+        "law_specific_reference": [
+          0.23163700000000012,
+          0.23163700000000012,
+          0.16,
+          0.17056840000000004
+        ],
+        "max_reference_regret": 0.07163700000000012
+      },
+      "initial": {
+        "compatible_declared_models": [
+          "positive",
+          "negative",
+          "weak"
+        ],
+        "threshold": 0.16,
+        "risk_by_model": [
+          0.19669999999999999,
+          0.19669999999999999,
+          0.19669999999999999
+        ],
+        "downstream_decisions": [
+          0
+        ],
+        "model_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "reported_risk": 0.2,
+        "available": [
+          "observe",
+          "cross_check",
+          "calibrate",
+          "think",
+          "expand"
+        ],
+        "budget": [
+          2,
+          1,
+          1
+        ]
+      },
+      "actual_law": "negative"
+    }
+  },
+  "binary_latent_rival": {
+    "0.015": [
+      0.002472915685350919,
+      0.08554376657824933
+    ],
+    "0.22": [
+      0.04389965792474344,
+      0.6340482573726541
+    ],
+    "0.68": [
+      0.2570194384449245,
+      0.9288437102922491
+    ]
+  },
+  "decision_threshold": 0.16,
+  "persistent_versus_stagewise": {
+    "branch_mass": [
+      0.5,
+      0.5
+    ],
+    "terminal_value_by_law": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "persistent": 0.5,
+    "stagewise": 0.0,
+    "safe_alternative": 0.3
+  },
+  "prior_phase": [
+    {
+      "nominal_prior": 0.03,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": 0.23163700000000007
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.03,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.06296296296296297,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": 0.23163700000000007
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.06296296296296297,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.09592592592592593,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": 0.23163700000000007
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.09592592592592593,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.1288888888888889,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.1288888888888889,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.16185185185185186,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.16185185185185186,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.19481481481481483,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.19481481481481483,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.22777777777777777,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.22777777777777777,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.2607407407407407,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.2607407407407407,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.2937037037037037,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.2937037037037037,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.32666666666666666,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.32666666666666666,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.35962962962962963,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.35962962962962963,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.3925925925925926,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.3925925925925926,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.4255555555555556,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.4255555555555556,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.45851851851851855,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.45851851851851855,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.4914814814814815,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.4914814814814815,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.5244444444444445,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.5244444444444445,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.5574074074074075,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.5574074074074075,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.5903703703703704,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.5903703703703704,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.6233333333333334,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.6233333333333334,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.6562962962962964,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.6562962962962964,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.6892592592592593,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.6892592592592593,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.7222222222222223,
+      "horizon": 1,
+      "bayes": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.7222222222222223,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.7551851851851853,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.7551851851851853,
+      "horizon": 2,
+      "bayes": {
+        "first": "calibrate",
+        "true_negative_value": 0.19789145000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.7881481481481483,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.7881481481481483,
+      "horizon": 2,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": 0.16228340000000008
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.8211111111111111,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.8211111111111111,
+      "horizon": 2,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": 0.16228340000000008
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.8540740740740741,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.8540740740740741,
+      "horizon": 2,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": 0.08718235000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.8870370370370371,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.8870370370370371,
+      "horizon": 2,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": 0.08718235000000002
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.92,
+      "horizon": 1,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    },
+    {
+      "nominal_prior": 0.92,
+      "horizon": 2,
+      "bayes": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      },
+      "maximin": {
+        "first": "STOP",
+        "true_negative_value": 0.16
+      },
+      "nominal_recurrent": {
+        "first": "observe",
+        "true_negative_value": -0.0773869999999999
+      }
+    }
+  ],
+  "metric_order": [
+    "net",
+    "H",
+    "sampled_H",
+    "execute",
+    "cost",
+    "steps",
+    "calibration"
+  ],
+  "methods": [
+    "stop",
+    "static",
+    "random",
+    "nominal_greedy",
+    "nominal_recurrent",
+    "information",
+    "calibration_first",
+    "bayes",
+    "maximin",
+    "minimax_regret",
+    "ambiguity",
+    "rectangular",
+    "law_aware"
+  ]
+}

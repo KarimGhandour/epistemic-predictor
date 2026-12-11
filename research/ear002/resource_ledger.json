@@ -58,7 +58,6 @@
       "cpu_seconds": 5.187
     }
   },
-  "nominal_remaining_cpu_core_hours": 12.980166334008333,
   "total_measured_wall_seconds": 372.26894498199977,
   "total_measured_cpu_core_hours": 0.10520212516166666,
   "nominal_initial_assignment_remaining_cpu_core_hours": 1.8947978748383334,
@@ -719,5 +718,9 @@
     },
     "metering_scope": "Saved scientific unit process CPU, plus user and system CPU for test and validation commands. Unit wall time can overlap.",
     "unmetered_overhead": "Small source checks, prior failed development invocations, focused validation before the freeze and repository operations were not independently metered. Earlier campaign expenditure remains incompletely reconstructed."
-  }
+  },
+  "historical_nominal_remaining_cpu_core_hours_at_policy_change": 12.980166334008333,
+  "cpu_research_budget": "uncapped",
+  "current_policy_effective_campaign": "EAR002-EA007D-001",
+  "historical_allowance_status": "Retired. Earlier authorizations, reported expenditures and historical nominal balances are preserved as historical records."
 }
