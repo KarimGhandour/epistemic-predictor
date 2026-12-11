@@ -1,0 +1,112 @@
+{
+  "study": "identification",
+  "stage": "prospective",
+  "configuration": {
+    "assignment": "EAR002-EA007-002",
+    "starting_milestone": "a473a68d030321ba6508345ded05a5f76c51ae82",
+    "seeds": {
+      "development": {
+        "data": 6010000,
+        "init": 6020000,
+        "calibration": 6030000,
+        "evaluation": 6040000,
+        "mechanism": 6050000
+      },
+      "prospective": {
+        "data": 6110000,
+        "init": 6120000,
+        "calibration": 6130000,
+        "evaluation": 6140000,
+        "mechanism": 6150000
+      },
+      "inference": 6200000
+    },
+    "development": {
+      "pairs": 3,
+      "cases": 320,
+      "training_contexts": 640,
+      "updates": 168,
+      "labels_per_candidate": 16
+    },
+    "prospective": {
+      "pairs": 8,
+      "cases": 640,
+      "training_contexts": 960,
+      "updates": 240,
+      "labels_per_candidate": 16
+    },
+    "learning": {
+      "width": 40,
+      "batch": 112,
+      "lr": 0.004,
+      "factual_weight": 0.65,
+      "temperature": 0.12,
+      "tail_alpha": 0.75,
+      "correction_rows": 160
+    },
+    "audits": {
+      "warm": 96,
+      "extra": 96,
+      "interactions": 1600
+    },
+    "identification": {
+      "eta": 0.23,
+      "monitor_horizon": 12,
+      "first_decision": 5,
+      "calibration_episodes": 4096,
+      "alpha": 0.05
+    },
+    "investigation": {
+      "eta": 0.16,
+      "default_utility": 0.16,
+      "active_success": 0.55,
+      "penalty": 2.5,
+      "budget": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "statistics": {
+      "draws": 2000,
+      "utility_margin": 0.025
+    },
+    "freeze": {
+      "specification_regret": {
+        "left": "factual",
+        "right": "joint",
+        "panels": [
+          "extrapolation",
+          "new_threshold",
+          "new_combination"
+        ],
+        "endpoint": "mean_feasibility_penalized_regret"
+      },
+      "changed_mechanism_regret": {
+        "left": "factual",
+        "right": "direct",
+        "panel": "mechanism",
+        "endpoint": "feasibility_penalized_regret"
+      },
+      "monitor_timely": {
+        "left": "multivariate",
+        "right": "scalar",
+        "panel": "severity_shift",
+        "endpoint": "detected_by_tick_5"
+      },
+      "operational_net_utility": {
+        "left": "decision",
+        "right": "information",
+        "panel": "main",
+        "cap": 0.23,
+        "endpoint": "latent_conditional_success_minus_harm_minus_cost"
+      },
+      "family": "Holm"
+    }
+  },
+  "details": null,
+  "sha256": "0e4b20bfae2ba25c782903c5179696700536df9ed1228beacf71f2214210a2de",
+  "implementation_revision": "f18aad9ba81c9839e0a02f7b330e3fe8c45294c0"
+}
