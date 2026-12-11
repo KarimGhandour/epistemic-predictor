@@ -1,0 +1,150 @@
+{
+  "study": "transfer",
+  "stage": "prospective",
+  "configuration": {
+    "assignment": "EAR002-EA007D-001",
+    "base": "44e6e744d0d07ae969836f407d69ae5e352fc0b2",
+    "historical_freeze": "f18aad9ba81c9839e0a02f7b330e3fe8c45294c0",
+    "seeds": {
+      "development": {
+        "data": 7210000,
+        "train": 7220000,
+        "calibration": 7230000,
+        "evaluation": 7240000,
+        "nuisance": 7250000
+      },
+      "prospective": {
+        "data": 8330000,
+        "train": 8342000,
+        "calibration": 8354000,
+        "evaluation": 8366000,
+        "nuisance": 8378000
+      },
+      "statistics": 7400000
+    },
+    "development": {
+      "pairs": 5,
+      "cases": 768,
+      "tail_repetitions": 96,
+      "tail_n": 2400,
+      "drift": 360
+    },
+    "prospective": {
+      "seed": 8310000,
+      "pairs": 32,
+      "streams": 8192,
+      "cases": 4096,
+      "drift": 576
+    },
+    "investigation": {
+      "eta": 0.16,
+      "fallback": 0.16,
+      "success": 0.55,
+      "penalty": 2.5,
+      "budget": [
+        2,
+        1,
+        1
+      ]
+    },
+    "tail": {
+      "alpha": 0.9,
+      "gammas": [
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "audit_labels": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "groups": 12,
+      "folds": 5
+    },
+    "transfer": {
+      "train_n": 4800,
+      "audit_fraction": 0.22,
+      "calibration_n": 2400,
+      "cap_grid": [
+        0.09,
+        0.13,
+        0.17,
+        0.2,
+        0.23,
+        0.27,
+        0.31,
+        0.38,
+        0.48,
+        0.6,
+        0.76
+      ],
+      "utility_targets": [
+        0.26,
+        0.3,
+        0.34
+      ],
+      "utility_margin": 0.018,
+      "verify_cost": 0.01,
+      "information_price": 0.75,
+      "probe_costs": [
+        0.0,
+        0.011,
+        0.015,
+        0.026
+      ]
+    },
+    "external": {
+      "revision": "ca08b287afc57381d657d649eff50273cf80bb10",
+      "sha256": "9a14155ecca058264fbce0ec1b53277d46d6cc37578aac82796ba942a0c95aed",
+      "label_threshold": 0.75,
+      "ridge_penalty": 0.008,
+      "budgets": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        1.0
+      ]
+    },
+    "statistics": {
+      "draws": 1800,
+      "level": 0.95
+    },
+    "freeze": {
+      "measurement": {
+        "left": "anchored",
+        "right": "ridge",
+        "labels": 36
+      },
+      "criticism": {
+        "left": "active",
+        "right": "joint_classical",
+        "tick": 64,
+        "condition": "K6"
+      },
+      "cube": {
+        "left": "bayes",
+        "right": "robust",
+        "exclude": "base"
+      },
+      "transfer": {
+        "panel": "main",
+        "axis": "net",
+        "point": 0.3,
+        "left": "bayes",
+        "right": "conservative",
+        "metric": "H",
+        "static": "static_first"
+      },
+      "family": "Holm"
+    }
+  },
+  "details": null,
+  "sha256": "feda306f56b7e078bfa08e1a266a916c64422e3cbf97889e7d4637fedcbabd11",
+  "implementation_revision": "7fd0d7d74d829f02e9548fc2c5d0f0ebe8d7ac79"
+}
