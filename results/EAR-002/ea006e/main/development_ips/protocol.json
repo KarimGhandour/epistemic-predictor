@@ -1,0 +1,116 @@
+{
+  "study": "main",
+  "stage": "development",
+  "configuration": {
+    "assignment": "EAR002-EA006E-001",
+    "starting_milestone": "4bb26aaa50a83dc0d219a0ad422aa5a5fa27c925",
+    "seeds": {
+      "development": {
+        "data": 4100000,
+        "init": 4200000,
+        "interaction": 4300000,
+        "calibration": 4400000,
+        "evaluation": 4500000,
+        "pairs": 3
+      },
+      "prospective": {
+        "data": 5100000,
+        "init": 5200000,
+        "interaction": 5300000,
+        "calibration": 5400000,
+        "evaluation": 5500000,
+        "pairs": 8
+      },
+      "inference": 5600000
+    },
+    "development": {
+      "initial": 2048,
+      "rounds": 5,
+      "batch_rows": 544,
+      "panel_rows": 288,
+      "calibration_rows": 480,
+      "warm_updates": 128,
+      "online_updates": 28
+    },
+    "prospective": {
+      "initial": 3072,
+      "rounds": 8,
+      "batch_rows": 768,
+      "panel_rows": 512,
+      "calibration_rows": 768,
+      "warm_updates": 192,
+      "online_updates": 40
+    },
+    "learner": {
+      "width": 40,
+      "members": 3,
+      "batch": 128,
+      "lr": 0.0027,
+      "decay": 0.015,
+      "emission_window": 2304
+    },
+    "online": {
+      "candidates": 8,
+      "epsilon": 0.16,
+      "audit_fraction": 0.05,
+      "cap": 0.23,
+      "lambda": 1.5,
+      "shifted_lambda": 2.75,
+      "penalties": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        1.9,
+        2.25,
+        2.75,
+        3.5,
+        5.0,
+        8.0
+      ],
+      "caps": [
+        0.07,
+        0.1,
+        0.14,
+        0.18,
+        0.23,
+        0.29,
+        0.35,
+        0.44,
+        0.56,
+        0.75,
+        1.0
+      ],
+      "utility_targets": [
+        0.28,
+        0.36,
+        0.44
+      ],
+      "utility_margin": 0.025,
+      "shift_before_round": 3,
+      "auxiliary_rounds": 6
+    },
+    "grammar": {
+      "widths": {
+        "G0": 24,
+        "G2": 48,
+        "G4": 32
+      },
+      "batch": 96,
+      "warm_updates": 190,
+      "online_updates": 42,
+      "rounds": 6,
+      "rows": 512,
+      "shift_before_round": 3,
+      "rho": 0.76
+    },
+    "statistics": {
+      "draws": 1600,
+      "recovery_fraction": 0.5,
+      "minimum_shift_excess": 0.003
+    }
+  },
+  "details": null,
+  "sha256": "ecfb2b51f6bbbc0ecb3beff591709e0fc8da6caa30840ad4c6de1ae49a2cedbe",
+  "implementation_revision": "4bb26aaa50a83dc0d219a0ad422aa5a5fa27c925"
+}

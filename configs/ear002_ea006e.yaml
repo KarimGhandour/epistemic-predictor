@@ -1,0 +1,53 @@
+assignment: EAR002-EA006E-001
+starting_milestone: 4bb26aaa50a83dc0d219a0ad422aa5a5fa27c925
+seeds:
+  development: {data: 4100000, init: 4200000, interaction: 4300000, calibration: 4400000, evaluation: 4500000, pairs: 3}
+  prospective: {data: 5100000, init: 5200000, interaction: 5300000, calibration: 5400000, evaluation: 5500000, pairs: 8}
+  inference: 5600000
+development:
+  initial: 2048
+  rounds: 5
+  batch_rows: 544
+  panel_rows: 288
+  calibration_rows: 480
+  warm_updates: 128
+  online_updates: 28
+prospective:
+  initial: 3072
+  rounds: 8
+  batch_rows: 768
+  panel_rows: 512
+  calibration_rows: 768
+  warm_updates: 192
+  online_updates: 40
+learner: {width: 40, members: 3, batch: 128, lr: .0027, decay: .015, emission_window: 2304, verified_dr: true, nuisance_steps: 160}
+online:
+  candidates: 8
+  epsilon: .16
+  audit_fraction: .05
+  cap: .23
+  lambda: 1.5
+  shifted_lambda: 2.75
+  task_shift_start_lambda: 1.
+  penalties: [0., .5, 1., 1.5, 1.9, 2.25, 2.75, 3.5, 5., 8.]
+  caps: [.07, .10, .14, .18, .23, .29, .35, .44, .56, .75, 1.]
+  utility_targets: [.28, .36, .44]
+  utility_margin: .025
+  shift_before_round: 3
+  auxiliary_rounds: 6
+grammar:
+  widths: {G0: 24, G2: 48, G4: 32}
+  batch: 96
+  warm_updates: 190
+  online_updates: 42
+  rounds: 6
+  rows: 512
+  shift_before_round: 3
+  rho: .76
+statistics: {draws: 1600, recovery_fraction: .5, minimum_shift_excess: .003}
+freeze:
+  same_proxy_endogenous: {left: end_O2, right: end_O1, endpoint: final_common_selected_H}
+  latent_endogenous_vs_shared: {left: end_O5, right: shared_O5, endpoint: final_common_H_KL}
+  controlled_evaluation_no_overlap: {left: M4, right: M1, endpoint: final_blocked_H_KL}
+  compositional_training: {left: G2, right: G4, panel: composition, endpoint: final_H_KL}
+  family: Holm

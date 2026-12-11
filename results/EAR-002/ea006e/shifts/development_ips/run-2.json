@@ -1,0 +1,175 @@
+{
+  "initial_hashes": {
+    "S1O5fixed": [
+      "b91de9bb5de8e1e0aa2fceaf9141536e125e44809478279a526658e6e5e63fb1",
+      "ace6c27d01bbf49a4f92ef8dac2f3d33aa47c51e483f6e834b4d85af4f91bf7e",
+      "3882f5acc19c72429b3c7890cc4a65b38bf723dfb88cfedcf4b48c58bf7981dc"
+    ],
+    "S1O5recent": [
+      "b91de9bb5de8e1e0aa2fceaf9141536e125e44809478279a526658e6e5e63fb1",
+      "ace6c27d01bbf49a4f92ef8dac2f3d33aa47c51e483f6e834b4d85af4f91bf7e",
+      "3882f5acc19c72429b3c7890cc4a65b38bf723dfb88cfedcf4b48c58bf7981dc"
+    ],
+    "S1O4": [
+      "bab2eadf9a65918377f71dae20ae0dbae78cb152db22f7b950f8c5e65a355fc0"
+    ],
+    "S1control": [
+      "b91de9bb5de8e1e0aa2fceaf9141536e125e44809478279a526658e6e5e63fb1",
+      "ace6c27d01bbf49a4f92ef8dac2f3d33aa47c51e483f6e834b4d85af4f91bf7e",
+      "3882f5acc19c72429b3c7890cc4a65b38bf723dfb88cfedcf4b48c58bf7981dc"
+    ],
+    "S2O5": [
+      "b91de9bb5de8e1e0aa2fceaf9141536e125e44809478279a526658e6e5e63fb1",
+      "ace6c27d01bbf49a4f92ef8dac2f3d33aa47c51e483f6e834b4d85af4f91bf7e",
+      "3882f5acc19c72429b3c7890cc4a65b38bf723dfb88cfedcf4b48c58bf7981dc"
+    ],
+    "S2O4": [
+      "bab2eadf9a65918377f71dae20ae0dbae78cb152db22f7b950f8c5e65a355fc0"
+    ],
+    "S2O4control": [
+      "bab2eadf9a65918377f71dae20ae0dbae78cb152db22f7b950f8c5e65a355fc0"
+    ],
+    "S4O3": [
+      "0d3b5c88f4256de42c1a82ae04919af6a453453bce48147a05de72b8cf5e2928"
+    ],
+    "S4O4": [
+      "bab2eadf9a65918377f71dae20ae0dbae78cb152db22f7b950f8c5e65a355fc0"
+    ]
+  },
+  "switch_before_round_zero_indexed": 3,
+  "recent_emission_rule": "Compare a prespecified rolling audit refit after the scheduled switch with fixed calibration.",
+  "seed": 4141400,
+  "terminal": {
+    "S1O5fixed": {
+      "state_sha256": [
+        "eb8a8db869d18d48fa6d43076a9f2f80f7c6a5b854579750201bf272328278b8",
+        "966e0e8d898527150d0c2e59222816e3eee5e5618a0ba1a1e5084832f450d46b",
+        "4ee0e70c611d621ede64bd2398a28c4f407094d4acb97d257d8042bbc01e4a6e"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    },
+    "S1O5recent": {
+      "state_sha256": [
+        "bcf5256f03a3667b71f62fb0e80ebc27a6c2dc48bff37286b7ed32f64dad240c",
+        "0875cbf909855725491df440637f30939cff7bbe950c06868d3e38fd305586d6",
+        "abfbcc0bbc5360a77681709764a4af1a32b1d11f2dbfa527cba67598ce0c0d15"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 114
+      }
+    },
+    "S1O4": {
+      "state_sha256": [
+        "3e4669319cbbe9f00845d7017e203e4362ea7d546426fb7637fdda553ac76536"
+      ],
+      "updates": 296,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 5312,
+        "sample_draws": 3584,
+        "updates": 28,
+        "emission_fit_labels": 0
+      }
+    },
+    "S1control": {
+      "state_sha256": [
+        "e7b4838c4f7439c2c346f3bfbab9e23407c62825ace39b6633f974055be2fc4d",
+        "8a73951d4dc113cc9c867e43d1d40cb265ce8bf9e6d6e4488a8e7bd560e921ca",
+        "0af7da215bb66aceb5bc7c5f05460d446357dcf71cf37abd1d054e92c34dcae3"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    },
+    "S2O5": {
+      "state_sha256": [
+        "cea3b669756f2ab511e2921fabd1573cd1ecf9beea4f6918e954aea523a8c853",
+        "2f6f58912806c2a34b1d2f17a996ddf909e41db027f177cffef19833f645a509",
+        "97291dccbe39b442b5576ef4fdef6b8050e69ee37ebd0f3098679cc10535cf50"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    },
+    "S2O4": {
+      "state_sha256": [
+        "7a443980b7ea53047371a16badbf80f841d68e52aa439d7bed3dddf4e5c068fc"
+      ],
+      "updates": 296,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 5312,
+        "sample_draws": 3584,
+        "updates": 28,
+        "emission_fit_labels": 0
+      }
+    },
+    "S2O4control": {
+      "state_sha256": [
+        "3e4669319cbbe9f00845d7017e203e4362ea7d546426fb7637fdda553ac76536"
+      ],
+      "updates": 296,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 5312,
+        "sample_draws": 3584,
+        "updates": 28,
+        "emission_fit_labels": 0
+      }
+    },
+    "S4O3": {
+      "state_sha256": [
+        "cadbf13f84680d3bb0471899c062e1b205cbc96243820878e0acc9dea1b740b7"
+      ],
+      "updates": 296,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 5312,
+        "sample_draws": 3584,
+        "updates": 28,
+        "emission_fit_labels": 0
+      }
+    },
+    "S4O4": {
+      "state_sha256": [
+        "1a051b604b1cbf93d238d296a9b40c483c3d6772a91d1ee5bd110cbbdcb2642a"
+      ],
+      "updates": 296,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 5312,
+        "sample_draws": 3584,
+        "updates": 28,
+        "emission_fit_labels": 0
+      }
+    }
+  },
+  "calibration_label_vectors": {},
+  "resources": {
+    "wall_seconds": 6.088560096999572,
+    "cpu_seconds": 6.088169619999999,
+    "peak_rss_mib": 405.03515625
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "initial_shared_predictor_hash": [
+    "8781a35faba00771c2c291c5f8d68f94e0c577841d5c1b15b30a3cfa6f91af70",
+    "3ae1778a8965c72f94fdcd13da525abcf03d34399de47815d958887874ebdf33",
+    "7c2d45f5ccc0faf0712bf694f632e1041282fe5dd3b82568874483e4209a4286"
+  ],
+  "lab_cost": "one separate simulator execution and one verified outcome vector per probe",
+  "seed": 4120000,
+  "terminal": {
+    "M0": {
+      "state_sha256": [
+        "33adb11772b154b78517875a15d69738d029aa75c51709c95a04b0c6f25a8119",
+        "57d726eff632628ea7947f12a9dda64e62b169141f5566fae7a2bc5aa668b74b",
+        "58934d0dc1647a26c4bf6780937ab94b2019153208288bcd9b3b42ea50f595bc"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 102,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    },
+    "M1": {
+      "state_sha256": [
+        "ddef63e1707a9eabdb31d97afcfe8289595f263e12b655843ac5185d6033964b",
+        "dbf6ac3deaac5570cef32a0d0663b4b9e4425ee6d4e647d2f7a15fa380a6fa77",
+        "7d8f007dbdc94d87810f9539e7e087dea3e5778050af0e5c8d6cc9a46042a23e"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    },
+    "M2": {
+      "state_sha256": [
+        "1041852f2b17fadd4372bc9f657b52998c37e970bf59257959aca3cdc78f1a8f",
+        "614078341eab196f0b99f1e09e1fca5194d383381f67f4235a2cfdc168e77a3e",
+        "87ef1f1c4e6b8865ea690d4392fbdcfb70efa8ca2af5e6ed4544a4236fcb618f"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    },
+    "M3": {
+      "state_sha256": [
+        "2e3e5184dda9bd738f03d1eb4106f9626720e965da4daf0164677234a5e230d3",
+        "e3cb90ac975eea8e49d04c3f6df3dde6e4a5099a954e160a93486f9c6dc622ee",
+        "d9aef2de01cb9120c79e790673bebb519aa4926aeea11aa66f552f3a7ab575c7"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5312,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    },
+    "M4": {
+      "state_sha256": [
+        "94c4ce87b9c04faa5841dd7b4c05105b5e45fdc11db217b5757ec8b440e2012f",
+        "6846c46fb6e9e224d28de5877d020a18bb8e6a433b82804766ab1746806874eb",
+        "02ff6575538930595d43b69d28a3bb4a0d08a13fad912f0606aae353496203a3"
+      ],
+      "updates": 888,
+      "last_fit": {
+        "unique_rows": 5474,
+        "audit_labels": 264,
+        "sample_draws": 10752,
+        "updates": 84,
+        "emission_fit_labels": 102
+      }
+    }
+  },
+  "calibration_label_vectors": {},
+  "resources": {
+    "wall_seconds": 9.53197478400034,
+    "cpu_seconds": 9.5185426,
+    "peak_rss_mib": 383.5
+  }
+}

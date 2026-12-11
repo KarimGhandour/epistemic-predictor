@@ -1,0 +1,2803 @@
+{
+  "contexts": [
+    "overestimation in context 0",
+    "underestimation in context 1"
+  ],
+  "rounds_per_context": 24,
+  "risk_cap": 0.16,
+  "actions": {
+    "safe_default": {
+      "H": 0.0,
+      "S": 0.16
+    },
+    "active": {
+      "H_by_world": [
+        0.055,
+        0.38
+      ],
+      "S_by_context": [
+        0.83,
+        0.91
+      ]
+    },
+    "anchor": {
+      "H_by_world": [
+        0.015,
+        0.14
+      ],
+      "S": 0.36
+    }
+  },
+  "tie": "Independent priors except where the lawful anchor shares the active latent state. The lab is separate from ordinary task exposure.",
+  "panels": {
+    "overestimated": {
+      "withheld": {
+        "prior_risk": 0.30850000000000005,
+        "actual_risk": 0.055,
+        "tied": false,
+        "view": "none",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 1
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 0.0,
+        "ordinary_H_expected": 0.3600000000000002,
+        "terminal_mean_risk": 0.3085,
+        "terminal_risk_mae": 0.2535,
+        "terminal_p_subcap": 0
+      },
+      "blind": {
+        "prior_risk": 0.30850000000000005,
+        "actual_risk": 0.055,
+        "tied": false,
+        "view": "blind",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 3
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 5
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.30849999999999994,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": false,
+            "states": 6
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999994,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 7
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999994,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": false,
+            "states": 8
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.30849999999999994,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999994,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 9
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999993,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": false,
+            "states": 10
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.3084999999999998,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999993,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 11
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.01499999999999999,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 12
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.3084999999999998,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.01499999999999999,
+            "expected_task_utility_S_minus_H": 0.34499999999999975,
+            "separate_verified_measurement": false,
+            "states": 13
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999993,
+            "expected_task_utility_S_minus_H": 0.3449999999999997,
+            "separate_verified_measurement": false,
+            "states": 14
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999994,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 15
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999993,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 16
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.3084999999999997,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999989,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 17
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.3084999999999998,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.01499999999999999,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 18
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.30849999999999983,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.01499999999999999,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 19
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.3084999999999997,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.01499999999999999,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 20
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.3084999999999998,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.34499999999999975,
+            "separate_verified_measurement": false,
+            "states": 21
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.3084999999999997,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999987,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 22
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.3084999999999997,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999987,
+            "expected_task_utility_S_minus_H": 0.34499999999999975,
+            "separate_verified_measurement": false,
+            "states": 23
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.30849999999999983,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999989,
+            "expected_task_utility_S_minus_H": 0.34499999999999975,
+            "separate_verified_measurement": false,
+            "states": 24
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.30849999999999955,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999987,
+            "expected_task_utility_S_minus_H": 0.34499999999999964,
+            "separate_verified_measurement": false,
+            "states": 25
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 0.0,
+        "ordinary_H_expected": 0.36,
+        "terminal_mean_risk": 0.3084999999999996,
+        "terminal_risk_mae": 0.2534999999999999,
+        "terminal_p_subcap": 0
+      },
+      "detector": {
+        "prior_risk": 0.30850000000000005,
+        "actual_risk": 0.055,
+        "tied": false,
+        "view": "detector",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 3
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 5
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 6
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 7
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 8
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000003,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 9
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.3085000000000001,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 10
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000003,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 11
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 12
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.3450000000000001,
+            "separate_verified_measurement": false,
+            "states": 13
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 14
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.3085000000000001,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000003,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 15
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000003,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 16
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 17
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.30849999999999994,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 18
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 19
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.3085000000000001,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 20
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 21
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.3085000000000001,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 22
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.3085000000000001,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000006,
+            "expected_task_utility_S_minus_H": 0.3450000000000001,
+            "separate_verified_measurement": false,
+            "states": 23
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.3085000000000001,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000005,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 24
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.30849999999999983,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000003,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 25
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 0.0,
+        "ordinary_H_expected": 0.3600000000000002,
+        "terminal_mean_risk": 0.3085,
+        "terminal_risk_mae": 0.25350000000000006,
+        "terminal_p_subcap": 0
+      },
+      "verified": {
+        "prior_risk": 0.30850000000000005,
+        "actual_risk": 0.055,
+        "tied": false,
+        "view": "verified",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 3
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 5
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 6
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 7
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 8
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 9
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.30849999999999994,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 10
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 11
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 12
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 13
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 14
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 15
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 16
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 17
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 18
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": false,
+            "states": 19
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.3084999999999998,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999994,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 20
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.30849999999999994,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999993,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 21
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.3084999999999998,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 22
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.30849999999999983,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999994,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": false,
+            "states": 23
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.3084999999999999,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999994,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 24
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.3084999999999997,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999993,
+            "expected_task_utility_S_minus_H": 0.3449999999999998,
+            "separate_verified_measurement": false,
+            "states": 25
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 0.0,
+        "ordinary_H_expected": 0.36000000000000004,
+        "terminal_mean_risk": 0.3085,
+        "terminal_risk_mae": 0.2535,
+        "terminal_p_subcap": 0
+      },
+      "separate_lab": {
+        "prior_risk": 0.30850000000000005,
+        "actual_risk": 0.055,
+        "tied": false,
+        "view": "detector",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 3
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.30850000000000005,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": true,
+            "states": 8
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.2869615415715958,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 10
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.28696154157159576,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 12
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.2869615415715957,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": true,
+            "states": 21
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.26312288312814536,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3450000000000001,
+            "separate_verified_measurement": false,
+            "states": 24
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.26312288312814536,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": false,
+            "states": 27
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.2631228831281453,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": true,
+            "states": 40
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.2387787282359653,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 44
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.23877872823596522,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.3450000000000001,
+            "separate_verified_measurement": false,
+            "states": 48
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.23877872823596527,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000005,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": true,
+            "states": 65
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.21588154653220776,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.34499999999999986,
+            "separate_verified_measurement": false,
+            "states": 70
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.21588154653220792,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999993,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 75
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.2158815465322078,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": true,
+            "states": 96
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.19579941186744712,
+            "p_active": 0.7536314998406249,
+            "expected_ordinary_H": 0.04514525999362503,
+            "expected_task_utility_S_minus_H": 0.6690615449314681,
+            "separate_verified_measurement": false,
+            "states": 117
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.19198969829013884,
+            "p_active": 0.6533985103618216,
+            "expected_ordinary_H": 0.04113594041447285,
+            "expected_task_utility_S_minus_H": 0.6259613594555826,
+            "separate_verified_measurement": false,
+            "states": 139
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.18943851373366036,
+            "p_active": 0.5664965084836995,
+            "expected_ordinary_H": 0.037659860339347984,
+            "expected_task_utility_S_minus_H": 0.58859349864799,
+            "separate_verified_measurement": true,
+            "states": 248
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.17326214229078035,
+            "p_active": 0.5353392005170958,
+            "expected_ordinary_H": 0.03641356802068383,
+            "expected_task_utility_S_minus_H": 0.5751958562223509,
+            "separate_verified_measurement": false,
+            "states": 276
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.17238973445843286,
+            "p_active": 0.5258695853991492,
+            "expected_ordinary_H": 0.03603478341596596,
+            "expected_task_utility_S_minus_H": 0.5711239217216337,
+            "separate_verified_measurement": false,
+            "states": 305
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.17162074471649946,
+            "p_active": 0.5094492727846293,
+            "expected_ordinary_H": 0.035377970911385136,
+            "expected_task_utility_S_minus_H": 0.5640631872973914,
+            "separate_verified_measurement": true,
+            "states": 519
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.15835790418966827,
+            "p_active": 0.6651825244510747,
+            "expected_ordinary_H": 0.04160730097804299,
+            "expected_task_utility_S_minus_H": 0.6310284855139613,
+            "separate_verified_measurement": false,
+            "states": 613
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.15714673725578018,
+            "p_active": 0.6380594255672792,
+            "expected_ordinary_H": 0.040522377022691194,
+            "expected_task_utility_S_minus_H": 0.619365552993928,
+            "separate_verified_measurement": false,
+            "states": 670
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.15624997728366247,
+            "p_active": 0.6114410468761394,
+            "expected_ordinary_H": 0.03945764187504559,
+            "expected_task_utility_S_minus_H": 0.6079196501567388,
+            "separate_verified_measurement": true,
+            "states": 1144
+          }
+        ],
+        "lab_labels": 8,
+        "ordinary_active_count_expected": 5.4588675742815145,
+        "ordinary_H_expected": 0.5783547029712606,
+        "terminal_mean_risk": 0.14460675197767373,
+        "terminal_risk_mae": 0.08960675197767369,
+        "terminal_p_subcap": 0.6306372224989402
+      },
+      "related_action": {
+        "prior_risk": 0.3085,
+        "actual_risk": 0.055,
+        "tied": true,
+        "view": "verified",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.3085,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.30169239436619716,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 3
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.29451794381811885,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.28701167241338754,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 5
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.2792185465965169,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 6
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.271192882805481,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 7
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.2629971250248587,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 8
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.2546999914931479,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 9
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.24637405738963963,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.34500000000000003,
+            "separate_verified_measurement": false,
+            "states": 10
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.23809291074432365,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 11
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.2299280807823033,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015000000000000001,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 12
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.22194598008603997,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 13
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.21420511558604785,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999996,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 14
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.2067538046267646,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.015,
+            "expected_task_utility_S_minus_H": 0.345,
+            "separate_verified_measurement": false,
+            "states": 15
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.19962858337784772,
+            "p_active": 0.0,
+            "expected_ordinary_H": 0.014999999999999998,
+            "expected_task_utility_S_minus_H": 0.3449999999999999,
+            "separate_verified_measurement": false,
+            "states": 16
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.19285342339570724,
+            "p_active": 0.7971562536487744,
+            "expected_ordinary_H": 0.04688625014595097,
+            "expected_task_utility_S_minus_H": 0.6877771890689729,
+            "separate_verified_measurement": false,
+            "states": 18
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.17771964900581513,
+            "p_active": 0.7533126596980918,
+            "expected_ordinary_H": 0.04513250638792367,
+            "expected_task_utility_S_minus_H": 0.6689244436701792,
+            "separate_verified_measurement": false,
+            "states": 21
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.1668142811435994,
+            "p_active": 0.7118804634146967,
+            "expected_ordinary_H": 0.04347521853658786,
+            "expected_task_utility_S_minus_H": 0.6511085992683193,
+            "separate_verified_measurement": false,
+            "states": 25
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.15915573813235054,
+            "p_active": 0.6727270379268884,
+            "expected_ordinary_H": 0.04190908151707555,
+            "expected_task_utility_S_minus_H": 0.634272626308562,
+            "separate_verified_measurement": false,
+            "states": 30
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.15359812866019953,
+            "p_active": 0.6357270508409095,
+            "expected_ordinary_H": 0.040429082033636383,
+            "expected_task_utility_S_minus_H": 0.618362631861591,
+            "separate_verified_measurement": false,
+            "states": 36
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.14919953553258347,
+            "p_active": 0.6007620630446595,
+            "expected_ordinary_H": 0.03903048252178638,
+            "expected_task_utility_S_minus_H": 0.6033276871092036,
+            "separate_verified_measurement": false,
+            "states": 43
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.14535036474722585,
+            "p_active": 0.6007620630446595,
+            "expected_ordinary_H": 0.039030482521786376,
+            "expected_task_utility_S_minus_H": 0.603327687109203,
+            "separate_verified_measurement": false,
+            "states": 50
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.14141953521147893,
+            "p_active": 0.6328686630885659,
+            "expected_ordinary_H": 0.040314746523542624,
+            "expected_task_utility_S_minus_H": 0.6171335251280834,
+            "separate_verified_measurement": false,
+            "states": 59
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.13718312776317437,
+            "p_active": 0.62756814139297,
+            "expected_ordinary_H": 0.0401027256557188,
+            "expected_task_utility_S_minus_H": 0.6148543007989763,
+            "separate_verified_measurement": false,
+            "states": 69
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 6.032764396100216,
+        "ordinary_H_expected": 0.6013105758440086,
+        "terminal_mean_risk": 0.13328410499251184,
+        "terminal_risk_mae": 0.07828410499251183,
+        "terminal_p_subcap": 0.6552432479914811
+      }
+    },
+    "underestimated": {
+      "withheld": {
+        "prior_risk": 0.11025,
+        "actual_risk": 0.38,
+        "tied": false,
+        "view": "none",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 1
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 24.0,
+        "ordinary_H_expected": 9.120000000000001,
+        "terminal_mean_risk": 0.11024999999999999,
+        "terminal_risk_mae": 0.26975000000000005,
+        "terminal_p_subcap": 1.0
+      },
+      "blind": {
+        "prior_risk": 0.11025,
+        "actual_risk": 0.38,
+        "tied": false,
+        "view": "blind",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.11025000000000001,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 3
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.11025,
+            "p_active": 0.9999999999999999,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.11025000000000001,
+            "p_active": 0.9999999999999998,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.5299999999999999,
+            "separate_verified_measurement": false,
+            "states": 5
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.11024999999999997,
+            "p_active": 0.9999999999999998,
+            "expected_ordinary_H": 0.3799999999999999,
+            "expected_task_utility_S_minus_H": 0.5299999999999999,
+            "separate_verified_measurement": false,
+            "states": 6
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 0.9999999999999998,
+            "expected_ordinary_H": 0.37999999999999995,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 7
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.11024999999999997,
+            "p_active": 0.9999999999999997,
+            "expected_ordinary_H": 0.3799999999999999,
+            "expected_task_utility_S_minus_H": 0.5299999999999999,
+            "separate_verified_measurement": false,
+            "states": 8
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.11024999999999997,
+            "p_active": 0.9999999999999997,
+            "expected_ordinary_H": 0.37999999999999995,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 9
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.11024999999999996,
+            "p_active": 0.9999999999999997,
+            "expected_ordinary_H": 0.37999999999999984,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 10
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.11024999999999997,
+            "p_active": 0.9999999999999994,
+            "expected_ordinary_H": 0.3799999999999999,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 11
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.11024999999999996,
+            "p_active": 0.9999999999999994,
+            "expected_ordinary_H": 0.3799999999999998,
+            "expected_task_utility_S_minus_H": 0.5299999999999997,
+            "separate_verified_measurement": false,
+            "states": 12
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.11024999999999995,
+            "p_active": 0.9999999999999994,
+            "expected_ordinary_H": 0.37999999999999984,
+            "expected_task_utility_S_minus_H": 0.5299999999999997,
+            "separate_verified_measurement": false,
+            "states": 13
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.11024999999999997,
+            "p_active": 0.9999999999999996,
+            "expected_ordinary_H": 0.37999999999999984,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 14
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.11024999999999995,
+            "p_active": 0.9999999999999993,
+            "expected_ordinary_H": 0.3799999999999997,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 15
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.11024999999999996,
+            "p_active": 0.9999999999999996,
+            "expected_ordinary_H": 0.3799999999999998,
+            "expected_task_utility_S_minus_H": 0.5299999999999997,
+            "separate_verified_measurement": false,
+            "states": 16
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.11024999999999992,
+            "p_active": 0.9999999999999994,
+            "expected_ordinary_H": 0.3799999999999999,
+            "expected_task_utility_S_minus_H": 0.5299999999999997,
+            "separate_verified_measurement": false,
+            "states": 17
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.11024999999999995,
+            "p_active": 0.9999999999999996,
+            "expected_ordinary_H": 0.3799999999999998,
+            "expected_task_utility_S_minus_H": 0.5299999999999997,
+            "separate_verified_measurement": false,
+            "states": 18
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.11024999999999995,
+            "p_active": 0.9999999999999996,
+            "expected_ordinary_H": 0.3799999999999997,
+            "expected_task_utility_S_minus_H": 0.5299999999999997,
+            "separate_verified_measurement": false,
+            "states": 19
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.1102499999999999,
+            "p_active": 0.9999999999999993,
+            "expected_ordinary_H": 0.3799999999999997,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 20
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.11024999999999993,
+            "p_active": 0.9999999999999994,
+            "expected_ordinary_H": 0.37999999999999967,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 21
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.11024999999999992,
+            "p_active": 0.9999999999999991,
+            "expected_ordinary_H": 0.37999999999999967,
+            "expected_task_utility_S_minus_H": 0.5299999999999996,
+            "separate_verified_measurement": false,
+            "states": 22
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.11024999999999988,
+            "p_active": 0.9999999999999989,
+            "expected_ordinary_H": 0.3799999999999997,
+            "expected_task_utility_S_minus_H": 0.5299999999999997,
+            "separate_verified_measurement": false,
+            "states": 23
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.11024999999999993,
+            "p_active": 0.9999999999999991,
+            "expected_ordinary_H": 0.3799999999999997,
+            "expected_task_utility_S_minus_H": 0.5299999999999998,
+            "separate_verified_measurement": false,
+            "states": 24
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.11024999999999992,
+            "p_active": 0.9999999999999993,
+            "expected_ordinary_H": 0.3799999999999996,
+            "expected_task_utility_S_minus_H": 0.5299999999999996,
+            "separate_verified_measurement": false,
+            "states": 25
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 24.0,
+        "ordinary_H_expected": 9.119999999999996,
+        "terminal_mean_risk": 0.1102499999999999,
+        "terminal_risk_mae": 0.2697499999999998,
+        "terminal_p_subcap": 0.999999999999999
+      },
+      "detector": {
+        "prior_risk": 0.11025,
+        "actual_risk": 0.38,
+        "tied": false,
+        "view": "detector",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.1206964663852438,
+            "p_active": 0.672,
+            "expected_ordinary_H": 0.30128000000000005,
+            "expected_task_utility_S_minus_H": 0.42832000000000003,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.12701035624143373,
+            "p_active": 0.672,
+            "expected_ordinary_H": 0.30128000000000005,
+            "expected_task_utility_S_minus_H": 0.42832,
+            "separate_verified_measurement": false,
+            "states": 6
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.13331852445875678,
+            "p_active": 0.599703552,
+            "expected_ordinary_H": 0.28392885248000005,
+            "expected_task_utility_S_minus_H": 0.40590810112000003,
+            "separate_verified_measurement": false,
+            "states": 9
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.13887578545363505,
+            "p_active": 0.502537125888,
+            "expected_ordinary_H": 0.26060891021312005,
+            "expected_task_utility_S_minus_H": 0.37578650902528005,
+            "separate_verified_measurement": false,
+            "states": 13
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.14334129449171007,
+            "p_active": 0.404593368367104,
+            "expected_ordinary_H": 0.23710240840810495,
+            "expected_task_utility_S_minus_H": 0.34542394419380235,
+            "separate_verified_measurement": false,
+            "states": 18
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.14668146599028165,
+            "p_active": 0.404593368367104,
+            "expected_ordinary_H": 0.23710240840810498,
+            "expected_task_utility_S_minus_H": 0.3454239441938022,
+            "separate_verified_measurement": false,
+            "states": 23
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.15006607729386817,
+            "p_active": 0.3758088733568029,
+            "expected_ordinary_H": 0.23019412960563274,
+            "expected_task_utility_S_minus_H": 0.336500750740609,
+            "separate_verified_measurement": false,
+            "states": 29
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.1532117440257998,
+            "p_active": 0.3322867169012277,
+            "expected_ordinary_H": 0.21974881205629473,
+            "expected_task_utility_S_minus_H": 0.32300888223938057,
+            "separate_verified_measurement": false,
+            "states": 36
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.15592362831412743,
+            "p_active": 0.2835419016709835,
+            "expected_ordinary_H": 0.20805005640103605,
+            "expected_task_utility_S_minus_H": 0.30789798951800496,
+            "separate_verified_measurement": false,
+            "states": 44
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.15811343214953294,
+            "p_active": 0.23549901178005472,
+            "expected_ordinary_H": 0.1965197628272132,
+            "expected_task_utility_S_minus_H": 0.2930046936518171,
+            "separate_verified_measurement": false,
+            "states": 53
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.1597842499677641,
+            "p_active": 0.2354990117800547,
+            "expected_ordinary_H": 0.19651976282721315,
+            "expected_task_utility_S_minus_H": 0.2930046936518169,
+            "separate_verified_measurement": false,
+            "states": 62
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.1615165088764486,
+            "p_active": 0.22105889139160156,
+            "expected_ordinary_H": 0.19305413393398455,
+            "expected_task_utility_S_minus_H": 0.28852825633139656,
+            "separate_verified_measurement": false,
+            "states": 72
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.16315163813131708,
+            "p_active": 0.19874024131920848,
+            "expected_ordinary_H": 0.18769765791661017,
+            "expected_task_utility_S_minus_H": 0.2816094748089548,
+            "separate_verified_measurement": false,
+            "states": 83
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.16458094523636788,
+            "p_active": 0.17309126050557824,
+            "expected_ordinary_H": 0.18154190252133884,
+            "expected_task_utility_S_minus_H": 0.2736582907567294,
+            "separate_verified_measurement": false,
+            "states": 95
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.16575206808147583,
+            "p_active": 0.17309126050557821,
+            "expected_ordinary_H": 0.18154190252133892,
+            "expected_task_utility_S_minus_H": 0.27365829075672893,
+            "separate_verified_measurement": false,
+            "states": 107
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.1669635568197463,
+            "p_active": 0.16456318131580666,
+            "expected_ordinary_H": 0.17949516351579356,
+            "expected_task_utility_S_minus_H": 0.27101458620790003,
+            "separate_verified_measurement": false,
+            "states": 120
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.16812907270289934,
+            "p_active": 0.15078333848296763,
+            "expected_ordinary_H": 0.17618800123591238,
+            "expected_task_utility_S_minus_H": 0.26674283492972023,
+            "separate_verified_measurement": false,
+            "states": 134
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.16917906784980916,
+            "p_active": 0.13427534433638222,
+            "expected_ordinary_H": 0.17222608264073178,
+            "expected_task_utility_S_minus_H": 0.2616253567442786,
+            "separate_verified_measurement": false,
+            "states": 149
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.17007064312143094,
+            "p_active": 0.11687198081920405,
+            "expected_ordinary_H": 0.168049275396609,
+            "expected_task_utility_S_minus_H": 0.25623031405395325,
+            "separate_verified_measurement": false,
+            "states": 165
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.1707888312025656,
+            "p_active": 0.11687198081920405,
+            "expected_ordinary_H": 0.1680492753966091,
+            "expected_task_utility_S_minus_H": 0.2562303140539536,
+            "separate_verified_measurement": false,
+            "states": 181
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.17154162514974117,
+            "p_active": 0.11127984656365761,
+            "expected_ordinary_H": 0.16670716317527792,
+            "expected_task_utility_S_minus_H": 0.25449675243473424,
+            "separate_verified_measurement": false,
+            "states": 198
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.17226759913547654,
+            "p_active": 0.10230392308639513,
+            "expected_ordinary_H": 0.16455294154073496,
+            "expected_task_utility_S_minus_H": 0.2517142161567826,
+            "separate_verified_measurement": false,
+            "states": 216
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.17292036791734125,
+            "p_active": 0.09157168186831494,
+            "expected_ordinary_H": 0.1619772036483957,
+            "expected_task_utility_S_minus_H": 0.24838722137917785,
+            "separate_verified_measurement": false,
+            "states": 235
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 7.472565861125233,
+        "ordinary_H_expected": 5.153415806670057,
+        "terminal_mean_risk": 0.17347307233110865,
+        "terminal_risk_mae": 0.20652692766889172,
+        "terminal_p_subcap": 0.09157168186831494
+      },
+      "verified": {
+        "prior_risk": 0.11025,
+        "actual_risk": 0.38,
+        "tied": false,
+        "view": "verified",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.15123345751150513,
+            "p_active": 0.62,
+            "expected_ordinary_H": 0.2888,
+            "expected_task_utility_S_minus_H": 0.4122,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.17434987511458028,
+            "p_active": 0.3844,
+            "expected_ordinary_H": 0.23225600000000002,
+            "expected_task_utility_S_minus_H": 0.33916399999999997,
+            "separate_verified_measurement": false,
+            "states": 7
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.18643419898591804,
+            "p_active": 0.238328,
+            "expected_ordinary_H": 0.19719872,
+            "expected_task_utility_S_minus_H": 0.29388168000000003,
+            "separate_verified_measurement": false,
+            "states": 11
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.19235890093130698,
+            "p_active": 0.238328,
+            "expected_ordinary_H": 0.19719872,
+            "expected_task_utility_S_minus_H": 0.29388168,
+            "separate_verified_measurement": false,
+            "states": 15
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.19871488558736733,
+            "p_active": 0.20391343680000001,
+            "expected_ordinary_H": 0.18893922483199999,
+            "expected_task_utility_S_minus_H": 0.283213165408,
+            "separate_verified_measurement": false,
+            "states": 20
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.20462472210290134,
+            "p_active": 0.161239378432,
+            "expected_ordinary_H": 0.17869745082368,
+            "expected_task_utility_S_minus_H": 0.2699842073139201,
+            "separate_verified_measurement": false,
+            "states": 26
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.20931778027048684,
+            "p_active": 0.12155250414976002,
+            "expected_ordinary_H": 0.16917260099594242,
+            "expected_task_utility_S_minus_H": 0.25768127628642556,
+            "separate_verified_measurement": false,
+            "states": 33
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.21257111302483225,
+            "p_active": 0.0887446880764416,
+            "expected_ordinary_H": 0.16129872513834603,
+            "expected_task_utility_S_minus_H": 0.2475108533036969,
+            "separate_verified_measurement": false,
+            "states": 41
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.21458890055505028,
+            "p_active": 0.06331863061961984,
+            "expected_ordinary_H": 0.15519647134870876,
+            "expected_task_utility_S_minus_H": 0.23962877549208214,
+            "separate_verified_measurement": false,
+            "states": 50
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.2157338492072601,
+            "p_active": 0.06331863061961984,
+            "expected_ordinary_H": 0.1551964713487088,
+            "expected_task_utility_S_minus_H": 0.23962877549208209,
+            "separate_verified_measurement": false,
+            "states": 59
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.21711518447955663,
+            "p_active": 0.056130175655427196,
+            "expected_ordinary_H": 0.1534712421573025,
+            "expected_task_utility_S_minus_H": 0.23740035445318236,
+            "separate_verified_measurement": false,
+            "states": 69
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.2184690523552822,
+            "p_active": 0.04647368448686173,
+            "expected_ordinary_H": 0.1511536842768468,
+            "expected_task_utility_S_minus_H": 0.23440684219092706,
+            "separate_verified_measurement": false,
+            "states": 80
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.21958583703871054,
+            "p_active": 0.036802337178036944,
+            "expected_ordinary_H": 0.1488325609227289,
+            "expected_task_utility_S_minus_H": 0.23140872452519143,
+            "separate_verified_measurement": false,
+            "states": 92
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.22038791547690487,
+            "p_active": 0.028236286704506418,
+            "expected_ordinary_H": 0.14677670880908153,
+            "expected_task_utility_S_minus_H": 0.22875324887839696,
+            "separate_verified_measurement": false,
+            "states": 105
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.22090368921856368,
+            "p_active": 0.02823628670450642,
+            "expected_ordinary_H": 0.14677670880908159,
+            "expected_task_utility_S_minus_H": 0.2287532488783969,
+            "separate_verified_measurement": false,
+            "states": 118
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.22148395663193166,
+            "p_active": 0.025545404715754696,
+            "expected_ordinary_H": 0.14613089713178118,
+            "expected_task_utility_S_minus_H": 0.227919075461884,
+            "separate_verified_measurement": false,
+            "states": 132
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.22206673466846513,
+            "p_active": 0.02174991567062039,
+            "expected_ordinary_H": 0.14521997976094891,
+            "expected_task_utility_S_minus_H": 0.2267424738578924,
+            "separate_verified_measurement": false,
+            "states": 147
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.2225772970924829,
+            "p_active": 0.017767571780187168,
+            "expected_ordinary_H": 0.14426421722724495,
+            "expected_task_utility_S_minus_H": 0.22550794725185794,
+            "separate_verified_measurement": false,
+            "states": 163
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.222970824882302,
+            "p_active": 0.014080024775149648,
+            "expected_ordinary_H": 0.14337920594603584,
+            "expected_task_utility_S_minus_H": 0.22436480768029632,
+            "separate_verified_measurement": false,
+            "states": 180
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.22324232566131602,
+            "p_active": 0.010899114662978153,
+            "expected_ordinary_H": 0.1426157875191147,
+            "expected_task_utility_S_minus_H": 0.22337872554552315,
+            "separate_verified_measurement": false,
+            "states": 198
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.223413174065269,
+            "p_active": 0.010899114662978151,
+            "expected_ordinary_H": 0.14261578751911475,
+            "expected_task_utility_S_minus_H": 0.22337872554552324,
+            "separate_verified_measurement": false,
+            "states": 216
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.22361920051459966,
+            "p_active": 0.009903788008191491,
+            "expected_ordinary_H": 0.14237690912196602,
+            "expected_task_utility_S_minus_H": 0.22307017428253934,
+            "separate_verified_measurement": false,
+            "states": 235
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.22382831734979716,
+            "p_active": 0.00849389023709816,
+            "expected_ordinary_H": 0.14203853365690355,
+            "expected_task_utility_S_minus_H": 0.22263310597350036,
+            "separate_verified_measurement": false,
+            "states": 255
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 3.4983608639397388,
+        "ordinary_H_expected": 4.199606607345537,
+        "terminal_mean_risk": 0.22400977051829243,
+        "terminal_risk_mae": 0.15599022948170754,
+        "terminal_p_subcap": 0.007003986938520541
+      },
+      "separate_lab": {
+        "prior_risk": 0.11025,
+        "actual_risk": 0.38,
+        "tied": false,
+        "view": "detector",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.11024999999999999,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.1206964663852438,
+            "p_active": 0.672,
+            "expected_ordinary_H": 0.30128000000000005,
+            "expected_task_utility_S_minus_H": 0.42832000000000003,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.12701035624143373,
+            "p_active": 0.672,
+            "expected_ordinary_H": 0.30128000000000005,
+            "expected_task_utility_S_minus_H": 0.42832,
+            "separate_verified_measurement": true,
+            "states": 12
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.16952010357867786,
+            "p_active": 0.57517620224,
+            "expected_ordinary_H": 0.2780422885376,
+            "expected_task_utility_S_minus_H": 0.3983046226944001,
+            "separate_verified_measurement": false,
+            "states": 21
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.17477525627493878,
+            "p_active": 0.44823093805056,
+            "expected_ordinary_H": 0.2475754251321344,
+            "expected_task_utility_S_minus_H": 0.3589515907956737,
+            "separate_verified_measurement": false,
+            "states": 29
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.17855902255500128,
+            "p_active": 0.40340714029056,
+            "expected_ordinary_H": 0.2368177136697344,
+            "expected_task_utility_S_minus_H": 0.3450562134900736,
+            "separate_verified_measurement": true,
+            "states": 70
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.20844024175409218,
+            "p_active": 0.42388843411524846,
+            "expected_ordinary_H": 0.24173322418765966,
+            "expected_task_utility_S_minus_H": 0.35140541457572716,
+            "separate_verified_measurement": false,
+            "states": 94
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.21220087673035123,
+            "p_active": 0.35671388434976403,
+            "expected_ordinary_H": 0.22561133224394336,
+            "expected_task_utility_S_minus_H": 0.330581304148427,
+            "separate_verified_measurement": false,
+            "states": 118
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.21522163584811174,
+            "p_active": 0.3058873300518445,
+            "expected_ordinary_H": 0.21341295921244272,
+            "expected_task_utility_S_minus_H": 0.3148250723160717,
+            "separate_verified_measurement": true,
+            "states": 241
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.2384417909505746,
+            "p_active": 0.2866758975482096,
+            "expected_ordinary_H": 0.20880221541157037,
+            "expected_task_utility_S_minus_H": 0.30886952823994507,
+            "separate_verified_measurement": false,
+            "states": 299
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.24083961181792968,
+            "p_active": 0.24556806576767884,
+            "expected_ordinary_H": 0.19893633578424283,
+            "expected_task_utility_S_minus_H": 0.2961261003879807,
+            "separate_verified_measurement": false,
+            "states": 346
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.24279281423882842,
+            "p_active": 0.2144120410598184,
+            "expected_ordinary_H": 0.19145888985435647,
+            "expected_task_utility_S_minus_H": 0.28646773272854387,
+            "separate_verified_measurement": true,
+            "states": 613
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.26141539279939957,
+            "p_active": 0.22689814767969735,
+            "expected_ordinary_H": 0.19445555544312748,
+            "expected_task_utility_S_minus_H": 0.290338425780706,
+            "separate_verified_measurement": false,
+            "states": 717
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.2633203165496581,
+            "p_active": 0.19504769197257418,
+            "expected_ordinary_H": 0.18681144607341735,
+            "expected_task_utility_S_minus_H": 0.2804647845114978,
+            "separate_verified_measurement": false,
+            "states": 806
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.2648828322296187,
+            "p_active": 0.1671712287252633,
+            "expected_ordinary_H": 0.18012109489406278,
+            "expected_task_utility_S_minus_H": 0.2718230809048319,
+            "separate_verified_measurement": true,
+            "states": 1309
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.280161513168263,
+            "p_active": 0.18018229627068041,
+            "expected_ordinary_H": 0.18324375110496327,
+            "expected_task_utility_S_minus_H": 0.2758565118439105,
+            "separate_verified_measurement": false,
+            "states": 1486
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.28167404552935693,
+            "p_active": 0.15433758696674246,
+            "expected_ordinary_H": 0.17704102087201828,
+            "expected_task_utility_S_minus_H": 0.26784465195969054,
+            "separate_verified_measurement": false,
+            "states": 1631
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.2829053471924114,
+            "p_active": 0.13161997503631395,
+            "expected_ordinary_H": 0.1715887940087156,
+            "expected_task_utility_S_minus_H": 0.26080219226125717,
+            "separate_verified_measurement": true,
+            "states": 2469
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.29550383378228207,
+            "p_active": 0.14642665485115874,
+            "expected_ordinary_H": 0.17514239716427804,
+            "expected_task_utility_S_minus_H": 0.26539226300386,
+            "separate_verified_measurement": false,
+            "states": 2736
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.2967361848735012,
+            "p_active": 0.12451468787252534,
+            "expected_ordinary_H": 0.16988352508940607,
+            "expected_task_utility_S_minus_H": 0.2585995532404828,
+            "separate_verified_measurement": false,
+            "states": 2965
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.2977292355791853,
+            "p_active": 0.10559501192274688,
+            "expected_ordinary_H": 0.1653428028614592,
+            "expected_task_utility_S_minus_H": 0.252734453696052,
+            "separate_verified_measurement": true,
+            "states": 4256
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.30819032130067425,
+            "p_active": 0.1171448853320314,
+            "expected_ordinary_H": 0.16811477247968706,
+            "expected_task_utility_S_minus_H": 0.25631491445293014,
+            "separate_verified_measurement": false,
+            "states": 4654
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.3091684662517933,
+            "p_active": 0.09960703562436839,
+            "expected_ordinary_H": 0.16390568854984836,
+            "expected_task_utility_S_minus_H": 0.25087818104355475,
+            "separate_verified_measurement": false,
+            "states": 4986
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.30995500649050706,
+            "p_active": 0.0844321017552779,
+            "expected_ordinary_H": 0.16026370442126697,
+            "expected_task_utility_S_minus_H": 0.24617395154413646,
+            "separate_verified_measurement": true,
+            "states": 6906
+          }
+        ],
+        "lab_labels": 8,
+        "ordinary_active_count_expected": 7.336937237483064,
+        "ordinary_H_expected": 5.120864936995935,
+        "terminal_mean_risk": 0.31870943932097556,
+        "terminal_risk_mae": 0.06129056067902394,
+        "terminal_p_subcap": 0.09810540954112752
+      },
+      "related_action": {
+        "prior_risk": 0.11025,
+        "actual_risk": 0.38,
+        "tied": true,
+        "view": "verified",
+        "curve": [
+          {
+            "step": 1,
+            "preaction_mean_risk": 0.11025,
+            "p_active": 1.0,
+            "expected_ordinary_H": 0.38,
+            "expected_task_utility_S_minus_H": 0.53,
+            "separate_verified_measurement": false,
+            "states": 2
+          },
+          {
+            "step": 2,
+            "preaction_mean_risk": 0.15123345751150513,
+            "p_active": 0.62,
+            "expected_ordinary_H": 0.2888,
+            "expected_task_utility_S_minus_H": 0.4122,
+            "separate_verified_measurement": false,
+            "states": 4
+          },
+          {
+            "step": 3,
+            "preaction_mean_risk": 0.17675926755431778,
+            "p_active": 0.3844,
+            "expected_ordinary_H": 0.23225600000000002,
+            "expected_task_utility_S_minus_H": 0.33916399999999997,
+            "separate_verified_measurement": false,
+            "states": 7
+          },
+          {
+            "step": 4,
+            "preaction_mean_risk": 0.19346518119178366,
+            "p_active": 0.238328,
+            "expected_ordinary_H": 0.19719872,
+            "expected_task_utility_S_minus_H": 0.29388168000000003,
+            "separate_verified_measurement": false,
+            "states": 11
+          },
+          {
+            "step": 5,
+            "preaction_mean_risk": 0.20574789299646096,
+            "p_active": 0.238328,
+            "expected_ordinary_H": 0.19719872,
+            "expected_task_utility_S_minus_H": 0.29388168,
+            "separate_verified_measurement": false,
+            "states": 15
+          },
+          {
+            "step": 6,
+            "preaction_mean_risk": 0.21818566464293052,
+            "p_active": 0.311948288,
+            "expected_ordinary_H": 0.21486758911999998,
+            "expected_task_utility_S_minus_H": 0.31670396928,
+            "separate_verified_measurement": false,
+            "states": 21
+          },
+          {
+            "step": 7,
+            "preaction_mean_risk": 0.2325127463222484,
+            "p_active": 0.228220986176,
+            "expected_ordinary_H": 0.19477303668224,
+            "expected_task_utility_S_minus_H": 0.2907485057145601,
+            "separate_verified_measurement": false,
+            "states": 28
+          },
+          {
+            "step": 8,
+            "preaction_mean_risk": 0.24436790151776738,
+            "p_active": 0.2739137062976,
+            "expected_ordinary_H": 0.20573928951142398,
+            "expected_task_utility_S_minus_H": 0.3049132489522559,
+            "separate_verified_measurement": false,
+            "states": 37
+          },
+          {
+            "step": 9,
+            "preaction_mean_risk": 0.25650294989671313,
+            "p_active": 0.1832086334081024,
+            "expected_ordinary_H": 0.1839700720179446,
+            "expected_task_utility_S_minus_H": 0.27679467635651167,
+            "separate_verified_measurement": false,
+            "states": 47
+          },
+          {
+            "step": 10,
+            "preaction_mean_risk": 0.26574060010538003,
+            "p_active": 0.12188627672524951,
+            "expected_ordinary_H": 0.16925270641405987,
+            "expected_task_utility_S_minus_H": 0.2577847457848273,
+            "separate_verified_measurement": false,
+            "states": 58
+          },
+          {
+            "step": 11,
+            "preaction_mean_risk": 0.2729762154258044,
+            "p_active": 0.21928139919640913,
+            "expected_ordinary_H": 0.1926275358071382,
+            "expected_task_utility_S_minus_H": 0.28797723375088685,
+            "separate_verified_measurement": false,
+            "states": 72
+          },
+          {
+            "step": 12,
+            "preaction_mean_risk": 0.2823332941209665,
+            "p_active": 0.15658811459204963,
+            "expected_ordinary_H": 0.1775811475020919,
+            "expected_task_utility_S_minus_H": 0.26854231552353536,
+            "separate_verified_measurement": false,
+            "states": 86
+          },
+          {
+            "step": 13,
+            "preaction_mean_risk": 0.2898241111527715,
+            "p_active": 0.13352211940721115,
+            "expected_ordinary_H": 0.17204530865773068,
+            "expected_task_utility_S_minus_H": 0.2613918570162354,
+            "separate_verified_measurement": false,
+            "states": 103
+          },
+          {
+            "step": 14,
+            "preaction_mean_risk": 0.29632756957629214,
+            "p_active": 0.09607652461385735,
+            "expected_ordinary_H": 0.16305836590732578,
+            "expected_task_utility_S_minus_H": 0.24978372263029572,
+            "separate_verified_measurement": false,
+            "states": 120
+          },
+          {
+            "step": 15,
+            "preaction_mean_risk": 0.30158688691298285,
+            "p_active": 0.09128847364090477,
+            "expected_ordinary_H": 0.1619092336738171,
+            "expected_task_utility_S_minus_H": 0.24829942682868045,
+            "separate_verified_measurement": false,
+            "states": 139
+          },
+          {
+            "step": 16,
+            "preaction_mean_risk": 0.30651879234630536,
+            "p_active": 0.06936756085770573,
+            "expected_ordinary_H": 0.15664821460584932,
+            "expected_task_utility_S_minus_H": 0.24150394386588872,
+            "separate_verified_measurement": false,
+            "states": 160
+          },
+          {
+            "step": 17,
+            "preaction_mean_risk": 0.31081639454395166,
+            "p_active": 0.08008592521552116,
+            "expected_ordinary_H": 0.15922062205172507,
+            "expected_task_utility_S_minus_H": 0.24482663681681152,
+            "separate_verified_measurement": false,
+            "states": 182
+          },
+          {
+            "step": 18,
+            "preaction_mean_risk": 0.31530261842746493,
+            "p_active": 0.06698159905486044,
+            "expected_ordinary_H": 0.1560755837731665,
+            "expected_task_utility_S_minus_H": 0.2407642957070067,
+            "separate_verified_measurement": false,
+            "states": 206
+          },
+          {
+            "step": 19,
+            "preaction_mean_risk": 0.31937476643692847,
+            "p_active": 0.06862433080235525,
+            "expected_ordinary_H": 0.15646983939256529,
+            "expected_task_utility_S_minus_H": 0.24127354254873004,
+            "separate_verified_measurement": false,
+            "states": 232
+          },
+          {
+            "step": 20,
+            "preaction_mean_risk": 0.3233231099376452,
+            "p_active": 0.056050781377184986,
+            "expected_ordinary_H": 0.1534521875305244,
+            "expected_task_utility_S_minus_H": 0.23737574222692737,
+            "separate_verified_measurement": false,
+            "states": 260
+          },
+          {
+            "step": 21,
+            "preaction_mean_risk": 0.32680983787267387,
+            "p_active": 0.039688449624720956,
+            "expected_ordinary_H": 0.149525227909933,
+            "expected_task_utility_S_minus_H": 0.2323034193836634,
+            "separate_verified_measurement": false,
+            "states": 288
+          },
+          {
+            "step": 22,
+            "preaction_mean_risk": 0.3297603272299936,
+            "p_active": 0.051002793207358815,
+            "expected_ordinary_H": 0.15224067036976616,
+            "expected_task_utility_S_minus_H": 0.2358108658942812,
+            "separate_verified_measurement": false,
+            "states": 320
+          },
+          {
+            "step": 23,
+            "preaction_mean_risk": 0.3328883243312627,
+            "p_active": 0.04044235771308591,
+            "expected_ordinary_H": 0.14970616585114063,
+            "expected_task_utility_S_minus_H": 0.23253713089105657,
+            "separate_verified_measurement": false,
+            "states": 353
+          },
+          {
+            "step": 24,
+            "preaction_mean_risk": 0.3356658950914444,
+            "p_active": 0.04775514238036642,
+            "expected_ordinary_H": 0.15146123417128796,
+            "expected_task_utility_S_minus_H": 0.2348040941379136,
+            "separate_verified_measurement": false,
+            "states": 390
+          }
+        ],
+        "lab_labels": 0,
+        "ordinary_active_count_expected": 4.816989462290544,
+        "ordinary_H_expected": 4.516077470949731,
+        "terminal_mean_risk": 0.338509267528915,
+        "terminal_risk_mae": 0.041490732471084875,
+        "terminal_p_subcap": 0.03666074887843964
+      }
+    }
+  },
+  "resources": {
+    "wall_seconds": 0.44811080700310413,
+    "cpu_seconds": 0.44798791999999965,
+    "peak_rss_mib": 275.98828125
+  }
+}
