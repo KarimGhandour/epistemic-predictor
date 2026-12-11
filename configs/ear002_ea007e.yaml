@@ -3,3 +3,9 @@ prospective: {seed: 8310000, pairs: 32, streams: 8192, cases: 4096, drift: 576}
 ratings: 08114df3b0f712ee8e56e6e31ef95ebdca4cf68903904d9261194a1089e5d9bd
 statistics: {draws: 1800, level: .95}
 seeds: {statistics: 8510000}
+freeze:
+  measurement: {left: anchored, right: ridge, labels: 36}
+  criticism: {left: active, right: joint_classical, tick: 64, condition: K6}
+  cube: {left: bayes, right: robust, exclude: base}
+  transfer: {panel: main, axis: net, point: .30, left: bayes, right: conservative, metric: H, static: static_first}
+  family: Holm
