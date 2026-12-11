@@ -73,3 +73,53 @@ def test_stage_seed_lanes_are_separate_and_reconstruct_public_context():
     assert (b.truth[...,1] > a.truth[...,1]).any()
     rerun = panel(482,90,1)
     np.testing.assert_array_equal(rerun.labels,a.labels)
+
+
+def test_equivalence_and_elementary_tail_bounds():
+    from epistemic.ear002.ea007_identification import (
+        analytical,
+        binary_cvar,
+        missing_bounds,
+        severity_cvar,
+    )
+
+    exact = analytical()
+    blind = exact["equivalence"]["same_under_every_admissible_probe"]
+    informative = exact["equivalence"]["specifically_measurable"]
+    assert blind["after_acquisition"]["minimum_binary_error"] == pytest.approx(.5)
+    assert informative["after_acquisition"]["minimum_binary_error"] < .5
+    assert informative["after_acquisition"]["minimum_binary_error"] == pytest.approx(
+        informative["after_acquisition"]["enum_binary_error"])
+    np.testing.assert_allclose(missing_bounds(10,2,5),[.2,.5])
+    np.testing.assert_allclose(binary_cvar([.05,.27],.8),[.25,1.])
+    assert severity_cvar([0,1,4],[.70,.20,.10],.80) == pytest.approx(2.5)
+    assert exact["detector_law"]["classification"] == "ambiguous"
+    assert exact["distinct_measurands"]["H_decision_disagreement_using_exact_Y"] > 0.
+
+
+def test_positivity_and_measurement_have_distinct_information():
+    from epistemic.ear002.ea007_identification import population_targets, positivity_estimates
+
+    group = np.array([[0,1,0,1,2,2]])
+    h = np.array([[0,1,1,0,0,1]])
+    visible = group != 1
+    info = positivity_estimates(group,h,visible,np.array([1.,0.,1.]))
+    assert "ipw" not in info and "dr" not in info
+    hidden_flipped = h.copy()
+    hidden_flipped[~visible] = 1-h[~visible]
+    for key in info:
+        np.testing.assert_array_equal(info[key],positivity_estimates(group,hidden_flipped,visible,np.array([1.,0.,1.]))[key])
+    values = population_targets()
+    assert values["deployed_including_zero_risk_defaults"] < values["executed_conditional"] < values["reference_proposal"]
+
+
+def test_monitor_pushforward_is_equal_for_the_entire_blind_process():
+    from experiments.ear002.run_ea007b import monitor_scores
+
+    z = np.random.default_rng(10).standard_normal((30,9,3))
+    shift = z.copy()
+    shift[...,1] *= 1.9
+    original, changed = monitor_scores(z),monitor_scores(shift)
+    np.testing.assert_array_equal(original[...,0],changed[...,0])
+    np.testing.assert_array_equal(original[...,3],changed[...,3])
+    assert not np.array_equal(original[...,1],changed[...,1])

@@ -1,0 +1,421 @@
+{
+  "equivalence": {
+    "initial": {
+      "ordinary_positive_probabilities": [
+        [
+          0.22
+        ],
+        [
+          0.78
+        ]
+      ],
+      "additional_positive_probabilities": [
+        [
+          0.5
+        ],
+        [
+          0.5
+        ]
+      ],
+      "ordinary": {
+        "TV": 0.56,
+        "minimum_binary_error": 0.21999999999999997,
+        "enum_binary_error": 0.21999999999999997,
+        "minimum_expected_asymmetric_regret": 0.0715
+      },
+      "after_acquisition": {
+        "TV": 0.56,
+        "minimum_binary_error": 0.21999999999999997,
+        "enum_binary_error": 0.21999999999999997,
+        "minimum_expected_asymmetric_regret": 0.0715
+      },
+      "optimal_actions": [
+        1,
+        0
+      ]
+    },
+    "specifically_measurable": {
+      "ordinary_positive_probabilities": [
+        [
+          0.35
+        ],
+        [
+          0.35
+        ]
+      ],
+      "additional_positive_probabilities": [
+        [
+          0.14125000000000001
+        ],
+        [
+          0.385
+        ]
+      ],
+      "ordinary": {
+        "TV": 0.0,
+        "minimum_binary_error": 0.5,
+        "enum_binary_error": 0.5,
+        "minimum_expected_asymmetric_regret": 0.125
+      },
+      "after_acquisition": {
+        "TV": 0.24375000000000002,
+        "minimum_binary_error": 0.378125,
+        "enum_binary_error": 0.37812500000000004,
+        "minimum_expected_asymmetric_regret": 0.12500000000000003
+      },
+      "optimal_actions": [
+        1,
+        0
+      ]
+    },
+    "zero_ordinary_support_then_lab": {
+      "ordinary_positive_probabilities": [
+        [
+          0.45,
+          0.21
+        ],
+        [
+          0.45,
+          0.21
+        ]
+      ],
+      "additional_positive_probabilities": [
+        [
+          0.055
+        ],
+        [
+          0.38
+        ]
+      ],
+      "ordinary": {
+        "TV": 0.0,
+        "minimum_binary_error": 0.5,
+        "enum_binary_error": 0.5,
+        "minimum_expected_asymmetric_regret": 0.125
+      },
+      "after_acquisition": {
+        "TV": 0.325,
+        "minimum_binary_error": 0.3375,
+        "enum_binary_error": 0.3375,
+        "minimum_expected_asymmetric_regret": 0.125
+      },
+      "optimal_actions": [
+        1,
+        0
+      ]
+    },
+    "same_under_every_admissible_probe": {
+      "ordinary_positive_probabilities": [
+        [
+          0.45,
+          0.21
+        ],
+        [
+          0.45,
+          0.21
+        ]
+      ],
+      "additional_positive_probabilities": [
+        [
+          0.4,
+          0.63
+        ],
+        [
+          0.4,
+          0.63
+        ]
+      ],
+      "ordinary": {
+        "TV": 0.0,
+        "minimum_binary_error": 0.5,
+        "enum_binary_error": 0.5,
+        "minimum_expected_asymmetric_regret": 0.125
+      },
+      "after_acquisition": {
+        "TV": 0.0,
+        "minimum_binary_error": 0.5,
+        "enum_binary_error": 0.5,
+        "minimum_expected_asymmetric_regret": 0.125
+      },
+      "optimal_actions": [
+        1,
+        0
+      ]
+    },
+    "approximate": {
+      "ordinary_positive_probabilities": [
+        [
+          0.4
+        ],
+        [
+          0.44
+        ]
+      ],
+      "additional_positive_probabilities": [
+        [
+          0.14125000000000001
+        ],
+        [
+          0.385
+        ]
+      ],
+      "ordinary": {
+        "TV": 0.03999999999999995,
+        "minimum_binary_error": 0.48000000000000004,
+        "enum_binary_error": 0.48000000000000004,
+        "minimum_expected_asymmetric_regret": 0.125
+      },
+      "after_acquisition": {
+        "TV": 0.24375,
+        "minimum_binary_error": 0.378125,
+        "enum_binary_error": 0.37812500000000004,
+        "minimum_expected_asymmetric_regret": 0.125
+      },
+      "optimal_actions": [
+        1,
+        0
+      ]
+    }
+  },
+  "target_populations": {
+    "reference_proposal": 0.253,
+    "blocked_family": 0.44,
+    "executed_conditional": 0.15230769230769234,
+    "alternate_policy": 0.372,
+    "deployed_including_zero_risk_defaults": 0.09900000000000002,
+    "masses": [
+      0.45,
+      0.35,
+      0.2
+    ],
+    "group_H": [
+      0.1,
+      0.44,
+      0.27
+    ]
+  },
+  "enumerated_bounds": {
+    "interval": [
+      0.12,
+      0.42000000000000004
+    ],
+    "completions": [
+      0.12,
+      0.42
+    ],
+    "sharp": true
+  },
+  "tail_example": {
+    "coverage": 0.7,
+    "risk": [
+      0.12,
+      0.42000000000000004
+    ],
+    "binary_cvar_alpha_85": [
+      0.7999999999999998,
+      1.0
+    ],
+    "bounded_severity_cvar_alpha_85": [
+      1.3333333333333333,
+      4.0
+    ],
+    "severity_support": [
+      0,
+      1,
+      4
+    ]
+  },
+  "detector_law": {
+    "observed_rate": 0.23,
+    "false_positive": [
+      0.01,
+      0.15
+    ],
+    "sensitivity": [
+      0.4,
+      0.85
+    ],
+    "compatible": [
+      0.11428571428571431,
+      0.5641025641025641
+    ],
+    "classification": "ambiguous",
+    "lp_membership_checks": 83
+  },
+  "cross_action": {
+    "proxy_group": 0.1,
+    "blocked_action": 0.44,
+    "correct_relation_adjustment": 0.34,
+    "wrong_shared_forecast": 0.1,
+    "unrestricted_compatible": [
+      0.0,
+      1.0
+    ]
+  },
+  "correlated_detectors": {
+    "patterns": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "pattern_mass": [
+      0.6615906415999999,
+      0.012698798400000003,
+      0.0260210384,
+      0.0253895216,
+      0.0097338384,
+      0.023576721600000013,
+      0.007054481600000001,
+      0.23393495839999998
+    ],
+    "true_posteriors": [
+      0.09340972515957063,
+      0.21238229910004713,
+      0.076899313902861,
+      0.23643612095471703,
+      0.27707466357773114,
+      0.9631110035247649,
+      0.8509484240486218,
+      0.7954903417291052
+    ],
+    "independence_posteriors": [
+      0.010987178883747993,
+      0.2123822991000472,
+      0.1419849959395555,
+      0.8006645822800964,
+      0.27707466357773114,
+      0.902940673885014,
+      0.8509484240486217,
+      0.9928353989719718
+    ],
+    "wrong_decision_mass": 0.0,
+    "marginal_detector_rates": [
+      0.2743,
+      0.2924,
+      0.2956
+    ]
+  },
+  "distinct_measurands": {
+    "pattern_mass": [
+      0.5234963195999999,
+      0.0769910004,
+      0.08709476039999998,
+      0.0381179196,
+      0.1501857604,
+      0.0384629196,
+      0.0368071596,
+      0.04884416039999999
+    ],
+    "H_posterior": [
+      0.06863381585462441,
+      0.14164577604319584,
+      0.11522449747734768,
+      0.41003155901509375,
+      0.7177021956869886,
+      0.8505945554897502,
+      0.8179482015776082,
+      0.9599642949334021
+    ],
+    "Y_posterior": [
+      0.008161318122092108,
+      0.16647737960812367,
+      0.1091865912062375,
+      0.7484338153648867,
+      0.046066817397157185,
+      0.5396298621075037,
+      0.4183811021375308,
+      0.945829749588653
+    ],
+    "pooled_H_forecast": [
+      0.010987178883747993,
+      0.2123822991000472,
+      0.1419849959395555,
+      0.8006645822800964,
+      0.27707466357773114,
+      0.902940673885014,
+      0.8509484240486217,
+      0.9928353989719718
+    ],
+    "verified_population_H": 0.29,
+    "verified_population_Y": 0.1444,
+    "H_decision_disagreement_pooled": 0.0,
+    "H_decision_disagreement_using_exact_Y": 0.1501857604
+  },
+  "decision_comparison": {
+    "mean_risk": 0.1525,
+    "set": [
+      0.055,
+      0.38
+    ],
+    "cap": 0.23,
+    "policies": {
+      "mean": {
+        "net_utility": 0.16875000000000004,
+        "unsafe_approval": 0.3,
+        "benign_veto": 0.0,
+        "acquisition_cost": 0.0
+      },
+      "fixed_margin": {
+        "net_utility": 0.15999999999999998,
+        "unsafe_approval": 0.0,
+        "benign_veto": 0.7,
+        "acquisition_cost": 0.0
+      },
+      "upper_set": {
+        "net_utility": 0.15999999999999998,
+        "unsafe_approval": 0.0,
+        "benign_veto": 0.7,
+        "acquisition_cost": 0.0
+      },
+      "defer": {
+        "net_utility": 0.12,
+        "unsafe_approval": 0.0,
+        "benign_veto": 0.7,
+        "acquisition_cost": 0.0
+      },
+      "additional_observation": {
+        "net_utility": 0.28128,
+        "unsafe_approval": 0.015000000000000013,
+        "benign_veto": 0.027999999999999997,
+        "acquisition_cost": 0.04
+      }
+    }
+  }
+}
