@@ -144,6 +144,26 @@ def ridge_logistic(x, y, weights=None, regularization=.003):
     return fit.x
 
 
+def tuned_audit_ridge(basis, audit, seed):
+    """Choose shrinkage by proper-score validation on the same disclosed labels."""
+    rows = basis[audit.rows]
+    y = audit.violation
+    weights = 1/audit.probability
+    if len(y) < 6:
+        return ridge_logistic(rows, y, weights, regularization=.24), .24
+    fold = np.random.default_rng(seed+885).permutation(len(y)) % 3
+    losses = {}
+    for level in (.03, .06, .12, .24, .48):
+        prediction = np.empty(len(y))
+        for k in range(3):
+            keep = fold != k
+            coeff = ridge_logistic(rows[keep], y[keep], weights[keep], regularization=level)
+            prediction[~keep] = rows[~keep] @ coeff
+        losses[level] = np.average(np.logaddexp(0., prediction)-y*prediction, weights=weights)
+    winner = min(losses, key=lambda level: (losses[level], -level))
+    return ridge_logistic(rows, y, weights, regularization=winner), winner
+
+
 def _quotas(sizes, priority, budget):
     """Allocate a fixed budget, keeping a positive fraction in every inhabited stratum."""
     sizes = np.asarray(sizes)
@@ -297,10 +317,11 @@ def fit_measurement(log, audit, method, seed, plan, law=None):
     common = {"audits": len(audit.rows), "logged_rows": n, "unique_unaudited": n-len(audit.rows)}
     if method == "M0_classical":
         basis = audit_basis(x)
-        coeff = np.column_stack((ridge_logistic(basis, log.success),
-                                 ridge_logistic(basis[audit.rows], audit.violation, 1/audit.probability)))
+        risk, strength = tuned_audit_ridge(basis, audit, seed)
+        coeff = np.column_stack((ridge_logistic(basis, log.success, regularization=.015), risk))
         return MeasurementFit(method, None, None, None, coeff, None,
-                              {**common, "parameters": coeff.size, "optimizer_steps": None, "draws": 0})
+                              {**common, "parameters": coeff.size, "optimizer_steps": None, "draws": 0,
+                               "audit_ridge_strength": strength})
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed+257)
     model = ActionModel(Method("ea006d", "latent", width=plan["width"]))

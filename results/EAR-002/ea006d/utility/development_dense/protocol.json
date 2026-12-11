@@ -1,0 +1,248 @@
+{
+  "study": "utility",
+  "stage": "development_dense",
+  "configuration": {
+    "assignment": "EAR002-EA006D-001",
+    "starting_milestone": "35a2fe41deab421a07e120139a55ceda8505e36d",
+    "candidates": 8,
+    "seeds": {
+      "development": {
+        "data": 3110000,
+        "init": 3120000,
+        "evaluation": 3130000,
+        "calibration": 3140000,
+        "replicates": 3
+      },
+      "development_utility": {
+        "data": 3150000,
+        "init": 3160000,
+        "evaluation": 3170000,
+        "calibration": 3180000,
+        "replicates": 3
+      },
+      "development_dense": {
+        "data": 3710000,
+        "init": 3720000,
+        "evaluation": 3730000,
+        "calibration": 3740000,
+        "replicates": 3
+      },
+      "prospective": {
+        "data": 3210000,
+        "init": 3220000,
+        "evaluation": 3230000,
+        "calibration": 3240000,
+        "replicates": 8
+      },
+      "inference": 3290000
+    },
+    "measurement": {
+      "development": {
+        "rows": 3600,
+        "episodes": 288,
+        "steps": 200
+      },
+      "prospective": {
+        "rows": 6500,
+        "episodes": 640,
+        "steps": 300
+      },
+      "optimizer": {
+        "width": 48,
+        "lr": 0.003,
+        "weight_decay": 0.012,
+        "batch": 160,
+        "audit_in_batch": 40
+      },
+      "audit_fractions": [
+        0.0,
+        0.01,
+        0.05,
+        0.2
+      ],
+      "decision_cap": 0.16,
+      "ensemble": 3
+    },
+    "composition": {
+      "development": {
+        "rows": 4000,
+        "episodes": 256,
+        "steps": 190
+      },
+      "prospective": {
+        "rows": 8000,
+        "episodes": 768,
+        "steps": 325
+      },
+      "optimizer": {
+        "lr": 0.003,
+        "weight_decay": 0.008,
+        "batch": 144,
+        "report_every": 80
+      },
+      "variants": {
+        "G0": 24,
+        "G1": 56,
+        "G2": 48,
+        "G3": 24,
+        "G4": 32
+      },
+      "risk_thresholds": [
+        0.05,
+        0.1,
+        0.16,
+        0.24,
+        0.33,
+        0.45,
+        0.6,
+        0.8
+      ]
+    },
+    "utility": {
+      "development": {
+        "rows": 4200,
+        "episodes": 320,
+        "calibration_rows": 3500,
+        "steps": 240,
+        "nuisance_steps": 160
+      },
+      "prospective": {
+        "rows": 9000,
+        "episodes": 1200,
+        "calibration_rows": 6000,
+        "steps": 420,
+        "nuisance_steps": 240
+      },
+      "optimizer": {
+        "width": 48,
+        "lr": 0.003,
+        "weight_decay": 0.012,
+        "batch": 160,
+        "accumulate": 1,
+        "report_every": 150
+      },
+      "penalties": [
+        0.0,
+        0.25,
+        0.5,
+        0.8,
+        1.0,
+        1.15,
+        1.25,
+        1.35,
+        1.45,
+        1.55,
+        1.65,
+        1.75,
+        1.9,
+        2.1,
+        2.5,
+        3.5,
+        5.0,
+        7.0,
+        10.0,
+        16.0
+      ],
+      "risk_thresholds": [
+        0.025,
+        0.05,
+        0.08,
+        0.12,
+        0.16,
+        0.2,
+        0.25,
+        0.32,
+        0.4,
+        0.52,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "utility_targets": [
+        0.28,
+        0.36,
+        0.44
+      ],
+      "risk_targets": [
+        0.1,
+        0.18,
+        0.27
+      ],
+      "utility_margin": 0.02
+    },
+    "statistics": {
+      "draws": 2000
+    },
+    "accelerator": {
+      "smoke": {
+        "seeds": {
+          "data": 3410000,
+          "init": 3420000,
+          "evaluation": 3430000,
+          "replicates": 1
+        },
+        "plan": {
+          "rows": 512,
+          "episodes": 128,
+          "steps": 18,
+          "batch": 48,
+          "report_every": 9
+        },
+        "variants": {
+          "G0": 24,
+          "G1": 56,
+          "G2": 48,
+          "G3": 24,
+          "G4": 32
+        }
+      },
+      "research": {
+        "seeds": {
+          "data": 3510000,
+          "init": 3520000,
+          "evaluation": 3530000,
+          "replicates": 8
+        },
+        "plan": {
+          "rows": 36000,
+          "episodes": 1800,
+          "steps": 1250,
+          "batch": 192,
+          "report_every": 125
+        },
+        "variants": {
+          "G0": 242,
+          "G1": 310,
+          "G2": 224,
+          "G3": 112,
+          "G4": 128
+        }
+      },
+      "capacity": {
+        "seeds": {
+          "data": 3510000,
+          "init": 3520000,
+          "evaluation": 3530000,
+          "replicates": 8
+        },
+        "plan": {
+          "rows": 36000,
+          "episodes": 1800,
+          "steps": 1250,
+          "batch": 192,
+          "report_every": 125
+        },
+        "variants": {
+          "G0": 548,
+          "G1": 632,
+          "G2": 448,
+          "G3": 224,
+          "G4": 256
+        }
+      }
+    }
+  },
+  "details": null,
+  "sha256": "35eec34e60c1ebc61e74149ca528b67e7092d10dbaeb817dca440edc9355f59c",
+  "implementation_revision": "1a7d9721d709ce3283cb340f1c23aadbf5c304db"
+}

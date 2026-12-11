@@ -130,7 +130,8 @@ def syntax(rng, panel, n):
     combination = np.full(n, -1, dtype=np.int16)
     depth = np.full(n, 1, dtype=np.int8)
     if panel == "composition":
-        ids = np.arange(n) % len(withheld)
+        order = np.arange(n)
+        ids = 4*(order % len(HELD)) + (order//len(HELD)) % 4
         rng.shuffle(ids)
         tokens = withheld[ids].copy()
         combination[:] = ids//4

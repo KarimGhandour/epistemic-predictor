@@ -137,8 +137,8 @@ def calibration_records(actions_by_arm, factual, utility_targets, risk_targets):
         risk = outcomes[:, 1]
         by_arm[name] = {
             "calibration_grid": {"utility": utility.tolist(), "risk": risk.tolist()},
-            "utility": {f"{value:g}": operating_point(utility, value) for value in utility_targets},
-            "risk": {f"{value:g}": operating_point(risk, value) for value in risk_targets},
+            "utility": {f"{value:g}": operating_point(utility, value, risk) for value in utility_targets},
+            "risk": {f"{value:g}": operating_point(risk, value, -utility) for value in risk_targets},
         }
     return by_arm
 
@@ -147,7 +147,7 @@ def run(cfg, stage, root, work):
     torch.set_num_threads(1)
     block = cfg["seeds"][stage]
     section = cfg["utility"]
-    plan = {**section["optimizer"], **section[stage]}
+    plan = {**section["optimizer"], **section.get(stage, section["development"])}
     penalty, threshold = section["penalties"], section["risk_thresholds"]
     candidates = cfg["candidates"]
     out = root/"utility"/stage
@@ -193,7 +193,7 @@ def run(cfg, stage, root, work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("development", "prospective"), required=True)
+    parser.add_argument("--stage", choices=("development", "development_utility", "development_dense", "prospective"), required=True)
     parser.add_argument("--output", type=Path, default=ROOT)
     parser.add_argument("--work-dir", type=Path, default=WORK)
     parser.add_argument("--config", type=Path, default=CONFIG)

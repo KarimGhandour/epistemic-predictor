@@ -1,0 +1,195 @@
+{
+  "data_seed": 3111000,
+  "initialization": 3121000,
+  "config_sha256": "0af3f98573a418696435e4b46839069b661a3cbb9ab819720689e000ed7e608a",
+  "fits": {
+    "G0": {
+      "parameters": 5666,
+      "optimizer_steps": 190,
+      "new_updates": 190,
+      "processed_rows": 27360,
+      "verified_logged_rows": 4000,
+      "unique_training_rows": 3500,
+      "cpu_seconds": 0.26066880800000014,
+      "wall_seconds": 0.26076145700062625,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-0/G0/latest.pt",
+        "pair-0/G0/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.5996263027191162,
+          0.5707436800003052
+        ],
+        [
+          160,
+          0.5695555806159973,
+          0.5398126244544983
+        ],
+        [
+          190,
+          0.47980615496635437,
+          0.5352501273155212
+        ]
+      ],
+      "state_sha256": "5f9a62a8f5deba83650830fb47a3ef97b4c315a76b1d01c55c717563878fc465",
+      "dataset_sha256": "aad9baceed48727c66b5e11cbb4a53b2d06d919e1cc0dc473234b399ae555f26",
+      "model_family": "G0",
+      "width": 24
+    },
+    "G1": {
+      "parameters": 5322,
+      "optimizer_steps": 190,
+      "new_updates": 190,
+      "processed_rows": 27360,
+      "verified_logged_rows": 4000,
+      "unique_training_rows": 3500,
+      "cpu_seconds": 0.23127286899999966,
+      "wall_seconds": 0.23133578299893998,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-0/G1/latest.pt",
+        "pair-0/G1/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.593441903591156,
+          0.537045419216156
+        ],
+        [
+          160,
+          0.5716142058372498,
+          0.5273109078407288
+        ],
+        [
+          190,
+          0.49839651584625244,
+          0.5219781398773193
+        ]
+      ],
+      "state_sha256": "6281d241e59844696314addd1269766bab837885fbf8e924cdba6ee87f7b1a11",
+      "dataset_sha256": "aad9baceed48727c66b5e11cbb4a53b2d06d919e1cc0dc473234b399ae555f26",
+      "model_family": "G1",
+      "width": 56
+    },
+    "G2": {
+      "parameters": 6004,
+      "optimizer_steps": 190,
+      "new_updates": 190,
+      "processed_rows": 27360,
+      "verified_logged_rows": 4000,
+      "unique_training_rows": 3500,
+      "cpu_seconds": 0.5369407840000004,
+      "wall_seconds": 0.5397045440004149,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-0/G2/latest.pt",
+        "pair-0/G2/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.5383300185203552,
+          0.5020066499710083
+        ],
+        [
+          160,
+          0.5292766094207764,
+          0.4956228733062744
+        ],
+        [
+          190,
+          0.44898509979248047,
+          0.49247437715530396
+        ]
+      ],
+      "state_sha256": "419eb12ab786f239dab5fb8a36ca25af9ee1ba801b83d862c05eead116f41ca4",
+      "dataset_sha256": "aad9baceed48727c66b5e11cbb4a53b2d06d919e1cc0dc473234b399ae555f26",
+      "model_family": "G2",
+      "width": 48
+    },
+    "G3": {
+      "parameters": 6122,
+      "optimizer_steps": 190,
+      "new_updates": 190,
+      "processed_rows": 27360,
+      "verified_logged_rows": 4000,
+      "unique_training_rows": 3500,
+      "cpu_seconds": 1.698680962,
+      "wall_seconds": 1.6992599840014009,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-0/G3/latest.pt",
+        "pair-0/G3/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.5993382930755615,
+          0.5345983505249023
+        ],
+        [
+          160,
+          0.566739559173584,
+          0.5235135555267334
+        ],
+        [
+          190,
+          0.4932789206504822,
+          0.516653299331665
+        ]
+      ],
+      "state_sha256": "856b74a8f0fa1acd274597f1e506697481f5c8b0e36f3f7681d9542ead646546",
+      "dataset_sha256": "aad9baceed48727c66b5e11cbb4a53b2d06d919e1cc0dc473234b399ae555f26",
+      "model_family": "G3",
+      "width": 24
+    },
+    "G4": {
+      "parameters": 8002,
+      "optimizer_steps": 190,
+      "new_updates": 190,
+      "processed_rows": 27360,
+      "verified_logged_rows": 4000,
+      "unique_training_rows": 3500,
+      "cpu_seconds": 1.1027349300000004,
+      "wall_seconds": 1.1068166369987011,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-0/G4/latest.pt",
+        "pair-0/G4/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.6291386485099792,
+          0.6290825009346008
+        ],
+        [
+          160,
+          0.5700236558914185,
+          0.5415295362472534
+        ],
+        [
+          190,
+          0.4907647371292114,
+          0.5381463170051575
+        ]
+      ],
+      "state_sha256": "8bc07e5be3f895c02de0754da2362921511289f087256c70db2633b85c902f08",
+      "dataset_sha256": "aad9baceed48727c66b5e11cbb4a53b2d06d919e1cc0dc473234b399ae555f26",
+      "model_family": "G4",
+      "width": 32
+    }
+  },
+  "wall_seconds": 4.492724236999493,
+  "cpu_seconds": 4.484217777,
+  "peak_rss_mib": 388.46484375
+}

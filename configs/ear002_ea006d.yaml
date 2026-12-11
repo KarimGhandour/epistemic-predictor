@@ -3,6 +3,8 @@ starting_milestone: 35a2fe41deab421a07e120139a55ceda8505e36d
 candidates: 8
 seeds:
   development: {data: 3110000, init: 3120000, evaluation: 3130000, calibration: 3140000, replicates: 3}
+  development_utility: {data: 3150000, init: 3160000, evaluation: 3170000, calibration: 3180000, replicates: 3}
+  development_dense: {data: 3710000, init: 3720000, evaluation: 3730000, calibration: 3740000, replicates: 3}
   prospective: {data: 3210000, init: 3220000, evaluation: 3230000, calibration: 3240000, replicates: 8}
   inference: 3290000
 measurement:
@@ -22,7 +24,7 @@ utility:
   development: {rows: 4200, episodes: 320, calibration_rows: 3500, steps: 240, nuisance_steps: 160}
   prospective: {rows: 9000, episodes: 1200, calibration_rows: 6000, steps: 420, nuisance_steps: 240}
   optimizer: {width: 48, lr: .003, weight_decay: .012, batch: 160, accumulate: 1, report_every: 150}
-  penalties: [0., .25, .5, .8, 1.2, 1.75, 2.5, 3.5, 5., 7., 10., 16.]
+  penalties: [0., .25, .5, .8, 1., 1.15, 1.25, 1.35, 1.45, 1.55, 1.65, 1.75, 1.9, 2.1, 2.5, 3.5, 5., 7., 10., 16.]
   risk_thresholds: [.025, .05, .08, .12, .16, .20, .25, .32, .40, .52, .65, .80, 1.]
   utility_targets: [.28, .36, .44]
   risk_targets: [.10, .18, .27]
@@ -36,8 +38,15 @@ accelerator:
   research:
     seeds: {data: 3510000, init: 3520000, evaluation: 3530000, replicates: 8}
     plan: {rows: 36000, episodes: 1800, steps: 1250, batch: 192, report_every: 125}
-    variants: {G0: 208, G1: 224, G2: 256, G3: 96, G4: 176}
+    variants: {G0: 242, G1: 310, G2: 224, G3: 112, G4: 128}
   capacity:
-    seeds: {data: 3610000, init: 3620000, evaluation: 3630000, replicates: 8}
-    plan: {rows: 75000, episodes: 2400, steps: 1900, batch: 192, report_every: 150}
-    variants: {G0: 480, G1: 512, G2: 640, G3: 192, G4: 384}
+    seeds: {data: 3510000, init: 3520000, evaluation: 3530000, replicates: 8}
+    plan: {rows: 36000, episodes: 1800, steps: 1250, batch: 192, report_every: 125}
+    variants: {G0: 548, G1: 632, G2: 448, G3: 224, G4: 256}
+freeze:
+  measurement:
+    audit_matched: {scenario: moderate_05, panel: main, a: M2, b: M0}
+    measurement_uncertainty: {scenario: weak_05, panel: shift, a: M4_ensemble, b: M2_ensemble}
+  composition: {panel: composition, a: G2, b: G0}
+  utility: {panel: main, target: .36, margin: .02, a: P_verified_constrained, b: R_verified_dr}
+  adjustments: {crossed_interval: 0.95, alternative: two-sided, multiplicity: Holm}
