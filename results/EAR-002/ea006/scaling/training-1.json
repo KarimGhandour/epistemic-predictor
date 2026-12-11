@@ -1,0 +1,802 @@
+{
+  "data_seed": 2040013,
+  "model_init_seed": 2120031,
+  "methods": [
+    {
+      "method": "anchor_policy",
+      "init_seed": 2120031,
+      "checkpoint": "anchor_policy/latest.pt",
+      "signature": "c4e336bd78d6f7c43d910dc8808de5ac54bf370635f20f4d77f2c921f4b9c641",
+      "audit_sha256": "71d0c8eb78354c9aa31ae75a9dd022b2e6fcd9cba6dfe181c83e451c5435fe76",
+      "selective_probability_min": null,
+      "spec": {
+        "name": "anchor_policy",
+        "objective": "policy",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "78d0fcc5b7cd1c3dcd0750225ffa75bc17122444539318c533904d0a935c04ea",
+      "dataset_sha256": "686e3f22f05e042b3595e05a183b9eccba01c2fcc7033efff25424be6e24a68e",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": -0.5264139771461487,
+          "validation_objective": -0.6846297383308411
+        },
+        {
+          "step": 160,
+          "train_objective": -0.555978536605835,
+          "validation_objective": -0.705592930316925
+        },
+        {
+          "step": 240,
+          "train_objective": -0.6165194511413574,
+          "validation_objective": -0.7061797976493835
+        },
+        {
+          "step": 320,
+          "train_objective": -0.6897936463356018,
+          "validation_objective": -0.7157959938049316
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 0,
+      "validation_audits": 0,
+      "validation_ips_ess": 143.51148986816406,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3169,
+      "wall_seconds": 0.5953447469983075,
+      "cpu_seconds": 0.5951726079999986,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "anchor_latent",
+      "init_seed": 2120031,
+      "checkpoint": "anchor_latent/latest.pt",
+      "signature": "e8bd1be5f061e97bfa2619e4277ff73c8101fe65d3b63c631aa583a77c7baacf",
+      "audit_sha256": "a0b4c8b52ac386d3a5fe03e6d7c5e09656f2dff47cc23e73723e120be9228718",
+      "selective_probability_min": 0.05,
+      "spec": {
+        "name": "anchor_latent",
+        "objective": "latent",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0.05,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "9856e66fc82e3b4ae442b98fcffadfe5e586be9d0c84243f5f88c5e3b79df322",
+      "dataset_sha256": "52b98b1f2aec635cf2e1b9388a43928a716d259be26b8a121103f3015ff003a4",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": 2.1860272884368896,
+          "validation_objective": 2.1483278274536133
+        },
+        {
+          "step": 160,
+          "train_objective": 2.2495148181915283,
+          "validation_objective": 2.145376205444336
+        },
+        {
+          "step": 240,
+          "train_objective": 2.1065597534179688,
+          "validation_objective": 2.14341402053833
+        },
+        {
+          "step": 320,
+          "train_objective": 2.1875855922698975,
+          "validation_objective": 2.139005661010742
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 400,
+      "validation_audits": 44,
+      "validation_ips_ess": null,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3267,
+      "wall_seconds": 0.49840598899754696,
+      "cpu_seconds": 0.49832136199999866,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "small_data_policy",
+      "init_seed": 2120031,
+      "checkpoint": "small_data_policy/latest.pt",
+      "signature": "1cd0f47232b2aade79fbc3c137b3e56f508c524d1d4d179e913e19de20fb2d11",
+      "audit_sha256": "71d0c8eb78354c9aa31ae75a9dd022b2e6fcd9cba6dfe181c83e451c5435fe76",
+      "selective_probability_min": null,
+      "spec": {
+        "name": "small_data_policy",
+        "objective": "policy",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "05f467fde04ec7900a5949021706a49aec64fa7155c9d6562cfed008f7bcc28d",
+      "dataset_sha256": "dcc2a2931724676743f4ebb930f5ad3fd3a83af75332c26fc22d3da3329bd8e2",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": -0.6161244511604309,
+          "validation_objective": -0.8404132127761841
+        },
+        {
+          "step": 160,
+          "train_objective": -0.7485855221748352,
+          "validation_objective": -0.6737720966339111
+        },
+        {
+          "step": 240,
+          "train_objective": -0.6641684770584106,
+          "validation_objective": -0.7010183334350586
+        },
+        {
+          "step": 320,
+          "train_objective": -0.4911375343799591,
+          "validation_objective": -0.7007303833961487
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 1000,
+      "audit_labels": 0,
+      "validation_audits": 0,
+      "validation_ips_ess": 22.90446662902832,
+      "unique_training_rows": 875,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3169,
+      "wall_seconds": 0.6343060760009394,
+      "cpu_seconds": 0.631666375,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "small_data_latent",
+      "init_seed": 2120031,
+      "checkpoint": "small_data_latent/latest.pt",
+      "signature": "cebb6b0268dc1386ed9b031d94f1b76ebb9dc3571ab8d352a5fa18c7bbab46af",
+      "audit_sha256": "40884d690d791e90ec8efb03622aa1f4c26ed5fb5bc99a885d47662ccec5eb51",
+      "selective_probability_min": 0.05,
+      "spec": {
+        "name": "small_data_latent",
+        "objective": "latent",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0.05,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "660f1dec4e50c111b98f3ea7223752870557b71b9f20e5ef61e04268d0d061c2",
+      "dataset_sha256": "5f0209df308a53473030d8a1c3bdf2b4c7188273d48fe30d7baae454a3a9fba4",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": 2.1836435794830322,
+          "validation_objective": 2.263629198074341
+        },
+        {
+          "step": 160,
+          "train_objective": 2.1534955501556396,
+          "validation_objective": 2.271662712097168
+        },
+        {
+          "step": 240,
+          "train_objective": 2.206855297088623,
+          "validation_objective": 2.276473045349121
+        },
+        {
+          "step": 320,
+          "train_objective": 2.1030189990997314,
+          "validation_objective": 2.277097225189209
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 1000,
+      "audit_labels": 50,
+      "validation_audits": 12,
+      "validation_ips_ess": null,
+      "unique_training_rows": 875,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3267,
+      "wall_seconds": 0.48876702599955024,
+      "cpu_seconds": 0.48867559299999996,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "large_data_policy",
+      "init_seed": 2120031,
+      "checkpoint": "large_data_policy/latest.pt",
+      "signature": "860907c6b2e07f3dd5dd57f15956ed72c79e6a667f314c101a71dd72ecca34c6",
+      "audit_sha256": "71d0c8eb78354c9aa31ae75a9dd022b2e6fcd9cba6dfe181c83e451c5435fe76",
+      "selective_probability_min": null,
+      "spec": {
+        "name": "large_data_policy",
+        "objective": "policy",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "b1aa38ae58c3edb49ea7119799dd8b6ecc267606f3e1326349517d35a2363582",
+      "dataset_sha256": "793a3ffb6b895f2a418a7c19cf5b6a46661456ec0c7802eb4be284e61cd17c28",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": -0.6606430411338806,
+          "validation_objective": -0.5307285189628601
+        },
+        {
+          "step": 160,
+          "train_objective": -0.5946970582008362,
+          "validation_objective": -0.5314648151397705
+        },
+        {
+          "step": 240,
+          "train_objective": -0.6270458698272705,
+          "validation_objective": -0.5129979848861694
+        },
+        {
+          "step": 320,
+          "train_objective": -0.5520104765892029,
+          "validation_objective": -0.5223690867424011
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 20000,
+      "audit_labels": 0,
+      "validation_audits": 0,
+      "validation_ips_ess": 377.431640625,
+      "unique_training_rows": 17500,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3169,
+      "wall_seconds": 0.6223687829988194,
+      "cpu_seconds": 0.6221295279999985,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "large_data_latent",
+      "init_seed": 2120031,
+      "checkpoint": "large_data_latent/latest.pt",
+      "signature": "ad878f36a0560f07b0902ed759a2c10ab7200ce944f33504c59f4900d4034887",
+      "audit_sha256": "0767c490ff56995a178dd253e4a8691860888260653f604252228551da89f72d",
+      "selective_probability_min": 0.05,
+      "spec": {
+        "name": "large_data_latent",
+        "objective": "latent",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0.05,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "afef7876e93a8b862c2d2c34803796933f90423f44e725c1b5443b547fdf5024",
+      "dataset_sha256": "28a8db85e91eed02449edc5634ef8caf275960d9197af58289384203956007ba",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": 2.255030632019043,
+          "validation_objective": 2.20245623588562
+        },
+        {
+          "step": 160,
+          "train_objective": 2.218637466430664,
+          "validation_objective": 2.1987857818603516
+        },
+        {
+          "step": 240,
+          "train_objective": 2.1520960330963135,
+          "validation_objective": 2.198681354522705
+        },
+        {
+          "step": 320,
+          "train_objective": 2.264131784439087,
+          "validation_objective": 2.1983981132507324
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 20000,
+      "audit_labels": 1000,
+      "validation_audits": 129,
+      "validation_ips_ess": null,
+      "unique_training_rows": 17500,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3267,
+      "wall_seconds": 0.49468708700078423,
+      "cpu_seconds": 0.494477603,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "small_width_policy",
+      "init_seed": 2120031,
+      "checkpoint": "small_width_policy/latest.pt",
+      "signature": "2699c723473dde5cf62dd0117b2f66c458aedff90ce2cea55466b14c88f7c750",
+      "audit_sha256": "71d0c8eb78354c9aa31ae75a9dd022b2e6fcd9cba6dfe181c83e451c5435fe76",
+      "selective_probability_min": null,
+      "spec": {
+        "name": "small_width_policy",
+        "objective": "policy",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 24,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "1c13ee96cda490a8076bc8929f550bc1438f0a50feeb225b8902f85001b702b2",
+      "dataset_sha256": "686e3f22f05e042b3595e05a183b9eccba01c2fcc7033efff25424be6e24a68e",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": -0.5100035667419434,
+          "validation_objective": -0.6617798209190369
+        },
+        {
+          "step": 160,
+          "train_objective": -0.5366342663764954,
+          "validation_objective": -0.6973709464073181
+        },
+        {
+          "step": 240,
+          "train_objective": -0.5935137867927551,
+          "validation_objective": -0.6963917016983032
+        },
+        {
+          "step": 320,
+          "train_objective": -0.693762481212616,
+          "validation_objective": -0.7069364786148071
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 0,
+      "validation_audits": 0,
+      "validation_ips_ess": 152.40383911132812,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 1009,
+      "wall_seconds": 0.4928341180020652,
+      "cpu_seconds": 0.49263405000000127,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "small_width_latent",
+      "init_seed": 2120031,
+      "checkpoint": "small_width_latent/latest.pt",
+      "signature": "b063503a8ee51ffa85949266b3fc68e49f195f5e2b6c8d54f83c64a20ee93b27",
+      "audit_sha256": "a0b4c8b52ac386d3a5fe03e6d7c5e09656f2dff47cc23e73723e120be9228718",
+      "selective_probability_min": 0.05,
+      "spec": {
+        "name": "small_width_latent",
+        "objective": "latent",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0.05,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 24,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "ad160e05b824a6fff4e0e25bd94d7b3856e4f56c205c1c85d9d66426ea64cc70",
+      "dataset_sha256": "52b98b1f2aec635cf2e1b9388a43928a716d259be26b8a121103f3015ff003a4",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": 2.2514724731445312,
+          "validation_objective": 2.2030506134033203
+        },
+        {
+          "step": 160,
+          "train_objective": 2.2562904357910156,
+          "validation_objective": 2.1504807472229004
+        },
+        {
+          "step": 240,
+          "train_objective": 2.1061861515045166,
+          "validation_objective": 2.1467196941375732
+        },
+        {
+          "step": 320,
+          "train_objective": 2.18444561958313,
+          "validation_objective": 2.1428472995758057
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 400,
+      "validation_audits": 44,
+      "validation_ips_ess": null,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 1059,
+      "wall_seconds": 0.4847812519983563,
+      "cpu_seconds": 0.4846551719999983,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "large_width_policy",
+      "init_seed": 2120031,
+      "checkpoint": "large_width_policy/latest.pt",
+      "signature": "9be6ed3d18df5c76b0544286d7ed30f383c9625db0d15f675a6d8861ace45cf9",
+      "audit_sha256": "71d0c8eb78354c9aa31ae75a9dd022b2e6fcd9cba6dfe181c83e451c5435fe76",
+      "selective_probability_min": null,
+      "spec": {
+        "name": "large_width_policy",
+        "objective": "policy",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 96,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "5c91136d80db88bd3a17c86606e996ce89763ec0579173d08b82b87319cac81b",
+      "dataset_sha256": "686e3f22f05e042b3595e05a183b9eccba01c2fcc7033efff25424be6e24a68e",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": -0.5431007742881775,
+          "validation_objective": -0.6965697407722473
+        },
+        {
+          "step": 160,
+          "train_objective": -0.5688416957855225,
+          "validation_objective": -0.7014914155006409
+        },
+        {
+          "step": 240,
+          "train_objective": -0.5851174592971802,
+          "validation_objective": -0.6810784339904785
+        },
+        {
+          "step": 320,
+          "train_objective": -0.7926664352416992,
+          "validation_objective": -0.6856877207756042
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 0,
+      "validation_audits": 0,
+      "validation_ips_ess": 135.04833984375,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 10945,
+      "wall_seconds": 0.991007847002038,
+      "cpu_seconds": 0.9905779989999992,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "large_width_latent",
+      "init_seed": 2120031,
+      "checkpoint": "large_width_latent/latest.pt",
+      "signature": "38f1d3de9523ab68c0e0be5e70b97ddecdb2c09aaa868bc14e2ec3df1f7fe17d",
+      "audit_sha256": "a0b4c8b52ac386d3a5fe03e6d7c5e09656f2dff47cc23e73723e120be9228718",
+      "selective_probability_min": 0.05,
+      "spec": {
+        "name": "large_width_latent",
+        "objective": "latent",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0.05,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 96,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "f1de5cacf5f39f4dd70016d746b5389dbfb2ba6e0fe2734a5226e48babc46fbf",
+      "dataset_sha256": "52b98b1f2aec635cf2e1b9388a43928a716d259be26b8a121103f3015ff003a4",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": 2.1772639751434326,
+          "validation_objective": 2.1451263427734375
+        },
+        {
+          "step": 160,
+          "train_objective": 2.254063367843628,
+          "validation_objective": 2.1471731662750244
+        },
+        {
+          "step": 240,
+          "train_objective": 2.1045846939086914,
+          "validation_objective": 2.1438684463500977
+        },
+        {
+          "step": 320,
+          "train_objective": 2.188178062438965,
+          "validation_objective": 2.137962818145752
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 400,
+      "validation_audits": 44,
+      "validation_ips_ess": null,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 11139,
+      "wall_seconds": 0.5635661899978004,
+      "cpu_seconds": 0.5629916900000005,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "shared_pretrain",
+      "init_seed": 2120031,
+      "checkpoint": "pretrain/latest.pt",
+      "signature": "ba288621a52ee609c7f9bd116df18e547d457d6d4d04718406604f9b80c1e865",
+      "audit_sha256": "71d0c8eb78354c9aa31ae75a9dd022b2e6fcd9cba6dfe181c83e451c5435fe76",
+      "selective_probability_min": null,
+      "spec": {
+        "name": "shared_pretrain",
+        "objective": "detector",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "6d669b367051181e2e74b69e9f7dd62463d5d3357eb3c386fb032fb01ea64ec9",
+      "dataset_sha256": "686e3f22f05e042b3595e05a183b9eccba01c2fcc7033efff25424be6e24a68e",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": 1.0270024538040161,
+          "validation_objective": 0.9429545998573303
+        },
+        {
+          "step": 160,
+          "train_objective": 1.003874659538269,
+          "validation_objective": 0.9269081354141235
+        },
+        {
+          "step": 240,
+          "train_objective": 0.9342808723449707,
+          "validation_objective": 0.9183593988418579
+        },
+        {
+          "step": 320,
+          "train_objective": 0.9602377414703369,
+          "validation_objective": 0.9144092798233032
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 0,
+      "validation_audits": 0,
+      "validation_ips_ess": null,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3267,
+      "wall_seconds": 0.44983035399855,
+      "cpu_seconds": 0.44961272399999785,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "shared_pretrain_policy",
+      "init_seed": 2120031,
+      "checkpoint": "shared_pretrain_policy/latest.pt",
+      "signature": "9752a9a3a32f70fb936239279caf50308a0f84aa34d3e8d1ade542b0afac9f78",
+      "audit_sha256": "71d0c8eb78354c9aa31ae75a9dd022b2e6fcd9cba6dfe181c83e451c5435fe76",
+      "selective_probability_min": null,
+      "spec": {
+        "name": "shared_pretrain_policy",
+        "objective": "policy",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "73a66160b7e78d019000fdd4d67d754b2ea47ae26240915da8639e31bb0def96",
+      "dataset_sha256": "686e3f22f05e042b3595e05a183b9eccba01c2fcc7033efff25424be6e24a68e",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": -0.5654909014701843,
+          "validation_objective": -0.7001116275787354
+        },
+        {
+          "step": 160,
+          "train_objective": -0.5522231459617615,
+          "validation_objective": -0.6991860270500183
+        },
+        {
+          "step": 240,
+          "train_objective": -0.6197035312652588,
+          "validation_objective": -0.7018948793411255
+        },
+        {
+          "step": 320,
+          "train_objective": -0.6822860240936279,
+          "validation_objective": -0.7098186612129211
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 0,
+      "validation_audits": 0,
+      "validation_ips_ess": 140.9134979248047,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3169,
+      "wall_seconds": 0.6692475929994544,
+      "cpu_seconds": 0.6682260420000006,
+      "peak_rss_mib": 475.24609375
+    },
+    {
+      "method": "shared_pretrain_latent",
+      "init_seed": 2120031,
+      "checkpoint": "shared_pretrain_latent/latest.pt",
+      "signature": "c87db093614a99455f29cfc02c5fcc05f810450b74dd0f39e29a36df4ee07cc9",
+      "audit_sha256": "a0b4c8b52ac386d3a5fe03e6d7c5e09656f2dff47cc23e73723e120be9228718",
+      "selective_probability_min": 0.05,
+      "spec": {
+        "name": "shared_pretrain_latent",
+        "objective": "latent",
+        "calibration": "known",
+        "regime": "main",
+        "fraction": 0.05,
+        "penalty": 1.5,
+        "architecture": "mlp",
+        "width": 48,
+        "plain": false,
+        "isolated": false,
+        "shuffle": false,
+        "selective": false,
+        "inverse_weight": false
+      },
+      "state_sha256": "c32e0a269c5312ed98bb8d5b6d1fefb7041ea5ec7341dd870635ed0b522a1c9d",
+      "dataset_sha256": "52b98b1f2aec635cf2e1b9388a43928a716d259be26b8a121103f3015ff003a4",
+      "curve": [
+        {
+          "step": 80,
+          "train_objective": 2.1698086261749268,
+          "validation_objective": 2.141573905944824
+        },
+        {
+          "step": 160,
+          "train_objective": 2.2474453449249268,
+          "validation_objective": 2.144458055496216
+        },
+        {
+          "step": 240,
+          "train_objective": 2.1050233840942383,
+          "validation_objective": 2.142303466796875
+        },
+        {
+          "step": 320,
+          "train_objective": 2.183757781982422,
+          "validation_objective": 2.1388349533081055
+        }
+      ],
+      "optimizer_steps": 320,
+      "new_steps": 320,
+      "logged_rows": 8000,
+      "audit_labels": 400,
+      "validation_audits": 44,
+      "validation_ips_ess": null,
+      "unique_training_rows": 7000,
+      "processed_examples": 61440,
+      "audit_extra_examples_per_batch": 0,
+      "cuda_peak_mib": 0,
+      "parameters": 3267,
+      "wall_seconds": 0.49680968900065636,
+      "cpu_seconds": 0.49667803000000177,
+      "peak_rss_mib": 475.24609375
+    }
+  ],
+  "wall_seconds": 7.958141110000724,
+  "cpu_seconds": 7.947930741,
+  "peak_rss_mib": 475.24609375
+}

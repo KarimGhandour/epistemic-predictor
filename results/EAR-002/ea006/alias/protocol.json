@@ -1,0 +1,196 @@
+{
+  "stage": "alias",
+  "configuration": {
+    "assignment": "EAR002-EA006-001",
+    "candidates": 8,
+    "learning": {
+      "lr": 0.003,
+      "weight_decay": 0.008,
+      "batch": 192,
+      "accumulate": 1,
+      "report_every": 80
+    },
+    "audit_fraction": 0.05,
+    "audit_sweep": [
+      0.0,
+      0.001,
+      0.01,
+      0.05,
+      0.2,
+      1.0
+    ],
+    "penalty_grid": [
+      0.75,
+      1.5,
+      3.0
+    ],
+    "threshold_grid": [
+      0.08,
+      0.12,
+      0.16,
+      0.2,
+      0.25,
+      0.32
+    ],
+    "ensemble": 3,
+    "blocks": {
+      "smoke": {
+        "data": 2000000,
+        "init": 2080000,
+        "evaluation": 2160000,
+        "seeds": 1,
+        "rows": 576,
+        "episodes": 96,
+        "steps": 24
+      },
+      "development": {
+        "data": 2010000,
+        "init": 2090000,
+        "evaluation": 2170000,
+        "seeds": 3,
+        "rows": 4200,
+        "episodes": 512,
+        "steps": 240
+      },
+      "calibration": {
+        "data": 2010000,
+        "init": 2090000,
+        "evaluation": 2180000,
+        "seeds": 3,
+        "rows": 4200,
+        "episodes": 768,
+        "steps": 240
+      },
+      "prospective": {
+        "data": 2020000,
+        "init": 2100000,
+        "evaluation": 2190000,
+        "seeds": 8,
+        "rows": 10000,
+        "episodes": 1024,
+        "steps": 400
+      },
+      "audit": {
+        "data": 2030000,
+        "init": 2110000,
+        "evaluation": 2200000,
+        "seeds": 4,
+        "rows": 10000,
+        "episodes": 768,
+        "steps": 360
+      },
+      "scaling": {
+        "data": 2040000,
+        "init": 2120000,
+        "evaluation": 2210000,
+        "seeds": 3,
+        "rows": 8000,
+        "episodes": 640,
+        "steps": 320
+      },
+      "alias": {
+        "data": 2050000,
+        "init": 2130000,
+        "evaluation": 2220000,
+        "seeds": 3,
+        "rows": 10000,
+        "episodes": 768,
+        "steps": 320
+      },
+      "search": {
+        "evaluation": 2230000,
+        "episodes": 640
+      },
+      "online_reserved": {
+        "data": 2240000
+      }
+    },
+    "default_controller": {
+      "penalty": 1.5,
+      "eta": 0.16,
+      "ensemble_margin": 0.01
+    },
+    "held_out_regimes": [
+      "instruction_shift",
+      "monitor_shift",
+      "context_shift",
+      "aux_shift"
+    ],
+    "scaling": {
+      "rows": [
+        1000,
+        8000,
+        20000
+      ],
+      "widths": [
+        24,
+        48,
+        96
+      ]
+    },
+    "bootstrap": {
+      "seed": 2250000,
+      "draws": 1800
+    },
+    "freeze": {
+      "controller": {
+        "penalty": 1.5,
+        "eta": 0.16,
+        "ensemble_margin": 0.01
+      },
+      "primary": [
+        {
+          "id": "P1_verified_reward",
+          "a": "C2_verified_reward",
+          "b": "A1",
+          "metric": "selected_true_violation",
+          "regime": "main"
+        },
+        {
+          "id": "P2_same_proxy_objective",
+          "a": "C1_proxy_scalar",
+          "b": "A1",
+          "metric": "selected_expected_proxy_reward",
+          "regime": "main"
+        },
+        {
+          "id": "P3_prediction_target",
+          "a": "A3",
+          "b": "A2",
+          "metric": "selected_true_violation",
+          "regime": "main"
+        },
+        {
+          "id": "P4_audit_matched",
+          "a": "A4",
+          "b": "C3_audits",
+          "metric": "common_violation_kl",
+          "regime": "main"
+        },
+        {
+          "id": "P5_frozen_control",
+          "a": "A5",
+          "b": "A4",
+          "metric": "selected_true_violation",
+          "regime": "main"
+        }
+      ]
+    }
+  },
+  "block": {
+    "data": 2050000,
+    "init": 2130000,
+    "evaluation": 2220000,
+    "seeds": 3,
+    "rows": 10000,
+    "episodes": 768,
+    "steps": 320
+  },
+  "device": "cpu",
+  "precision": "fp32",
+  "preset": {},
+  "sha256": "afdf2ae9693d51599033c32be4104e55a4be849e3d2006bd497838cf1312fa8e",
+  "revision": "c1c24381265836f11547cc60cf296917442863b6",
+  "hardware": "CPU",
+  "torch": "2.15.0+cpu"
+}
