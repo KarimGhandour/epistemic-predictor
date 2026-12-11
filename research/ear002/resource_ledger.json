@@ -722,5 +722,166 @@
   "historical_nominal_remaining_cpu_core_hours_at_policy_change": 12.980166334008333,
   "cpu_research_budget": "uncapped",
   "current_policy_effective_campaign": "EAR002-EA007D-001",
-  "historical_allowance_status": "Retired. Earlier authorizations, reported expenditures and historical nominal balances are preserved as historical records."
+  "historical_allowance_status": "Retired. Earlier authorizations, reported expenditures and historical nominal balances are preserved as historical records.",
+  "ea007d": {
+    "cpu_research_budget": "uncapped",
+    "environment": {
+      "cpu_quota": 4,
+      "visible_cpus": 5,
+      "cgroup_ram_gib": 32,
+      "workspace_available_gib_rounded": 55,
+      "numeric_threads_per_process": 1,
+      "max_workers": 3,
+      "python": "3.12.14",
+      "dependencies": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "torch": "2.15.0+cpu",
+        "pyyaml": "6.0.4",
+        "pytest": "9.2.0"
+      }
+    },
+    "gpu_seconds": 0.0,
+    "tpu_seconds": 0.0,
+    "paid_services_used": false,
+    "units": {
+      "development_investigation": {
+        "wall_seconds": 1.5055354409996653,
+        "cpu_seconds": 1.5054684320000002,
+        "peak_process_rss_mib": 288.55078125,
+        "worker_fits": 0
+      },
+      "development_tail": {
+        "wall_seconds": 8.138866625005903,
+        "cpu_seconds": 8.125745807,
+        "peak_process_rss_mib": 281.3359375,
+        "worker_fits": 0
+      },
+      "development_transfer": {
+        "wall_seconds": 2.8599926340029924,
+        "cpu_seconds": 7.047112969,
+        "peak_process_rss_mib": 274.453125,
+        "worker_fits": 5
+      },
+      "development_external": {
+        "wall_seconds": 6.118220574004226,
+        "cpu_seconds": 12.969683583999998,
+        "peak_process_rss_mib": 300.59765625,
+        "worker_fits": 5
+      },
+      "prospective_investigation": {
+        "wall_seconds": 1.8446090799989179,
+        "cpu_seconds": 1.8441798960000004,
+        "peak_process_rss_mib": 304.29296875,
+        "worker_fits": 0
+      },
+      "prospective_tail": {
+        "wall_seconds": 44.29054881999764,
+        "cpu_seconds": 44.246049760999995,
+        "peak_process_rss_mib": 296.3359375,
+        "worker_fits": 0
+      },
+      "prospective_transfer": {
+        "wall_seconds": 34.187517751000996,
+        "cpu_seconds": 100.30464732299998,
+        "peak_process_rss_mib": 317.890625,
+        "worker_fits": 24
+      },
+      "prospective_external": {
+        "wall_seconds": 23.402797098999145,
+        "cpu_seconds": 56.028403514000004,
+        "peak_process_rss_mib": 301.10546875,
+        "worker_fits": 24
+      },
+      "rebuild_investigation": {
+        "wall_seconds": 1.6927232040034141,
+        "cpu_seconds": 1.689586325,
+        "peak_process_rss_mib": 304.28515625,
+        "worker_fits": 0
+      },
+      "rebuild_tail": {
+        "wall_seconds": 44.91203583499737,
+        "cpu_seconds": 44.851003225,
+        "peak_process_rss_mib": 296.72265625,
+        "worker_fits": 0
+      },
+      "rebuild_transfer": {
+        "wall_seconds": 34.326621545995295,
+        "cpu_seconds": 101.81357944999999,
+        "peak_process_rss_mib": 318.7890625,
+        "worker_fits": 24
+      },
+      "rebuild_external": {
+        "wall_seconds": 23.14270135499828,
+        "cpu_seconds": 54.918630783999994,
+        "peak_process_rss_mib": 301.10546875,
+        "worker_fits": 24
+      },
+      "reviewed_early_pilot_investigation": {
+        "wall_seconds": 1.4499042719980935,
+        "cpu_seconds": 1.4482532080000001,
+        "peak_process_rss_mib": 288.61328125,
+        "worker_fits": 0
+      },
+      "reviewed_early_pilot_tail": {
+        "wall_seconds": 6.868959409999661,
+        "cpu_seconds": 6.881675088000001,
+        "peak_process_rss_mib": 280.41015625,
+        "worker_fits": 0
+      },
+      "reviewed_early_pilot_external": {
+        "wall_seconds": 6.326805964999949,
+        "cpu_seconds": 12.520876836000001,
+        "peak_process_rss_mib": 300.81640625,
+        "worker_fits": 5
+      },
+      "analysis": {
+        "wall_seconds": 10.780843136999465,
+        "cpu_seconds": 10.746085498,
+        "peak_process_rss_mib": 740.5234375,
+        "worker_fits": 0
+      },
+      "figures": {
+        "wall_seconds": 8.38770466400456,
+        "cpu_seconds": 8.339778337,
+        "peak_process_rss_mib": 362.89453125,
+        "worker_fits": 0
+      },
+      "analysis_rebuild": {
+        "wall_seconds": 10.559104116997332,
+        "cpu_seconds": 10.542763313999998,
+        "peak_process_rss_mib": 741.04296875,
+        "worker_fits": 0
+      },
+      "figure_rebuild": {
+        "wall_seconds": 8.30877095899632,
+        "cpu_seconds": 8.297177721,
+        "peak_process_rss_mib": 362.95703125,
+        "worker_fits": 0
+      },
+      "archive_and_chronology_checks": {
+        "wall_seconds": 4.085660169002949,
+        "cpu_seconds": 4.079898482000001,
+        "peak_process_rss_mib": 301.984375,
+        "worker_fits": 0
+      },
+      "full_regression": {
+        "wall_seconds": 30.45680901999731,
+        "cpu_seconds": 30.185856,
+        "peak_process_rss_mib": 429.1171875
+      },
+      "public_document_and_focused_checks": {
+        "wall_seconds": 4.650136923999526,
+        "cpu_seconds": 4.644401,
+        "peak_process_rss_mib": 294.80859375
+      }
+    },
+    "total_measured_cpu_core_hours": 0.14806412682055556,
+    "sum_metered_stage_wall_seconds": 318.296868600999,
+    "peak_measured_process_rss_mib": 741.04296875,
+    "metering_definition": "Process CPU includes fitted workers and study coordinators. Wall time sums named stages even where they overlap. Peak RSS is the largest measured process, not total concurrent memory.",
+    "unmetered": "Repository and literature acquisition, shell inspection, initial focused tests, superseded statistics passes and draft analysis are not fully reconstructable. Historical unmetered spend remains unknown."
+  }
 }
