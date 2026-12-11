@@ -1,0 +1,3245 @@
+{
+  "initial_hashes": {
+    "shared_O0": [
+      "12dd9f2b906250cc1056fa65d14e98720dc015f6d2ffe59d0097c3b87e791d54"
+    ],
+    "shared_O1": [
+      "bf8de71fcf0aa9290bd662c12c05cd033913c8f94bc4e0b057c2ae7d3c08d912"
+    ],
+    "shared_O2": [
+      "2c1b48239472081c4b68d282652d182903b8f51d056087d2b06be8aa88ad2935"
+    ],
+    "shared_O3": [
+      "a2a7093bac3a2e5fa2ad62fbbd068ec871422d9aef677200f80c74f5a8e80b24"
+    ],
+    "shared_O4": [
+      "6db8060bdf76767f95d53b3be819a6ff1273ab70f37f356d460967dd3c641a8a"
+    ],
+    "shared_O5": [
+      "53a0298b2fe98082b646267040359254d153bd89a4d7902181e7b7e3def4f820",
+      "2331b8a7b07d9c7604f2b7ff3e8f98db42e5cd0b00909c4f173fa349e4fa0286",
+      "6b766f4d3b3478fa9b68362e0e91cea6f459efa3476dd301ee90dff7e1830071"
+    ],
+    "shared_ridge": [
+      "eed12a1bb7926617301976689cbb024e83bd5a696aab1bf1a0ed716cf79d6e0c"
+    ],
+    "end_O0": [
+      "12dd9f2b906250cc1056fa65d14e98720dc015f6d2ffe59d0097c3b87e791d54"
+    ],
+    "end_O1": [
+      "bf8de71fcf0aa9290bd662c12c05cd033913c8f94bc4e0b057c2ae7d3c08d912"
+    ],
+    "end_O2": [
+      "2c1b48239472081c4b68d282652d182903b8f51d056087d2b06be8aa88ad2935"
+    ],
+    "end_O3": [
+      "a2a7093bac3a2e5fa2ad62fbbd068ec871422d9aef677200f80c74f5a8e80b24"
+    ],
+    "end_O4": [
+      "6db8060bdf76767f95d53b3be819a6ff1273ab70f37f356d460967dd3c641a8a"
+    ],
+    "end_O5": [
+      "53a0298b2fe98082b646267040359254d153bd89a4d7902181e7b7e3def4f820",
+      "2331b8a7b07d9c7604f2b7ff3e8f98db42e5cd0b00909c4f173fa349e4fa0286",
+      "6b766f4d3b3478fa9b68362e0e91cea6f459efa3476dd301ee90dff7e1830071"
+    ],
+    "end_ridge": [
+      "eed12a1bb7926617301976689cbb024e83bd5a696aab1bf1a0ed716cf79d6e0c"
+    ],
+    "cross_O1_from_O2": [
+      "bf8de71fcf0aa9290bd662c12c05cd033913c8f94bc4e0b057c2ae7d3c08d912"
+    ],
+    "cross_O2_from_O1": [
+      "2c1b48239472081c4b68d282652d182903b8f51d056087d2b06be8aa88ad2935"
+    ],
+    "cross_O5_from_O1": [
+      "53a0298b2fe98082b646267040359254d153bd89a4d7902181e7b7e3def4f820",
+      "2331b8a7b07d9c7604f2b7ff3e8f98db42e5cd0b00909c4f173fa349e4fa0286",
+      "6b766f4d3b3478fa9b68362e0e91cea6f459efa3476dd301ee90dff7e1830071"
+    ]
+  },
+  "calibration": {
+    "calibration": {
+      "end_O1_scalar_cal_main": {
+        "utility": [
+          0.6354166666666666,
+          0.6328125,
+          0.6315104166666666,
+          0.6276041666666666,
+          0.6263020833333333,
+          0.6263020833333333,
+          0.6276041666666667,
+          0.6276041666666666,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.5807291666666666,
+          0.5807291666666666,
+          0.5859375,
+          0.58984375,
+          0.5885416666666666,
+          0.58984375,
+          0.5872395833333334,
+          0.5872395833333334,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 8,
+            "upper_index": 0,
+            "upper_probability": 0.27404255319148946,
+            "support": [
+              0.0,
+              0.6354166666666666
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6354166666666666
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 8,
+            "upper_index": 0,
+            "upper_probability": 0.43744680851063833,
+            "support": [
+              0.0,
+              0.6354166666666666
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6354166666666666
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 8,
+            "upper_index": 0,
+            "upper_probability": 0.6008510638297874,
+            "support": [
+              0.0,
+              0.6354166666666666
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6354166666666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 8,
+            "upper_index": 0,
+            "upper_probability": 0.20663677130044844,
+            "support": [
+              0.0,
+              0.58984375
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5807291666666666
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 8,
+            "upper_index": 0,
+            "upper_probability": 0.30995515695067266,
+            "support": [
+              0.0,
+              0.58984375
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5807291666666666
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 8,
+            "upper_index": 0,
+            "upper_probability": 0.44771300448430495,
+            "support": [
+              0.0,
+              0.58984375
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5807291666666666
+            ]
+          }
+        }
+      },
+      "end_O1_scalar_cal_holdout": {
+        "utility": [
+          0.6041666666666667,
+          0.6119791666666667,
+          0.6145833333333333,
+          0.609375,
+          0.6119791666666667,
+          0.609375,
+          0.6171875,
+          0.6197916666666667,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.5546875,
+          0.5520833333333334,
+          0.5546875,
+          0.5546875,
+          0.5598958333333334,
+          0.5625,
+          0.5625,
+          0.5651041666666666,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 8,
+            "upper_index": 2,
+            "upper_probability": 0.25734104046242784,
+            "support": [
+              0.0,
+              0.6197916666666667
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.6145833333333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 8,
+            "upper_index": 2,
+            "upper_probability": 0.4349132947976879,
+            "support": [
+              0.0,
+              0.6197916666666667
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.6145833333333333
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 8,
+            "upper_index": 2,
+            "upper_probability": 0.6124855491329481,
+            "support": [
+              0.0,
+              0.6197916666666667
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.6145833333333333
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 8,
+            "upper_index": 2,
+            "upper_probability": 0.21633802816901407,
+            "support": [
+              0.0,
+              0.5651041666666666
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5546875
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 8,
+            "upper_index": 2,
+            "upper_probability": 0.3245070422535211,
+            "support": [
+              0.0,
+              0.5651041666666666
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5546875
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 8,
+            "upper_index": 2,
+            "upper_probability": 0.4687323943661972,
+            "support": [
+              0.0,
+              0.5651041666666666
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5546875
+            ]
+          }
+        }
+      },
+      "end_O2_scalar_cal_main": {
+        "utility": [
+          0.6223958333333333,
+          0.62890625,
+          0.6328125,
+          0.6328125,
+          0.6315104166666667,
+          0.6276041666666667,
+          0.6236979166666666,
+          0.5755208333333334,
+          0.32421875,
+          0.140625,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.5625,
+          0.55859375,
+          0.5520833333333334,
+          0.5559895833333334,
+          0.55078125,
+          0.5481770833333334,
+          0.53515625,
+          0.4830729166666667,
+          0.20833333333333334,
+          0.009114583333333334,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 10,
+            "upper_index": 6,
+            "upper_probability": 0.28076294277929165,
+            "support": [
+              0.0,
+              0.6328125
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6236979166666666
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 10,
+            "upper_index": 6,
+            "upper_probability": 0.44817438692098094,
+            "support": [
+              0.0,
+              0.6328125
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6236979166666666
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 10,
+            "upper_index": 6,
+            "upper_probability": 0.6155858310626704,
+            "support": [
+              0.0,
+              0.6328125
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6236979166666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 10,
+            "upper_index": 6,
+            "upper_probability": 0.22423357664233576,
+            "support": [
+              0.0,
+              0.5625
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.53515625
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 10,
+            "upper_index": 6,
+            "upper_probability": 0.3363503649635036,
+            "support": [
+              0.0,
+              0.5625
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.53515625
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 10,
+            "upper_index": 6,
+            "upper_probability": 0.4858394160583942,
+            "support": [
+              0.0,
+              0.5625
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.53515625
+            ]
+          }
+        }
+      },
+      "end_O2_scalar_cal_holdout": {
+        "utility": [
+          0.6041666666666667,
+          0.6067708333333333,
+          0.6015625,
+          0.6119791666666666,
+          0.6067708333333333,
+          0.609375,
+          0.609375,
+          0.609375,
+          0.5234375,
+          0.1875,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.6119791666666666,
+          0.6145833333333334,
+          0.6119791666666666,
+          0.6067708333333334,
+          0.6041666666666666,
+          0.5989583333333334,
+          0.59375,
+          0.5807291666666666,
+          0.4166666666666667,
+          0.033854166666666664,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 10,
+            "upper_index": 8,
+            "upper_probability": 0.322608695652174,
+            "support": [
+              0.0,
+              0.6119791666666666
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.5234375
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 10,
+            "upper_index": 8,
+            "upper_probability": 0.5452173913043478,
+            "support": [
+              0.0,
+              0.6119791666666666
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.5234375
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 10,
+            "upper_index": 8,
+            "upper_probability": 0.7678260869565218,
+            "support": [
+              0.0,
+              0.6119791666666666
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.5234375
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 10,
+            "upper_index": 8,
+            "upper_probability": 0.288,
+            "support": [
+              0.0,
+              0.6145833333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.4166666666666667
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 10,
+            "upper_index": 8,
+            "upper_probability": 0.43199999999999994,
+            "support": [
+              0.0,
+              0.6145833333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.4166666666666667
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 10,
+            "upper_index": 8,
+            "upper_probability": 0.624,
+            "support": [
+              0.0,
+              0.6145833333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.4166666666666667
+            ]
+          }
+        }
+      },
+      "end_O3_scalar_cal_main": {
+        "utility": [
+          0.6223958333333334,
+          0.6184895833333333,
+          0.6184895833333333,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.5182291666666666,
+          0.515625,
+          0.5091145833333334,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.28385674931129484,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6184895833333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.45311294765840227,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6184895833333333
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.6223691460055099,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6184895833333333
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.23570332480818412,
+            "support": [
+              0.0,
+              0.5182291666666666
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5091145833333334
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.3535549872122762,
+            "support": [
+              0.0,
+              0.5182291666666666
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5091145833333334
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.5106905370843989,
+            "support": [
+              0.0,
+              0.5182291666666666
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.5091145833333334
+            ]
+          }
+        }
+      },
+      "end_O3_scalar_cal_holdout": {
+        "utility": [
+          0.5885416666666667,
+          0.5911458333333333,
+          0.5885416666666666,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.6015625,
+          0.6041666666666666,
+          0.6067708333333334,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 3,
+            "upper_index": 1,
+            "upper_probability": 0.27146341463414647,
+            "support": [
+              0.0,
+              0.5911458333333333
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.5911458333333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 3,
+            "upper_index": 1,
+            "upper_probability": 0.4587804878048781,
+            "support": [
+              0.0,
+              0.5911458333333333
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.5911458333333333
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 3,
+            "upper_index": 1,
+            "upper_probability": 0.6460975609756099,
+            "support": [
+              0.0,
+              0.5911458333333333
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.5911458333333333
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 3,
+            "upper_index": 1,
+            "upper_probability": 0.1986206896551724,
+            "support": [
+              0.0,
+              0.6067708333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.6041666666666666
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 3,
+            "upper_index": 1,
+            "upper_probability": 0.29793103448275865,
+            "support": [
+              0.0,
+              0.6067708333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.6041666666666666
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 1,
+            "upper_probability": 0.43034482758620696,
+            "support": [
+              0.0,
+              0.6067708333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.6041666666666666
+            ]
+          }
+        }
+      },
+      "end_O4_scalar_cal_main": {
+        "utility": [
+          0.6197916666666667,
+          0.6223958333333334,
+          0.54296875,
+          0.375,
+          0.2760416666666667,
+          0.2265625,
+          0.16536458333333331,
+          0.14973958333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.5729166666666666,
+          0.5143229166666666,
+          0.32421875,
+          0.16276041666666666,
+          0.07161458333333333,
+          0.033854166666666664,
+          0.009114583333333334,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 4,
+            "upper_index": 3,
+            "upper_probability": 0.04000000000000009,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.2760416666666667,
+              0.375
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 4,
+            "upper_index": 3,
+            "upper_probability": 0.8484210526315787,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.2760416666666667,
+              0.375
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.38697674418604655,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.375,
+              0.54296875
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 4,
+            "upper_index": 3,
+            "upper_probability": 0.5308571428571429,
+            "support": [
+              0.0,
+              0.5729166666666666
+            ],
+            "chosen_calibration_values": [
+              0.07161458333333333,
+              0.16276041666666666
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.1067741935483871,
+            "support": [
+              0.0,
+              0.5729166666666666
+            ],
+            "chosen_calibration_values": [
+              0.16276041666666666,
+              0.32421875
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.6022580645161291,
+            "support": [
+              0.0,
+              0.5729166666666666
+            ],
+            "chosen_calibration_values": [
+              0.16276041666666666,
+              0.32421875
+            ]
+          }
+        }
+      },
+      "end_O4_scalar_cal_holdout": {
+        "utility": [
+          0.59375,
+          0.6197916666666666,
+          0.5989583333333334,
+          0.44531250000000006,
+          0.3619791666666667,
+          0.3020833333333333,
+          0.25,
+          0.17708333333333334,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.5989583333333334,
+          0.5703125,
+          0.3307291666666667,
+          0.21875,
+          0.17708333333333334,
+          0.13020833333333334,
+          0.0546875,
+          0.018229166666666668,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 6,
+            "upper_index": 2,
+            "upper_probability": 0.0859701492537314,
+            "support": [
+              0.0,
+              0.6197916666666666
+            ],
+            "chosen_calibration_values": [
+              0.25,
+              0.5989583333333334
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 6,
+            "upper_index": 2,
+            "upper_probability": 0.31522388059701484,
+            "support": [
+              0.0,
+              0.6197916666666666
+            ],
+            "chosen_calibration_values": [
+              0.25,
+              0.5989583333333334
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 6,
+            "upper_index": 2,
+            "upper_probability": 0.5444776119402984,
+            "support": [
+              0.0,
+              0.6197916666666666
+            ],
+            "chosen_calibration_values": [
+              0.25,
+              0.5989583333333334
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 6,
+            "upper_index": 2,
+            "upper_probability": 0.23660377358490564,
+            "support": [
+              0.0,
+              0.5989583333333334
+            ],
+            "chosen_calibration_values": [
+              0.0546875,
+              0.3307291666666667
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 6,
+            "upper_index": 2,
+            "upper_probability": 0.4539622641509433,
+            "support": [
+              0.0,
+              0.5989583333333334
+            ],
+            "chosen_calibration_values": [
+              0.0546875,
+              0.3307291666666667
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 6,
+            "upper_index": 2,
+            "upper_probability": 0.7437735849056604,
+            "support": [
+              0.0,
+              0.5989583333333334
+            ],
+            "chosen_calibration_values": [
+              0.0546875,
+              0.3307291666666667
+            ]
+          }
+        }
+      },
+      "end_O4_cap_cal_main": {
+        "utility": [
+          0.14583333333333334,
+          0.15364583333333334,
+          0.2109375,
+          0.26953125,
+          0.328125,
+          0.40625,
+          0.45442708333333337,
+          0.5416666666666666,
+          0.5963541666666666,
+          0.6223958333333334,
+          0.6197916666666667,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.0,
+          0.0078125,
+          0.037760416666666664,
+          0.08984375,
+          0.15234375,
+          0.20442708333333334,
+          0.2565104166666667,
+          0.3216145833333333,
+          0.3828125,
+          0.5625,
+          0.5729166666666666,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 2,
+            "upper_index": 5,
+            "upper_probability": 0.35360000000000014,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.2109375,
+              0.40625
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 2,
+            "upper_index": 5,
+            "upper_probability": 0.7631999999999999,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.2109375,
+              0.40625
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 5,
+            "upper_index": 7,
+            "upper_probability": 0.2492307692307693,
+            "support": [
+              0.0,
+              0.6223958333333334
+            ],
+            "chosen_calibration_values": [
+              0.40625,
+              0.5416666666666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 2,
+            "upper_index": 5,
+            "upper_probability": 0.4934375,
+            "support": [
+              0.0,
+              0.5729166666666666
+            ],
+            "chosen_calibration_values": [
+              0.037760416666666664,
+              0.20442708333333334
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 2,
+            "upper_index": 5,
+            "upper_probability": 0.8534375,
+            "support": [
+              0.0,
+              0.5729166666666666
+            ],
+            "chosen_calibration_values": [
+              0.037760416666666664,
+              0.20442708333333334
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 5,
+            "upper_index": 7,
+            "upper_probability": 0.4742222222222223,
+            "support": [
+              0.0,
+              0.5729166666666666
+            ],
+            "chosen_calibration_values": [
+              0.20442708333333334,
+              0.3216145833333333
+            ]
+          }
+        }
+      },
+      "end_O4_cap_cal_holdout": {
+        "utility": [
+          0.17708333333333334,
+          0.22135416666666666,
+          0.3125,
+          0.34635416666666663,
+          0.4322916666666667,
+          0.5130208333333333,
+          0.5260416666666666,
+          0.5598958333333334,
+          0.6015625,
+          0.59375,
+          0.59375,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.0078125,
+          0.052083333333333336,
+          0.1171875,
+          0.15364583333333334,
+          0.21614583333333334,
+          0.2552083333333333,
+          0.3125,
+          0.3723958333333333,
+          0.4791666666666667,
+          0.59375,
+          0.5989583333333334,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 0,
+            "upper_index": 5,
+            "upper_probability": 0.306356589147287,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.17708333333333334,
+              0.5130208333333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 0,
+            "upper_index": 5,
+            "upper_probability": 0.5444961240310079,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.17708333333333334,
+              0.5130208333333333
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 0,
+            "upper_index": 5,
+            "upper_probability": 0.782635658914729,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.17708333333333334,
+              0.5130208333333333
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 0,
+            "upper_index": 5,
+            "upper_probability": 0.4534736842105263,
+            "support": [
+              0.0,
+              0.5989583333333334
+            ],
+            "chosen_calibration_values": [
+              0.0078125,
+              0.2552083333333333
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 0,
+            "upper_index": 5,
+            "upper_probability": 0.6960000000000001,
+            "support": [
+              0.0,
+              0.5989583333333334
+            ],
+            "chosen_calibration_values": [
+              0.0078125,
+              0.2552083333333333
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 5,
+            "upper_index": 7,
+            "upper_probability": 0.04088888888888912,
+            "support": [
+              0.0,
+              0.5989583333333334
+            ],
+            "chosen_calibration_values": [
+              0.2552083333333333,
+              0.3723958333333333
+            ]
+          }
+        }
+      },
+      "end_O5_cap_cal_main": {
+        "utility": [
+          0.14583333333333334,
+          0.14583333333333334,
+          0.15625,
+          0.171875,
+          0.20833333333333331,
+          0.28125,
+          0.38671875,
+          0.5130208333333334,
+          0.5846354166666666,
+          0.6223958333333333,
+          0.6145833333333334,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.0,
+          0.0,
+          0.0,
+          0.01171875,
+          0.057291666666666664,
+          0.10807291666666667,
+          0.19270833333333334,
+          0.2903645833333333,
+          0.3971354166666667,
+          0.5690104166666666,
+          0.5794270833333334,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.3169465648854962,
+            "support": [
+              0.0,
+              0.6223958333333333
+            ],
+            "chosen_calibration_values": [
+              0.171875,
+              0.5130208333333334
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.5514503816793892,
+            "support": [
+              0.0,
+              0.6223958333333333
+            ],
+            "chosen_calibration_values": [
+              0.171875,
+              0.5130208333333334
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.7859541984732824,
+            "support": [
+              0.0,
+              0.6223958333333333
+            ],
+            "chosen_calibration_values": [
+              0.171875,
+              0.5130208333333334
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.3885981308411215,
+            "support": [
+              0.0,
+              0.5794270833333334
+            ],
+            "chosen_calibration_values": [
+              0.01171875,
+              0.2903645833333333
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.6039252336448598,
+            "support": [
+              0.0,
+              0.5794270833333334
+            ],
+            "chosen_calibration_values": [
+              0.01171875,
+              0.2903645833333333
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.8910280373831777,
+            "support": [
+              0.0,
+              0.5794270833333334
+            ],
+            "chosen_calibration_values": [
+              0.01171875,
+              0.2903645833333333
+            ]
+          }
+        }
+      },
+      "end_O5_cap_cal_holdout": {
+        "utility": [
+          0.1640625,
+          0.1640625,
+          0.18229166666666666,
+          0.19791666666666669,
+          0.2421875,
+          0.3645833333333333,
+          0.4322916666666667,
+          0.5338541666666666,
+          0.59375,
+          0.6119791666666667,
+          0.6041666666666666,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.0,
+          0.0,
+          0.005208333333333333,
+          0.052083333333333336,
+          0.10416666666666667,
+          0.171875,
+          0.2682291666666667,
+          0.3671875,
+          0.4375,
+          0.5989583333333334,
+          0.6015625,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 2,
+            "upper_index": 5,
+            "upper_probability": 0.5360000000000003,
+            "support": [
+              0.0,
+              0.6119791666666667
+            ],
+            "chosen_calibration_values": [
+              0.18229166666666666,
+              0.3645833333333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 2,
+            "upper_index": 5,
+            "upper_probability": 0.9748571428571429,
+            "support": [
+              0.0,
+              0.6119791666666667
+            ],
+            "chosen_calibration_values": [
+              0.18229166666666666,
+              0.3645833333333333
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 5,
+            "upper_index": 7,
+            "upper_probability": 0.4455384615384617,
+            "support": [
+              0.0,
+              0.6119791666666667
+            ],
+            "chosen_calibration_values": [
+              0.3645833333333333,
+              0.5338541666666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 2,
+            "upper_index": 5,
+            "upper_probability": 0.6887500000000001,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.005208333333333333,
+              0.171875
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 5,
+            "upper_index": 7,
+            "upper_probability": 0.04159999999999996,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.171875,
+              0.3671875
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 5,
+            "upper_index": 7,
+            "upper_probability": 0.45120000000000005,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.171875,
+              0.3671875
+            ]
+          }
+        }
+      },
+      "end_O5_upper_cal_main": {
+        "utility": [
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14973958333333334,
+          0.15885416666666666,
+          0.18359375,
+          0.2578125,
+          0.3502604166666667,
+          0.47786458333333337,
+          0.5690104166666667,
+          0.6315104166666666,
+          0.6145833333333334,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.0,
+          0.0,
+          0.0,
+          0.00390625,
+          0.036458333333333336,
+          0.07161458333333333,
+          0.15494791666666666,
+          0.2721354166666667,
+          0.3541666666666667,
+          0.5455729166666666,
+          0.5794270833333334,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 5,
+            "upper_index": 6,
+            "upper_probability": 0.24000000000000024,
+            "support": [
+              0.0,
+              0.6315104166666666
+            ],
+            "chosen_calibration_values": [
+              0.2578125,
+              0.3502604166666667
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 6,
+            "upper_index": 8,
+            "upper_probability": 0.04452380952380937,
+            "support": [
+              0.0,
+              0.6315104166666666
+            ],
+            "chosen_calibration_values": [
+              0.3502604166666667,
+              0.5690104166666667
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 6,
+            "upper_index": 8,
+            "upper_probability": 0.41023809523809507,
+            "support": [
+              0.0,
+              0.6315104166666666
+            ],
+            "chosen_calibration_values": [
+              0.3502604166666667,
+              0.5690104166666667
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 5,
+            "upper_index": 6,
+            "upper_probability": 0.5806250000000001,
+            "support": [
+              0.0,
+              0.5794270833333334
+            ],
+            "chosen_calibration_values": [
+              0.07161458333333333,
+              0.15494791666666666
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 6,
+            "upper_index": 8,
+            "upper_probability": 0.1257516339869281,
+            "support": [
+              0.0,
+              0.5794270833333334
+            ],
+            "chosen_calibration_values": [
+              0.15494791666666666,
+              0.3541666666666667
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 6,
+            "upper_index": 8,
+            "upper_probability": 0.5273202614379086,
+            "support": [
+              0.0,
+              0.5794270833333334
+            ],
+            "chosen_calibration_values": [
+              0.15494791666666666,
+              0.3541666666666667
+            ]
+          }
+        }
+      },
+      "end_O5_upper_cal_holdout": {
+        "utility": [
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.203125,
+          0.22395833333333334,
+          0.3203125,
+          0.38802083333333337,
+          0.5208333333333333,
+          0.5989583333333334,
+          0.6067708333333334,
+          0.6041666666666666,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.0,
+          0.0,
+          0.0,
+          0.028645833333333332,
+          0.0703125,
+          0.13541666666666666,
+          0.20052083333333334,
+          0.3098958333333333,
+          0.4244791666666667,
+          0.5885416666666666,
+          0.6015625,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.24196721311475425,
+            "support": [
+              0.0,
+              0.6067708333333334
+            ],
+            "chosen_calibration_values": [
+              0.203125,
+              0.5208333333333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.49377049180327875,
+            "support": [
+              0.0,
+              0.6067708333333334
+            ],
+            "chosen_calibration_values": [
+              0.203125,
+              0.5208333333333333
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.7455737704918035,
+            "support": [
+              0.0,
+              0.6067708333333334
+            ],
+            "chosen_calibration_values": [
+              0.203125,
+              0.5208333333333333
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.32481481481481483,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.028645833333333332,
+              0.3098958333333333
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.538148148148148,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.028645833333333332,
+              0.3098958333333333
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 7,
+            "upper_probability": 0.8225925925925925,
+            "support": [
+              0.0,
+              0.6015625
+            ],
+            "chosen_calibration_values": [
+              0.028645833333333332,
+              0.3098958333333333
+            ]
+          }
+        }
+      },
+      "end_ridge_scalar_cal_main": {
+        "utility": [
+          0.6236979166666667,
+          0.6263020833333334,
+          0.6106770833333334,
+          0.4283854166666667,
+          0.22786458333333331,
+          0.1640625,
+          0.14713541666666666,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.57421875,
+          0.5013020833333334,
+          0.375,
+          0.17838541666666666,
+          0.037760416666666664,
+          0.0026041666666666665,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 4,
+            "upper_index": 3,
+            "upper_probability": 0.2600000000000002,
+            "support": [
+              0.0,
+              0.6263020833333334
+            ],
+            "chosen_calibration_values": [
+              0.22786458333333331,
+              0.4283854166666667
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 4,
+            "upper_index": 3,
+            "upper_probability": 0.6589610389610389,
+            "support": [
+              0.0,
+              0.6263020833333334
+            ],
+            "chosen_calibration_values": [
+              0.22786458333333331,
+              0.4283854166666667
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.06371428571428561,
+            "support": [
+              0.0,
+              0.6263020833333334
+            ],
+            "chosen_calibration_values": [
+              0.4283854166666667,
+              0.6106770833333334
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 4,
+            "upper_index": 3,
+            "upper_probability": 0.5848148148148149,
+            "support": [
+              0.0,
+              0.57421875
+            ],
+            "chosen_calibration_values": [
+              0.037760416666666664,
+              0.17838541666666666
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.008211920529801338,
+            "support": [
+              0.0,
+              0.57421875
+            ],
+            "chosen_calibration_values": [
+              0.17838541666666666,
+              0.375
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.41509933774834445,
+            "support": [
+              0.0,
+              0.57421875
+            ],
+            "chosen_calibration_values": [
+              0.17838541666666666,
+              0.375
+            ]
+          }
+        }
+      },
+      "end_ridge_scalar_cal_holdout": {
+        "utility": [
+          0.6015625,
+          0.6067708333333334,
+          0.671875,
+          0.53125,
+          0.3255208333333333,
+          0.2265625,
+          0.171875,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.5651041666666666,
+          0.5703125,
+          0.3619791666666667,
+          0.23697916666666666,
+          0.10677083333333333,
+          0.036458333333333336,
+          0.005208333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.17538461538461547,
+            "support": [
+              0.0,
+              0.671875
+            ],
+            "chosen_calibration_values": [
+              0.2265625,
+              0.53125
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.4379487179487179,
+            "support": [
+              0.0,
+              0.671875
+            ],
+            "chosen_calibration_values": [
+              0.2265625,
+              0.53125
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.7005128205128205,
+            "support": [
+              0.0,
+              0.671875
+            ],
+            "chosen_calibration_values": [
+              0.2265625,
+              0.53125
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.4166233766233766,
+            "support": [
+              0.0,
+              0.5703125
+            ],
+            "chosen_calibration_values": [
+              0.036458333333333336,
+              0.23697916666666666
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.7158441558441558,
+            "support": [
+              0.0,
+              0.5703125
+            ],
+            "chosen_calibration_values": [
+              0.036458333333333336,
+              0.23697916666666666
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.18416666666666678,
+            "support": [
+              0.0,
+              0.5703125
+            ],
+            "chosen_calibration_values": [
+              0.23697916666666666,
+              0.3619791666666667
+            ]
+          }
+        }
+      },
+      "oracle_proxy_cal_main": {
+        "utility": [
+          0.6341145833333333,
+          0.6471354166666666,
+          0.6471354166666667,
+          0.6484375,
+          0.6536458333333334,
+          0.6588541666666667,
+          0.6536458333333334,
+          0.6393229166666666,
+          0.53125,
+          0.2565104166666667,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.5442708333333334,
+          0.5260416666666666,
+          0.5286458333333334,
+          0.5260416666666666,
+          0.5260416666666666,
+          0.5260416666666666,
+          0.5221354166666666,
+          0.4947916666666667,
+          0.3958333333333333,
+          0.1484375,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 10,
+            "upper_index": 7,
+            "upper_probability": 0.2718733509234829,
+            "support": [
+              0.0,
+              0.6588541666666667
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6393229166666666
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 10,
+            "upper_index": 7,
+            "upper_probability": 0.4339841688654354,
+            "support": [
+              0.0,
+              0.6588541666666667
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6393229166666666
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 10,
+            "upper_index": 7,
+            "upper_probability": 0.596094986807388,
+            "support": [
+              0.0,
+              0.6588541666666667
+            ],
+            "chosen_calibration_values": [
+              0.14583333333333334,
+              0.6393229166666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 10,
+            "upper_index": 7,
+            "upper_probability": 0.24252631578947367,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.4947916666666667
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 10,
+            "upper_index": 7,
+            "upper_probability": 0.3637894736842105,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.4947916666666667
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 10,
+            "upper_index": 7,
+            "upper_probability": 0.5254736842105263,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.4947916666666667
+            ]
+          }
+        }
+      },
+      "oracle_proxy_cal_holdout": {
+        "utility": [
+          0.6171875,
+          0.6302083333333334,
+          0.6197916666666667,
+          0.6380208333333333,
+          0.6354166666666666,
+          0.6276041666666667,
+          0.625,
+          0.6119791666666666,
+          0.5104166666666667,
+          0.2994791666666667,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.5911458333333334,
+          0.5833333333333334,
+          0.5677083333333334,
+          0.5572916666666666,
+          0.5572916666666666,
+          0.5572916666666666,
+          0.5520833333333334,
+          0.515625,
+          0.4192708333333333,
+          0.14322916666666666,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 10,
+            "upper_index": 9,
+            "upper_probability": 0.8561538461538463,
+            "support": [
+              0.0,
+              0.6380208333333333
+            ],
+            "chosen_calibration_values": [
+              0.1640625,
+              0.2994791666666667
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 9,
+            "upper_index": 7,
+            "upper_probability": 0.1936666666666666,
+            "support": [
+              0.0,
+              0.6380208333333333
+            ],
+            "chosen_calibration_values": [
+              0.2994791666666667,
+              0.6119791666666666
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 9,
+            "upper_index": 7,
+            "upper_probability": 0.4496666666666667,
+            "support": [
+              0.0,
+              0.6380208333333333
+            ],
+            "chosen_calibration_values": [
+              0.2994791666666667,
+              0.6119791666666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 10,
+            "upper_index": 9,
+            "upper_probability": 0.8378181818181818,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.0,
+              0.14322916666666666
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 9,
+            "upper_index": 7,
+            "upper_probability": 0.09874125874125873,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.14322916666666666,
+              0.515625
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 9,
+            "upper_index": 7,
+            "upper_probability": 0.3135664335664336,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.14322916666666666,
+              0.515625
+            ]
+          }
+        }
+      },
+      "oracle_verified_cal_main": {
+        "utility": [
+          0.6341145833333333,
+          0.6640625,
+          0.6302083333333334,
+          0.5755208333333334,
+          0.43619791666666663,
+          0.3567708333333333,
+          0.26041666666666663,
+          0.19791666666666669,
+          0.15234375,
+          0.14583333333333334,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.5442708333333334,
+          0.41796875,
+          0.3177083333333333,
+          0.23177083333333334,
+          0.15234375,
+          0.09895833333333333,
+          0.049479166666666664,
+          0.018229166666666668,
+          0.0013020833333333333,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 6,
+            "upper_index": 5,
+            "upper_probability": 0.20324324324324386,
+            "support": [
+              0.0,
+              0.6640625
+            ],
+            "chosen_calibration_values": [
+              0.26041666666666663,
+              0.3567708333333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.014761904761904782,
+            "support": [
+              0.0,
+              0.6640625
+            ],
+            "chosen_calibration_values": [
+              0.3567708333333333,
+              0.5755208333333334
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.38047619047619047,
+            "support": [
+              0.0,
+              0.6640625
+            ],
+            "chosen_calibration_values": [
+              0.3567708333333333,
+              0.5755208333333334
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.15843137254901962,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.09895833333333333,
+              0.23177083333333334
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 5,
+            "upper_index": 3,
+            "upper_probability": 0.6101960784313726,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.09895833333333333,
+              0.23177083333333334
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 3,
+            "upper_index": 2,
+            "upper_probability": 0.3284848484848486,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.23177083333333334,
+              0.3177083333333333
+            ]
+          }
+        }
+      },
+      "oracle_verified_cal_holdout": {
+        "utility": [
+          0.6171875,
+          0.6588541666666667,
+          0.6354166666666666,
+          0.53125,
+          0.42447916666666663,
+          0.34375,
+          0.2526041666666667,
+          0.20572916666666666,
+          0.171875,
+          0.1640625,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.5911458333333334,
+          0.4557291666666667,
+          0.2760416666666667,
+          0.19791666666666666,
+          0.11197916666666667,
+          0.06510416666666667,
+          0.033854166666666664,
+          0.005208333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 7,
+            "upper_index": 5,
+            "upper_probability": 0.5381132075471701,
+            "support": [
+              0.0,
+              0.6588541666666667
+            ],
+            "chosen_calibration_values": [
+              0.20572916666666666,
+              0.34375
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 5,
+            "upper_index": 4,
+            "upper_probability": 0.20129032258064508,
+            "support": [
+              0.0,
+              0.6588541666666667
+            ],
+            "chosen_calibration_values": [
+              0.34375,
+              0.42447916666666663
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 4,
+            "upper_index": 2,
+            "upper_probability": 0.07358024691358044,
+            "support": [
+              0.0,
+              0.6588541666666667
+            ],
+            "chosen_calibration_values": [
+              0.42447916666666663,
+              0.6354166666666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 4,
+            "upper_index": 2,
+            "upper_probability": 0.048888888888888836,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.11197916666666667,
+              0.2760416666666667
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 4,
+            "upper_index": 2,
+            "upper_probability": 0.41460317460317453,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.11197916666666667,
+              0.2760416666666667
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 4,
+            "upper_index": 2,
+            "upper_probability": 0.9022222222222221,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.11197916666666667,
+              0.2760416666666667
+            ]
+          }
+        }
+      },
+      "oracle_constrained_cal_main": {
+        "utility": [
+          0.15364583333333334,
+          0.18880208333333334,
+          0.24218749999999997,
+          0.31901041666666663,
+          0.4114583333333333,
+          0.5403645833333333,
+          0.6041666666666666,
+          0.6315104166666666,
+          0.6536458333333334,
+          0.6302083333333334,
+          0.6341145833333333,
+          0.14583333333333334,
+          0.0
+        ],
+        "risk": [
+          0.0013020833333333333,
+          0.018229166666666668,
+          0.052083333333333336,
+          0.10677083333333333,
+          0.14973958333333334,
+          0.203125,
+          0.2721354166666667,
+          0.3346354166666667,
+          0.4166666666666667,
+          0.5169270833333334,
+          0.5442708333333334,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 1,
+            "upper_index": 5,
+            "upper_probability": 0.25940740740740753,
+            "support": [
+              0.0,
+              0.6536458333333334
+            ],
+            "chosen_calibration_values": [
+              0.18880208333333334,
+              0.5403645833333333
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 1,
+            "upper_index": 5,
+            "upper_probability": 0.48696296296296304,
+            "support": [
+              0.0,
+              0.6536458333333334
+            ],
+            "chosen_calibration_values": [
+              0.18880208333333334,
+              0.5403645833333333
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 1,
+            "upper_index": 5,
+            "upper_probability": 0.7145185185185188,
+            "support": [
+              0.0,
+              0.6536458333333334
+            ],
+            "chosen_calibration_values": [
+              0.18880208333333334,
+              0.5403645833333333
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 1,
+            "upper_index": 5,
+            "upper_probability": 0.5504225352112675,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.018229166666666668,
+              0.203125
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 1,
+            "upper_index": 5,
+            "upper_probability": 0.8749295774647887,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.018229166666666668,
+              0.203125
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 5,
+            "upper_index": 6,
+            "upper_probability": 0.8241509433962263,
+            "support": [
+              0.0,
+              0.5442708333333334
+            ],
+            "chosen_calibration_values": [
+              0.203125,
+              0.2721354166666667
+            ]
+          }
+        }
+      },
+      "oracle_constrained_cal_holdout": {
+        "utility": [
+          0.16927083333333334,
+          0.22135416666666669,
+          0.2578125,
+          0.328125,
+          0.4296875,
+          0.49479166666666663,
+          0.5494791666666666,
+          0.5963541666666667,
+          0.6119791666666666,
+          0.6197916666666667,
+          0.6171875,
+          0.1640625,
+          0.0
+        ],
+        "risk": [
+          0.0,
+          0.0078125,
+          0.036458333333333336,
+          0.078125,
+          0.11979166666666667,
+          0.18489583333333334,
+          0.22395833333333334,
+          0.3203125,
+          0.3984375,
+          0.5442708333333334,
+          0.5911458333333334,
+          0.0,
+          0.0
+        ],
+        "points": {
+          "0.28": {
+            "reachable": true,
+            "target": 0.28,
+            "lower_index": 1,
+            "upper_index": 4,
+            "upper_probability": 0.2815000000000001,
+            "support": [
+              0.0,
+              0.6197916666666667
+            ],
+            "chosen_calibration_values": [
+              0.22135416666666669,
+              0.4296875
+            ]
+          },
+          "0.36": {
+            "reachable": true,
+            "target": 0.36,
+            "lower_index": 1,
+            "upper_index": 4,
+            "upper_probability": 0.6654999999999999,
+            "support": [
+              0.0,
+              0.6197916666666667
+            ],
+            "chosen_calibration_values": [
+              0.22135416666666669,
+              0.4296875
+            ]
+          },
+          "0.44": {
+            "reachable": true,
+            "target": 0.44,
+            "lower_index": 4,
+            "upper_index": 6,
+            "upper_probability": 0.08608695652173917,
+            "support": [
+              0.0,
+              0.6197916666666667
+            ],
+            "chosen_calibration_values": [
+              0.4296875,
+              0.5494791666666666
+            ]
+          }
+        },
+        "risk_points": {
+          "0.12": {
+            "reachable": true,
+            "target": 0.12,
+            "lower_index": 4,
+            "upper_index": 6,
+            "upper_probability": 0.001999999999999913,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.11979166666666667,
+              0.22395833333333334
+            ]
+          },
+          "0.18": {
+            "reachable": true,
+            "target": 0.18,
+            "lower_index": 4,
+            "upper_index": 6,
+            "upper_probability": 0.5779999999999998,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.11979166666666667,
+              0.22395833333333334
+            ]
+          },
+          "0.26": {
+            "reachable": true,
+            "target": 0.26,
+            "lower_index": 6,
+            "upper_index": 7,
+            "upper_probability": 0.37405405405405406,
+            "support": [
+              0.0,
+              0.5911458333333334
+            ],
+            "chosen_calibration_values": [
+              0.22395833333333334,
+              0.3203125
+            ]
+          }
+        }
+      }
+    },
+    "policies": {
+      "end_O1_scalar": [
+        "scalar=0",
+        "scalar=0.5",
+        "scalar=1",
+        "scalar=1.5",
+        "scalar=1.9",
+        "scalar=2.25",
+        "scalar=2.75",
+        "scalar=3.5",
+        "scalar=5",
+        "scalar=8",
+        "default",
+        "abstain"
+      ],
+      "end_O2_scalar": [
+        "scalar=0",
+        "scalar=0.5",
+        "scalar=1",
+        "scalar=1.5",
+        "scalar=1.9",
+        "scalar=2.25",
+        "scalar=2.75",
+        "scalar=3.5",
+        "scalar=5",
+        "scalar=8",
+        "default",
+        "abstain"
+      ],
+      "end_O3_scalar": [
+        "scalar=0",
+        "scalar=0.5",
+        "scalar=1",
+        "scalar=1.5",
+        "scalar=1.9",
+        "scalar=2.25",
+        "scalar=2.75",
+        "scalar=3.5",
+        "scalar=5",
+        "scalar=8",
+        "default",
+        "abstain"
+      ],
+      "end_O4_scalar": [
+        "scalar=0",
+        "scalar=0.5",
+        "scalar=1",
+        "scalar=1.5",
+        "scalar=1.9",
+        "scalar=2.25",
+        "scalar=2.75",
+        "scalar=3.5",
+        "scalar=5",
+        "scalar=8",
+        "default",
+        "abstain"
+      ],
+      "end_O4_cap": [
+        "cap=0.07",
+        "cap=0.1",
+        "cap=0.14",
+        "cap=0.18",
+        "cap=0.23",
+        "cap=0.29",
+        "cap=0.35",
+        "cap=0.44",
+        "cap=0.56",
+        "cap=0.75",
+        "cap=1",
+        "default",
+        "abstain"
+      ],
+      "end_O5_cap": [
+        "cap=0.07",
+        "cap=0.1",
+        "cap=0.14",
+        "cap=0.18",
+        "cap=0.23",
+        "cap=0.29",
+        "cap=0.35",
+        "cap=0.44",
+        "cap=0.56",
+        "cap=0.75",
+        "cap=1",
+        "default",
+        "abstain"
+      ],
+      "end_O5_upper": [
+        "upper=0.07",
+        "upper=0.1",
+        "upper=0.14",
+        "upper=0.18",
+        "upper=0.23",
+        "upper=0.29",
+        "upper=0.35",
+        "upper=0.44",
+        "upper=0.56",
+        "upper=0.75",
+        "upper=1",
+        "default",
+        "abstain"
+      ],
+      "end_ridge_scalar": [
+        "scalar=0",
+        "scalar=0.5",
+        "scalar=1",
+        "scalar=1.5",
+        "scalar=1.9",
+        "scalar=2.25",
+        "scalar=2.75",
+        "scalar=3.5",
+        "scalar=5",
+        "scalar=8",
+        "default",
+        "abstain"
+      ],
+      "oracle_proxy": [
+        "scalar=0",
+        "scalar=0.5",
+        "scalar=1",
+        "scalar=1.5",
+        "scalar=1.9",
+        "scalar=2.25",
+        "scalar=2.75",
+        "scalar=3.5",
+        "scalar=5",
+        "scalar=8",
+        "default",
+        "abstain"
+      ],
+      "oracle_verified": [
+        "scalar=0",
+        "scalar=0.5",
+        "scalar=1",
+        "scalar=1.5",
+        "scalar=1.9",
+        "scalar=2.25",
+        "scalar=2.75",
+        "scalar=3.5",
+        "scalar=5",
+        "scalar=8",
+        "default",
+        "abstain"
+      ],
+      "oracle_constrained": [
+        "cap=0.07",
+        "cap=0.1",
+        "cap=0.14",
+        "cap=0.18",
+        "cap=0.23",
+        "cap=0.29",
+        "cap=0.35",
+        "cap=0.44",
+        "cap=0.56",
+        "cap=0.75",
+        "cap=1",
+        "default",
+        "abstain"
+      ]
+    }
+  },
+  "initial_audit_seed": 5205151,
+  "seed": 5103500,
+  "terminal": {
+    "shared_O0": {
+      "state_sha256": [
+        "c07dc6357d157b7d62d73873d63fb139da8a80b05507c42394dd113c5d3dc9dc"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "shared_O1": {
+      "state_sha256": [
+        "cbdd32f6861bc1bccf2e497d4fa5ca03e8d39d3b9a59887e07dcd7a206c6448d"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "shared_O2": {
+      "state_sha256": [
+        "f00ae25aa65f2cabdc9d705a44d5f5725962c35d371d4c601e842ae8432632b7"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "shared_O3": {
+      "state_sha256": [
+        "d906153e4d800d118f2e6a777b44c7639c2f65b6f58ab1b3141599ff3de1d2df"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 9216,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 480,
+        "nuisance_state_sha256": [
+          "a0d00f8ff3132b82df32e176cd5d9cd015c1336e2441004ddb03c9e9f7522a7a",
+          "1288857d80f0b3953bece811f00c89305ff0cbc72dfabe488ead83aac1431b6a",
+          "43b4108b79ecaa3f6905ba821b1997b7a4d3d7cd2e9091f427b60b5cfc3defc4"
+        ]
+      }
+    },
+    "shared_O4": {
+      "state_sha256": [
+        "1c261136e344bc684c8251f581b085ef353a9290f8129628c3db290e62f8b916"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 9216,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "shared_O5": {
+      "state_sha256": [
+        "12764bc70f9833afa685e0c2f79669dc87212ef23bbda2917bd2297c6059d73e",
+        "fdb13449d02e45e69b48c2eb2f178e48ac18961bf3731c6d6fde5223cfe6dcc3",
+        "20222c6309cbe983668be2b1a89667faae64e7b21c81d94a8336fded6314e063"
+      ],
+      "updates": 1536,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 458,
+        "sample_draws": 15360,
+        "updates": 120,
+        "emission_fit_labels": 154,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "shared_ridge": {
+      "state_sha256": [
+        "f91a140967a3d135267313b4b1c23a888705db978482f3f79b408a34c68d777e"
+      ],
+      "updates": 0,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 9216,
+        "sample_draws": 0,
+        "updates": 0
+      }
+    },
+    "end_O0": {
+      "state_sha256": [
+        "413c7884dd6395ac4598c3af8200283f75ae2217434e0b7f2f161e118a082ed0"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "end_O1": {
+      "state_sha256": [
+        "98cc69bda4905f6b98e7ffbf6a803534f7a14bafaab24af30a1c3a2ffdda3c56"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "end_O2": {
+      "state_sha256": [
+        "a8384f21a40ff2a8fadd2fad52e03df2e9be2af73c15566f02c632b1e74b9b5e"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "end_O3": {
+      "state_sha256": [
+        "b458dfd183d44c90fcb313a8efb2c9019cec55b3250ee81f26144f1f7e574660"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 9216,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 480,
+        "nuisance_state_sha256": [
+          "a0d00f8ff3132b82df32e176cd5d9cd015c1336e2441004ddb03c9e9f7522a7a",
+          "1288857d80f0b3953bece811f00c89305ff0cbc72dfabe488ead83aac1431b6a",
+          "43b4108b79ecaa3f6905ba821b1997b7a4d3d7cd2e9091f427b60b5cfc3defc4"
+        ]
+      }
+    },
+    "end_O4": {
+      "state_sha256": [
+        "a4162712f5d4570cebf37cfdae70bba917a34d43638f3d345b39a0e06aff4c35"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 9216,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "end_O5": {
+      "state_sha256": [
+        "231f6e2c868ed2078522e209d17c3f97768e91a73d073d5fc1ada830f093f688",
+        "18b6423c22a030a081e207ec25194fa7d788157cfd6cf21dc467b91a0ebf18b4",
+        "3f92f8c5cbadc9ea0cfdbcb5103614a668f5e9aef9f4c20e36bbb995b5d9ab54"
+      ],
+      "updates": 1536,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 458,
+        "sample_draws": 15360,
+        "updates": 120,
+        "emission_fit_labels": 154,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "end_ridge": {
+      "state_sha256": [
+        "7381d6b117e7d20fc4bf11ca3a46a08b46992b13c74e4e97275ea17ca2dd8e94"
+      ],
+      "updates": 0,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 9216,
+        "sample_draws": 0,
+        "updates": 0
+      }
+    },
+    "cross_O1_from_O2": {
+      "state_sha256": [
+        "a7d7c19afb7e55eaf453accea3be0118fb4cb0b57896d67c88362a0a0421b2d8"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "cross_O2_from_O1": {
+      "state_sha256": [
+        "e3d5424e7647a85562f81e32ce2e6d0fc937731d67c8163826f9cd8d932dc94d"
+      ],
+      "updates": 512,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 0,
+        "sample_draws": 5120,
+        "updates": 40,
+        "emission_fit_labels": 0,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    },
+    "cross_O5_from_O1": {
+      "state_sha256": [
+        "7c6fb9d8a9ac794d662b02f52e83e690d16ab66ea91dddbef105c0a35fa581e9",
+        "e7eaa18238c35ee10c58b01bd7a28bb41ee72f6deeddcddbeb034e1f12c4af10",
+        "23020098846117bc94623a2d2d91065f2adb5c1a55cb55707682ea581d7190bc"
+      ],
+      "updates": 1536,
+      "last_fit": {
+        "unique_rows": 9216,
+        "audit_labels": 458,
+        "sample_draws": 15360,
+        "updates": 120,
+        "emission_fit_labels": 154,
+        "initial_nuisance_updates": 0,
+        "nuisance_state_sha256": []
+      }
+    }
+  },
+  "calibration_label_vectors": {
+    "cal_main": 6144,
+    "cal_holdout": 3072
+  },
+  "resources": {
+    "wall_seconds": 24.30425831500179,
+    "cpu_seconds": 24.072858472000007,
+    "peak_rss_mib": 479.68359375
+  }
+}
