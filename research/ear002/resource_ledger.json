@@ -883,5 +883,180 @@
     "peak_measured_process_rss_mib": 741.04296875,
     "metering_definition": "Process CPU includes fitted workers and study coordinators. Wall time sums named stages even where they overlap. Peak RSS is the largest measured process, not total concurrent memory.",
     "unmetered": "Repository and literature acquisition, shell inspection, initial focused tests, superseded statistics passes and draft analysis are not fully reconstructable. Historical unmetered spend remains unknown."
+  },
+  "ea007e": {
+    "cpu_research_budget": "uncapped",
+    "gpu_seconds": 0,
+    "paid_services_used": false,
+    "environment": {
+      "cpu_quota": 4,
+      "visible_cpus": 5,
+      "cgroup_ram_gib": 32,
+      "python": "3.12.14",
+      "dependencies": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "torch": "2.15.0+cpu",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "pytest": "9.2.0",
+        "ruff": "0.17.6"
+      },
+      "numeric_threads_per_process": 1,
+      "max_workers": 3
+    },
+    "units": {
+      "development_criticism": {
+        "wall_seconds": 0.9284649399996852,
+        "cpu_seconds": 0.9281069739999999,
+        "peak_rss_mib": 321.51953125
+      },
+      "development_cube": {
+        "wall_seconds": 1.4176219210003183,
+        "cpu_seconds": 1.4156219,
+        "peak_rss_mib": 318.625
+      },
+      "development_measurement": {
+        "wall_seconds": 1.7799191399999472,
+        "cpu_seconds": 1.7750507450000002,
+        "peak_rss_mib": 315.5390625
+      },
+      "development_transfer": {
+        "wall_seconds": 3.0221413119998033,
+        "cpu_seconds": 6.0680244,
+        "peak_rss_mib": 303.44140625
+      },
+      "prospective_criticism": {
+        "wall_seconds": 7.210951335000118,
+        "cpu_seconds": 7.188254787,
+        "peak_rss_mib": 460.65234375
+      },
+      "prospective_cube": {
+        "wall_seconds": 1.9846685320003417,
+        "cpu_seconds": 1.9806668369999998,
+        "peak_rss_mib": 329.22265625
+      },
+      "prospective_measurement": {
+        "wall_seconds": 14.475713080999867,
+        "cpu_seconds": 14.449003797000001,
+        "peak_rss_mib": 316.26171875
+      },
+      "prospective_transfer": {
+        "wall_seconds": 71.30916442699981,
+        "cpu_seconds": 183.673689354,
+        "peak_rss_mib": 344.125
+      },
+      "rebuild_criticism": {
+        "wall_seconds": 6.9256782480001675,
+        "cpu_seconds": 6.696928869,
+        "peak_rss_mib": 464.2265625
+      },
+      "rebuild_cube": {
+        "wall_seconds": 1.7965979529999458,
+        "cpu_seconds": 1.7792313970000002,
+        "peak_rss_mib": 329.48046875
+      },
+      "rebuild_measurement": {
+        "wall_seconds": 13.991144469000119,
+        "cpu_seconds": 13.842368123000002,
+        "peak_rss_mib": 317.4921875
+      },
+      "rebuild_transfer": {
+        "wall_seconds": 71.44248717000028,
+        "cpu_seconds": 150.040347953,
+        "peak_rss_mib": 344.14453125
+      },
+      "access": {
+        "wall_seconds": 3.875773824999669,
+        "cpu_seconds": 3.8684149999999997,
+        "peak_rss_mib": 316.21875
+      },
+      "acquire": {
+        "wall_seconds": 7.30017127300016,
+        "cpu_seconds": 7.344601,
+        "peak_rss_mib": 332.84765625
+      },
+      "analysis": {
+        "wall_seconds": 12.286337961999834,
+        "cpu_seconds": 12.273143999999998,
+        "peak_rss_mib": 955.5703125
+      },
+      "controls": {
+        "wall_seconds": 14.231880854000337,
+        "cpu_seconds": 14.115006999999999,
+        "peak_rss_mib": 399.33203125
+      },
+      "factors": {
+        "wall_seconds": 11.018968602999848,
+        "cpu_seconds": 11.036615,
+        "peak_rss_mib": 343.828125
+      },
+      "finaltests": {
+        "wall_seconds": 30.728432200000043,
+        "cpu_seconds": 30.705288,
+        "peak_rss_mib": 457.7109375
+      },
+      "history": {
+        "wall_seconds": 13.462116539000363,
+        "cpu_seconds": 13.433812,
+        "peak_rss_mib": 308.34375
+      },
+      "plot-e-rebuilt": {
+        "wall_seconds": 2.0243985450001674,
+        "cpu_seconds": 2.018954,
+        "peak_rss_mib": 82.35546875
+      },
+      "plot-ea007e": {
+        "wall_seconds": 4.177566462999948,
+        "cpu_seconds": 4.086519,
+        "peak_rss_mib": 83.7890625
+      },
+      "suite": {
+        "wall_seconds": 31.140053248000186,
+        "cpu_seconds": 31.034018,
+        "peak_rss_mib": 456.96484375
+      },
+      "tests": {
+        "wall_seconds": 3.3841782439999406,
+        "cpu_seconds": 3.335417,
+        "peak_rss_mib": 326.62109375
+      },
+      "verify-first": {
+        "wall_seconds": 6.507358424999893,
+        "cpu_seconds": 6.526395,
+        "peak_rss_mib": 323.80078125
+      },
+      "verify": {
+        "wall_seconds": 8.79466213700016,
+        "cpu_seconds": 8.772066,
+        "peak_rss_mib": 344.73828125
+      }
+    },
+    "total_measured_cpu_core_hours": 0.14955209614888887,
+    "sum_metered_stage_wall_seconds": 345.21645084600095,
+    "peak_measured_process_rss_mib": 955.5703125,
+    "metering_definition": "Stage CPU includes transfer worker fits. Wall sums overlap. Peak process RSS excludes concurrent process aggregation. Tests and first verifier attempts included.",
+    "unmetered": "Setup, downloads, superseded pilots, first historical replay and first analysis, editing, supplementary validation secondary control reproduction and publication checks.",
+    "prospective": {
+      "VB_pool": 150,
+      "VB_Hard": 100,
+      "disclosures_per_order": [
+        12,
+        36,
+        96
+      ],
+      "independent_orders": 32,
+      "simulated_measurement_items": 184320,
+      "calibration_packets_generated": 23068672,
+      "calibration_streams_per_condition": 8192,
+      "cube_contexts": 4096,
+      "training_interactions": 153600,
+      "training_audits": 33792,
+      "training_sensor_readings": 307200,
+      "orientation_checks": 384,
+      "shared_operating_lab": 2400,
+      "common_evaluation_contexts": 4096,
+      "drift_interactions": 18432
+    }
   }
 }
