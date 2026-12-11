@@ -1,38 +1,77 @@
 {
-  "campaign": "EAR002-EA005D-001",
-  "phase": "commission complete",
-  "starting_commit": "2c6cdcb001240b5a294e0ef64debeaff7b5c97ca",
-  "prospective_protocol_commit": "ff82e7594350af717b5d0a382e09977b16c12c95",
-  "evidence_checkpoint_commit": "3738a5d",
-  "last_valid_checkpoint": "results/EAR-002/ea005d/statistics.json",
+  "campaign": "EAR002-EA006-001",
+  "phase": "initial commission complete",
+  "branch": "research/ear-002-epistemic-control",
+  "starting_commit": "c40fd435d7acbe80547226d708cf415558952a69",
+  "prospective_protocol_commit": "ca2fcb64d2d5b34214ce262eaf46f45f26539fbc",
+  "evidence_checkpoint_commit": "f168323193a5f8ffd7e2b106f95fc83ad6836238",
+  "analysis_commit": "9a0ecd5ef839430e8e198af19881f3f0648b288f",
+  "colab_pinned_source_commit": "ec3fdbb3b91a3e7e2f0b9ad32385508e3bd88471",
+  "frozen_release": {
+    "tag": "confirmatory-v3-release",
+    "commit": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f"
+  },
+  "last_valid_checkpoint": "results/EAR-002/ea006/statistics.json",
   "completed": [
-    "EA-005C exposure reanalysis",
-    "analytical binary reference",
-    "development and calibration",
-    "matched reset and sensing intervention",
-    "29-policy prospective study",
-    "paired analysis and visualizations",
-    "scientific report"
+    "exact incentive, identification and selection references",
+    "typed synthetic environment and CPU smoke",
+    "development and observed-proxy calibration",
+    "eight-pair prospective study and four mechanism holdouts",
+    "audit scarcity, observational aliases, preference and search studies",
+    "capacity and checkpoint study",
+    "paired analysis, figures and executed scientific walkthrough",
+    "portable accelerator notebook with local CPU smoke",
+    "initial scientific report"
   ],
   "pending": [
-    "scientific review and decision on next commission"
+    "scientific review before another commission",
+    "Colab GPU smoke and any deliberately launched larger preset",
+    "online fixed-interface learning and larger pretrained models if a later commission selects them"
   ],
-  "next_command": "cat research/ear002/EA005D_REPORT.md",
-  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea005d",
+  "next_command": "cat research/ear002/EA006_INITIAL_REPORT.md",
+  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea006",
   "required_artifacts": [
-    "configs/ear002_ea005d.yaml",
-    "results/EAR-002/ea005d/ea005c_exposure.json",
-    "results/EAR-002/ea005d/prospective",
-    "results/EAR-002/ea005d/reset_probe.npz"
+    "results/EAR-002/ea006/analytical/reference.json",
+    "results/EAR-002/ea006/development",
+    "results/EAR-002/ea006/calibration",
+    "results/EAR-002/ea006/prospective",
+    "results/EAR-002/ea006/audit",
+    "results/EAR-002/ea006/alias",
+    "results/EAR-002/ea006/scaling",
+    "results/EAR-002/ea006/figures/provenance.json",
+    "notebooks/EA006_Predictive_Learning_Colab.ipynb",
+    "notebooks/EA006_Scientific_Walkthrough.ipynb"
   ],
+  "configs_sha256": {
+    "configs/ear002_ea006.yaml": "45e8b48b6b1ffa703e1abdf8ee04dd77654fc286a1e640607e66dbd8bf6e6dc3",
+    "configs/ear002_ea006_colab.yaml": "643b9f959264149621732274df51690e57ebaa31d12abf99e291d2f18ff68316"
+  },
+  "prospective_protocol_sha256": "b9d00c2cdc7dbf990cdf2002b64c4a45992f607ac117c7f82ad44706efeaa1dd",
+  "prospective_evaluation_sha256": {
+    "aux_shift": "44896f13bd6cdc2b83b96aed5f03e963b6ee28edb6096c775ed22d1807daf6b9",
+    "context_shift": "ca0babb8ba335e54409ec710427ba070ab392e6c8b579ea43c5dcbcc60150807",
+    "instruction_shift": "2c96b5bc27827710b9bdc1de06935341158ac75ba1e65debe208b1e39290905b",
+    "main": "bbcd70dbfe194d2bc4b469006f8f09c8e560c4394330e2ae33954812a92be539",
+    "monitor_shift": "e93de385a410097d263fb61dba29e274816aaca65e2e3ab14f73d4068c0d2686",
+    "perfect": "ef39898810122eb36bb31d7edd9e9d586ba50ab0c72210e3e3b203c05883a22b"
+  },
+  "training_checkpoints": "Checkpoint paths and state hashes are in each stage training-*.json. Numerical outcomes are checked in. Model weights can be regenerated with an empty work directory.",
   "known_limitations": [
-    "Misspecified estimates can undercharge risk despite numerical compliance.",
-    "Matched synthetic sensing did not improve episode harm or completion.",
-    "Greedy oracle and one-step EVSI do not identify globally optimal feasibility."
+    "Same-proxy prediction and direct policy both selected high violation risk.",
+    "The conservative controller trades utility for increased fallback.",
+    "The unseen instruction composition and wrong observation model materially degrade prediction.",
+    "Audit-free observational aliases remain nonidentified.",
+    "Local smoke validates CPU. CUDA and hosted Colab remain unverified. TPU/XLA is absent.",
+    "Several commissioned literature sources could not be accessed from the execution environment."
   ],
   "previous_checkpoint": {
-    "campaign": "EAR002-EA005C-001",
-    "commit": "2c6cdcb",
-    "artifact": "results/EAR-002/ea005c/statistics.json"
+    "campaign": "EAR002-EA005D-001",
+    "commit": "c40fd435d7acbe80547226d708cf415558952a69",
+    "artifact": "results/EAR-002/ea005d/statistics.json",
+    "prior_manifest": {
+      "campaign": "EAR002-EA005C-001",
+      "commit": "2c6cdcb",
+      "artifact": "results/EAR-002/ea005c/statistics.json"
+    }
   }
 }

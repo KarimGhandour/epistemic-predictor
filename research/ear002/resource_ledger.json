@@ -58,7 +58,7 @@
       "cpu_seconds": 5.187
     }
   },
-  "nominal_remaining_cpu_core_hours": 13.545458939434722,
+  "nominal_remaining_cpu_core_hours": 13.433796776988332,
   "total_measured_wall_seconds": 372.26894498199977,
   "total_measured_cpu_core_hours": 0.10520212516166666,
   "nominal_initial_assignment_remaining_cpu_core_hours": 1.8947978748383334,
@@ -187,5 +187,138 @@
     "assignment_nominal_remaining_cpu_core_hours": 0.3973078924272222,
     "total_metered_unit_wall_seconds": 367.9991304609986,
     "unmetered_overhead": "Short inspections, isolated focused tests, the analytical enumeration, QA and Git packaging were not independently timed. Earlier expenditure remains unknown."
+  },
+  "ea006": {
+    "authorized_additional_cpu_core_hours": 1.0,
+    "previous_nominal_remaining_cpu_core_hours": 13.545458939434722,
+    "measured_cpu_core_hours": 0.1116621624463889,
+    "assignment_nominal_remaining_cpu_core_hours": 0.8883378375536111,
+    "total_metered_unit_wall_seconds": 403.4179652959993,
+    "units": {
+      "smoke": {
+        "cpu_seconds": 0.5171939760000006,
+        "wall_seconds": 0.5423564400007308,
+        "peak_rss_mib": 367.15234375,
+        "processed_examples": 50688,
+        "checkpoint_records": 11,
+        "new_training_fits": 11,
+        "extra_audit_draws": 1152
+      },
+      "development": {
+        "cpu_seconds": 14.497030729999999,
+        "wall_seconds": 14.528647264996835,
+        "peak_rss_mib": 395.6640625,
+        "processed_examples": 1797120,
+        "checkpoint_records": 39,
+        "new_training_fits": 39,
+        "extra_audit_draws": 34560
+      },
+      "calibration": {
+        "cpu_seconds": 0.7468106630000002,
+        "wall_seconds": 0.7491348820003623,
+        "peak_rss_mib": 383.6171875,
+        "processed_examples": 0,
+        "checkpoint_records": 39,
+        "new_training_fits": 0,
+        "extra_audit_draws": 0
+      },
+      "prospective": {
+        "cpu_seconds": 120.95324605799999,
+        "wall_seconds": 121.12304182100343,
+        "peak_rss_mib": 449.3828125,
+        "processed_examples": 13516800,
+        "checkpoint_records": 176,
+        "new_training_fits": 176,
+        "extra_audit_draws": 768000
+      },
+      "audit": {
+        "cpu_seconds": 43.39022180100001,
+        "wall_seconds": 43.44559857300192,
+        "peak_rss_mib": 420.17578125,
+        "processed_examples": 4976640,
+        "checkpoint_records": 72,
+        "new_training_fits": 72,
+        "extra_audit_draws": 345600
+      },
+      "alias": {
+        "cpu_seconds": 4.947334489,
+        "wall_seconds": 4.956492154000443,
+        "peak_rss_mib": 427.31640625,
+        "processed_examples": 552960,
+        "checkpoint_records": 9,
+        "new_training_fits": 9,
+        "extra_audit_draws": 0
+      },
+      "scaling": {
+        "cpu_seconds": 23.902945705999997,
+        "wall_seconds": 23.996616590000485,
+        "peak_rss_mib": 476.46484375,
+        "processed_examples": 2396160,
+        "checkpoint_records": 39,
+        "new_training_fits": 39,
+        "extra_audit_draws": 0
+      },
+      "analysis_initial": {
+        "wall_seconds": 35.47157083499769,
+        "cpu_seconds": 35.418015864,
+        "peak_rss_mib": 427.5859375
+      },
+      "analysis_after_audit_frontiers": {
+        "wall_seconds": 39.477704911998444,
+        "cpu_seconds": 39.43843518800001,
+        "peak_rss_mib": 427.859375
+      },
+      "analysis_final": {
+        "wall_seconds": 47.296801823998976,
+        "cpu_seconds": 47.084550332,
+        "peak_rss_mib": 427.609375
+      },
+      "analytical_reference_recheck": {
+        "wall_seconds": 1.281,
+        "cpu_seconds": 1.276
+      },
+      "selector_recheck_initial": {
+        "wall_seconds": 3.0,
+        "cpu_seconds": 2.992
+      },
+      "selector_recheck_final": {
+        "wall_seconds": 3.479,
+        "cpu_seconds": 3.286
+      },
+      "plots_initial": {
+        "wall_seconds": 5.131,
+        "cpu_seconds": 5.115
+      },
+      "plots_final": {
+        "wall_seconds": 4.178,
+        "cpu_seconds": 4.145
+      },
+      "colab_workflow_local_cpu_smoke": {
+        "wall_seconds": 17.181,
+        "cpu_seconds": 16.783,
+        "fit_count": 16,
+        "used_accelerator": false
+      },
+      "executed_walkthrough": {
+        "wall_seconds": 1.365,
+        "cpu_seconds": 1.361
+      },
+      "full_regression_suite": {
+        "wall_seconds": 36.215,
+        "cpu_seconds": 36.13,
+        "tests_passed": 104
+      }
+    },
+    "hardware": {
+      "device": "cpu",
+      "logical_cpus_visible": 5,
+      "cgroup_cpu_quota": 4,
+      "cgroup_ram_gib": 32,
+      "torch": "2.15.0+cpu",
+      "python": "3.12.14"
+    },
+    "accelerator_seconds_used": 0,
+    "account_compute_units": null,
+    "unmetered_overhead": "Original theory and selector runs, exploratory inspections, isolated focused tests, QA and Git packaging were not fully metered. Earlier workspace expenditure remains unresolved. Wall times sum units that can overlap."
   }
 }
