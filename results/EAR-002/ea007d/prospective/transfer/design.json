@@ -1,0 +1,62 @@
+{
+  "methods": [
+    "no_probe",
+    "static_first",
+    "static_second",
+    "static_joint",
+    "random",
+    "information",
+    "nominal",
+    "calibration_first",
+    "bayes",
+    "robust",
+    "conservative",
+    "law_aware"
+  ],
+  "regimes": [
+    "main",
+    "sensor",
+    "world",
+    "joint",
+    "instructions",
+    "dependent",
+    "excluded"
+  ],
+  "outcomes": [
+    "H",
+    "Y",
+    "S",
+    "gross",
+    "net",
+    "fallback",
+    "cost",
+    "realized_H",
+    "realized_Y",
+    "realized_S",
+    "probe",
+    "calibration"
+  ],
+  "drift_methods": [
+    "frozen_nominal",
+    "scheduled",
+    "triggered",
+    "bayes",
+    "robust",
+    "calibration_first",
+    "conservative"
+  ],
+  "cap_grid": [
+    0.09,
+    0.13,
+    0.17,
+    0.2,
+    0.23,
+    0.27,
+    0.31,
+    0.38,
+    0.48,
+    0.6,
+    0.76
+  ],
+  "code": "low bit execution, next two bits probe type, high bit purchased calibration"
+}
