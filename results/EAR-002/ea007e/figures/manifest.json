@@ -1,0 +1,30 @@
+{
+  "01_history": {
+    "sha256": "5580588da46d8c5f5a7ff3339c1b34b418e6695038ef8f89acddd31aa2ef9531",
+    "source": "history/replay.json"
+  },
+  "02_structure": {
+    "sha256": "5d2747ad4d002195558837ee8d210d094d415f54ee9a1a5b1ceedb4dbd857faf",
+    "source": "measurement.structural"
+  },
+  "03_external": {
+    "sha256": "f06f233ff85c8bc2184af26c1b1386acb271e5e2223dc22debe54ee5d8ad164c",
+    "source": "measurement"
+  },
+  "04_detection": {
+    "sha256": "5d04f9cf05f71e64ac7a56505978b5931919a8feedb508d6077ab5ceaea629d5",
+    "source": "criticism.power"
+  },
+  "05_delay": {
+    "sha256": "4d4531c3c30783121e5ca3e858875778b3d0996b6fba04af5b99a99863abff99",
+    "source": "criticism.power"
+  },
+  "06_stopping": {
+    "sha256": "ac130f4e80465e44f5f4bb3e83d4ea77a7595a195dec238759d752b097352364",
+    "source": "cube"
+  },
+  "07_transfer": {
+    "sha256": "f7d58033093b26f4cc187caa3ae51680c0eccdfd6192831d30d4422bee6b13e6",
+    "source": "transfer.panels"
+  }
+}

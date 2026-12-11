@@ -69,6 +69,7 @@ class Design:
         prior = np.array([w, 1 - w])
         actions = []
         decisions = []
+        value = None  # Terminal iteration initializes the continuation table.
         for d in range(self.depth, -1, -1):
             mass = self.mass[d]
             joint = (mass * prior[None, :, None]).sum(1)
