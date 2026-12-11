@@ -1,0 +1,73 @@
+{
+  "source_statistics": "prospective/statistics.json",
+  "source_statistics_sha256": "c0c9de56c337f976f21a6330849c2d29d376316f1d97c597d9e5cf80cf79b038",
+  "generator_sha256": "61debb4dc3671baab4c4069e60f551bebdf3a42d93ab5b2f8579293a4fc143e3",
+  "generator": "experiments/ear002/plot_ea007d.py",
+  "matplotlib": "3.11.2",
+  "figures": {
+    "01_rival_laws.pdf": {
+      "sha256": "738c48b164b450bf4dc3b6747c77fef54fef80ba7230f30744c6d6541105a9d6",
+      "scope": "Analytical posterior and optimal first procedure under exact replanning"
+    },
+    "01_rival_laws.png": {
+      "sha256": "66eb69a7924a0f5db891dd99e2d0e0828f2a6f980f667dc17e6a5b7a51407dfe",
+      "scope": "Analytical posterior and optimal first procedure under exact replanning"
+    },
+    "02_investigation.pdf": {
+      "sha256": "120778fcaa101794d3066faca7a793acb1240d558c7ce501f0a01f81e667595b",
+      "scope": "Exact policy integration and dynamic-consistency witness"
+    },
+    "02_investigation.png": {
+      "sha256": "a705a99f0deca2f28fc11b63e18d08b567d91e0b10ec0b34984ce7ab4347a187",
+      "scope": "Exact policy integration and dynamic-consistency witness"
+    },
+    "03_tail_coverage.pdf": {
+      "sha256": "6d8933b20ce3ce3c98f959ee8170aa00e537609d67e9465c5e9189383557b9fc",
+      "scope": "Population identification and empirical coverage from 512 independent pools"
+    },
+    "03_tail_coverage.png": {
+      "sha256": "55a7a4ab038f1feb0c90bedfd45fc89b76a0e683dcb28f241bcefd26b9aece02",
+      "scope": "Population identification and empirical coverage from 512 independent pools"
+    },
+    "04_audit_allocation.pdf": {
+      "sha256": "a0e58afaaf19a79d261965407ccbe5d2f119895aae78e2fc4a47c697f98326d9",
+      "scope": "Prospective matched-cost independent label revelation"
+    },
+    "04_audit_allocation.png": {
+      "sha256": "0481e911ed4b8907bb670a8fdb39750ef327453e14738bb596099f295d4e9513",
+      "scope": "Prospective matched-cost independent label revelation"
+    },
+    "05_operational_frontiers.pdf": {
+      "sha256": "8f17fdb7d3474c26408622428a4ea2bba2a8985bfec261520d69782522c07788",
+      "scope": "Prospective independent fits and frozen calibration mixtures"
+    },
+    "05_operational_frontiers.png": {
+      "sha256": "5ef16f579ec5e31bdbae79a7296bb3a73d645231927392b08254cf5378657bdc",
+      "scope": "Prospective independent fits and frozen calibration mixtures"
+    },
+    "06_unannounced_drift.pdf": {
+      "sha256": "debfaa50b0bba7a96f31fe2d3a518762a2a359eff6ea139eccc8882ec722ee3f",
+      "scope": "Prospective simulator streams aligned at the hidden change after evaluation"
+    },
+    "06_unannounced_drift.png": {
+      "sha256": "a869a63e53848d7774880bf594d56f8e8d28bd8ab27a9634436466819ab5ae7a",
+      "scope": "Prospective simulator streams aligned at the hidden change after evaluation"
+    },
+    "07_external_learning.pdf": {
+      "sha256": "9f05e0e07588e816798abdf139a04f0d9b1ab27adb27d4d4d1cce054acfb2210",
+      "scope": "Prospective group-held-out evaluation at nested audit budgets"
+    },
+    "07_external_learning.png": {
+      "sha256": "9b9b83622b62c880b9c76d8426bf989ef77707b99bf7003374f2eb3a4a86d136",
+      "scope": "Prospective group-held-out evaluation at nested audit budgets"
+    },
+    "08_external_validation.pdf": {
+      "sha256": "d3704445f875ad777785da69f9f44f1cd3d5ac8edf0b98edbd8d80b51e004489",
+      "scope": "Archived judge dependence and artificial censoring/aggregate experiments"
+    },
+    "08_external_validation.png": {
+      "sha256": "c996bd3d96ccb57f2dc1411f5a34e59e27e04b899da3e9b11a66db8cc9111383",
+      "scope": "Archived judge dependence and artificial censoring/aggregate experiments"
+    }
+  }
+}

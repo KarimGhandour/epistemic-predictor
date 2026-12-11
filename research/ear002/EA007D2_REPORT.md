@@ -1,0 +1,27 @@
+# EA-007D2 · Tail identification and targeted verification
+
+The fitted target is the CVaR at .90 of Brier loss for a frozen predictor and a fixed simulated action. The full-population mean Brier is a second target. In the rare-overlap population, the two predictors have mean Brier .22434 and .20444 and tail Brier .78999 and .65191. Conditional H and Y, decision regret and realized operational loss have their own populations and meanings. A bound on this tail of prediction loss supports a claim about the predictor on the specified evaluation population. [Population definitions and raw data](../../results/EAR-002/ea007d/prospective/tail/references.json)
+
+## Reproduction and inference
+
+The binary population example in *Hidden Tails* gives [.36, .54]. Its revelation example gives fixed-cutoff gap 1/3 and reoptimized width zero. The finite-cell implementation reproduces both. The sharp shared-outcome contrast in our three-cell example is [.07598, .36299], while unpaired marginal arithmetic allows [−.05736, .45271]. The tighter contrast comes from using one common conditional outcome law in all branches of the linear programs. [Primary equations](https://github.com/E-zClap/hidden-tails/tree/32ec49abd63886ac4fbf62a649267f3c11c9bdc8/camera_ready_v3_10page/appendices) · [Verified examples](EA007D_MATHEMATICAL_FRAMEWORK.md)
+
+The tests use a fixed 12-cell covariate mixture, independent within-cell sampling and 512 independent pools of 8,192 in each mechanism. The outcome-dependent mechanisms have maximum hidden-to-observed odds ratio 3^0.9, about 2.69. Their Γ values 1, 1.5 and 2 are deliberately invalid. The five-fold estimator uses the simulator design's overlap floor to clip propensity fits. It estimates cross-fit signed hinges. The oracle nuisance remainder is a diagnostic, since the true nuisance errors cannot be used for a practical band. Simultaneous exact binomial intervals under the finite-cell design deliver the outer envelope at valid Γ. This is an independent finite-cell analogue of the paper's statistical certification approach. [Protocol](EA007D_PROTOCOL.md) · [Envelope figure](../../results/EAR-002/ea007d/figures/03_tail_coverage.pdf)
+
+| Rare overlap, Γ=3 | Mean width | Covers true CVaR | Covers both identified endpoints |
+|---|---:|---:|---:|
+| Exact population set | .10471 | In class | By construction |
+| Plug-in endpoints | .11157 | 97.1% | 8.8% |
+| Orthogonal score endpoints | .11843 | 80.9% | 25.6% |
+| Shifted nuisance score | .12359 | 95.9% | 36.9% |
+| Finite-cell outer envelope | .33911 | 100.0% | 100.0% |
+
+The shifted nuisance control happened to increase coverage here. It carries no coverage guarantee. In the relocated-tail population at invalid Γ=1, true coverage was 0% for the two point estimators and 38.3% even for the finite-cell envelope. At valid Γ=3 that envelope covered 100% in the same condition. In rare overlap, Γ=3 plug-in intervals resolved 76.2% of the pair orderings with no errors in this fixture. The outer envelope resolved none, despite the true CVaR difference of .13809. Empirical resolution and uncertainty about scientific assumptions remain separate. [Gamma and ordering grid](../../results/EAR-002/ea007d/prospective/statistics.json)
+
+## What an audit buys
+
+At equal cost for 128 independent label disclosures in rare overlap, TIV reduced its fixed-cutoff gap by .03979 versus .02771 for the registered expected-loss comparator. P2 difference +.01208, paired 95% interval [.01136, .01284], Holm p=.00020. Lowest propensity was an even stronger descriptive baseline at .03471. Random attained .01477 and entropy .00193. Reoptimized width reductions were .02389 for TIV, .02267 for lowest propensity, .01507 for expected loss and .00377 for random. The respective TIV and expected-loss reoptimized coverages were 93.6% and 95.5%. The fixed-cutoff result evaluates an acquisition design on the objective it targets. It does not imply confidence coverage or a large advantage over lower-cost heuristics on another objective. [Matched cost curves](../../results/EAR-002/ea007d/figures/04_audit_allocation.pdf)
+
+When the tail moved, the improvement in fitted gap at cost 128 was .04418 for TIV and .02036 for expected loss. Reoptimized reductions were only .00664 and zero. The TIV interval contained the true CVaR in 59.4% of those pools. In the heterogeneous-cost condition TIV spent the same accounting budget with a mean 127.58 labels and achieved .03516 fixed-gap reduction versus .02410 for expected loss. The implementation clips incompatible estimates of the revealed stratum mean back to the fitted retained region and logs the frequency. This practical interval is descriptive. Its sensitivity class gives the unrevealed outcomes residual latitude. Positive randomized audit intensity would supply a stronger population identification argument. [Audit grids and clipping records](../../results/EAR-002/ea007d/prospective/statistics.json)
+
+In the structural-zero population, ordinary labels left the interval [.60913, .84564]. A controlled sample of 64 labels in the excluded stratum reduced mean width to .02857 with 97.3% empirical coverage. Justified structural transfer gave [.81910, .83806], containing the true .82858. An incorrect structural assumption gave [.72244, .74897]. For the interface that supplies neither valid structure nor new labels, the result remains a range. Positive-overlap arguments do not apply to this fixture. [Controlled evaluation record](../../results/EAR-002/ea007d/prospective/tail/references.json)

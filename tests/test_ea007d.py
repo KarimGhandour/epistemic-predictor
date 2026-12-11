@@ -1,11 +1,14 @@
 """Scientific and chronological contracts for EA-007D."""
 
 from hashlib import sha256
+from pathlib import Path
 
 import numpy as np
 import pytest
+from experiments.ear002.analyze_ea007d import grouped, mix_calibrated, rank_reference
 from experiments.ear002.ea006d_shared import config
 from experiments.ear002.ea007d_common import CONFIG, OFFSETS, seed
+from experiments.ear002.reconstruct_ea007d import investigate
 from experiments.ear002.run_ea007d3 import drift_schedules
 
 from epistemic.ear002.ea007d_external import load, prefixes, splits, tail
@@ -178,3 +181,29 @@ def test_aggregate_fixed_predictions_and_signed_residual_estimates():
         rng=np.random.default_rng(51)
         trials=np.array([prefixes(y,guessed,rng,4,method)[-1] for _ in range(1800)])
         assert trials.mean()==pytest.approx(y.mean(),abs=.018)
+
+
+def test_operating_point_mixture_and_prompt_weights():
+    values=np.array([[.19,.04],[.31,.08],[.42,.18]])
+    frozen={'lower_index':0,'upper_index':1,'upper_probability':.75}
+    np.testing.assert_allclose(mix_calibrated(values,frozen),[.28,.07])
+    cluster=np.array([8,8,9,14,14,14])
+    matrix=np.array([[0,2,9,1,1,4],[1,3,0,0,0,0]])
+    np.testing.assert_allclose(grouped(matrix,cluster),[[1,9,2],[2,0,0]])
+
+
+def test_unknown_correlated_measurement_rank_and_class_swap():
+    reference=rank_reference()
+    independent=reference['three_independent_binary_reads']
+    paired=reference['first_two_reads_factor_as_joint_block']
+    assert independent['local_rank']==independent['free_parameters']==7
+    assert paired['local_rank']==7<paired['free_parameters']
+    assert reference['one_uninformative_binary_read']['local_rank']<7
+    assert max(d['class_swap_difference'] for d in (independent,paired))<1e-12
+
+
+def test_archived_chronology_and_exposure_reconstruct():
+    base=Path('results/EAR-002/ea007d/prospective/investigation')
+    contract=investigate(base,OPTIONS)
+    assert contract['paired_path_mappings_checked']==11*13*4096
+    assert 0<contract['distinct_ordered_paths']<contract['paired_path_mappings_checked']
