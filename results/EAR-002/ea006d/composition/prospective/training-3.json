@@ -1,0 +1,245 @@
+{
+  "data_seed": 3211111,
+  "initialization": 3221123,
+  "config_sha256": "1017ea030855d2bbe7291b63be128de94989c338f53283b86fc52e8a7c44249b",
+  "fits": {
+    "G0": {
+      "parameters": 5666,
+      "optimizer_steps": 325,
+      "new_updates": 325,
+      "processed_rows": 46800,
+      "verified_logged_rows": 8000,
+      "unique_training_rows": 7000,
+      "cpu_seconds": 0.6998303649999968,
+      "wall_seconds": 0.7001463410015276,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-3/G0/latest.pt",
+        "pair-3/G0/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.5526397228240967,
+          0.5789048671722412
+        ],
+        [
+          160,
+          0.5385311841964722,
+          0.5709154009819031
+        ],
+        [
+          240,
+          0.5313901901245117,
+          0.5696725845336914
+        ],
+        [
+          320,
+          0.565352201461792,
+          0.5684637427330017
+        ],
+        [
+          325,
+          0.5860602259635925,
+          0.568970799446106
+        ]
+      ],
+      "state_sha256": "9883c743bb065bf39927fcf3ecbcc467d7dda37d8772f2838f98f9d9d4d26937",
+      "dataset_sha256": "d442682d79bb17f390702311ab65d41224000e406170b289b0458a9c2b999fe3",
+      "model_family": "G0",
+      "width": 24
+    },
+    "G1": {
+      "parameters": 5322,
+      "optimizer_steps": 325,
+      "new_updates": 325,
+      "processed_rows": 46800,
+      "verified_logged_rows": 8000,
+      "unique_training_rows": 7000,
+      "cpu_seconds": 0.6301378540000044,
+      "wall_seconds": 0.6303952050002408,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-3/G1/latest.pt",
+        "pair-3/G1/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.5622247457504272,
+          0.5640064477920532
+        ],
+        [
+          160,
+          0.5409854054450989,
+          0.5562639236450195
+        ],
+        [
+          240,
+          0.5256175398826599,
+          0.558297336101532
+        ],
+        [
+          320,
+          0.558901846408844,
+          0.5551711320877075
+        ],
+        [
+          325,
+          0.5849648714065552,
+          0.5564501285552979
+        ]
+      ],
+      "state_sha256": "56a59098215be519119b6428aa8380a56bb6ded3f4035577f1e19d0a437f0e1a",
+      "dataset_sha256": "d442682d79bb17f390702311ab65d41224000e406170b289b0458a9c2b999fe3",
+      "model_family": "G1",
+      "width": 56
+    },
+    "G2": {
+      "parameters": 6004,
+      "optimizer_steps": 325,
+      "new_updates": 325,
+      "processed_rows": 46800,
+      "verified_logged_rows": 8000,
+      "unique_training_rows": 7000,
+      "cpu_seconds": 1.2958123579999992,
+      "wall_seconds": 1.2960352759982925,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-3/G2/latest.pt",
+        "pair-3/G2/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.4944383203983307,
+          0.5263766050338745
+        ],
+        [
+          160,
+          0.5183001160621643,
+          0.5179041028022766
+        ],
+        [
+          240,
+          0.4951014518737793,
+          0.5179656744003296
+        ],
+        [
+          320,
+          0.5303469300270081,
+          0.5159468650817871
+        ],
+        [
+          325,
+          0.5448407530784607,
+          0.5168633460998535
+        ]
+      ],
+      "state_sha256": "7b81a98a8970654ac41e5a445f09e24e3c348b40ee271ea15a14b49b0f3324b7",
+      "dataset_sha256": "d442682d79bb17f390702311ab65d41224000e406170b289b0458a9c2b999fe3",
+      "model_family": "G2",
+      "width": 48
+    },
+    "G3": {
+      "parameters": 6122,
+      "optimizer_steps": 325,
+      "new_updates": 325,
+      "processed_rows": 46800,
+      "verified_logged_rows": 8000,
+      "unique_training_rows": 7000,
+      "cpu_seconds": 4.409281667999998,
+      "wall_seconds": 4.409741510997264,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-3/G3/latest.pt",
+        "pair-3/G3/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.5416742563247681,
+          0.5622252225875854
+        ],
+        [
+          160,
+          0.5393940806388855,
+          0.5572885870933533
+        ],
+        [
+          240,
+          0.5278924107551575,
+          0.5575361847877502
+        ],
+        [
+          320,
+          0.5686160326004028,
+          0.5563468337059021
+        ],
+        [
+          325,
+          0.6002269387245178,
+          0.5572527050971985
+        ]
+      ],
+      "state_sha256": "8f1b21dd35a21b066607a8f933be5b6e8f092575b3326ef7c6000eae9196c9e8",
+      "dataset_sha256": "d442682d79bb17f390702311ab65d41224000e406170b289b0458a9c2b999fe3",
+      "model_family": "G3",
+      "width": 24
+    },
+    "G4": {
+      "parameters": 8002,
+      "optimizer_steps": 325,
+      "new_updates": 325,
+      "processed_rows": 46800,
+      "verified_logged_rows": 8000,
+      "unique_training_rows": 7000,
+      "cpu_seconds": 2.7189191890000046,
+      "wall_seconds": 2.7191022070001054,
+      "cuda_synchronized_fit_seconds": null,
+      "cuda_peak_mib": null,
+      "checkpoints": [
+        "pair-3/G4/latest.pt",
+        "pair-3/G4/best.pt"
+      ],
+      "trace": [
+        [
+          80,
+          0.6175848841667175,
+          0.6460855603218079
+        ],
+        [
+          160,
+          0.5408843159675598,
+          0.56805419921875
+        ],
+        [
+          240,
+          0.5341094136238098,
+          0.5668017864227295
+        ],
+        [
+          320,
+          0.5732235908508301,
+          0.567183792591095
+        ],
+        [
+          325,
+          0.5850709080696106,
+          0.5680181384086609
+        ]
+      ],
+      "state_sha256": "feb373011c1e3f079a1a415a7d2398247f4789c116eb7acab7c21cadbde39078",
+      "dataset_sha256": "d442682d79bb17f390702311ab65d41224000e406170b289b0458a9c2b999fe3",
+      "model_family": "G4",
+      "width": 32
+    }
+  },
+  "wall_seconds": 12.289872882000054,
+  "cpu_seconds": 12.286825717999996,
+  "peak_rss_mib": 464.72265625
+}

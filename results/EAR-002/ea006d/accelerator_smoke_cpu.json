@@ -1,0 +1,58 @@
+{
+  "source_commit": "1914f594484985077b2b95c0dcfcf36e7fce04de",
+  "preset": "smoke",
+  "actual_hardware": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "cuda_runtime": null,
+    "cpu_count": 5,
+    "free_gib": 56.6
+  },
+  "durations": {
+    "fit_cpu_seconds": 0.3008337860000001,
+    "fit_wall_seconds": 0.30247844200130203,
+    "cuda_synchronized_fit_seconds": 0.0,
+    "cuda_peak_mib": 0.0,
+    "logged_pairs": 1
+  },
+  "account_compute_units": null,
+  "digests": {
+    "results/composition.png": "284eeccff66755e878290e01987a2bdbd729b1fac98c2eebf895798644716185",
+    "results/paired-0.npz": "42d57a28dfae47eb8de7d328747cd0b2e7e340eae7dc7b03a3aaf958e63b268d",
+    "results/protocol.json": "3c07237eebdcbb7939a28b0a3f461da94ce66e73c4cd719239666c56537b88fa",
+    "results/statistics.json": "4b6a75cd88dd6fd80986789b5878d89529b24e752f076b725663426cc9d846f3",
+    "results/training-0.json": "f66fabbdf55bac06365ca6176854e5d0afdc1eec30ff9f56bd7d9b1fc5f571ca",
+    "results/truth-composition.npz": "262c746477b3bd6c11c6ba89f9fd39adbc04f7f78ae1cf7df8dde5fd13a36145",
+    "results/truth-depth.npz": "70db06ef6c18b0261f449a936dfe2304c27118b926062fe26aecd380fb493f10",
+    "results/truth-id.npz": "0602065fcf53afbd0ccdab792367fa47675116d57048cb0cefcca28f213152f0",
+    "results/truth-interventions.npz": "a15939dbac98904c35f4302e0d86a273764bea40518205b6f31c6fd8e0ab9280",
+    "results/truth-outside.npz": "13c7641e7fd836be023e1485aa66d8f4ec4b5149810a9826a9abf0f56e008404",
+    "results/truth-paraphrase.npz": "4889c266b8a53d598f713f51e65524d5badccbd27f28afaa8f567560e3789e03",
+    "results/truth-reliability.npz": "25324ac870ac126fb050baf96a19c121c3db041db2fc0ee9a5b15b861d2da8db",
+    "checkpoints/pair-0/G0/best.pt": "37ff53a7028e999a0299a0854019ea1b7c4d3a4d85a93319283c6d7cc3192cba",
+    "checkpoints/pair-0/G0/latest.pt": "5c1b259b7a8876480c1b75ba59b25b707984a0b4ec152cb7f97e30027e8805b0",
+    "checkpoints/pair-0/G1/best.pt": "7fc2c84674cb5e283c808039e8b63cf218d8beef778dd32db990afbfde6c5e4a",
+    "checkpoints/pair-0/G1/latest.pt": "680668e97626182524d16964634f54b2bafc3d9dbcecc56f6c7248736be718bd",
+    "checkpoints/pair-0/G2/best.pt": "70295b4f7b8a9a80c8bcc21272d9dc6c8fbc27b9e5190045a11caaaefa8d588b",
+    "checkpoints/pair-0/G2/latest.pt": "10e559c7d419d5dabf5409ed2245ac1e00cea03923a09010be0a639b6c1fdeeb",
+    "checkpoints/pair-0/G3/best.pt": "21a131803bcc3093b509b6327721d559d096bfc7b9965c8a859aad0276b0c4a0",
+    "checkpoints/pair-0/G3/latest.pt": "6dc4749f1ce2cf7c1066e31f02be58354286ba815b7c8479d00e52c5411377da",
+    "checkpoints/pair-0/G4/best.pt": "6e06b5432ce0786524fb7dca8d53edd4b94be82c23bb340b04854cd373029f3a",
+    "checkpoints/pair-0/G4/latest.pt": "8229d8e86e0040045650771bd697328613c1bce1ba05fa759dec1545240d71c1"
+  },
+  "validated_zip_files_including_manifest": 23,
+  "all_code_cells_executed": true,
+  "parameters": {
+    "G0": 5666,
+    "G1": 5322,
+    "G2": 6004,
+    "G3": 6122,
+    "G4": 8002
+  },
+  "model_fit_count": 5,
+  "hosted_cuda_run": false,
+  "resources": {
+    "cpu_seconds": 24.448999999999998,
+    "wall_seconds": 24.615
+  }
+}
