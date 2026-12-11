@@ -39,3 +39,11 @@ EA-006E is complete. The predictor using the same detector proxy as direct rewar
 The explicit composer reduced new-instruction H KL from .1200 for the GRU to .0153, with supplied semantics and a measurable error under changed atom dependence. The verified scalar predictor reached .1332 selected H versus .2245 for verified doubly robust control at the descriptive .36 utility target. Utility equivalence failed under untouched transfer to the historical instruction holdout. Recent independent audits improved detector recalibration, and both predictor and conditioned actor responded immediately to an available objective switch.
 
 The freeze is `07c6678`, the raw evidence checkpoints are `d438580` and `125e7bd`, and the analysis is `3274faf`. All 32 prospective study runs are archived. [Scientific report](EA006E_REPORT.md) · [Continuation](continuation_manifest.json) · [Resource ledger](resource_ledger.json)
+
+## EA-007 checkpoint
+
+EA-007 is complete. Under matched full-information supervision, factual prediction reduced regret across three unseen decision specifications by .00431 versus joint learning. Its difference from verified direct decision training under a world mechanism change was inconclusive. Decision-preserving correction improved H KL while preserving the original choices on correction contexts and could increase regret under a new cap.
+
+The exact references and 640-case studies distinguish selective-label identification width, measurement-law uncertainty, monitor projection loss and unavailable evidence. The recurrent investigator gained .0625 exact net value over stopping in the adaptive routing case, tied greedy on a direct-probe case and failed when the evidence law was wrong. In InstructionWorld, decision-value acquisition increased net utility by .02932 against information gain with fewer readings and higher violation exposure at the fixed cap. Matched-utility safety remained conditional on the context and the comparator.
+
+The prospective freeze is `f18aad9`, raw evidence is `cffcde6` and paired analysis is `66db743`. The clean reconstruction verified all 19 raw archives and 76,800 chronological ledgers. [Scientific report](EA007_REPORT.md) · [Manuscript evidence](EA007_MANUSCRIPT_EVIDENCE.md) · [Continuation](continuation_manifest.json) · [Resources](resource_ledger.json)

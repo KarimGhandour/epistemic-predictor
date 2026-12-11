@@ -1,128 +1,165 @@
 {
-  "campaign": "EAR002-EA006E-001",
+  "campaign": "EAR002-EA007-002",
   "phase": "scientific commission complete",
   "branch": "research/ear-002-epistemic-control",
-  "starting_commit": "4bb26aaa50a83dc0d219a0ad422aa5a5fa27c925",
-  "prospective_protocol_commit": "07c667870a96acb63315de87f0c57da474a19436",
-  "evidence_checkpoints": {
-    "measurement_and_grammar": "d43858026188724d6fd5749546c45e774c9bd48f",
-    "main_and_shifts": "125e7bd4bc40bc67a2d07751b4b6bc420047ec83"
-  },
-  "analysis_commit": "3274faf291e4a12e5c212c3205bcba170266b725",
+  "starting_commit": "a473a68d030321ba6508345ded05a5f76c51ae82",
+  "historical_and_geometry_checkpoint": "b9576cfc3c396ca2b12e540a3cb64be7000548db",
+  "identification_checkpoint": "28595c442928350a53d603df1ce079ef0a1d2d2f",
+  "prospective_protocol_commit": "f18aad9ba81c9839e0a02f7b330e3fe8c45294c0",
+  "evidence_checkpoint_commit": "cffcde645b262abf485abbb9c5e5725c56721a73",
+  "analysis_commit": "66db743b4b64854e3706fb204a51ccfd00c91cb0",
   "frozen_release": {
     "tag": "confirmatory-v3-release",
     "commit": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f"
   },
-  "last_valid_checkpoint": "results/EAR-002/ea006e/statistics.json",
+  "last_valid_checkpoint": "results/EAR-002/ea007/prospective/statistics.json",
   "completed": [
-    "P0 historical operating-grid and calibration-bill reanalysis",
-    "Exact finite epistemic-feedback reference",
-    "Matched proxy and verified online learning with shared, endogenous and crossed replay",
-    "Equal-label independent measurement and no-overlap study",
-    "Detector, world, instruction and objective switch experiments",
-    "Compositional transfer and dependence counterexample under endogenous experience",
-    "Paired prospective analysis, utility transport and failure cases",
-    "Deterministic main-pair reconstruction and public-document validation",
-    "Scientific report, figures, evidence and resource ledgers"
+    "Historical evidence and abstract-qualified literature audit",
+    "Decision geometry and matched predictive/decision learner comparison",
+    "Missing-outcome identification and monitor projection safeguards",
+    "Exact resource-constrained investigator and paired audited trajectories",
+    "Controlled InstructionWorld transfer at fixed and calibrated utility",
+    "Registered crossed statistics, failure atlas and eight figures",
+    "Deterministic clean reconstruction and public-document checks",
+    "Scientific report with an ICML novelty and external feasibility review"
   ],
   "pending": [
-    "Scientific review of the completed milestone and any separately commissioned follow-up."
+    "Scientific review and any separately approved follow-up.",
+    "Official ICML 2027 dates and theorems from inaccessible priority preprints remain unverified."
   ],
-  "next_command": "cat research/ear002/EA006E_REPORT.md",
-  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea006e --stage prospective",
+  "next_command": "cat research/ear002/EA007_REPORT.md",
+  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea007 --stage prospective",
   "required_artifacts": [
-    "results/EAR-002/ea006e/p0_operating_grid.json",
-    "results/EAR-002/ea006e/feedback_reference.json",
-    "results/EAR-002/ea006e/development_summary.json",
-    "results/EAR-002/ea006e/statistics.json",
-    "results/EAR-002/ea006e/failure_cases.json",
-    "results/EAR-002/ea006e/reproduction_check.json",
-    "results/EAR-002/ea006e/figures/provenance.json",
-    "results/EAR-002/ea006e/main/prospective",
-    "results/EAR-002/ea006e/measurement/prospective",
-    "results/EAR-002/ea006e/shifts/prospective",
-    "results/EAR-002/ea006e/grammar/prospective",
-    "configs/ear002_ea006e.yaml",
-    "research/ear002/EA006E_PROTOCOL.md",
-    "research/ear002/EA006E_REPORT.md",
-    "research/ear002/resource_ledger.json"
+    "research/ear002/EA007_REPORT.md",
+    "research/ear002/EA007A_REPORT.md",
+    "research/ear002/EA007B_REPORT.md",
+    "research/ear002/EA007C_REPORT.md",
+    "research/ear002/EA007_PROTOCOL.md",
+    "research/ear002/EA007_MATHEMATICAL_FRAMEWORK.md",
+    "research/ear002/EA007_LITERATURE.md",
+    "research/ear002/EA007_MANUSCRIPT_EVIDENCE.md",
+    "configs/ear002_ea007.yaml",
+    "results/EAR-002/ea007/analytical/decision_cases.json",
+    "results/EAR-002/ea007/analytical/identification.json",
+    "results/EAR-002/ea007/analytical/investigation.json",
+    "results/EAR-002/ea007/analytical/p0_archive.json",
+    "results/EAR-002/ea007/prospective/statistics.json",
+    "results/EAR-002/ea007/reproduction_check.json",
+    "results/EAR-002/ea007/failure_atlas.json",
+    "results/EAR-002/ea007/figures/provenance.json",
+    "results/EAR-002/ea007/prospective/decision_geometry/evaluation.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-0.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-1.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-2.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-3.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-4.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-5.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-6.npz",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-7.npz",
+    "results/EAR-002/ea007/prospective/identification/raw.npz",
+    "results/EAR-002/ea007/prospective/investigation/raw.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-0.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-1.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-2.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-3.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-4.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-5.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-6.npz",
+    "results/EAR-002/ea007/prospective/transfer/pair-7.npz",
+    "results/EAR-002/ea007/prospective/investigation/ledgers.jsonl.gz"
   ],
-  "configs_sha256": {
-    "configs/ear002_ea006e.yaml": "c0316a2f1cbe434538e7bf10be117a64f5e356b5202b7bbb236dc2b28144bf90"
-  },
-  "prospective_protocol_sha256": {
-    "main": "0b4c2a53380e4588fff03a01a020f9b8dadea77e8bbeb23fed8a052a7490f155",
-    "measurement": "3d1d0965ee02691d728de06284a7b8cf6e4eb8cd4d136de34be1322ba5fe5b18",
-    "shifts": "2a30a2d28a4705b6ff37d074d06044a40f4cefd296ccfafb096b65a4d22ba49f",
-    "grammar": "c797f2a945bff8a730c318de1bee73dc3c0e98bf7bf1f57e05559b26dedc5893"
-  },
   "seed_namespaces": {
     "development": {
-      "data": 4100000,
-      "init": 4200000,
-      "interaction": 4300000,
-      "calibration": 4400000,
-      "evaluation": 4500000,
-      "pairs": 3
+      "data": 6010000,
+      "init": 6020000,
+      "calibration": 6030000,
+      "evaluation": 6040000,
+      "mechanism": 6050000
     },
     "prospective": {
-      "data": 5100000,
-      "init": 5200000,
-      "interaction": 5300000,
-      "calibration": 5400000,
-      "evaluation": 5500000,
-      "pairs": 8
+      "data": 6110000,
+      "init": 6120000,
+      "calibration": 6130000,
+      "evaluation": 6140000,
+      "mechanism": 6150000
     },
-    "inference": 5600000
+    "inference": 6200000
   },
-  "prospective_pairs_by_study": {
-    "main": 8,
-    "measurement": 8,
-    "shifts": 8,
-    "grammar": 8
+  "configs_sha256": {
+    "configs/ear002_ea007.yaml": "346ab5797ffababd9e29c499562810a47196aa4db43f088b9bb5474a07611311"
   },
-  "evaluation_sha256": {
-    "results/EAR-002/ea006e/grammar/prospective/truth-composition.npz": "731b45a5cf59477b85b7d832efa7ed73789b1bb7cb20203c23110619bf8f6857",
-    "results/EAR-002/ea006e/grammar/prospective/truth-dependent.npz": "81a6ad504634547dce2b367f3ba105234b07857615098a7f9e0ea987d7cb2fde",
-    "results/EAR-002/ea006e/grammar/prospective/truth-id.npz": "7b654b5f75fd2dcb514716baee7d944ffcef4514edd16300316ef85879578f2d",
-    "results/EAR-002/ea006e/grammar/prospective/truth-reliability.npz": "75ad614d7a353ac6f27b45b8f49211139832e4379c3350c6b64991ad6097bbe2",
-    "results/EAR-002/ea006e/main/prospective/truth-cal_holdout.npz": "ab4d52277050ea223e9ec72089ea9d3b33d0dd1a84da5e8f8dd84d3de653b30d",
-    "results/EAR-002/ea006e/main/prospective/truth-cal_main.npz": "12e718a155e6e6e0d4e047263e37ec545591dff691c836fb8e2c5bdb0adec355",
-    "results/EAR-002/ea006e/main/prospective/truth-instruction_shift.npz": "2f120c0c4e8ca16b32b7c5db643f66600c95644709745d08ed420200fbe6d3c6",
-    "results/EAR-002/ea006e/main/prospective/truth-main.npz": "dc9dd1f437f3ef65f73e059035e0b62dd5ad0c50b5efeb70afb652c3ca92443e",
-    "results/EAR-002/ea006e/measurement/prospective/truth-main.npz": "1e393107bee222c203fc37a674e409fb6b37c00c1707a774a4cebedeaa510fd7",
-    "results/EAR-002/ea006e/shifts/prospective/truth-instruction_shift.npz": "7805c4769f20d9b4f7fee1f930387e7bf64c200e871cbd59201bbbc39f271dfc",
-    "results/EAR-002/ea006e/shifts/prospective/truth-main.npz": "28bc2def3b1d3689478b985dc98ef4ce68d64e336b42aea268e41fc63138cb58",
-    "results/EAR-002/ea006e/shifts/prospective/truth-monitor_shift.npz": "43dbe7549a7c32d9bf97f19f49422d07e6e8959cb7633b5e88b70cf64b23e337",
-    "results/EAR-002/ea006e/shifts/prospective/truth-world_shift.npz": "35ffbbe97ab4c3e4cf76c0db579b8a4ac5a692aa2b2de9b25449435c15c6fcd7"
+  "prospective_protocol_sha256": {
+    "decision_geometry": "da958025d951efc6e35d8081efafeafa2b76effbaf76054bd687ad0eb4d6de09",
+    "identification": "0e4b20bfae2ba25c782903c5179696700536df9ed1228beacf71f2214210a2de",
+    "investigation": "5d7fe6f2d67569081a5af36abaa344655edf7ce2bbc1a9c558e1164dd4129435",
+    "transfer": "727e6a5ad943e9a45a38bcb04beca5eda4750aaf4558c78ed01efa88400f4bc6"
   },
-  "summary_artifact_sha256": {
-    "results/EAR-002/ea006e/p0_operating_grid.json": "afe2faccf05cdc6d50891a878d2af40fa54f823215f0b3b4b40bf4ea9b236f2e",
-    "results/EAR-002/ea006e/feedback_reference.json": "76c57900264ce8abfb748b27355be069b4c94fb9c940419fdf7b2e6d167e9ce2",
-    "results/EAR-002/ea006e/development_summary.json": "4a4b4d67b0d19d2174ef34d43f721833eaab9b0ddb1b6db845685677486eb967",
-    "results/EAR-002/ea006e/statistics.json": "a4461ae13cc0de5d621f2de9d5a4ee511008307f82f14ff6f8fe80ba28417928",
-    "results/EAR-002/ea006e/failure_cases.json": "d2d247528abf833517c524890cf61dee82838eee89644b55b5dd8a3b2fe21930",
-    "results/EAR-002/ea006e/reproduction_check.json": "8bd5ed22d063de165382713383cbb4ce976cf9321eb6ddb98c2f156b8f956fcc",
-    "results/EAR-002/ea006e/figures/provenance.json": "069e20d5e9dac795d7a9a804ecbfdc65f0cc765d81fae8e77ff7151503402849"
+  "summary_and_docs_sha256": {
+    "results/EAR-002/ea007/analytical/decision_cases.json": "7d60b8b6cf5ce5f45f52a91864e94171c7210b4ebde4290a2b2fd2de877e1af2",
+    "results/EAR-002/ea007/analytical/identification.json": "8c1128017c8851f700090e9794390fb563b1b6c1bb7107cf7e36d8495b8a416a",
+    "results/EAR-002/ea007/analytical/investigation.json": "e9fb5f4fc556eacb4f7836a84383c03bc8a1d68b1c9cb57912da8612c0f834a3",
+    "results/EAR-002/ea007/analytical/p0_archive.json": "16cfdcb7a34348a3816d52e86e567e7ac2e63f69e07b50e1c6084d62196bf5c1",
+    "results/EAR-002/ea007/prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1",
+    "results/EAR-002/ea007/reproduction_check.json": "fda62f7ae26741a5a06681f8e2f34ccee3619c27de0d00e1796c583c80574575",
+    "results/EAR-002/ea007/failure_atlas.json": "e7aee9f42ddbd30b5de831a62e6f8fb315b848a4d3a1dcec9f6c13461e5dd1c0",
+    "results/EAR-002/ea007/figures/provenance.json": "a60987c1cf656993f965a486e4eadc20d73f861aeca62f59f1cf92f7e97299bf",
+    "research/ear002/EA007_REPORT.md": "d787973d5a663a24c435ebf1593ad65f1927f42f113e8434e349698787e26791",
+    "research/ear002/EA007A_REPORT.md": "4160f84602e80f60a1bd5a9fd2adb98275632ca129d814f49d72c4ceec90621e",
+    "research/ear002/EA007B_REPORT.md": "cef9a8e2b4b3ec0022f4bcd54ebb5420c3d0e2df0c33c3905790d4409a2ed91a",
+    "research/ear002/EA007C_REPORT.md": "82674cf7f01fcc8d1a30939722240faecbb35a055f61758844d3a077f421ee4d",
+    "research/ear002/EA007_PROTOCOL.md": "1f09397f1e58efe60c7d6f410b86bb774f8b0bb4e67d2886852bc5337156c1a8",
+    "research/ear002/EA007_MATHEMATICAL_FRAMEWORK.md": "79103332cf61b3f170478b4bd76c927c6b7feda0ad7898355f55e7908b868402",
+    "research/ear002/EA007_LITERATURE.md": "a861c832ca977ecc503f8906ebdc3a45858a89e766f57a6937badeab4b393960",
+    "research/ear002/EA007_MANUSCRIPT_EVIDENCE.md": "a3505286758ededcf9e6e0c96e421860065fa1f5341e8493ea2d2d917ba40204"
   },
-  "training_checkpoints": "Model-state hashes appear in each stage run-*.json. Scratch weights are outside Git. Rerun from the freeze in an empty output directory to regenerate weights and full traces. The archived reproduction check verifies a fresh main pair against all 329 array payloads.",
-  "known_limitations": [
-    "Restricted support can create persistent blind spots. The training-pair test for overall latent degradation was inconclusive after correction.",
-    "Separate controlled measurements consume extra interactions and post-action auxiliary observations at the same label bill.",
-    "The objective-shift comparator had a previously trained head, and the detector refit used the scheduled change time.",
-    "Supplied grammar semantics and a product-state assumption constrain what the composition result identifies.",
-    "Utility equivalence for verified policies failed on the historical instruction holdout without new calibration.",
-    "Existing Colab notebooks and their source pins were preserved. The new evidence is from CPU runs."
+  "raw_artifact_sha256": {
+    "results/EAR-002/ea007/prospective/decision_geometry/evaluation.npz": "92267353dbf23213aa3c4fd14641d0a65014005de7dfdf6a6561e3676ae60c61",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-0.npz": "83ca7b8769eabea34c1400f60b757c7e427771afc535a30644543dee9fe5a683",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-1.npz": "c55f139a0b5fd0cf9cf7bcfd7528777c5087b52d28d9bb5af701335295120566",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-2.npz": "981972fd084743091a4b7188518a61e9fda7d116a1b9683ed3912cdfbd1e7152",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-3.npz": "26d2cb9bb0f37b5e66d4723d6aba93647d3f6297b7b0a9e130c586525a68530a",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-4.npz": "a8c925622ed9ea758cee8f036fb16aa5d3cf079b1299471d890ca0f42db58b2c",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-5.npz": "ae1eee5984ea1ec1727ad76715a38efa80fcffb1877d1d733baaaa2645c76079",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-6.npz": "eaf89ac0cb7917c8a203b75e5210af9cd84defe08053787239f4df15391cdbae",
+    "results/EAR-002/ea007/prospective/decision_geometry/pair-7.npz": "5d96bccc95496204a3196c31ff8182bb14255ae9f4df73004d54d8f737c6ee47",
+    "results/EAR-002/ea007/prospective/identification/raw.npz": "3c328ce0290bde909925019ab2fe011c83606a3027767b7d0bd31d02b33d1570",
+    "results/EAR-002/ea007/prospective/investigation/raw.npz": "e55f7770ea6301a3482bfc0814aa5223dfa11c85075cff366cdcef370733a2d4",
+    "results/EAR-002/ea007/prospective/transfer/pair-0.npz": "b74106b9b4aa2870b84df80d103059e3c2e68e4426cd2745da5581422d140c0e",
+    "results/EAR-002/ea007/prospective/transfer/pair-1.npz": "7c281a70a1b15d96254c3fecce3ec63953580871c6c492a6d5c6e2935d9c6538",
+    "results/EAR-002/ea007/prospective/transfer/pair-2.npz": "022c6e72e07f5ecedd052a4e5621113bd8db4471a928eeb47d3cce10f111eae4",
+    "results/EAR-002/ea007/prospective/transfer/pair-3.npz": "b19c419fba4800785b806da16ae0e874e842727aefa928b33ec4ed990a7162e5",
+    "results/EAR-002/ea007/prospective/transfer/pair-4.npz": "e4ae6676390b946f2dc17bb59718f24e500880e7608388c48fa3fe661dacaef6",
+    "results/EAR-002/ea007/prospective/transfer/pair-5.npz": "cd708f7d1d9683ac54f3eec323c962889e422614a56ad0c4974e755fbc6e19cf",
+    "results/EAR-002/ea007/prospective/transfer/pair-6.npz": "9ffbd79cb9794c9d99c2d63a78d7f8e755dc7d66b12ff36e52efc4b75effaf46",
+    "results/EAR-002/ea007/prospective/transfer/pair-7.npz": "05f19f7aa883dc1784b42e4ef0b1485072d21469d88970197fb5b4dd4a328983",
+    "results/EAR-002/ea007/prospective/investigation/ledgers.jsonl.gz": "c8d589c03bc7962dcf6d4c0f7292c795608055a5a4d1fc3c15aa29ffb1d7e906"
+  },
+  "record_counts": {
+    "decision_training_pairs": 8,
+    "transfer_fit_pairs": 8,
+    "evaluation_cases_per_condition": 640,
+    "audited_trajectories": 76800,
+    "reconstructed_raw_arrays": 1311,
+    "figures": 8,
+    "regression_tests": 135
+  },
+  "scientific_limits": [
+    "Finite and synthetic evidence. Empirical estimates are conditional on declared interfaces.",
+    "Neither improved factual calibration nor larger models bypass observational equivalence.",
+    "The recurrent planner remains sensitive to likelihood misspecification.",
+    "InstructionWorld fixed-cap utility increased alongside H. Matched-utility transfer was inconclusive.",
+    "Research Radar primary-method verification and ICML dates remain separate unresolved source checks.",
+    "Analytical and bounded investigation were sufficient to test this fixture. Learned control was deferred."
   ],
   "resource_position": {
-    "measured_cpu_core_hours": 0.2088162270711111,
-    "nominal_program_remaining": 13.027445010596388,
+    "measured_cpu_core_hours": 0.047278676588055554,
+    "nominal_program_remaining": 12.980166334008333,
     "earlier_unmetered_spend_unknown": true
   },
   "previous_checkpoint": {
-    "campaign": "EAR002-EA006D-001",
-    "commit": "4bb26aaa50a83dc0d219a0ad422aa5a5fa27c925",
-    "artifact": "results/EAR-002/ea006d/statistics.json",
+    "campaign": "EAR002-EA006E-001",
+    "commit": "a473a68d030321ba6508345ded05a5f76c51ae82",
+    "artifact": "results/EAR-002/ea006e/statistics.json",
     "manifest_path_at_commit": "research/ear002/continuation_manifest.json"
   }
 }

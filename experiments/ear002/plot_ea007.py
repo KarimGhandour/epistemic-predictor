@@ -196,6 +196,30 @@ def figure7(logs,t):
     return fig
 
 
+def figure8(phases,transfer):
+    from matplotlib.colors import ListedColormap
+
+    fig,(ax,b) = plt.subplots(1,2,figsize=(11.6,4.4),layout="constrained")
+    actions = sorted({item for row in phases["first_procedure"] for item in row})
+    phase_codes = [[actions.index(item) for item in row] for row in phases["first_procedure"]]
+    sample = phases["prior_high"]
+    image = ax.imshow(phase_codes,extent=(sample[0],sample[-1],-.5,2.5),origin="lower",
+                      interpolation="nearest",aspect="auto",cmap=ListedColormap(COLORS[:len(actions)]),
+                      vmin=-.5,vmax=len(actions)-.5)
+    legend = fig.colorbar(image,ax=ax,ticks=range(len(actions)),label="Optimal first procedure")
+    legend.ax.set_yticklabels([action.replace("_"," ") for action in actions])
+    ax.set(yticks=(0,1,2),xlabel="Prior probability of high risk",ylabel="Available procedure slots",
+           title="Investigation phase diagram")
+    for j,arm in enumerate(("decision","information","stop","interpretation","relation")):
+        curves = transfer["frontiers"]["main"][arm]
+        b.plot([row["utility"] for row in curves],[row["H"] for row in curves],color=COLORS[j],label=arm)
+        b.scatter([row["utility"] for row in curves],[row["H"] for row in curves],
+                  s=[22+4600*row["cost"] for row in curves],color=COLORS[j],alpha=.7)
+    b.set(xlabel="Expected S−Y−measurement cost",ylabel="Selected true H",
+          title="Transfer frontier with acquisition cost as marker area")
+    b.legend(fontsize=8)
+    return fig
+
 def failure_atlas(a,b,c):
     rows = [
         {"case":"decision_preserving_error","mechanism":"Shift inside the same scalar decision cell",
@@ -262,6 +286,8 @@ def run(root):
                                      ("prospective/statistics.json","analytical/investigation.json","figures/investigation_phase.json")),
         "07_ledgers_and_transfer":(figure7(ledgers,data["transfer"]),
                                    ("prospective/statistics.json","prospective/investigation/ledger_examples.json")),
+        "08_procedure_phase_and_acquisition":(figure8(phases,data["transfer"]),
+                                              ("prospective/statistics.json","figures/investigation_phase.json")),
     }
     provenance = {}
     for name,(figure,inputs) in figures.items():

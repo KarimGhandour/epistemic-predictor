@@ -45,5 +45,12 @@
       "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1",
       "prospective/investigation/ledger_examples.json": "6129a765deb913087301d405d03340387629ecc036549b744867e7559a678def"
     }
+  },
+  "08_procedure_phase_and_acquisition.png": {
+    "sha256": "4dea96e109bae89298e651b86777887b87702274cbb6ec5de3a7f585088d2c2e",
+    "inputs": {
+      "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1",
+      "figures/investigation_phase.json": "d72012a671aef632df1fa9ba161ead5d6babf8645c72f4ec96dfa5fca2bc0b13"
+    }
   }
 }
