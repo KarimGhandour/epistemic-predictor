@@ -83,7 +83,7 @@ def exact_reference():
                            "sd_inverse_estimate": float(np.sqrt(detection*(1-detection)/n) / separation)})
     selection = []
     for n in (2, 4, 8, 16, 32, 64):
-        expected, error = quad(lambda x: x * n * norm.pdf(x) * norm.cdf(x)**(n-1), -12, 12)
+        expected, error = quad(lambda x, n=n: x * n * norm.pdf(x) * norm.cdf(x)**(n-1), -12, 12)
         for rho in (0., .5, .9, 1.):
             selection.append({"n": n, "equicorrelation": rho, "bias_per_noise_sd": float(expected * np.sqrt(1 - rho)),
                               "quadrature_error": float(error)})
