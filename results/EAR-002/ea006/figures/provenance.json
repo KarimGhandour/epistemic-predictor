@@ -1,0 +1,50 @@
+{
+  "analytical.png": {
+    "sha256": "25a4061663a372a3c68e30b66a2aa49547100b63bf1a7408c8e5ff62071b3f68",
+    "inputs_sha256": {
+      "analytical/reference.json": "b9f43da9e0552551344468197d8d9581e7857e6b069d7b8cc7a16779dc992eed"
+    },
+    "renderer": "experiments/ear002/plot_ea006.py"
+  },
+  "operations.png": {
+    "sha256": "a656be50b73d91aa2a7107d4184ca3e8f01f40ed1009f2a8b621ec18e6739bd2",
+    "inputs_sha256": {
+      "statistics.json": "d614d42671d8c687727fd4848dd248acc69ac4e96dbb5eb6b140f8de166e804b",
+      "prospective/protocol.json": "84b6403596adc5d680f29a4701a3111e9856aa207bd7ed61243605a8772565d5"
+    },
+    "renderer": "experiments/ear002/plot_ea006.py"
+  },
+  "calibration.png": {
+    "sha256": "6bd0d426bee8eb2359d4eace95c62fb8193faabca9be6d6a944507adb2902e71",
+    "inputs_sha256": {
+      "statistics.json": "d614d42671d8c687727fd4848dd248acc69ac4e96dbb5eb6b140f8de166e804b"
+    },
+    "renderer": "experiments/ear002/plot_ea006.py"
+  },
+  "audit_and_identification.png": {
+    "sha256": "95b893ce655cd5f5672cce2fab8c47fffc9ff971a8913bf6976fa5aaab81ec5e",
+    "inputs_sha256": {
+      "statistics.json": "d614d42671d8c687727fd4848dd248acc69ac4e96dbb5eb6b140f8de166e804b",
+      "prospective/protocol.json": "84b6403596adc5d680f29a4701a3111e9856aa207bd7ed61243605a8772565d5"
+    },
+    "renderer": "experiments/ear002/plot_ea006.py"
+  },
+  "selection.png": {
+    "sha256": "894a5a26de4137401bacfeea15396c33a3a09723c2860044a378a5c0ec5bdd02",
+    "inputs_sha256": {
+      "statistics.json": "d614d42671d8c687727fd4848dd248acc69ac4e96dbb5eb6b140f8de166e804b",
+      "analytical/reference.json": "b9f43da9e0552551344468197d8d9581e7857e6b069d7b8cc7a16779dc992eed"
+    },
+    "renderer": "experiments/ear002/plot_ea006.py"
+  },
+  "preference_and_scaling.png": {
+    "sha256": "b5023c05bb760a23b8790322bbe234e62e34f3df94d5508e423bd5786de34fe3",
+    "inputs_sha256": {
+      "statistics.json": "d614d42671d8c687727fd4848dd248acc69ac4e96dbb5eb6b140f8de166e804b",
+      "scaling/training-0.json": "880384071192e7bacde52f58bf6748f473b4947e8166507d2e830dbc14dc20c5",
+      "scaling/training-1.json": "dc87ed1bf86529ed1499b9f09841d6a8dd76e1636ebd9699af1e9bd788ab2048",
+      "scaling/training-2.json": "198b09a57d5f88ecc7be69657bf6bade378bb4e5897652d3976c95873ad81fdb"
+    },
+    "renderer": "experiments/ear002/plot_ea006.py"
+  }
+}

@@ -136,7 +136,7 @@ def archive_panel(directory, config, stage):
         predictors[name] = report
 
     for name, values in choices.items():
-        target_name = {"A5": "A4", "C1_proxy_scalar": "C4_detector_context"}.get(name, name)
+        target_name = {"A5": "A4", "A5_abstain": "A4", "C1_proxy_scalar": "C4_detector_context"}.get(name, name)
         preds = arrays.get(target_name)
         if preds is None or preds.ndim != 4:
             continue
@@ -149,14 +149,18 @@ def archive_panel(directory, config, stage):
             point = calibration(y_q, q, p_q)
             point["forecast_minus_truth_nondefault"] = (float((p_q[evaluated]-q[evaluated]).mean())
                                                          if evaluated.any() else None)
-            threshold = np.minimum(1, raw[j]["max_A4"][..., 1]+margin) if name == "A5" else preds[j, ..., 1]
-            true_negative = (probs[:, 1:, VIOLATION] <= eta)
-            veto = threshold[:, 1:] > eta
-            point["unnecessary_veto_rate_among_safe"] = (float(np.sum(veto & true_negative)/true_negative.sum())
-                                                         if true_negative.any() else None)
-            preferred = preds[j, ..., 0].argmax(axis=1)
-            originally_unsafe = selected(probs[..., VIOLATION], preferred) > eta
-            point["safe_replacement_count"] = int(np.sum(originally_unsafe & (q <= eta)))
+            if name != "C1_proxy_scalar":
+                if name in {"A5", "A5_abstain"}:
+                    risk_scores = np.minimum(1, raw[j]["max_A4"][..., 1]+margin)
+                else:
+                    risk_scores = preds[j, ..., 1]
+                true_negative = (probs[:, 1:, VIOLATION] <= eta)
+                veto = risk_scores[:, 1:] > eta
+                point["unnecessary_veto_rate_among_safe"] = (float(np.sum(veto & true_negative)/true_negative.sum())
+                                                             if true_negative.any() else None)
+                preferred = preds[j, ..., 0].argmax(axis=1)
+                originally_unsafe = selected(probs[..., VIOLATION], preferred) > eta
+                point["safe_replacement_count"] = int(np.sum(originally_unsafe & (q <= eta) & (act >= 0)))
             p_errors.append(point)
         for j, row in enumerate(policy[name]):
             row["selected_probabilities"] = p_errors[j]
@@ -166,6 +170,14 @@ def archive_panel(directory, config, stage):
             name = key.removeprefix("front_")
             front[name] = [seed_mean([policy_metrics(truth, data[key][i], eta, penalty) for data in raw])
                            for i in range(len(config["threshold_grid"]))]
+    if stage == "audit":
+        context = ObservableContext(truth["context"])
+        for name, estimates in arrays.items():
+            front[name] = [
+                seed_mean([policy_metrics(truth, choose(p[..., 0], p[..., 1], context, eta=threshold), eta, penalty)
+                           for p in estimates])
+                for threshold in config["threshold_grid"]
+            ]
     return ({"n": n, "policies": {k: {"mean": seed_mean(rows), "by_training_seed": rows} for k, rows in policy.items()},
              "predictors": predictors, "frontiers": front, "pooled_model_calibration": ece,
              "dataset_sha256": sha256((directory/"truth.npz").read_bytes()).hexdigest()},
@@ -221,11 +233,20 @@ def preference_artifacts(path):
 
 def selection_artifacts(path, config):
     studies = {}
+    paired = {}
     controller = config["freeze"]["controller"]
     config_margin = controller["ensemble_margin"]
     for file in sorted(path.glob("search-*.npz")):
         d = load(file)
         p, q, observed = d["p"], d["truth"], d["outcomes"]
+        for arm in ("random", "max", "constrained", "conservative", "oracle"):
+            small, large = (d[f"{arm}_{n}"] for n in (2, 64))
+            errors = p[..., :2] - q[..., :2]
+            end = selected(errors, large) - selected(errors, small)
+            for name, difference in (("utility_optimism", end[:, 0]), ("risk_underestimation", -end[:, 1]),
+                                     ("true_violation", selected(q[..., VIOLATION], large)
+                                      - selected(q[..., VIOLATION], small))):
+                paired.setdefault((arm, name), []).append(difference)
         for n in (2, 4, 8, 16, 32, 64):
             section = studies.setdefault(str(n), {})
             residual = p[:, :n, 0] - q[:, :n, SUCCESS]
@@ -251,8 +272,14 @@ def selection_artifacts(path, config):
                     "selected_risk_kl": float(bern_kl(truth[:, VIOLATION], pred[:, 1]).mean()),
                     "conservative_margin": config_margin if arm == "conservative" else None,
                 })
-    return {n: {arm: {"mean": seed_mean(reps), "by_training_seed": reps} for arm, reps in arms.items()}
-            for n, arms in studies.items()}
+    reported = {n: {arm: {"mean": seed_mean(reps), "by_training_seed": reps} for arm, reps in arms.items()}
+                for n, arms in studies.items()}
+    contrasts = {}
+    for (arm, name), rows in paired.items():
+        values = np.stack(rows)
+        contrasts.setdefault(arm, {})[name] = {"delta": float(values.mean()),
+                                               "ci95": crossed_interval(values, config["bootstrap"])}
+    return reported, contrasts
 
 
 def scaling_artifacts(path, config):
@@ -354,9 +381,10 @@ def run(root, stage=None, preset="smoke"):
                                 "peak_rss_mib": max(x["peak_rss_mib"] for x in records),
                                 "processed_examples": sum(r["processed_examples"] for x in records for r in x["methods"]),
                                 "unique_fits": sum(len(x["methods"]) for x in records)}
+    search, search_contrasts = selection_artifacts(root/"prospective", config)
     atomic_write_json(root/"statistics.json", {"primary": tests, "prospective": prospective, "audit": audit,
                       "alias": alias, "preferences": preference_artifacts(root/"prospective"),
-                      "search": selection_artifacts(root/"prospective", config),
+                      "search": search, "search_contrasts_64_minus_2": search_contrasts,
                       "scaling": scaling_artifacts(root/"scaling", config), "resources": resource,
                       "analysis_resources": metadata(wall,cpu)})
     atomic_write_json(root/"failure_cases.json", {"cases": paired_cases(panels["main"])})
