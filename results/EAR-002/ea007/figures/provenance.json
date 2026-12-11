@@ -1,0 +1,49 @@
+{
+  "01_decision_regions.png": {
+    "sha256": "d82ed585933f57570ba562d88cae668a040eb77e774c00a867f2541fcbda8dc7",
+    "inputs": {
+      "analytical/decision_cases.json": "7d60b8b6cf5ce5f45f52a91864e94171c7210b4ebde4290a2b2fd2de877e1af2"
+    }
+  },
+  "02_recovery_and_accuracy.png": {
+    "sha256": "5dac85f6dd1457f2ffb6dbd095828a7ea1844463335e039ea24b092693d5a3f6",
+    "inputs": {
+      "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1"
+    }
+  },
+  "03_objective_transfer.png": {
+    "sha256": "5699885502c1f2cc8f6e464d7ab5db1fc226e1c477b7d5f607672e048a1b35e7",
+    "inputs": {
+      "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1"
+    }
+  },
+  "04_identification_and_tails.png": {
+    "sha256": "4549ff352f4d2c168d3beeab72a523467e88e3acb23970160af3753d450fa3a4",
+    "inputs": {
+      "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1",
+      "analytical/identification.json": "8c1128017c8851f700090e9794390fb563b1b6c1bb7107cf7e36d8495b8a416a"
+    }
+  },
+  "05_measurement_and_monitors.png": {
+    "sha256": "993406506ffbeb4d6478690c54ce6291c1adbb149aff64f4a21d5ec35cea3ec0",
+    "inputs": {
+      "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1",
+      "analytical/identification.json": "8c1128017c8851f700090e9794390fb563b1b6c1bb7107cf7e36d8495b8a416a"
+    }
+  },
+  "06_value_of_investigation.png": {
+    "sha256": "afe1be48a90edf4d5d5dd91ce5f97ec97e0fe295f57fe45508f129a509ae963e",
+    "inputs": {
+      "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1",
+      "analytical/investigation.json": "e9fb5f4fc556eacb4f7836a84383c03bc8a1d68b1c9cb57912da8612c0f834a3",
+      "figures/investigation_phase.json": "d72012a671aef632df1fa9ba161ead5d6babf8645c72f4ec96dfa5fca2bc0b13"
+    }
+  },
+  "07_ledgers_and_transfer.png": {
+    "sha256": "253b9d4002161a5f6adb441c4bbeb397e928f0b0d249cdc8d3c510fe1918e4c3",
+    "inputs": {
+      "prospective/statistics.json": "e09ebdc92646cf03a12811d0fa45cca3687d846c883a9c62f909d442e68653b1",
+      "prospective/investigation/ledger_examples.json": "6129a765deb913087301d405d03340387629ecc036549b744867e7559a678def"
+    }
+  }
+}
