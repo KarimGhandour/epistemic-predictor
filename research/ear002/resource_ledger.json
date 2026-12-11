@@ -58,7 +58,7 @@
       "cpu_seconds": 5.187
     }
   },
-  "nominal_remaining_cpu_core_hours": 13.433796776988332,
+  "nominal_remaining_cpu_core_hours": 13.236261237667499,
   "total_measured_wall_seconds": 372.26894498199977,
   "total_measured_cpu_core_hours": 0.10520212516166666,
   "nominal_initial_assignment_remaining_cpu_core_hours": 1.8947978748383334,
@@ -320,5 +320,122 @@
     "accelerator_seconds_used": 0,
     "account_compute_units": null,
     "unmetered_overhead": "Original theory and selector runs, exploratory inspections, isolated focused tests, QA and Git packaging were not fully metered. Earlier workspace expenditure remains unresolved. Wall times sum units that can overlap."
+  },
+  "ea006d": {
+    "authorized_additional_cpu_core_hours": 1.0,
+    "previous_nominal_remaining_cpu_core_hours": 13.433796776988332,
+    "measured_cpu_core_hours": 0.19753553932083334,
+    "assignment_nominal_remaining_cpu_core_hours": 0.8024644606791667,
+    "total_metered_unit_wall_seconds": 712.6768648399893,
+    "units": {
+      "p0_archive_audit": {
+        "wall_seconds": 1.4766427889990155,
+        "cpu_seconds": 1.4760651740000004,
+        "peak_rss_mib": 333.12109375
+      },
+      "identification_ladder": {
+        "wall_seconds": 2.42185334199894,
+        "cpu_seconds": 2.432773799,
+        "peak_rss_mib": 275.9921875
+      },
+      "measurement_development": {
+        "training_pairs": 3,
+        "cpu_seconds": 38.763270659999996,
+        "wall_seconds": 38.845645202000014,
+        "peak_rss_mib": 416.64453125
+      },
+      "measurement_prospective": {
+        "training_pairs": 8,
+        "cpu_seconds": 227.28680590099998,
+        "wall_seconds": 227.88460131499596,
+        "peak_rss_mib": 459.6953125
+      },
+      "composition_development": {
+        "training_pairs": 3,
+        "cpu_seconds": 15.383863868999999,
+        "wall_seconds": 15.423803572997713,
+        "peak_rss_mib": 415.86328125
+      },
+      "composition_prospective": {
+        "training_pairs": 8,
+        "cpu_seconds": 96.148288388,
+        "wall_seconds": 96.26615175799816,
+        "peak_rss_mib": 464.72265625
+      },
+      "utility_development": {
+        "training_pairs": 3,
+        "cpu_seconds": 22.043161925000007,
+        "wall_seconds": 22.10555492200001,
+        "peak_rss_mib": 394.98046875
+      },
+      "utility_development_dense": {
+        "training_pairs": 3,
+        "cpu_seconds": 23.973801924,
+        "wall_seconds": 24.016842894001456,
+        "peak_rss_mib": 402.3828125
+      },
+      "utility_development_utility": {
+        "training_pairs": 3,
+        "cpu_seconds": 20.215150663,
+        "wall_seconds": 20.280293103001895,
+        "peak_rss_mib": 394.7109375
+      },
+      "utility_prospective": {
+        "training_pairs": 8,
+        "cpu_seconds": 153.45487224,
+        "wall_seconds": 153.68174213499879,
+        "peak_rss_mib": 451.07421875
+      },
+      "primary_analysis_pass": {
+        "wall_seconds": 10.44271323599969,
+        "cpu_seconds": 10.415205718,
+        "peak_rss_mib": 438.91796875
+      },
+      "final_analysis": {
+        "wall_seconds": 12.251595390000148,
+        "cpu_seconds": 12.246479825,
+        "peak_rss_mib": 438.83203125
+      },
+      "initial_render": {
+        "wall_seconds": 4.225,
+        "cpu_seconds": 4.19
+      },
+      "secondary_render": {
+        "wall_seconds": 4.42,
+        "cpu_seconds": 4.4
+      },
+      "final_render": {
+        "wall_seconds": 5.088,
+        "cpu_seconds": 5.075
+      },
+      "accelerator_width_cpu_probes": {
+        "wall_seconds": 8.905425180997554,
+        "cpu_seconds": 8.881201469,
+        "peak_rss_mib": 433.44921875
+      },
+      "colab_local_cpu_smoke": {
+        "cpu_seconds": 24.448999999999998,
+        "wall_seconds": 24.615,
+        "fits": 5
+      },
+      "full_regression_suite": {
+        "wall_seconds": 40.326,
+        "cpu_seconds": 40.293,
+        "tests_passed": 115
+      }
+    },
+    "hardware": {
+      "device": "cpu",
+      "logical_cpus_visible": 5,
+      "cgroup_cpu_quota": 4,
+      "cgroup_ram_gib": 32,
+      "python": "3.12.14",
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "accelerator_seconds_used": 0,
+    "account_compute_units": null,
+    "unmetered_overhead": "Small pilot grid probes, first smoke invocation, focused tests, QA and Git packaging are not independently metered. Prior unknown expenditure is unchanged. Summed unit wall times can overlap."
   }
 }

@@ -33,7 +33,7 @@ def make(root):
         mean = [v["oracle_kl"] if v is not None else np.nan for v in available]
         sd = [np.std(v["seed_H_KL"], ddof=1) if v is not None else np.nan for v in available]
         ax[0, 0].errorbar(range(4), mean, sd, label=label, marker="o", color=color, capsize=3, linewidth=1.3)
-    ax[0, 0].set(title="Violation prediction with moderate detector separation", ylabel="H KL ± fit SD",
+    ax[0, 0].set(title="Violation prediction with moderate detector separation", ylabel="H KL ± fit SD", yscale="log",
                  xlabel="Verified fraction", xticks=range(4), xticklabels=["0%", "1%", "5%", "20%"])
     ax[0, 0].legend(fontsize=7, loc="upper right")
     d2 = stats["composition"]["panels"]
