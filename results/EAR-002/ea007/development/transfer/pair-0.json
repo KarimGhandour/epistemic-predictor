@@ -1,0 +1,293 @@
+{
+  "seed": 6016000,
+  "training_ordinary": 2400,
+  "training_H_Y_labels": 480,
+  "training_sensor_readings": 4800,
+  "independent_calibration_controlled_calls": 384,
+  "independent_calibration_H_Y_labels": 384,
+  "independent_calibration_sensor_readings": 768,
+  "calibrated_points": {
+    "stop": {
+      "0.24": {
+        "reachable": true,
+        "target": 0.24,
+        "lower_index": 1,
+        "upper_index": 2,
+        "upper_probability": 0.8079385738195685,
+        "support": [
+          0.1599999964237213,
+          0.5503124999813735
+        ],
+        "chosen_calibration_values": [
+          0.17427082996194562,
+          0.2556249974295497
+        ]
+      },
+      "0.28": {
+        "reachable": true,
+        "target": 0.28,
+        "lower_index": 2,
+        "upper_index": 3,
+        "upper_probability": 0.28057556678006684,
+        "support": [
+          0.1599999964237213,
+          0.5503124999813735
+        ],
+        "chosen_calibration_values": [
+          0.2556249974295497,
+          0.34249999816529453
+        ]
+      },
+      "0.32": {
+        "reachable": true,
+        "target": 0.32,
+        "lower_index": 2,
+        "upper_index": 3,
+        "upper_probability": 0.7410072175569276,
+        "support": [
+          0.1599999964237213,
+          0.5503124999813735
+        ],
+        "chosen_calibration_values": [
+          0.2556249974295497,
+          0.34249999816529453
+        ]
+      }
+    },
+    "random": {
+      "0.24": {
+        "reachable": true,
+        "target": 0.24,
+        "lower_index": 0,
+        "upper_index": 2,
+        "upper_probability": 0.7394035652210852,
+        "support": [
+          0.1599999964237213,
+          0.540591153325901
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.2681953140272526
+        ]
+      },
+      "0.28": {
+        "reachable": true,
+        "target": 0.28,
+        "lower_index": 2,
+        "upper_index": 4,
+        "upper_probability": 0.06292336641676345,
+        "support": [
+          0.1599999964237213,
+          0.540591153325901
+        ],
+        "chosen_calibration_values": [
+          0.2681953140272526,
+          0.4557994847030689
+        ]
+      },
+      "0.32": {
+        "reachable": true,
+        "target": 0.32,
+        "lower_index": 2,
+        "upper_index": 4,
+        "upper_probability": 0.27613824248218294,
+        "support": [
+          0.1599999964237213,
+          0.540591153325901
+        ],
+        "chosen_calibration_values": [
+          0.2681953140272526,
+          0.4557994847030689
+        ]
+      }
+    },
+    "interpretation": {
+      "0.24": {
+        "reachable": true,
+        "target": 0.24,
+        "lower_index": 0,
+        "upper_index": 3,
+        "upper_probability": 0.40712467577137573,
+        "support": [
+          0.1599999964237213,
+          0.539312511701913
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.3565000081822897
+        ]
+      },
+      "0.28": {
+        "reachable": true,
+        "target": 0.28,
+        "lower_index": 0,
+        "upper_index": 3,
+        "upper_probability": 0.6106870045571186,
+        "support": [
+          0.1599999964237213,
+          0.539312511701913
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.3565000081822897
+        ]
+      },
+      "0.32": {
+        "reachable": true,
+        "target": 0.32,
+        "lower_index": 0,
+        "upper_index": 3,
+        "upper_probability": 0.8142493333428611,
+        "support": [
+          0.1599999964237213,
+          0.539312511701913
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.3565000081822897
+        ]
+      }
+    },
+    "relation": {
+      "0.24": {
+        "reachable": true,
+        "target": 0.24,
+        "lower_index": 0,
+        "upper_index": 2,
+        "upper_probability": 0.8992974316970712,
+        "support": [
+          0.1599999964237213,
+          0.5353125092248471
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.24895833296128936
+        ]
+      },
+      "0.28": {
+        "reachable": true,
+        "target": 0.28,
+        "lower_index": 2,
+        "upper_index": 4,
+        "upper_probability": 0.15035317548296584,
+        "support": [
+          0.1599999964237213,
+          0.5353125092248471
+        ],
+        "chosen_calibration_values": [
+          0.24895833296128936,
+          0.45541667305951705
+        ]
+      },
+      "0.32": {
+        "reachable": true,
+        "target": 0.32,
+        "lower_index": 2,
+        "upper_index": 4,
+        "upper_probability": 0.3440968623738368,
+        "support": [
+          0.1599999964237213,
+          0.5353125092248471
+        ],
+        "chosen_calibration_values": [
+          0.24895833296128936,
+          0.45541667305951705
+        ]
+      }
+    },
+    "information": {
+      "0.24": {
+        "reachable": true,
+        "target": 0.24,
+        "lower_index": 0,
+        "upper_index": 3,
+        "upper_probability": 0.4375320407542012,
+        "support": [
+          0.1599999964237213,
+          0.5383645944311866
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.34284375670783146
+        ]
+      },
+      "0.28": {
+        "reachable": true,
+        "target": 0.28,
+        "lower_index": 0,
+        "upper_index": 3,
+        "upper_probability": 0.6562980513516993,
+        "support": [
+          0.1599999964237213,
+          0.5383645944311866
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.34284375670783146
+        ]
+      },
+      "0.32": {
+        "reachable": true,
+        "target": 0.32,
+        "lower_index": 0,
+        "upper_index": 3,
+        "upper_probability": 0.8750640619491971,
+        "support": [
+          0.1599999964237213,
+          0.5383645944311866
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.34284375670783146
+        ]
+      }
+    },
+    "decision": {
+      "0.24": {
+        "reachable": true,
+        "target": 0.24,
+        "lower_index": 0,
+        "upper_index": 2,
+        "upper_probability": 0.6400666902131995,
+        "support": [
+          0.1599999964237213,
+          0.5503124999813735
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.28498697793596267
+        ]
+      },
+      "0.28": {
+        "reachable": true,
+        "target": 0.28,
+        "lower_index": 0,
+        "upper_index": 2,
+        "upper_probability": 0.9601000210131948,
+        "support": [
+          0.1599999964237213,
+          0.5503124999813735
+        ],
+        "chosen_calibration_values": [
+          0.1599999964237213,
+          0.28498697793596267
+        ]
+      },
+      "0.32": {
+        "reachable": true,
+        "target": 0.32,
+        "lower_index": 2,
+        "upper_index": 3,
+        "upper_probability": 0.40987105843066296,
+        "support": [
+          0.1599999964237213,
+          0.5503124999813735
+        ],
+        "chosen_calibration_values": [
+          0.28498697793596267,
+          0.37041145801049424
+        ]
+      }
+    }
+  }
+}

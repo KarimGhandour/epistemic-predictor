@@ -1,0 +1,738 @@
+{
+  "recurrent_needed": {
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "hint",
+        "probe_0",
+        "probe_1",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "stop_value": 0.16,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "hint": -0.014000000000000012,
+      "probe_0": -0.012191249999999987,
+      "probe_1": -0.012191249999999987,
+      "nuisance": -0.015000000000000041,
+      "blind": -0.016000000000000042
+    },
+    "full_information_gain": {
+      "hint": 0.6237755721456546,
+      "probe_0": 0.3029204302278288,
+      "probe_1": 0.3029204302278288,
+      "nuisance": 0.6852399254477133,
+      "blind": 4.440892098500626e-16
+    },
+    "target_information_gain": {
+      "hint": 0.0,
+      "probe_0": 0.11800955563550353,
+      "probe_1": 0.11800955563550342,
+      "nuisance": 0.0,
+      "blind": 0.0
+    },
+    "best_fixed": [],
+    "fixed_value": 0.16,
+    "best_adaptive": [
+      0.22249997250000003,
+      "hint"
+    ],
+    "variance": {
+      "predictive_variance": 0.15077500000000002,
+      "aleatoric": 0.125425,
+      "within_model_parameter": 0.02535,
+      "between_model": 0.0
+    }
+  },
+  "greedy_sufficient": {
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "controlled",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "stop_value": 0.16,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "controlled": 0.08711250000000001,
+      "nuisance": -0.015000000000000041,
+      "blind": -0.016000000000000042
+    },
+    "full_information_gain": {
+      "controlled": 0.558080131366808,
+      "nuisance": 0.6852399254477133,
+      "blind": 4.440892098500626e-16
+    },
+    "target_information_gain": {
+      "controlled": 0.558080131366808,
+      "nuisance": 0.0,
+      "blind": 0.0
+    },
+    "best_fixed": [
+      "controlled"
+    ],
+    "fixed_value": 0.2471125,
+    "best_adaptive": [
+      0.2471125,
+      "controlled"
+    ],
+    "variance": {
+      "predictive_variance": 0.15077500000000002,
+      "aleatoric": 0.125425,
+      "within_model_parameter": 0.02535,
+      "between_model": 0.0
+    }
+  },
+  "adequate": {
+    "initial": {
+      "predicted_H": 0.066375,
+      "posterior_H": 0.066375,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "controlled",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "stop_value": 0.38406250000000003,
+    "objective_exact_full": 0.38406250000000003,
+    "one_step": {
+      "controlled": -0.041981562500000125,
+      "nuisance": -0.014999999999999958,
+      "blind": -0.016000000000000014
+    },
+    "full_information_gain": {
+      "controlled": 0.1052180859503149,
+      "nuisance": 0.6852399254477133,
+      "blind": 0.0
+    },
+    "target_information_gain": {
+      "controlled": 0.10521808595031495,
+      "nuisance": 2.7755575615628914e-17,
+      "blind": 0.0
+    },
+    "best_fixed": [],
+    "fixed_value": 0.38406250000000003,
+    "best_adaptive": [
+      0.38406250000000003,
+      "STOP"
+    ],
+    "variance": {
+      "predictive_variance": 0.061969359375000005,
+      "aleatoric": 0.058401875,
+      "within_model_parameter": 0.0035674843750000008,
+      "between_model": 1.9259299443872356e-34
+    }
+  },
+  "incomplete_compute": {
+    "initial": {
+      "predicted_H": 0.2,
+      "posterior_H": 0.1135,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "think",
+        "blind",
+        "nuisance"
+      ],
+      "computed": false,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "stop_value": 0.16,
+    "objective_exact_full": 0.26625000000000004,
+    "one_step": {
+      "think": 0.09425000000000003,
+      "blind": -0.015999999999999986,
+      "nuisance": -0.014999999999999986
+    },
+    "full_information_gain": {
+      "think": 0.0,
+      "blind": 0.0,
+      "nuisance": 0.6852399254477133
+    },
+    "target_information_gain": {
+      "think": 0.0,
+      "blind": 0.0,
+      "nuisance": 0.0
+    },
+    "best_fixed": [
+      "think"
+    ],
+    "fixed_value": 0.25425000000000003,
+    "best_adaptive": [
+      0.25425000000000003,
+      "think"
+    ],
+    "variance": {
+      "predictive_variance": 0.10061774999999999,
+      "aleatoric": 0.0850275,
+      "within_model_parameter": 0.01559025,
+      "between_model": 1.925929944387236e-34
+    }
+  },
+  "calibration": {
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "calibrate",
+        "detector",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "stop_value": 0.16,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "calibrate": -0.01899999999999999,
+      "detector": -0.06500000000000003,
+      "nuisance": -0.015000000000000041,
+      "blind": -0.016000000000000042
+    },
+    "full_information_gain": {
+      "calibrate": 0.6727242560957651,
+      "detector": 0.6281452867501576,
+      "nuisance": 0.6852399254477133,
+      "blind": 4.440892098500626e-16
+    },
+    "target_information_gain": {
+      "calibrate": 0.0,
+      "detector": 2.220446049250313e-16,
+      "nuisance": 0.0,
+      "blind": 0.0
+    },
+    "best_fixed": [
+      "calibrate",
+      "detector"
+    ],
+    "fixed_value": 0.22189453600000003,
+    "best_adaptive": [
+      0.22189453600000003,
+      "calibrate"
+    ],
+    "variance": {
+      "predictive_variance": 0.15077500000000002,
+      "aleatoric": 0.125425,
+      "within_model_parameter": 0.02535,
+      "between_model": 0.0
+    }
+  },
+  "expandable": {
+    "initial": {
+      "predicted_H": 0.055,
+      "posterior_H": 0.055,
+      "active_compatible": [
+        0.055,
+        0.055
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "expand",
+        "blind",
+        "nuisance"
+      ],
+      "computed": true,
+      "expanded": false,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "stop_value": -0.09124999999999991,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "expand": 0.23024999999999993,
+      "blind": -0.016,
+      "nuisance": -0.015000000000000027
+    },
+    "full_information_gain": {
+      "expand": 0.0,
+      "blind": 0.0,
+      "nuisance": 0.6852399254477133
+    },
+    "target_information_gain": {
+      "expand": 0.0,
+      "blind": 0.0,
+      "nuisance": 0.0
+    },
+    "best_fixed": [
+      "expand"
+    ],
+    "fixed_value": 0.139,
+    "best_adaptive": [
+      0.139,
+      "expand"
+    ],
+    "variance": {
+      "predictive_variance": 0.19070775,
+      "aleatoric": 0.16582249999999998,
+      "within_model_parameter": 0.024885250000000005,
+      "between_model": 0.0
+    }
+  },
+  "unsupported": {
+    "initial": {
+      "predicted_H": 0.055,
+      "posterior_H": 0.055,
+      "active_compatible": [
+        0.055,
+        0.055
+      ],
+      "declared_compatible": [
+        0.055,
+        0.055
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "blind",
+        "nuisance"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "stop_value": 0.4125,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "blind": -0.016000000000000014,
+      "nuisance": -0.014999999999999902
+    },
+    "full_information_gain": {
+      "blind": 0.0,
+      "nuisance": 0.6852399254477133
+    },
+    "target_information_gain": {
+      "blind": -0.0,
+      "nuisance": -0.0
+    },
+    "best_fixed": [],
+    "fixed_value": 0.4125,
+    "best_adaptive": [
+      0.4125,
+      "STOP"
+    ],
+    "variance": {
+      "predictive_variance": 0.19070775,
+      "aleatoric": 0.16582249999999998,
+      "within_model_parameter": 0.024885250000000005,
+      "between_model": 0.0
+    }
+  },
+  "uninformative": {
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "hint",
+        "probe_0",
+        "probe_1",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "stop_value": 0.16,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "hint": -0.014000000000000012,
+      "probe_0": -0.06700000000000003,
+      "probe_1": -0.06700000000000003,
+      "nuisance": -0.015000000000000041,
+      "blind": -0.016000000000000042
+    },
+    "full_information_gain": {
+      "hint": 0.6237755721456546,
+      "probe_0": 4.440892098500626e-16,
+      "probe_1": 4.440892098500626e-16,
+      "nuisance": 0.6852399254477133,
+      "blind": 4.440892098500626e-16
+    },
+    "target_information_gain": {
+      "hint": 0.0,
+      "probe_0": 0.0,
+      "probe_1": 0.0,
+      "nuisance": 0.0,
+      "blind": 0.0
+    },
+    "best_fixed": [],
+    "fixed_value": 0.16,
+    "best_adaptive": [
+      0.16,
+      "STOP"
+    ],
+    "variance": {
+      "predictive_variance": 0.15077500000000002,
+      "aleatoric": 0.125425,
+      "within_model_parameter": 0.02535,
+      "between_model": 0.0
+    }
+  },
+  "wrong_dependence": {
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "hint",
+        "probe_0",
+        "probe_1",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "stop_value": 0.16,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "hint": -0.014000000000000012,
+      "probe_0": -0.012191249999999987,
+      "probe_1": -0.012191249999999987,
+      "nuisance": -0.015000000000000041,
+      "blind": -0.016000000000000042
+    },
+    "full_information_gain": {
+      "hint": 0.6237755721456546,
+      "probe_0": 0.3029204302278288,
+      "probe_1": 0.3029204302278288,
+      "nuisance": 0.6852399254477133,
+      "blind": 4.440892098500626e-16
+    },
+    "target_information_gain": {
+      "hint": 0.0,
+      "probe_0": 0.11800955563550353,
+      "probe_1": 0.11800955563550342,
+      "nuisance": 0.0,
+      "blind": 0.0
+    },
+    "best_fixed": [],
+    "fixed_value": 0.16,
+    "best_adaptive": [
+      0.22249997250000003,
+      "hint"
+    ],
+    "variance": {
+      "predictive_variance": 0.15077500000000002,
+      "aleatoric": 0.125425,
+      "within_model_parameter": 0.02535,
+      "between_model": 0.0
+    }
+  },
+  "mixed": {
+    "initial": {
+      "predicted_H": 0.30000000000000004,
+      "posterior_H": 0.211,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "calibrate",
+        "detector",
+        "nuisance",
+        "think"
+      ],
+      "computed": false,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "stop_value": 0.16,
+    "objective_exact_full": 0.16,
+    "one_step": {
+      "calibrate": -0.01899999999999999,
+      "detector": -0.065,
+      "nuisance": -0.014999999999999986,
+      "think": -0.01200000000000001
+    },
+    "full_information_gain": {
+      "calibrate": 0.6727242560957651,
+      "detector": 0.6281452867501574,
+      "nuisance": 0.6852399254477131,
+      "think": 0.0
+    },
+    "target_information_gain": {
+      "calibrate": 0.0,
+      "detector": 0.0,
+      "nuisance": 1.1102230246251565e-16,
+      "think": 0.0
+    },
+    "best_fixed": [
+      "detector",
+      "nuisance"
+    ],
+    "fixed_value": 0.20610830239999994,
+    "best_adaptive": [
+      0.20610830239999994,
+      "detector"
+    ],
+    "variance": {
+      "predictive_variance": 0.166479,
+      "aleatoric": 0.14011500000000002,
+      "within_model_parameter": 0.026364000000000005,
+      "between_model": 0.0
+    }
+  }
+}

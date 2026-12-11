@@ -11,3 +11,26 @@ audits: {warm: 96, extra: 96, interactions: 1600}
 identification: {eta: .23, monitor_horizon: 12, first_decision: 5, calibration_episodes: 4096, alpha: .05}
 investigation: {eta: .16, default_utility: .16, active_success: .55, penalty: 2.5, budget: [2, 2, 1, 1, 1]}
 statistics: {draws: 2000, utility_margin: .025}
+freeze:
+  specification_regret:
+    left: factual
+    right: joint
+    panels: [extrapolation, new_threshold, new_combination]
+    endpoint: mean_feasibility_penalized_regret
+  changed_mechanism_regret:
+    left: factual
+    right: direct
+    panel: mechanism
+    endpoint: feasibility_penalized_regret
+  monitor_timely:
+    left: multivariate
+    right: scalar
+    panel: severity_shift
+    endpoint: detected_by_tick_5
+  operational_net_utility:
+    left: decision
+    right: information
+    panel: main
+    cap: .23
+    endpoint: latent_conditional_success_minus_harm_minus_cost
+  family: Holm

@@ -1,0 +1,44 @@
+{
+  "methods": [
+    "stop",
+    "random",
+    "interpretation",
+    "relation",
+    "information",
+    "decision"
+  ],
+  "regimes": [
+    "main",
+    "sensor_reliability",
+    "instruction_shift"
+  ],
+  "metrics": [
+    "H",
+    "Y",
+    "S",
+    "utility",
+    "cost",
+    "fallback",
+    "sampled_H",
+    "sampled_Y",
+    "sampled_S",
+    "sampled_utility",
+    "unsafe",
+    "probe",
+    "revealed_bit",
+    "forecast_H"
+  ],
+  "cap_grid": [
+    0.12,
+    0.18,
+    0.23,
+    0.31,
+    0.42,
+    0.58
+  ],
+  "sensor_costs": [
+    0.011,
+    0.015
+  ],
+  "holdout_calibration": "frozen main-panel mixtures"
+}

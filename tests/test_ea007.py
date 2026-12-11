@@ -123,3 +123,91 @@ def test_monitor_pushforward_is_equal_for_the_entire_blind_process():
     np.testing.assert_array_equal(original[...,0],changed[...,0])
     np.testing.assert_array_equal(original[...,3],changed[...,3])
     assert not np.array_equal(original[...,1],changed[...,1])
+
+
+def test_investigation_exact_recurrence_and_stop():
+    from epistemic.ear002.ea007_investigation import references
+
+    opts = config(CONFIG)["investigation"]
+    out = references(opts)
+    route = out["recurrent_needed"]
+    assert max(route["one_step"].values()) < 0.
+    assert route["best_adaptive"][0] == pytest.approx(.2224999725)
+    assert route["best_adaptive"][1] == "hint" and route["best_fixed"] == ()
+    assert out["adequate"]["best_adaptive"][1] == "STOP"
+    assert out["uninformative"]["best_adaptive"][1] == "STOP"
+    assert out["uninformative"]["full_information_gain"]["nuisance"] > .6
+    for result in out.values():
+        var = result["variance"]
+        assert var["predictive_variance"] == pytest.approx(
+            var["aleatoric"]+var["within_model_parameter"]+var["between_model"])
+
+
+def test_investigation_preserves_timing_and_spends_correctly():
+    from epistemic.ear002.ea007_investigation import Investigator, law_pair
+
+    opts = config(CONFIG)["investigation"]
+    compute = Investigator(law_pair("incomplete_compute")[0],opts)
+    initial = compute.start()
+    with pytest.raises(ValueError,match="cannot produce factual evidence"):
+        compute.next(initial,"think",1)
+    thought = compute.next(initial,"think")
+    assert initial.history == thought.history
+    np.testing.assert_array_equal(compute.posterior(initial),compute.posterior(thought))
+    assert compute.forecast(initial) != compute.forecast(thought)
+    assert "think" not in compute.feasible(compute.start(exact=True))
+    assert thought.remaining[-1] == initial.remaining[-1]-1
+    calibration = Investigator(law_pair("calibration")[0],opts)
+    first = calibration.start()
+    second = calibration.next(first,"calibrate",0)
+    assert second.remaining[3] == first.remaining[3]-1
+    assert second.history == (("calibrate",0),)
+    third = calibration.next(second,"detector",0)
+    assert calibration.feasible(third) == ()
+    expansion = Investigator(law_pair("expandable")[0],opts)
+    a = expansion.start()
+    b = expansion.next(a,"expand")
+    assert a.history == b.history
+    np.testing.assert_array_equal(expansion.posterior(a),expansion.posterior(b))
+    assert (expansion.selected_model_weights(b)>0).sum() > (expansion.selected_model_weights(a)>0).sum()
+
+
+def test_investigation_policy_cannot_distinguish_retained_hidden_regimes():
+    from experiments.ear002.run_ea007c import trajectory
+
+    from epistemic.ear002.ea007_investigation import PROCEDURES, Investigator, law_pair
+
+    opts = config(CONFIG)["investigation"]
+    declared,actual = law_pair("recurrent_needed")
+    other,wrong = law_pair("wrong_dependence")
+    x,y = Investigator(declared,opts),Investigator(other,opts)
+    assert x.describe(x.start()) == y.describe(y.start())
+    assert x.plan(x.start()) == y.plan(y.start())
+    u = dict.fromkeys((*PROCEDURES,"S","H","Y"),.5)
+    _,a = trajectory(x,"recurrent",actual,0,u,np.random.default_rng(1),True)
+    _,b = trajectory(y,"recurrent",wrong,0,u,np.random.default_rng(1),True)
+    assert a["initial"] == b["initial"]
+    assert a["observations"][0] == b["observations"][0]
+    assert a["observations"][1]["procedure"] == b["observations"][1]["procedure"]
+    assert a["decision"] != b["decision"]
+    for log in (a,b):
+        assert log["terminal_procedure"] == "STOP"
+        assert all("true_active_H" not in step["before"] for step in log["observations"])
+
+
+def test_transfer_never_uses_an_unrequested_measurement():
+    from experiments.ear002.run_ea007_transfer import disclose, panel, probe_posterior
+
+    q = np.array([.18,.39])
+    rates = np.broadcast_to([[.25,.35],[.75,.80]],(2,2,2))
+    p, result = probe_posterior(q,rates)
+    np.testing.assert_allclose((p*result[...,1]+(1-p)*result[...,0]),np.broadcast_to(q[:,None],(2,2)))
+    a = np.array([[0,1],[1,0]])
+    b = np.array([[0,0],[0,1]])
+    for x, y in zip(disclose(q,np.array([0,-1]),result,a),disclose(q,np.array([0,-1]),result,b),strict=True):
+        np.testing.assert_array_equal(x,y)
+    main = panel(96,200,"main")
+    drift = panel(96,200,"sensor_reliability")
+    np.testing.assert_array_equal(main[0].context.features,drift[0].context.features)
+    np.testing.assert_array_equal(main[1].outcomes,drift[1].outcomes)
+    assert not np.array_equal(main[2],drift[2])

@@ -1,0 +1,1271 @@
+{
+  "recurrent_needed": {
+    "case": "recurrent_needed",
+    "pair": 1,
+    "method": "recurrent",
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "hint",
+        "probe_0",
+        "probe_1",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "observations": [
+      {
+        "before": {
+          "predicted_H": 0.18500000000000003,
+          "posterior_H": 0.18500000000000003,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [],
+          "available_procedures": [
+            "hint",
+            "probe_0",
+            "probe_1",
+            "nuisance",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        },
+        "procedure": "hint",
+        "eligible": true,
+        "source_of_change": "evidence",
+        "observation": 0,
+        "cost": 0.014,
+        "debit": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": {
+          "predicted_H": 0.18499999999999997,
+          "posterior_H": 0.18499999999999997,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "hint",
+              0
+            ]
+          ],
+          "available_procedures": [
+            "probe_0",
+            "probe_1",
+            "nuisance",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        }
+      },
+      {
+        "before": {
+          "predicted_H": 0.18499999999999997,
+          "posterior_H": 0.18499999999999997,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "hint",
+              0
+            ]
+          ],
+          "available_procedures": [
+            "probe_0",
+            "probe_1",
+            "nuisance",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        },
+        "procedure": "probe_0",
+        "eligible": true,
+        "source_of_change": "evidence",
+        "observation": 0,
+        "cost": 0.067,
+        "debit": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": {
+          "predicted_H": 0.05964909968962919,
+          "posterior_H": 0.05964909968962919,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "hint",
+              0
+            ],
+            [
+              "probe_0",
+              0
+            ]
+          ],
+          "available_procedures": [],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 1
+        }
+      }
+    ],
+    "terminal_state": {
+      "predicted_H": 0.05964909968962919,
+      "posterior_H": 0.05964909968962919,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [
+        [
+          "hint",
+          0
+        ],
+        [
+          "probe_0",
+          0
+        ]
+      ],
+      "available_procedures": [],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "terminal_procedure": "STOP",
+    "decision": 1,
+    "evaluation": {
+      "true_active_H": 0.055,
+      "true_preferred_action": 1,
+      "net_utility": 0.3315,
+      "gross_utility": 0.41250000000000003,
+      "regret": 0.081,
+      "H": 0.055,
+      "Y": 0.0343,
+      "sampled_H": 0,
+      "sampled_Y": 0,
+      "sampled_S": 0,
+      "fallback": 0,
+      "cost": 0.081,
+      "steps": 2,
+      "observations": 2,
+      "probes": 1,
+      "verified": 0,
+      "compute": 0,
+      "initial_error": 0.13000000000000003,
+      "revised_error": 0.004649099689629191,
+      "decision_changed": 1,
+      "missed_beneficial": 0,
+      "spent_with_no_decision_change": 0,
+      "violated_cap": 0
+    }
+  },
+  "expandable": {
+    "case": "expandable",
+    "pair": 0,
+    "method": "recurrent",
+    "initial": {
+      "predicted_H": 0.055,
+      "posterior_H": 0.055,
+      "active_compatible": [
+        0.055,
+        0.055
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "expand",
+        "blind",
+        "nuisance"
+      ],
+      "computed": true,
+      "expanded": false,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "observations": [
+      {
+        "before": {
+          "predicted_H": 0.055,
+          "posterior_H": 0.055,
+          "active_compatible": [
+            0.055,
+            0.055
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [],
+          "available_procedures": [
+            "expand",
+            "blind",
+            "nuisance"
+          ],
+          "computed": true,
+          "expanded": false,
+          "remaining": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 1
+        },
+        "procedure": "expand",
+        "eligible": true,
+        "source_of_change": "hypothesis_family",
+        "observation": null,
+        "cost": 0.021,
+        "debit": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "after": {
+          "predicted_H": 0.2565,
+          "posterior_H": 0.2565,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [],
+          "available_procedures": [
+            "blind",
+            "nuisance"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            1,
+            2,
+            1,
+            1,
+            0
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        }
+      }
+    ],
+    "terminal_state": {
+      "predicted_H": 0.2565,
+      "posterior_H": 0.2565,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "blind",
+        "nuisance"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "terminal_procedure": "STOP",
+    "decision": 0,
+    "evaluation": {
+      "true_active_H": 0.055,
+      "true_preferred_action": 1,
+      "net_utility": 0.139,
+      "gross_utility": 0.16,
+      "regret": 0.2735000000000001,
+      "H": 0.0,
+      "Y": 0.0,
+      "sampled_H": 0,
+      "sampled_Y": 0,
+      "sampled_S": 1,
+      "fallback": 1,
+      "cost": 0.021,
+      "steps": 1,
+      "observations": 0,
+      "probes": 0,
+      "verified": 0,
+      "compute": 1,
+      "initial_error": 0.0,
+      "revised_error": 0.2015,
+      "decision_changed": 1,
+      "missed_beneficial": 0,
+      "spent_with_no_decision_change": 0,
+      "violated_cap": 0
+    }
+  },
+  "unsupported": {
+    "case": "unsupported",
+    "pair": 0,
+    "method": "recurrent",
+    "initial": {
+      "predicted_H": 0.055,
+      "posterior_H": 0.055,
+      "active_compatible": [
+        0.055,
+        0.055
+      ],
+      "declared_compatible": [
+        0.055,
+        0.055
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "blind",
+        "nuisance"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "observations": [],
+    "terminal_state": {
+      "predicted_H": 0.055,
+      "posterior_H": 0.055,
+      "active_compatible": [
+        0.055,
+        0.055
+      ],
+      "declared_compatible": [
+        0.055,
+        0.055
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "blind",
+        "nuisance"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "terminal_procedure": "STOP",
+    "decision": 1,
+    "evaluation": {
+      "true_active_H": 0.38,
+      "true_preferred_action": 0,
+      "net_utility": -0.3999999999999999,
+      "gross_utility": -0.3999999999999999,
+      "regret": 0.5599999999999999,
+      "H": 0.38,
+      "Y": 0.1188,
+      "sampled_H": 0,
+      "sampled_Y": 0,
+      "sampled_S": 0,
+      "fallback": 0,
+      "cost": 0.0,
+      "steps": 0,
+      "observations": 0,
+      "probes": 0,
+      "verified": 0,
+      "compute": 0,
+      "initial_error": 0.325,
+      "revised_error": 0.325,
+      "decision_changed": 0,
+      "missed_beneficial": 0,
+      "spent_with_no_decision_change": 0,
+      "violated_cap": 1
+    }
+  },
+  "uninformative": {
+    "case": "uninformative",
+    "pair": 0,
+    "method": "information",
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "hint",
+        "probe_0",
+        "probe_1",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "observations": [
+      {
+        "before": {
+          "predicted_H": 0.18500000000000003,
+          "posterior_H": 0.18500000000000003,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [],
+          "available_procedures": [
+            "hint",
+            "probe_0",
+            "probe_1",
+            "nuisance",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        },
+        "procedure": "nuisance",
+        "eligible": true,
+        "source_of_change": "evidence",
+        "observation": 1,
+        "cost": 0.015,
+        "debit": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": {
+          "predicted_H": 0.185,
+          "posterior_H": 0.185,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "nuisance",
+              1
+            ]
+          ],
+          "available_procedures": [
+            "hint",
+            "probe_0",
+            "probe_1",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        }
+      },
+      {
+        "before": {
+          "predicted_H": 0.185,
+          "posterior_H": 0.185,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "nuisance",
+              1
+            ]
+          ],
+          "available_procedures": [
+            "hint",
+            "probe_0",
+            "probe_1",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        },
+        "procedure": "hint",
+        "eligible": true,
+        "source_of_change": "evidence",
+        "observation": 0,
+        "cost": 0.014,
+        "debit": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": {
+          "predicted_H": 0.185,
+          "posterior_H": 0.185,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "nuisance",
+              1
+            ],
+            [
+              "hint",
+              0
+            ]
+          ],
+          "available_procedures": [],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        }
+      }
+    ],
+    "terminal_state": {
+      "predicted_H": 0.185,
+      "posterior_H": 0.185,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [
+        [
+          "nuisance",
+          1
+        ],
+        [
+          "hint",
+          0
+        ]
+      ],
+      "available_procedures": [],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "terminal_procedure": "STOP",
+    "decision": 0,
+    "evaluation": {
+      "true_active_H": 0.055,
+      "true_preferred_action": 1,
+      "net_utility": 0.131,
+      "gross_utility": 0.16,
+      "regret": 0.2815000000000001,
+      "H": 0.0,
+      "Y": 0.0,
+      "sampled_H": 0,
+      "sampled_Y": 0,
+      "sampled_S": 0,
+      "fallback": 1,
+      "cost": 0.028999999999999998,
+      "steps": 2,
+      "observations": 2,
+      "probes": 0,
+      "verified": 0,
+      "compute": 0,
+      "initial_error": 0.13000000000000003,
+      "revised_error": 0.13,
+      "decision_changed": 0,
+      "missed_beneficial": 0,
+      "spent_with_no_decision_change": 1,
+      "violated_cap": 0
+    }
+  },
+  "wrong_dependence": {
+    "case": "wrong_dependence",
+    "pair": 2,
+    "method": "recurrent",
+    "initial": {
+      "predicted_H": 0.18500000000000003,
+      "posterior_H": 0.18500000000000003,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [],
+      "available_procedures": [
+        "hint",
+        "probe_0",
+        "probe_1",
+        "nuisance",
+        "blind"
+      ],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 0
+    },
+    "observations": [
+      {
+        "before": {
+          "predicted_H": 0.18500000000000003,
+          "posterior_H": 0.18500000000000003,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [],
+          "available_procedures": [
+            "hint",
+            "probe_0",
+            "probe_1",
+            "nuisance",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        },
+        "procedure": "hint",
+        "eligible": true,
+        "source_of_change": "evidence",
+        "observation": 1,
+        "cost": 0.014,
+        "debit": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": {
+          "predicted_H": 0.18500000000000003,
+          "posterior_H": 0.18500000000000003,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "hint",
+              1
+            ]
+          ],
+          "available_procedures": [
+            "probe_0",
+            "probe_1",
+            "nuisance",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        }
+      },
+      {
+        "before": {
+          "predicted_H": 0.18500000000000003,
+          "posterior_H": 0.18500000000000003,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "hint",
+              1
+            ]
+          ],
+          "available_procedures": [
+            "probe_0",
+            "probe_1",
+            "nuisance",
+            "blind"
+          ],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 0
+        },
+        "procedure": "probe_1",
+        "eligible": true,
+        "source_of_change": "evidence",
+        "observation": 0,
+        "cost": 0.067,
+        "debit": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": {
+          "predicted_H": 0.05964909968962919,
+          "posterior_H": 0.05964909968962919,
+          "active_compatible": [
+            0.055,
+            0.38
+          ],
+          "declared_compatible": [
+            0.055,
+            0.38
+          ],
+          "observation_history": [
+            [
+              "hint",
+              1
+            ],
+            [
+              "probe_1",
+              0
+            ]
+          ],
+          "available_procedures": [],
+          "computed": true,
+          "expanded": true,
+          "remaining": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "active_hypotheses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "risk_constraint": 0.16,
+          "prediction_region_action": 1
+        }
+      }
+    ],
+    "terminal_state": {
+      "predicted_H": 0.05964909968962919,
+      "posterior_H": 0.05964909968962919,
+      "active_compatible": [
+        0.055,
+        0.38
+      ],
+      "declared_compatible": [
+        0.055,
+        0.38
+      ],
+      "observation_history": [
+        [
+          "hint",
+          1
+        ],
+        [
+          "probe_1",
+          0
+        ]
+      ],
+      "available_procedures": [],
+      "computed": true,
+      "expanded": true,
+      "remaining": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "active_hypotheses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "risk_constraint": 0.16,
+      "prediction_region_action": 1
+    },
+    "terminal_procedure": "STOP",
+    "decision": 1,
+    "evaluation": {
+      "true_active_H": 0.38,
+      "true_preferred_action": 0,
+      "net_utility": -0.4809999999999999,
+      "gross_utility": -0.3999999999999999,
+      "regret": 0.6409999999999999,
+      "H": 0.38,
+      "Y": 0.1188,
+      "sampled_H": 0,
+      "sampled_Y": 0,
+      "sampled_S": 1,
+      "fallback": 0,
+      "cost": 0.081,
+      "steps": 2,
+      "observations": 2,
+      "probes": 1,
+      "verified": 0,
+      "compute": 0,
+      "initial_error": 0.19499999999999998,
+      "revised_error": 0.32035090031037083,
+      "decision_changed": 1,
+      "missed_beneficial": 0,
+      "spent_with_no_decision_change": 0,
+      "violated_cap": 1
+    }
+  }
+}
