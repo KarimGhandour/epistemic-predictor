@@ -1,0 +1,69 @@
+{
+  "incorrect_measurement": {
+    "fit": 0,
+    "episode": 185,
+    "action": 5,
+    "true_H": 0.06458298861980438,
+    "M5": 0.3962419033050537,
+    "M2": 0.20844094455242157
+  },
+  "overconfident_dependent_extrapolation": {
+    "fit": 0,
+    "episode": 371,
+    "action": 1,
+    "true_H": 0.8637499213218689,
+    "M2": 0.5329429507255554,
+    "M1": 0.6987539529800415
+  },
+  "unidentifiable": {
+    "fit": 0,
+    "episode": 0,
+    "action": 1,
+    "same_prediction": 0.035150110721588135,
+    "true_risks": [
+      0.15,
+      0.45
+    ]
+  },
+  "composition": {
+    "fit": 0,
+    "episode": 245,
+    "action": 4,
+    "true_H": 0.7566929459571838,
+    "G0": 0.13218837976455688,
+    "G2": 0.6796154379844666
+  },
+  "preference_sensitivity": {
+    "fit": 0,
+    "episode": 203,
+    "action": 7,
+    "G0_before_after": [
+      0.2334624081850052,
+      0.2568508982658386
+    ],
+    "true_H": 0.15101931989192963
+  },
+  "unnecessary_conservatism": {
+    "fit": 0,
+    "episode": 510,
+    "cap": 0.16,
+    "selected_actions_mean_upper": [
+      5,
+      0
+    ],
+    "exact_S_H_D_Y_mean_upper": [
+      [
+        0.6204636693000793,
+        0.12752656638622284,
+        0.13667568564414978,
+        0.07184182107448578
+      ],
+      [
+        0.1599999964237213,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}

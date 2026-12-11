@@ -1,0 +1,9 @@
+{
+  "prospective_summary.png": {
+    "sha256": "7fe2d0b0811b644f0c4b14f5935ae456a4aa067734bda371e93d60f26af5c29e",
+    "inputs": {
+      "statistics.json": "489df1f0eb2ff3783f4d8a395ade057e9f47b9caa2f13f0c6251d0c7872acc83"
+    },
+    "renderer": "experiments/ear002/plot_ea006d.py"
+  }
+}

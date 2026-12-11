@@ -203,7 +203,9 @@ def utility(out, stats_plan):
         prefix = f"{panel}_predict_"
         predictors = {key.removeprefix(prefix): forecast_summary(truth, np.stack([p[key] for p in pairs]))
                       for key in pairs[0] if key.startswith(prefix) and not key.endswith("_members")}
-        all_scores[panel] = {"H_prediction_calibration": predictors, "grid": {}, "utility": {}, "risk": {}}
+        actual_detector = forecast_summary(truth, np.stack([p[f"{prefix}P_detector_single"] for p in pairs]), target=2)
+        all_scores[panel] = {"H_prediction_calibration": predictors, "D_target_calibration": actual_detector,
+                             "grid": {}, "utility": {}, "risk": {}}
         for name in info[0]:
             actions = [p[f"{panel}_actions_{name}"] for p in pairs]
             all_scores[panel]["grid"][name] = [decision_metrics(truth, np.stack([a[i] for a in actions]))
@@ -269,6 +271,27 @@ def primary(measurement_kl, composition_kl, utility_effects, freeze, plan):
     return adjust_family(points)
 
 
+def measurement_diagnostics(directory, kls, plan):
+    comparisons = {}
+    for name, scenario, panel, left, right in (
+        ("audit_calibrated_minus_known", "moderate_05", "main", "M2", "M1"),
+        ("audit_calibrated_minus_classical_5", "moderate_05", "main", "M2", "M0_classical"),
+        ("audit_calibrated_minus_classical_20", "moderate_20", "main", "M2", "M0_classical"),
+        ("stratified_minus_uniform", "moderate_05", "main", "M2_stratified", "M2"),
+        ("measurement_targeted_minus_uniform", "moderate_05", "main", "M2_measurement", "M2"),
+        ("decision_targeted_minus_uniform", "moderate_05", "main", "M2_decision", "M2"),
+    ):
+        comparisons[name] = estimate_difference(kls[scenario, panel, left]-kls[scenario, panel, right], plan)
+    acquisitions = {}
+    for regime in {row[0] for row in SCENARIOS}:
+        counts = []
+        for archive in paired_files(directory):
+            masks = [v for k, v in archive.items() if k.startswith(f"{regime}_") and "_audit_rows" in k]
+            counts.append(int(np.unique(np.concatenate(masks)).size))
+        acquisitions[regime] = {"per_training_pair": counts, "total_over_pairs": sum(counts)}
+    return {"exploratory_H_KL_contrasts": comparisons, "unique_acquired_audit_union": dict(sorted(acquisitions.items()))}
+
+
 def failure_cases(root, cfg):
     result = {}
     base = root/"measurement/prospective"
@@ -324,10 +347,21 @@ def main():
         return
     root = args.root
     config = read_json(root/"measurement/prospective/protocol.json")["configuration"]
+    expected = config["seeds"]["prospective"]["replicates"]
+    for study in ("measurement", "composition", "utility"):
+        directory = root/study/"prospective"
+        for j in range(expected):
+            if not (directory/f"training-{j}.json").is_file() or not (directory/f"paired-{j}.npz").is_file():
+                raise FileNotFoundError(f"incomplete prospective training pair {j} in {directory}")
     plan = {**config["statistics"], "seed": config["seeds"]["inference"]}
     d1, m = measurement(root/"measurement/prospective")
     d2, c = composition(root/"composition/prospective")
     d3, u = utility(root/"utility/prospective", plan)
+    d1.update(measurement_diagnostics(root/"measurement/prospective", m, plan))
+    d2["exploratory_H_KL_contrasts"] = {
+        f"{a}_minus_{b}": estimate_difference(c["composition", a]-c["composition", b], plan)
+        for a, b in (("G2", "G1"), ("G1", "G0"), ("G3", "G0"), ("G4", "G0"))
+    }
     results = {"measurement": d1, "composition": d2, "utility": d3,
                "primary": primary(m, c, u, config["freeze"], plan), "analysis_resources": metadata(wall, cpu)}
     atomic_write_json(root/"statistics.json", results)
