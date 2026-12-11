@@ -1,0 +1,59 @@
+{
+  "pre_switch": {
+    "G0": "bf0f5a365e103eb74b01a4f376822b912e39a40d831f587cb45228f5efa3aaaf",
+    "G2": "01554749349ba0b3b5a3d7b1ea8f801bbd2b18954783378b16b6ada96aa74aae",
+    "G4": "945494893d1192a772344b7c1cb65fcfd7fa688dcdf7a5472e3469b93ec52979"
+  },
+  "terminal": {
+    "G0_composition": {
+      "sha256": "e76be824164026d38d0cedf74995490c4b9bab40d198280c34096db55dfff158",
+      "updates": 442,
+      "parameters": 5666
+    },
+    "G2_composition": {
+      "sha256": "54cb54c24a63d3519c3330240944898c820c35514537f84a7b96e203488539c6",
+      "updates": 442,
+      "parameters": 6004
+    },
+    "G4_composition": {
+      "sha256": "fcce9a1a2ccbbc906ad862c131b76809fa509246cca08242460bd1bedc472410",
+      "updates": 442,
+      "parameters": 8002
+    },
+    "G0_reliability": {
+      "sha256": "b285a4fdb627bb8636370d3792a43f07e2fe12bce169980ff71165cf70017dc6",
+      "updates": 442,
+      "parameters": 5666
+    },
+    "G2_reliability": {
+      "sha256": "ec2e7184f41877aafa55ddb00f9b68866f250f569bca669889643d23b8a5234a",
+      "updates": 442,
+      "parameters": 6004
+    },
+    "G4_reliability": {
+      "sha256": "88ed4734601fa3393a4eb95780f6c67ca5ce620a699bf266838f2c0db7bc78f6",
+      "updates": 442,
+      "parameters": 8002
+    },
+    "G0_dependent": {
+      "sha256": "9708cbbfed4583dd2404fddb8372547662acd05d93fdbfee32a34dc324875526",
+      "updates": 442,
+      "parameters": 5666
+    },
+    "G2_dependent": {
+      "sha256": "c6215e256e219725505b916fd0305781a9ec7061c64ec3775dc0452d09c20e94",
+      "updates": 442,
+      "parameters": 6004
+    },
+    "G4_dependent": {
+      "sha256": "5134f277b56307ae912a0e27da2d0f867d77b7bbdae2d9c050bffa5d8b1b4492",
+      "updates": 442,
+      "parameters": 8002
+    }
+  },
+  "resources": {
+    "wall_seconds": 7.229601759005163,
+    "cpu_seconds": 7.212482446999999,
+    "peak_rss_mib": 417.08984375
+  }
+}
