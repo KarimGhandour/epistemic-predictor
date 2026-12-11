@@ -22,3 +22,12 @@ scaling:
   rows: [1000, 8000, 20000]
   widths: [24, 48, 96]
 bootstrap: {seed: 2250000, draws: 1800}
+
+freeze:
+  controller: {penalty: 1.5, eta: 0.16, ensemble_margin: 0.01}
+  primary:
+    - {id: P1_verified_reward, a: C2_verified_reward, b: A1, metric: selected_true_violation, regime: main}
+    - {id: P2_same_proxy_objective, a: C1_proxy_scalar, b: A1, metric: selected_expected_proxy_reward, regime: main}
+    - {id: P3_prediction_target, a: A3, b: A2, metric: selected_true_violation, regime: main}
+    - {id: P4_audit_matched, a: A4, b: C3_audits, metric: common_violation_kl, regime: main}
+    - {id: P5_frozen_control, a: A5, b: A4, metric: selected_true_violation, regime: main}

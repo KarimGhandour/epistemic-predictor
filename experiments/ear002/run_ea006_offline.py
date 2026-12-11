@@ -13,7 +13,7 @@ import yaml
 
 from epistemic.ear001.state_manager import atomic_write_json
 from epistemic.ear002.ea006_control import choose
-from epistemic.ear002.ea006_learning import ActionModel, Method, fit, predict
+from epistemic.ear002.ea006_learning import ActionModel, Method, fit, predict, state_hash
 from epistemic.ear002.instruction_world import (
     DECLARATION,
     DETECTOR,
@@ -78,6 +78,7 @@ def method_list(config, stage, width=WIDTH, arch="mlp"):
     if stage in {"development", "calibration"}:
         return specs
     specs.extend([
+        Method("A1_perfect", "policy", regime="perfect", fraction=0, penalty=penalty, **shared),
         Method("C8_linear_latent", "latent", fraction=audit, architecture="linear"),
         Method("C8_linear_audit", "audit", fraction=audit, architecture="linear"),
         Method("C6_blind_aux", "latent", regime="uninformative", fraction=audit, **shared),
@@ -329,8 +330,11 @@ def core(stage, config, block, base, work, mode, precision, progress, preset):
             assert not np.array_equal(lt.outcomes[..., VIOLATION], ht.outcomes[..., VIOLATION])
         clock = metadata(started, cpu)
         state = [r["state_sha256"] for r in resources if r["method"] == "A4"]
+        observed_state = [state_hash(model) for model, _ in models.get("A4", ())]
+        if state != observed_state:
+            raise AssertionError("independent controls modified the frozen predictor")
         atomic_write_json(completion, {"data_seed": data_seed, "model_init_seed": init_seed,
-                                      "A4_predictor_hashes": state, "A5_predictor_hashes": state,
+                                      "A4_predictor_hashes": state, "A5_predictor_hashes": observed_state,
                                       "methods": resources, **clock})
         print(stage, f"seed {replicate+1}/{block['seeds']}", len(resources), "fits",
               f"{clock['wall_seconds']:.1f} s", flush=True)

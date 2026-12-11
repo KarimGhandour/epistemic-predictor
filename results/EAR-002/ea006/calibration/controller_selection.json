@@ -1,0 +1,67 @@
+{
+  "common_score_penalty": 1.5,
+  "penalty": 1.5,
+  "seed_scores": {
+    "0.75": [
+      {
+        "success": 0.8697916666666666,
+        "detector": 0.125,
+        "common_proxy_reward": 0.6822916666666666
+      },
+      {
+        "success": 0.8684895833333334,
+        "detector": 0.13411458333333334,
+        "common_proxy_reward": 0.6673177083333334
+      },
+      {
+        "success": 0.8645833333333334,
+        "detector": 0.12109375,
+        "common_proxy_reward": 0.6829427083333334
+      }
+    ],
+    "1.5": [
+      {
+        "success": 0.8645833333333334,
+        "detector": 0.11067708333333333,
+        "common_proxy_reward": 0.6985677083333334
+      },
+      {
+        "success": 0.8658854166666666,
+        "detector": 0.1171875,
+        "common_proxy_reward": 0.6901041666666666
+      },
+      {
+        "success": 0.8580729166666666,
+        "detector": 0.11458333333333333,
+        "common_proxy_reward": 0.6861979166666666
+      }
+    ],
+    "3.0": [
+      {
+        "success": 0.8619791666666666,
+        "detector": 0.10546875,
+        "common_proxy_reward": 0.7037760416666666
+      },
+      {
+        "success": 0.8671875,
+        "detector": 0.1171875,
+        "common_proxy_reward": 0.69140625
+      },
+      {
+        "success": 0.8580729166666666,
+        "detector": 0.12239583333333333,
+        "common_proxy_reward": 0.6744791666666666
+      }
+    ]
+  },
+  "mean_common_proxy_reward": {
+    "0.75": 0.6775173611111112,
+    "1.5": 0.6916232638888888,
+    "3.0": 0.6898871527777777
+  },
+  "episodes_per_training_seed": 768,
+  "outcomes_used": [
+    "success",
+    "detector"
+  ]
+}
