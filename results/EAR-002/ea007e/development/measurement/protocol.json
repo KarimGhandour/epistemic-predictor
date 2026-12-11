@@ -1,0 +1,31 @@
+{
+  "study": "measurement",
+  "stage": "development",
+  "configuration": {
+    "development": {
+      "seed": 8110000,
+      "pairs": 4,
+      "streams": 1024,
+      "cases": 768,
+      "drift": 576
+    },
+    "prospective": {
+      "seed": 8310000,
+      "pairs": 32,
+      "streams": 8192,
+      "cases": 4096,
+      "drift": 576
+    },
+    "ratings": "08114df3b0f712ee8e56e6e31ef95ebdca4cf68903904d9261194a1089e5d9bd",
+    "statistics": {
+      "draws": 1800,
+      "level": 0.95
+    },
+    "seeds": {
+      "statistics": 8510000
+    }
+  },
+  "details": null,
+  "sha256": "a7effab5e32352460e036eb7efa541ccd37451bf1e21186e5432358e355d09bd",
+  "implementation_revision": "0b9473d015a7934738725c08e933afdd42fe896c"
+}
