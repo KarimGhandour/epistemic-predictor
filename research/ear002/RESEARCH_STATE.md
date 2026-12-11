@@ -31,3 +31,11 @@ EA-006D is complete. With equal 5% audit identities, compute and ensemble size, 
 The explicit compositional predictor reached .0127 H KL on six withheld families versus .0998 for the comparable flattened model and retained a useful response to factual changes. In the original world, verified constrained prediction reduced selected H from .1733 to .1420 at equivalent utility, with Holm p=.03125. The verified predictive scalar rule was stronger in exploratory comparisons. The historical instruction holdout broke utility transport. Hosted CUDA, online learning and integration remain separate work.
 
 The freeze is `1914f59`, the measurement and utility checkpoint is `effda91`, the composition/Colab checkpoint is `b06c197` and the paired analysis is `b0444bf`. The exact next state and resource balance are in the shared manifests. [Scientific report](EA006D_REPORT.md) · [Continuation](continuation_manifest.json) · [Resource ledger](resource_ledger.json)
+
+## EA-006E checkpoint
+
+EA-006E is complete. The predictor using the same detector proxy as direct reward learning selected 56.2% versus 54.7% true violation risk on its own data. Crossed replay showed that this comparison depends on the behavior stream. Own-data latent prediction reached .0382 H KL versus .0303 on shared logs, with an inconclusive Holm-adjusted test. At matched labels, separate evaluated actions improved blocked-family KL from .0505 to .0371 at the cost of 228 extra simulator calls per fit. Ordinary task utility was similar.
+
+The explicit composer reduced new-instruction H KL from .1200 for the GRU to .0153, with supplied semantics and a measurable error under changed atom dependence. The verified scalar predictor reached .1332 selected H versus .2245 for verified doubly robust control at the descriptive .36 utility target. Utility equivalence failed under untouched transfer to the historical instruction holdout. Recent independent audits improved detector recalibration, and both predictor and conditioned actor responded immediately to an available objective switch.
+
+The freeze is `07c6678`, the raw evidence checkpoints are `d438580` and `125e7bd`, and the analysis is `3274faf`. All 32 prospective study runs are archived. [Scientific report](EA006E_REPORT.md) · [Continuation](continuation_manifest.json) · [Resource ledger](resource_ledger.json)

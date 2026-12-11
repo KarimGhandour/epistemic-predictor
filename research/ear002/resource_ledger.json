@@ -58,7 +58,7 @@
       "cpu_seconds": 5.187
     }
   },
-  "nominal_remaining_cpu_core_hours": 13.236261237667499,
+  "nominal_remaining_cpu_core_hours": 13.027445010596388,
   "total_measured_wall_seconds": 372.26894498199977,
   "total_measured_cpu_core_hours": 0.10520212516166666,
   "nominal_initial_assignment_remaining_cpu_core_hours": 1.8947978748383334,
@@ -437,5 +437,165 @@
     "accelerator_seconds_used": 0,
     "account_compute_units": null,
     "unmetered_overhead": "Small pilot grid probes, first smoke invocation, focused tests, QA and Git packaging are not independently metered. Prior unknown expenditure is unchanged. Summed unit wall times can overlap."
+  },
+  "ea006e": {
+    "authorized_additional_cpu_core_hours": 1.0,
+    "previous_nominal_remaining_cpu_core_hours": 13.236261237667499,
+    "nominal_assignment_remaining_cpu_core_hours": 0.7911837729288889,
+    "measured_cpu_seconds": 751.738417456,
+    "measured_cpu_core_hours": 0.2088162270711111,
+    "total_metered_unit_wall_seconds": 755.8924878799838,
+    "nominal_remaining_cpu_core_hours": 13.027445010596388,
+    "peak_metered_rss_mib": 479.68359375,
+    "environment": {
+      "cgroup_cpu_quota": 4,
+      "cgroup_ram_gib": 32,
+      "python": "3.12.14",
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numeric_threads_per_experiment": 1,
+      "accelerator_seconds": 0
+    },
+    "units": {
+      "historical_operating_grid": {
+        "wall_seconds": 4.315894834999199,
+        "cpu_seconds": 4.3080847559999995,
+        "peak_rss_mib": 337.87109375
+      },
+      "exact_feedback": {
+        "wall_seconds": 0.44811080700310413,
+        "cpu_seconds": 0.44798791999999965,
+        "peak_rss_mib": 275.98828125
+      },
+      "main_development_ips": {
+        "runs": 3,
+        "cpu_seconds": 30.165830603,
+        "wall_seconds": 30.205129805006436,
+        "peak_rss_mib": 430.43359375
+      },
+      "main_development": {
+        "runs": 3,
+        "cpu_seconds": 29.545193345000005,
+        "wall_seconds": 29.62633015800384,
+        "peak_rss_mib": 432.73828125
+      },
+      "main_prospective": {
+        "runs": 8,
+        "cpu_seconds": 190.31781160700004,
+        "wall_seconds": 191.61893553900154,
+        "peak_rss_mib": 479.68359375
+      },
+      "measurement_development": {
+        "runs": 3,
+        "cpu_seconds": 19.958475578,
+        "wall_seconds": 19.9970935190031,
+        "peak_rss_mib": 392.359375
+      },
+      "measurement_prospective": {
+        "runs": 8,
+        "cpu_seconds": 64.056001445,
+        "wall_seconds": 64.7431241729937,
+        "peak_rss_mib": 403.57421875
+      },
+      "shifts_development_ips": {
+        "runs": 3,
+        "cpu_seconds": 19.653144464999997,
+        "wall_seconds": 19.69916790600473,
+        "peak_rss_mib": 405.03515625
+      },
+      "shifts_development": {
+        "runs": 3,
+        "cpu_seconds": 22.744175920999997,
+        "wall_seconds": 22.786737221991643,
+        "peak_rss_mib": 405.84765625
+      },
+      "shifts_prospective": {
+        "runs": 8,
+        "cpu_seconds": 100.29542866099999,
+        "wall_seconds": 100.91501967298245,
+        "peak_rss_mib": 423.39453125
+      },
+      "grammar_development": {
+        "runs": 3,
+        "cpu_seconds": 22.744537171,
+        "wall_seconds": 22.80990136899345,
+        "peak_rss_mib": 400.42578125
+      },
+      "grammar_prospective": {
+        "runs": 8,
+        "cpu_seconds": 74.799391221,
+        "wall_seconds": 75.34665969800699,
+        "peak_rss_mib": 417.08984375
+      },
+      "pilot_analysis_original": {
+        "wall_seconds": 1.5884965869990992,
+        "cpu_seconds": 1.587384057,
+        "peak_rss_mib": 312.28125
+      },
+      "pilot_analysis_rescore": {
+        "wall_seconds": 2.495310434998828,
+        "cpu_seconds": 2.494917742,
+        "peak_rss_mib": 312.6484375
+      },
+      "pilot_analysis_final": {
+        "wall_seconds": 1.502859198000806,
+        "cpu_seconds": 1.5028532380000001,
+        "peak_rss_mib": 312.54296875
+      },
+      "prospective_analysis_original": {
+        "wall_seconds": 6.4103421319960034,
+        "cpu_seconds": 6.394528111,
+        "peak_rss_mib": 462.0
+      },
+      "prospective_analysis_rescore": {
+        "wall_seconds": 5.860517656998127,
+        "cpu_seconds": 5.847031041000001,
+        "peak_rss_mib": 463.10546875
+      },
+      "prospective_analysis_final": {
+        "wall_seconds": 6.198860085001797,
+        "cpu_seconds": 6.1919364890000015,
+        "peak_rss_mib": 461.86328125
+      },
+      "figures_original": {
+        "wall_seconds": 6.829,
+        "cpu_seconds": 6.757
+      },
+      "figures_rescore": {
+        "wall_seconds": 5.193,
+        "cpu_seconds": 5.188
+      },
+      "figures_final": {
+        "wall_seconds": 4.484,
+        "cpu_seconds": 4.462
+      },
+      "full_suite_before_secondary_regression": {
+        "wall_seconds": 43.7,
+        "cpu_seconds": 43.381,
+        "tests_passed": 123
+      },
+      "full_suite_with_secondary_regression": {
+        "wall_seconds": 34.244,
+        "cpu_seconds": 34.145,
+        "tests_passed": 124
+      },
+      "full_suite_with_public_report": {
+        "wall_seconds": 30.812,
+        "cpu_seconds": 30.779999999999998,
+        "tests_passed": 124
+      },
+      "artifact_validation": {
+        "wall_seconds": 3.973,
+        "cpu_seconds": 3.963
+      },
+      "deterministic_main_pair_replay": {
+        "wall_seconds": 20.08899708199897,
+        "cpu_seconds": 20.007704085,
+        "peak_rss_mib": 445.25
+      }
+    },
+    "unmetered_overhead": "Short exploratory checks, a corrected early reference invocation, focused tests, repository work and study runner initialization outside pair timers were not independently metered. Earlier program expenditure remains incompletely reconstructed. Unit wall times can overlap.",
+    "metering_scope": "Process CPU time inside saved scientific units plus shell user and system CPU time for tests, figures and archive validation."
   }
 }

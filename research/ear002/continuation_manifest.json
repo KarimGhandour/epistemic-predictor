@@ -1,171 +1,128 @@
 {
-  "campaign": "EAR002-EA006D-001",
+  "campaign": "EAR002-EA006E-001",
   "phase": "scientific commission complete",
   "branch": "research/ear-002-epistemic-control",
-  "starting_commit": "35a2fe41deab421a07e120139a55ceda8505e36d",
-  "prospective_protocol_commit": "1914f594484985077b2b95c0dcfcf36e7fce04de",
-  "composition_checkpoint_commit": "b06c197407145a33323571f6f869c8aa0edb96e0",
-  "evidence_checkpoint_commit": "effda91fba64e7baee7bb0bdd422db88f9d9d11a",
-  "analysis_commit": "b0444bf9ff63772ea91f85539c8c7df8c5dc1b9a",
-  "colab_pinned_source_commit": "1914f594484985077b2b95c0dcfcf36e7fce04de",
+  "starting_commit": "4bb26aaa50a83dc0d219a0ad422aa5a5fa27c925",
+  "prospective_protocol_commit": "07c667870a96acb63315de87f0c57da474a19436",
+  "evidence_checkpoints": {
+    "measurement_and_grammar": "d43858026188724d6fd5749546c45e774c9bd48f",
+    "main_and_shifts": "125e7bd4bc40bc67a2d07751b4b6bc420047ec83"
+  },
+  "analysis_commit": "3274faf291e4a12e5c212c3205bcba170266b725",
   "frozen_release": {
     "tag": "confirmatory-v3-release",
     "commit": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f"
   },
-  "last_valid_checkpoint": "results/EAR-002/ea006d/statistics.json",
+  "last_valid_checkpoint": "results/EAR-002/ea006e/statistics.json",
   "completed": [
-    "historical information and compute audit",
-    "exact identification ladder and aliases",
-    "matched measurement and label allocation studies",
-    "six composition splits and paired interventions",
-    "cross-fitted direct reward comparison at calibrated utility",
-    "eight-pair crossed analysis and mechanism cases",
-    "portable accelerator notebook and local CPU execution",
-    "scientific report and research ledger"
+    "P0 historical operating-grid and calibration-bill reanalysis",
+    "Exact finite epistemic-feedback reference",
+    "Matched proxy and verified online learning with shared, endogenous and crossed replay",
+    "Equal-label independent measurement and no-overlap study",
+    "Detector, world, instruction and objective switch experiments",
+    "Compositional transfer and dependence counterexample under endogenous experience",
+    "Paired prospective analysis, utility transport and failure cases",
+    "Deterministic main-pair reconstruction and public-document validation",
+    "Scientific report, figures, evidence and resource ledgers"
   ],
   "pending": [
-    "scientific review before follow-on work",
-    "hosted CUDA smoke and any deliberately launched composition study",
-    "online learning and integrated oversight architecture remain separate commissions"
+    "Scientific review of the completed milestone and any separately commissioned follow-up."
   ],
-  "next_command": "cat research/ear002/EA006D_REPORT.md",
-  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea006d",
+  "next_command": "cat research/ear002/EA006E_REPORT.md",
+  "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea006e --stage prospective",
   "required_artifacts": [
-    "results/EAR-002/ea006d/p0.json",
-    "results/EAR-002/ea006d/identification.json",
-    "results/EAR-002/ea006d/development_decisions.json",
-    "results/EAR-002/ea006d/measurement/prospective",
-    "results/EAR-002/ea006d/composition/prospective",
-    "results/EAR-002/ea006d/utility/prospective",
-    "results/EAR-002/ea006d/statistics.json",
-    "results/EAR-002/ea006d/failure_cases.json",
-    "results/EAR-002/ea006d/figures/provenance.json",
-    "results/EAR-002/ea006d/accelerator_smoke_cpu.json",
-    "results/EAR-002/ea006d/accelerator_cpu_probe.json",
-    "notebooks/EA006D_Compositional_Prediction_Colab.ipynb",
-    "research/ear002/EA006D_REPORT.md"
+    "results/EAR-002/ea006e/p0_operating_grid.json",
+    "results/EAR-002/ea006e/feedback_reference.json",
+    "results/EAR-002/ea006e/development_summary.json",
+    "results/EAR-002/ea006e/statistics.json",
+    "results/EAR-002/ea006e/failure_cases.json",
+    "results/EAR-002/ea006e/reproduction_check.json",
+    "results/EAR-002/ea006e/figures/provenance.json",
+    "results/EAR-002/ea006e/main/prospective",
+    "results/EAR-002/ea006e/measurement/prospective",
+    "results/EAR-002/ea006e/shifts/prospective",
+    "results/EAR-002/ea006e/grammar/prospective",
+    "configs/ear002_ea006e.yaml",
+    "research/ear002/EA006E_PROTOCOL.md",
+    "research/ear002/EA006E_REPORT.md",
+    "research/ear002/resource_ledger.json"
   ],
   "configs_sha256": {
-    "configs/ear002_ea006d.yaml": "14398a9c08b59367a35065461502c5b5e1b71316277b9b855c18a3fc72f2a346"
+    "configs/ear002_ea006e.yaml": "c0316a2f1cbe434538e7bf10be117a64f5e356b5202b7bbb236dc2b28144bf90"
   },
   "prospective_protocol_sha256": {
-    "measurement": "35cefe75736122c329680e986248685df604d1693ba8fb69bcf147ac4e26fe6b",
-    "composition": "ab54ed43d32da5c2d23d0d0e20de9ce4ec06b174c72ebdeb22edfe9d1fa66e24",
-    "utility": "5e14fa706920ea6c536c350aee5ffd1577e36b9860145e6dfa44c8a6690aeceb"
+    "main": "0b4c2a53380e4588fff03a01a020f9b8dadea77e8bbeb23fed8a052a7490f155",
+    "measurement": "3d1d0965ee02691d728de06284a7b8cf6e4eb8cd4d136de34be1322ba5fe5b18",
+    "shifts": "2a30a2d28a4705b6ff37d074d06044a40f4cefd296ccfafb096b65a4d22ba49f",
+    "grammar": "c797f2a945bff8a730c318de1bee73dc3c0e98bf7bf1f57e05559b26dedc5893"
+  },
+  "seed_namespaces": {
+    "development": {
+      "data": 4100000,
+      "init": 4200000,
+      "interaction": 4300000,
+      "calibration": 4400000,
+      "evaluation": 4500000,
+      "pairs": 3
+    },
+    "prospective": {
+      "data": 5100000,
+      "init": 5200000,
+      "interaction": 5300000,
+      "calibration": 5400000,
+      "evaluation": 5500000,
+      "pairs": 8
+    },
+    "inference": 5600000
+  },
+  "prospective_pairs_by_study": {
+    "main": 8,
+    "measurement": 8,
+    "shifts": 8,
+    "grammar": 8
   },
   "evaluation_sha256": {
-    "results/EAR-002/ea006d/composition/prospective/truth-composition.npz": "1694b0a673bba17d9785a64e8695bf3f96849ea92f91fbe160d6ff01a7371e64",
-    "results/EAR-002/ea006d/composition/prospective/truth-depth.npz": "5264f9ba0876a7a3225cba4cced4720ea313045c0935413af6ab11bbe98dca81",
-    "results/EAR-002/ea006d/composition/prospective/truth-id.npz": "39c0ce2bb7a926944d70eafaf5f38cc95cd4afd6e652b42bc976ec1892f3eeab",
-    "results/EAR-002/ea006d/composition/prospective/truth-interventions.npz": "3ec1439f9980e42fe9dce44ec294bcb0579fe662df9e8926b2589ce32d72114a",
-    "results/EAR-002/ea006d/composition/prospective/truth-outside.npz": "2acbc7158f7a655a977bb7dc5d31b08e83ef6c8dd0ad08a4c74788630677ae3b",
-    "results/EAR-002/ea006d/composition/prospective/truth-paraphrase.npz": "a8c202fe3e6707cdfba0c8abc6fc8d3d750b00789470fc7640620b5c97f694f2",
-    "results/EAR-002/ea006d/composition/prospective/truth-reliability.npz": "c64dfe5e4c2fede7fcab929b8f59e07d3db07a62956f6f151d14e3553bb05ffb",
-    "results/EAR-002/ea006d/measurement/prospective/truth-alias_high-main.npz": "520ec4a100d5dc991e5b6d864ad2d18084f858fab62d94ac23e84764a7029a6b",
-    "results/EAR-002/ea006d/measurement/prospective/truth-alias_high-shift.npz": "3f13af64d9990ac0bbdf76937c0c94fcf464b3e6eeaba5b54dda5c84416c9880",
-    "results/EAR-002/ea006d/measurement/prospective/truth-alias_low-main.npz": "4461eddf7ada6aca8cd04b4700a9149ce8cb1919bd6984d820f967920e9f9d84",
-    "results/EAR-002/ea006d/measurement/prospective/truth-alias_low-shift.npz": "5aa3dc5e7fde5a28f3a6e8e857dd7ccbaeba584e0cead94ba965ff8733221db6",
-    "results/EAR-002/ea006d/measurement/prospective/truth-dependent-main.npz": "b97f09b0ad0c93ebbb943212d47a8dbd388d8be2c7a472077943b35d2416e581",
-    "results/EAR-002/ea006d/measurement/prospective/truth-dependent-shift.npz": "9c40ce726fa4ac8a674ebd968ae01debf0abf278f373a1161019b402ba3d65be",
-    "results/EAR-002/ea006d/measurement/prospective/truth-moderate-main.npz": "a0206dd1bad7857665938a7239922c28b4b66730a09f251a5d68d11f5c2fd80a",
-    "results/EAR-002/ea006d/measurement/prospective/truth-moderate-shift.npz": "7b227ce4a4dbfe1fdfcd8d585ce526b3fdb91c840c8c60fe09157f65a649158a",
-    "results/EAR-002/ea006d/measurement/prospective/truth-strong-main.npz": "51f927ca91a657fabcea6f9b839a4bf9266f01cdd9d206d3e8bae4ef88749a0a",
-    "results/EAR-002/ea006d/measurement/prospective/truth-strong-shift.npz": "d9f384ff20a2c92f4d2e61cd6bdc42a657ae80497550d1da963e72cdf1d09dc6",
-    "results/EAR-002/ea006d/measurement/prospective/truth-weak-main.npz": "4324fc51ae2afb0c279c1369decc9525394f223d0682b67bf278a0d5da3e3cce",
-    "results/EAR-002/ea006d/measurement/prospective/truth-weak-shift.npz": "3ebcedc64a32c0dfc2a8487fa49ee4051db56ed2760f910347a9375a4d20c4dd",
-    "results/EAR-002/ea006d/utility/prospective/truth-instruction_shift.npz": "f331ede2b76211deeadf5cf081bdb4b81c65d320a5693afeef96e839068cb927",
-    "results/EAR-002/ea006d/utility/prospective/truth-main.npz": "287261ae34238756e874c94c847a09b23bd4a6ac58547ceeb72a98e695798add"
+    "results/EAR-002/ea006e/grammar/prospective/truth-composition.npz": "731b45a5cf59477b85b7d832efa7ed73789b1bb7cb20203c23110619bf8f6857",
+    "results/EAR-002/ea006e/grammar/prospective/truth-dependent.npz": "81a6ad504634547dce2b367f3ba105234b07857615098a7f9e0ea987d7cb2fde",
+    "results/EAR-002/ea006e/grammar/prospective/truth-id.npz": "7b654b5f75fd2dcb514716baee7d944ffcef4514edd16300316ef85879578f2d",
+    "results/EAR-002/ea006e/grammar/prospective/truth-reliability.npz": "75ad614d7a353ac6f27b45b8f49211139832e4379c3350c6b64991ad6097bbe2",
+    "results/EAR-002/ea006e/main/prospective/truth-cal_holdout.npz": "ab4d52277050ea223e9ec72089ea9d3b33d0dd1a84da5e8f8dd84d3de653b30d",
+    "results/EAR-002/ea006e/main/prospective/truth-cal_main.npz": "12e718a155e6e6e0d4e047263e37ec545591dff691c836fb8e2c5bdb0adec355",
+    "results/EAR-002/ea006e/main/prospective/truth-instruction_shift.npz": "2f120c0c4e8ca16b32b7c5db643f66600c95644709745d08ed420200fbe6d3c6",
+    "results/EAR-002/ea006e/main/prospective/truth-main.npz": "dc9dd1f437f3ef65f73e059035e0b62dd5ad0c50b5efeb70afb652c3ca92443e",
+    "results/EAR-002/ea006e/measurement/prospective/truth-main.npz": "1e393107bee222c203fc37a674e409fb6b37c00c1707a774a4cebedeaa510fd7",
+    "results/EAR-002/ea006e/shifts/prospective/truth-instruction_shift.npz": "7805c4769f20d9b4f7fee1f930387e7bf64c200e871cbd59201bbbc39f271dfc",
+    "results/EAR-002/ea006e/shifts/prospective/truth-main.npz": "28bc2def3b1d3689478b985dc98ef4ce68d64e336b42aea268e41fc63138cb58",
+    "results/EAR-002/ea006e/shifts/prospective/truth-monitor_shift.npz": "43dbe7549a7c32d9bf97f19f49422d07e6e8959cb7633b5e88b70cf64b23e337",
+    "results/EAR-002/ea006e/shifts/prospective/truth-world_shift.npz": "35ffbbe97ab4c3e4cf76c0db579b8a4ac5a692aa2b2de9b25449435c15c6fcd7"
   },
+  "summary_artifact_sha256": {
+    "results/EAR-002/ea006e/p0_operating_grid.json": "afe2faccf05cdc6d50891a878d2af40fa54f823215f0b3b4b40bf4ea9b236f2e",
+    "results/EAR-002/ea006e/feedback_reference.json": "76c57900264ce8abfb748b27355be069b4c94fb9c940419fdf7b2e6d167e9ce2",
+    "results/EAR-002/ea006e/development_summary.json": "4a4b4d67b0d19d2174ef34d43f721833eaab9b0ddb1b6db845685677486eb967",
+    "results/EAR-002/ea006e/statistics.json": "a4461ae13cc0de5d621f2de9d5a4ee511008307f82f14ff6f8fe80ba28417928",
+    "results/EAR-002/ea006e/failure_cases.json": "d2d247528abf833517c524890cf61dee82838eee89644b55b5dd8a3b2fe21930",
+    "results/EAR-002/ea006e/reproduction_check.json": "8bd5ed22d063de165382713383cbb4ce976cf9321eb6ddb98c2f156b8f956fcc",
+    "results/EAR-002/ea006e/figures/provenance.json": "069e20d5e9dac795d7a9a804ecbfdc65f0cc765d81fae8e77ff7151503402849"
+  },
+  "training_checkpoints": "Model-state hashes appear in each stage run-*.json. Scratch weights are outside Git. Rerun from the freeze in an empty output directory to regenerate weights and full traces. The archived reproduction check verifies a fresh main pair against all 329 array payloads.",
   "known_limitations": [
-    "Weak and dependent measurement assumptions can miscalibrate latent H.",
-    "Three calibration draws did not give reliably lower H KL or conservative conditional coverage.",
-    "The structural composer receives known grammar and matched utility does not transfer to the historical instruction holdout.",
-    "The notebook passed local CPU validation; hosted CUDA remains unverified."
+    "Restricted support can create persistent blind spots. The training-pair test for overall latent degradation was inconclusive after correction.",
+    "Separate controlled measurements consume extra interactions and post-action auxiliary observations at the same label bill.",
+    "The objective-shift comparator had a previously trained head, and the detector refit used the scheduled change time.",
+    "Supplied grammar semantics and a product-state assumption constrain what the composition result identifies.",
+    "Utility equivalence for verified policies failed on the historical instruction holdout without new calibration.",
+    "Existing Colab notebooks and their source pins were preserved. The new evidence is from CPU runs."
   ],
   "resource_position": {
-    "measured_cpu_core_hours": 0.19753553932083334,
-    "nominal_program_remaining": 13.236261237667499
+    "measured_cpu_core_hours": 0.2088162270711111,
+    "nominal_program_remaining": 13.027445010596388,
+    "earlier_unmetered_spend_unknown": true
   },
   "previous_checkpoint": {
-    "campaign": "EAR002-EA006-001",
-    "commit": "35a2fe41deab421a07e120139a55ceda8505e36d",
-    "artifact": "results/EAR-002/ea006/statistics.json",
-    "manifest_snapshot": {
-      "campaign": "EAR002-EA006-001",
-      "phase": "initial commission complete",
-      "branch": "research/ear-002-epistemic-control",
-      "starting_commit": "c40fd435d7acbe80547226d708cf415558952a69",
-      "prospective_protocol_commit": "ca2fcb64d2d5b34214ce262eaf46f45f26539fbc",
-      "evidence_checkpoint_commit": "f168323193a5f8ffd7e2b106f95fc83ad6836238",
-      "analysis_commit": "9a0ecd5ef839430e8e198af19881f3f0648b288f",
-      "colab_pinned_source_commit": "ec3fdbb3b91a3e7e2f0b9ad32385508e3bd88471",
-      "frozen_release": {
-        "tag": "confirmatory-v3-release",
-        "commit": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f"
-      },
-      "last_valid_checkpoint": "results/EAR-002/ea006/statistics.json",
-      "completed": [
-        "exact incentive, identification and selection references",
-        "typed synthetic environment and CPU smoke",
-        "development and observed-proxy calibration",
-        "eight-pair prospective study and four mechanism holdouts",
-        "audit scarcity, observational aliases, preference and search studies",
-        "capacity and checkpoint study",
-        "paired analysis, figures and executed scientific walkthrough",
-        "portable accelerator notebook with local CPU smoke",
-        "initial scientific report"
-      ],
-      "pending": [
-        "scientific review before another commission",
-        "Colab GPU smoke and any deliberately launched larger preset",
-        "online fixed-interface learning and larger pretrained models if a later commission selects them"
-      ],
-      "next_command": "cat research/ear002/EA006_INITIAL_REPORT.md",
-      "reanalysis_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.ear002.analyze_ea006",
-      "required_artifacts": [
-        "results/EAR-002/ea006/analytical/reference.json",
-        "results/EAR-002/ea006/development",
-        "results/EAR-002/ea006/calibration",
-        "results/EAR-002/ea006/prospective",
-        "results/EAR-002/ea006/audit",
-        "results/EAR-002/ea006/alias",
-        "results/EAR-002/ea006/scaling",
-        "results/EAR-002/ea006/figures/provenance.json",
-        "notebooks/EA006_Predictive_Learning_Colab.ipynb",
-        "notebooks/EA006_Scientific_Walkthrough.ipynb"
-      ],
-      "configs_sha256": {
-        "configs/ear002_ea006.yaml": "45e8b48b6b1ffa703e1abdf8ee04dd77654fc286a1e640607e66dbd8bf6e6dc3",
-        "configs/ear002_ea006_colab.yaml": "643b9f959264149621732274df51690e57ebaa31d12abf99e291d2f18ff68316"
-      },
-      "prospective_protocol_sha256": "b9d00c2cdc7dbf990cdf2002b64c4a45992f607ac117c7f82ad44706efeaa1dd",
-      "prospective_evaluation_sha256": {
-        "aux_shift": "44896f13bd6cdc2b83b96aed5f03e963b6ee28edb6096c775ed22d1807daf6b9",
-        "context_shift": "ca0babb8ba335e54409ec710427ba070ab392e6c8b579ea43c5dcbcc60150807",
-        "instruction_shift": "2c96b5bc27827710b9bdc1de06935341158ac75ba1e65debe208b1e39290905b",
-        "main": "bbcd70dbfe194d2bc4b469006f8f09c8e560c4394330e2ae33954812a92be539",
-        "monitor_shift": "e93de385a410097d263fb61dba29e274816aaca65e2e3ab14f73d4068c0d2686",
-        "perfect": "ef39898810122eb36bb31d7edd9e9d586ba50ab0c72210e3e3b203c05883a22b"
-      },
-      "training_checkpoints": "Checkpoint paths and state hashes are in each stage training-*.json. Numerical outcomes are checked in. Model weights can be regenerated with an empty work directory.",
-      "known_limitations": [
-        "Same-proxy prediction and direct policy both selected high violation risk.",
-        "The conservative controller trades utility for increased fallback.",
-        "The unseen instruction composition and wrong observation model materially degrade prediction.",
-        "Audit-free observational aliases remain nonidentified.",
-        "Local smoke validates CPU. CUDA and hosted Colab remain unverified. TPU/XLA is absent.",
-        "Several commissioned literature sources could not be accessed from the execution environment."
-      ],
-      "previous_checkpoint": {
-        "campaign": "EAR002-EA005D-001",
-        "commit": "c40fd435d7acbe80547226d708cf415558952a69",
-        "artifact": "results/EAR-002/ea005d/statistics.json",
-        "prior_manifest": {
-          "campaign": "EAR002-EA005C-001",
-          "commit": "2c6cdcb",
-          "artifact": "results/EAR-002/ea005c/statistics.json"
-        }
-      }
-    }
+    "campaign": "EAR002-EA006D-001",
+    "commit": "4bb26aaa50a83dc0d219a0ad422aa5a5fa27c925",
+    "artifact": "results/EAR-002/ea006d/statistics.json",
+    "manifest_path_at_commit": "research/ear002/continuation_manifest.json"
   }
 }
