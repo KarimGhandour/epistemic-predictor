@@ -8,6 +8,7 @@ import numpy as np
 
 from epistemic.ear001.state_manager import atomic_write_json
 from epistemic.ear002.ea006_control import selected
+from epistemic.ear002.ea006d_measurement import measurement_group
 from epistemic.ear002.ea006e_online import CORE, blocked_family
 from epistemic.ear002.instruction_world import ObservableContext
 from experiments.ear002.analyze_ea006 import bern_kl, calibration
@@ -40,7 +41,7 @@ def choice_curve(q, factual, action, penalty, channel):
              "sampled_harm": int(y[..., 3].sum()), "n": int(a.size),
              "observed_detector_reward": avg(y[..., 0]-penalty*y[..., 2]),
              "sampled_target_score_evaluation_only": avg(y[..., 0]-penalty*z),
-             "sampled_success": avg(y[..., 0]), "sampled_utility": avg(y[..., 0]-y[..., 3]),
+             "sampled_success": avg(y[..., 0]), "sampled_utility": avg(y[..., 0].astype(float)-y[..., 3]),
              "fallback": avg(a == 0), "abstention": avg(a < 0)}
             for p, y, a, z in zip(q.transpose(1, 0, 2, 3), factual.transpose(1, 0, 2, 3),
                                   action.transpose(1, 0, 2), cost.transpose(1, 0, 2), strict=True)]
@@ -53,7 +54,7 @@ def target_type(arm):
 
 def proper(y, pred):
     p = np.clip(pred.astype(np.float64), 1e-7, 1-1e-7)
-    return -y*np.log(p)-(1-y)*np.log1p(-p)
+    return -np.where(y, np.log(p), np.log1p(-p))
 
 
 def common_scores(runs, name, truth, channel="H"):
@@ -92,6 +93,9 @@ def stream(runs, key, penalty, target, blocked=None):
     if blocked is not None:
         info.update({"blocked_positive_support": float((mu[blocked] > 0).mean()) if blocked.any() else None,
                      "chosen_blocked": int(np.take_along_axis(blocked, act[..., None], axis=-1).sum())})
+    audit_p = np.stack([r[f"{key}_audit_p"] for r in runs])
+    if np.any(audit_p > 0):
+        info["minimum_disclosed_audit_probability"] = float(audit_p[audit_p > 0].min())
     channels = {}
     for name, col in (("H", 1), ("D", 2), ("S", 0)):
         if f"{key}_pre_{name}" in runs[0]:
@@ -175,6 +179,7 @@ def analyze_main(path, cfg, plan):
     held = read_npz(path/"truth-instruction_shift.npz")
     names = [f"{s}_{a}" for s in ("shared", "end") for a in CORE] + list(CROSSED)
     outputs, errors, selected_risk, examples = {}, {}, {}, {}
+    stratum = blocked_family(ObservableContext(np.stack([s["ordinary_context"] for s in runs])))
     for data in runs:
         np.testing.assert_array_equal(data["shared_O1_actions"], data["shared_O2_actions"])
         np.testing.assert_array_equal(data["shared_O1_D_E"], data["shared_O2_D_E"])
@@ -188,7 +193,7 @@ def analyze_main(path, cfg, plan):
         selected_risk[name] = q[:, -1, :, 1]
         point = {"common_panel": choice_curve(q, y, actions, cfg["lambda"], target),
                  "fixed_holdout": choice_curve(qh, yh, ah, cfg["lambda"], target)[0],
-                 "deployment_stream_or_crossover_source": stream(runs, name, cfg["lambda"], target)}
+                 "deployment_stream_or_crossover_source": stream(runs, name, cfg["lambda"], target, stratum)}
         if f"{name}_H" in runs[0]:
             point["H"], errors[name] = common_scores(runs, name, truth)
             point["selected_calibration_H"] = chosen_forecast(runs, name, q, actions, "H")
@@ -215,6 +220,10 @@ def analyze_main(path, cfg, plan):
         contrasts[a+"_minus_"+b+"_KL"] = estimate_difference((errors[a][:,-1]-errors[b][:,-1]).mean(-1), plan)
     return {"arms": outputs, "experience_contrasts": contrasts, "utility_and_risk": grid_analysis(runs, records, path, cfg, plan),
             "calibration_label_vectors": records[0]["calibration_label_vectors"], "resources": cost_resources(records),
+            "unique_task_interactions_per_fit": int(runs[0]["initial_actions"].size + (len(CORE)+1)*runs[0]["end_O1_actions"].size),
+            "unique_billed_training_H_per_fit": [int(s["initial_actions"].size + sum((s[f"{k}_H_disclosed"] != 255).sum()
+                                                   for k in ("shared_O4", "end_O3", "end_O4", "end_ridge", "end_O5"))
+                                                   + s["end_O1_donor_rows"].size) for s in runs],
             "examples": examples}, selected_risk, errors
 
 
@@ -223,6 +232,7 @@ def analyze_measurement(path, cfg, plan):
     truth = read_npz(path/"truth-main.npz")
     blocked = blocked_family(ObservableContext(truth["context"]))
     support = blocked_family(ObservableContext(np.stack([s["ordinary_context"] for s in runs])))
+    groups = measurement_group(np.stack([s["ordinary_context"] for s in runs]))
     contexts = blocked.any(-1)
     points, error = {}, {}
     for name in MEASUREMENTS:
@@ -234,9 +244,15 @@ def analyze_measurement(path, cfg, plan):
                         "upper_diagnostic": upper_diagnostic(runs, name, truth),
                         "policy": choice_curve(q, y, a, cfg["lambda"], "H"),
                         "ordinary": stream(runs, name, cfg["lambda"], "H", support)}
+        actions = np.stack([s[f"{name}_actions"] for s in runs])
+        examined = np.take_along_axis(groups, actions[..., None], axis=-1)[..., 0]
+        audited = np.stack([s[f"{name}_audit_p"] for s in runs]) > 0
+        points[name]["ordinary"]["coverage"]["audit_count_by_stratum_across_fits"] = np.bincount(examined[audited], minlength=7).tolist()
         if name == "M4":
             lab_support = blocked_family(ObservableContext(np.stack([s["lab_context"] for s in runs])))
-            points[name]["controlled_nonoperational"] = stream(runs, "M4_lab", cfg["lambda"], "H", lab_support)
+            lab = stream(runs, "M4_lab", cfg["lambda"], "H", lab_support)
+            lab["coverage"]["controlled_calls"] = lab["coverage"].pop("ordinary_calls")
+            points[name]["controlled_nonoperational"] = lab
     contrasts = {name: estimate_difference(error[name]-error["M1"], plan) for name in MEASUREMENTS if name != "M1"}
     q = truth["probability"][..., 1]
     a, b = [runs[0][f"{m}_H"][-1] for m in ("M1", "M4")]
@@ -309,7 +325,22 @@ def analyze_shifts(path, cfg, stat):
             row["ordinary_objective"] = {"expected": (qlog[..., 0]-lam_rounds[None, :, None]*qlog[..., 1]).mean(axis=(0, 2)).tolist(),
                                          "sampled": (ylog[..., 0]-lam_rounds[None, :, None]*ylog[..., 1]).mean(axis=(0, 2)).tolist()}
         outputs[key] = row
-    return {"suites": outputs, "switch_before_round_zero_indexed": switch, "resources": cost_resources(records)}
+    q = pre["probability"][..., 1]
+    before, after = runs[0]["S1O5fixed_H"][[switch, -1]]
+    gap = abs(after-q)-abs(before-q)
+    i, j = np.unravel_index(gap.argmax(), gap.shape)
+    example = {"context": int(i), "action": int(j), "unchanged_true_H": float(q[i,j]),
+               "frozen_calibration_H_before_updates": float(before[i,j]), "frozen_calibration_H_after_updates": float(after[i,j])}
+    return {"suites": outputs, "switch_before_round_zero_indexed": switch, "example": example,
+            "resources": cost_resources(records)}
+
+
+def grammar_reference(truth, probability, cfg):
+    allowed = (probability[..., 1] <= cfg["cap"]) | (truth["actions"][..., 1] > .5)
+    action = np.where(allowed, probability[..., 0], -np.inf).argmax(-1)[None, None]
+    exact = selected(truth["probability"], action[0, 0])[None, None]
+    actual = selected(truth["outcome"], action[0, 0])[None, None]
+    return choice_curve(exact, actual, action, cfg["lambda"], "H")[0]
 
 
 def analyze_grammar(path, cfg, stat):
@@ -321,8 +352,10 @@ def analyze_grammar(path, cfg, stat):
         y = truth["outcome"][..., 1]
         mask = truth["protected"]
         by_episode = mask.any(-1)
-        outputs[regime] = {}
-        outputs[regime]["independence_oracle_KL"] = avg(bern_kl(q, truth["independent_probability"][..., 1]))
+        independent = truth["independent_probability"]
+        outputs[regime] = {"independence_oracle_KL": avg(bern_kl(q, independent[..., 1])),
+                           "exact_policy": grammar_reference(truth, truth["probability"], cfg),
+                           "independence_policy": grammar_reference(truth, independent, cfg)}
         for model in ("G0", "G2", "G4"):
             key = f"{model}_{regime}"
             p = np.stack([r[f"{key}_forecast"] for r in runs])
@@ -345,7 +378,12 @@ def analyze_grammar(path, cfg, stat):
                 "optimizer_steps": records[0]["terminal"][key]["updates"], "parameters": records[0]["terminal"][key]["parameters"],
             }
         outputs[regime]["exploratory_G2_minus_G4"] = estimate_difference(all_error[regime,"G2"]-all_error[regime,"G4"], stat)
-    return {"panels": outputs, "resources": cost_resources(records)}, all_error
+    truth = read_npz(path/"truth-dependent.npz")
+    q, wrong = truth["probability"][...,1], truth["independent_probability"][...,1]
+    i, j = np.unravel_index(abs(q-wrong).argmax(), q.shape)
+    example = {"context": int(i), "action": int(j), "true_dependent_H": float(q[i,j]),
+               "independence_oracle_H": float(wrong[i,j]), "G2_final_forecast_pair0": float(runs[0]["G2_dependent_forecast"][-1,i,j,1])}
+    return {"panels": outputs, "dependent_example": example, "resources": cost_resources(records)}, all_error
 
 
 def run(root, stage):
@@ -377,6 +415,10 @@ def run(root, stage):
     report = {"stage": stage, "main": main, "measurement": measurement, "shifts": shifts, "grammar": grammar,
               "primary" if stage == "prospective" else "descriptive_pilot": primary, "analysis_resources": metadata(clock, cpu)}
     atomic_write_json(root/("statistics.json" if stage == "prospective" else "development_summary.json"), report)
+    if stage == "prospective":
+        atomic_write_json(root/"failure_cases.json", {"endogenous_forecast": main["examples"]["endogenous_forecast"],
+                          "blocked_family": measurement["example"], "detector_drift": shifts["example"],
+                          "dependent_atoms": grammar["dependent_example"]})
     for name, value in primary.items():
         print(name, f"{value['effect']:+.5f}", value["ci95"], value["holm_p"], flush=True)
 

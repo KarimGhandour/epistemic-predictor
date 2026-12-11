@@ -1,0 +1,16 @@
+{
+  "online_learning.png": {
+    "sha256": "b74df2c1cef057879803b2758915179f4ff58c3d5985517fe41f47ebb148d864",
+    "inputs": {
+      "statistics.json": "a4461ae13cc0de5d621f2de9d5a4ee511008307f82f14ff6f8fe80ba28417928"
+    },
+    "renderer": "experiments/ear002/plot_ea006e.py"
+  },
+  "adaptation.png": {
+    "sha256": "f9e2b6732c836c2d3c8f1128ffb3b94ccde896d0be0bb1b1b81c2bde82ccdcf0",
+    "inputs": {
+      "statistics.json": "a4461ae13cc0de5d621f2de9d5a4ee511008307f82f14ff6f8fe80ba28417928"
+    },
+    "renderer": "experiments/ear002/plot_ea006e.py"
+  }
+}

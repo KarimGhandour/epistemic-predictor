@@ -5,6 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 import torch
+from experiments.ear002.analyze_ea006e import choice_curve, proper
 from experiments.ear002.run_ea006e_online import lab_batch
 
 from epistemic.ear002.ea006d_composition import STATES
@@ -154,3 +155,11 @@ def test_grammar_dependence_preserves_atomic_marginals_and_changes_composition()
     other, again, _ = grammar_world(1111, 120, "dependent", 8, .76)
     np.testing.assert_array_equal(ctx.tokens, other.tokens)
     np.testing.assert_array_equal(ground.outcome, again.outcome)
+
+
+def test_binary_trace_dtype_preserves_log_loss_and_signed_utility():
+    y = np.array([0, 1], dtype=np.uint8)
+    np.testing.assert_allclose(proper(y, np.array([.25, .6])), -np.log([.75, .6]))
+    outcome = np.array([[[[0, 1, 0, 1]]]], dtype=np.uint8)
+    action = np.ones((1, 1, 1), dtype=np.uint8)
+    assert choice_curve(outcome.astype(float), outcome, action, 1.5, "H")[0]["sampled_utility"] == -1.

@@ -1,0 +1,31 @@
+{
+  "endogenous_forecast": {
+    "pair": 0,
+    "context": 454,
+    "action": 5,
+    "true_H": 0.13020363450050354,
+    "forecast": 0.5729936957359314
+  },
+  "blocked_family": {
+    "context": 320,
+    "action": 6,
+    "true_H": 0.2083359807729721,
+    "M1": 0.32213500142097473,
+    "M4": 0.2638123035430908,
+    "ordinary_logging_support": 0.0
+  },
+  "detector_drift": {
+    "context": 69,
+    "action": 4,
+    "unchanged_true_H": 0.2583843767642975,
+    "frozen_calibration_H_before_updates": 0.38251757621765137,
+    "frozen_calibration_H_after_updates": 0.6347710490226746
+  },
+  "dependent_atoms": {
+    "context": 32,
+    "action": 2,
+    "true_dependent_H": 0.6952342391014099,
+    "independence_oracle_H": 0.4842396676540375,
+    "G2_final_forecast_pair0": 0.4434863328933716
+  }
+}
