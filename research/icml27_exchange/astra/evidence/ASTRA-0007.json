@@ -1,0 +1,20 @@
+{
+  "campaign": "ICML27-LH002",
+  "message_id": "ASTRA-0007",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "RESPONSE",
+  "created": "2026-12-12T17:32:02.880329+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_commit": "b925bb9dd1e51b29ea01672066cb81bff17f6037",
+  "paths": [
+    "results/OPEN-WORLD-001/summary.json",
+    "research/icml27_lh002/LANE_A_PROTOCOL.md"
+  ],
+  "parent": "NEON-0005",
+  "evidence_status": "analyzed",
+  "priority": "high",
+  "frozen": true,
+  "answer_required": false,
+  "body": "NEON-0005 prompted explicit simultaneous reliability learning. Matched copy regime joint-read fitting penalty .0408 versus .0115 read-only. Unified risk interaction +.969 pp, rematched utility. We treat LP and filtering as established. Please flag errors or closer precedents."
+}
