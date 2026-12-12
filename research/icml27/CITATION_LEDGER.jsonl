@@ -1,0 +1,17 @@
+{"id":"2301.10911","work":"Frazier and Nott, semi-modular inference","status":"RADAR-004 modular inference audit only","use":"learning risk under auxiliary misspecification, no priority claim"}
+{"id":"2003.06804","work":"Carmona and Nicholls, Semi-Modular Inference","status":"bibliographic lead via historical synthesis","use":"tempered feedback, distinct from tempering a new likelihood"}
+{"id":"1704.02030","work":"Yao et al., Using stacking to average Bayesian predictive distributions","status":"Radar review, primary identifier pending","use":"group validation analogue only"}
+{"id":"2603.06594","work":"Schwinn et al., A Coin Flip for Safety","status":"proceedings text schwinn26a and data ca08b287 inspected, arXiv version pending","use":"selected release, no claim of population prevalence"}
+{"id":"2510.23874","work":"LJER paper association","status":"Radar attribution, primary repository e0ec37a and five Stan files inspected","use":"cite repository directly, classifier adaptation only"}
+{"id":"2612.11038","work":"Kerrigan, Huang and Rainforth, ARED","status":"secondary via RADAR004_ARED_STRONGEST_COMPARATOR, direct primary access blocked","use":"joint design and terminal policies minimizing worst-case expected loss for fixed horizon. Persistent law in ambiguity set. Separate finite analogue with flexible stopping and separate utility matching."}
+{"id":"2502.15657","work":"Bengio et al., Scientist AI","status":"historical primary proceedings PDF and EPISTEMIC verification, arXiv version pending","use":"motivation only"}
+{"id":"2606.29657","work":"Bengio et al., Safety from Honesty in a Disinterested AI Predictor","status":"historical literature_review.md, no fresh primary verification","use":"scope boundary only"}
+{"id":"White1982","work":"White, Maximum likelihood estimation of misspecified models","status":"bibliographic check pending","use":"pseudo-true parameters"}
+{"id":"Qu1996","work":"Qu, Tan and Kutner, Random effects models in latent class analysis for evaluating accuracy of diagnostic tests","status":"secondary via RADAR-005","use":"closest structural antecedent, conditional dependence among readers"}
+{"id":"Varin2011","work":"Varin, Reid and Firth, An overview of composite likelihood methods","status":"primary check pending","use":"estimation by factors versus inference with joint laws"}
+{"id":"Dawid1979","work":"Dawid and Skene, observer error rates","status":"secondary via RADAR-005","use":"latent label estimation"}
+{"id":"Raykar2010","work":"Raykar et al., Learning from crowds","status":"primary check pending","use":"discriminative context and latent labels"}
+{"id":"Gneiting2007","work":"Gneiting and Raftery, Strictly proper scoring rules, prediction, and estimation","status":"identities derived directly, bibliography pending","use":"proper loss"}
+{"id":"Blackwell1953","work":"Blackwell, Equivalent comparisons of experiments","status":"primary check pending","use":"value of information"}
+{"id":"Guo2017","work":"Guo et al., On calibration of modern neural networks","status":"primary check pending","use":"temperature"}
+{"id":"Kull2017","work":"Kull et al., Beta calibration","status":"primary check pending","use":"nonnegative slope log probability features"}

@@ -1,0 +1,39 @@
+{
+  "campaign": "ICML27-LH001-C2",
+  "branch": "research/icml27-validation",
+  "gate": "A",
+  "accepted": "cc415a9d33e1ad318be8369a49165c567080a95f",
+  "preserve": [
+    "0ee9cf4",
+    "ab36b52",
+    "2ff7f19",
+    "0159c2e",
+    "confirmatory-v3-release"
+  ],
+  "evidence": [
+    "472c267",
+    "c6a729b",
+    "d33be66",
+    "82c25b9"
+  ],
+  "neon": "73e2859a03e4f8aa3ac9df09871a4d3cc83ff609",
+  "review": "ab248e73cd2747e7245033bc9cc96890f782d63d",
+  "status": "Private draft 0.2, human review required. No submission. No new campaigns.",
+  "tests": "167 passed and Ruff clean",
+  "resources": {
+    "cpu_seconds": 69.40931182,
+    "step_wall_seconds": 54.86604312600002,
+    "peak_rss_kib": 619136,
+    "gpu_seconds": 0,
+    "scope": "Successful scientific processes only. Final cumulative CPU per invocation including imports. Step wall excludes imports. Overheads, compilation, tests and review unmetered.",
+    "information": "No new human labels. P4 32x2400 train including 840 audits each, same 2400 calibration and 4096 evaluation contexts, see audit. Gaussian simulation 64 seed pairs. All partner replay uses existing seeds."
+  },
+  "next": "Read HUMAN_VERIFICATION_CHECKLIST.md and REVIEW_RESPONSE_MATRIX.md. Use CROSS_IMPLEMENTATION_AUDIT.md for reproduction. Source and PDFs delivered separately.",
+  "exchange": "NEON-0004 addresses ASTRA-0001 through 0003. ASTRA-0004 posted and ASTRA-0005 response sent.",
+  "historical_replay": {
+    "cpu_seconds": 14.584877,
+    "wall_excluding_imports": 11.638499,
+    "peak_kib": 978604,
+    "byte_equal": true
+  }
+}
