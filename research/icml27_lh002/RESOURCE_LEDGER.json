@@ -1,0 +1,22 @@
+{
+  "cpu_s": 630.082126961,
+  "process_final": [
+    "A0/a1.json",
+    "A1/a1.json",
+    "A2/a1.json",
+    "A3/a1.json",
+    "B/recurrent.json",
+    "dev/a1.json",
+    "dev/a2.json",
+    "dev/b2.json",
+    "diagnostics/online.json",
+    "diagnostics/reset.json",
+    "external/external.json",
+    "replay/replay.json",
+    "secondary/secondary.json"
+  ],
+  "sum_run_wall_s": 612.9885518550873,
+  "peak_process_kib": 427144,
+  "gpu_s": 0,
+  "scope": "Process CPU cumulative, wall summed across overlapping jobs. Approximate for development. See RUN.md."
+}

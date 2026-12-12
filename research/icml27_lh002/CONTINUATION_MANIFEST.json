@@ -1,0 +1,32 @@
+{
+  "campaign": "ICML27-LH002",
+  "branch": "research/icml27-lh002-open-world",
+  "commits": {
+    "base": "416688ca3b0214f05f1f5c5d988bfa1bbb932a3c",
+    "A": "8fb974b297d546e25fbe8de2ff948345b552e850",
+    "amendment": "2464801b629096e27ee2b6c8e8e8ef4c831e5b70",
+    "B": "c256356cee53d425047936a105baace72e8f4e46",
+    "results": "b701d9886ff09c03d4ca1a3d40c3efe201b1be80",
+    "replay": "b925bb9dd1e51b29ea01672066cb81bff17f6037",
+    "secondary": "198dd4b2fb009808b630d0cfb3f2dc56d91c6665"
+  },
+  "decision": [
+    "A",
+    "D"
+  ],
+  "private": "v0.3 separate task delivery only",
+  "tests": 170,
+  "replay": "spot per study and both A contrasts",
+  "partner": "radar-006 e571f5c NEON-0005",
+  "next": "human review and rights checks",
+  "sealed": "untouched",
+  "versions": [
+    "3.12.14",
+    "2.5.5",
+    "1.18.1",
+    "2.15.0+cpu"
+  ],
+  "registry": "evidence.sha256",
+  "state": "RESEARCH_STATE.md",
+  "resources": "RESOURCE_LEDGER.json"
+}

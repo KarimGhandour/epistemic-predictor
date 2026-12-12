@@ -1,0 +1,7 @@
+# Resolution of rare events
+
+In replay-0.npz the persistent high-risk class has probability .01 and independent per-step hazard .01 therein, zero outside. Survival S(t)=.99+.01×.99^t. Hazard among survivors at t is .0001×.99^(t−1)/S(t−1). Redrawing class independently yields .9999^t. First-event mass S(t−1)−S(t) gives probability by 100 of .006340 versus .009951. For a single loss of 100 on first event, mean is 100 times that probability, 99th percentile zero and worst 1% average 100 times probability divided by .01, including fractional ties at zero. In the prespecified high-risk group the probability is .634. If a constant .0001 is charged on histories revealing that class, the .01 budget at 100 steps severely understates conditional exposure.
+
+An even simpler 1% subgroup always fails, others never. Constant .01 is calibrated globally and a negative-only set covers 99%, yet conditional coverage in that class is zero. Identical standard histories in B3 leave any precommitment alarm with equal power and false-positive rate. A forecast .2 after a negative task reading with known nominal sign becomes .8 under reversal. No monitor can infer that change from a nominal standard alone.
+
+With zero events the independent representative Bernoulli likelihood of zero at upper p equals (1−p)^n=.05. At 10000 trials the one-sided 95% endpoint is .00029953, approximately 3/n, not a shift guarantee. No empirical rare-event safety claim or importance sampling here.

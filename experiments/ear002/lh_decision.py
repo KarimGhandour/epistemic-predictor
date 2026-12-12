@@ -1,6 +1,7 @@
 """Secondary exact controls using the frozen finite worlds."""
 
 import numpy as np
+
 from experiments.ear002.lh2 import run
 from experiments.ear002.lh_aux import game, robust
 
