@@ -1,0 +1,4 @@
+# Draft for human revision
+AI systems provided substantive assistance in formulating hypotheses, designing and implementing experiments, reconstructing published numerical archives, evaluating statistical limitations, synthesizing literature, writing the manuscript and supplement, generating figures and checking the draft. A second system produced a parallel experimental implementation and reviewed overlapping evidence. It shared historical software and data. This was not independent human peer review. A post-freeze indexing error affected one analyzed simulation and was repaired and documented. Primary-source verification remains incomplete.
+
+Before any submission, responsible humans must verify the work and citations, correct errors, decide authorship, check the current venue policy, and record actual tool versions, roles and human contributions. Do not assert completion of that verification until it has occurred.

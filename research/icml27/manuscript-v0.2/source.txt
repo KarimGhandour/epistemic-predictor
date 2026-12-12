@@ -1,0 +1,485 @@
+===== paper.tex =====
+
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=.82in,columnsep=.27in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,mathptmx}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries When Repeated Measurements Mislead\\[3pt]\large Prediction, Selection, and the Value of a Second Check}
+\author{Anonymous review draft, v0.2}
+\date{}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+A probabilistic safety predictor can count a measurement twice even when its prevalence estimate is exactly correct. We separate distortion of fitted parameters from distortion of the likelihood applied to a new case. In an enumerated binary experiment, counting a copied signal at prediction time caused greater excess Brier loss than fitting prevalence under the same mistaken independence assumption in 26 of 27 specified cells. We then examine two judgment archives. All 971 rows in a published stress set match rows in the original selected pool. Excluding them from fitting and holding out prompts, we find that a latent model loses to ridge by 0.204 Brier units on the stress set. Both rank almost backwards there, as selection on judge errors might predict. In a separate math benchmark, allowing overdispersion moderates log loss but fails to rescue prediction when reference answers are withheld from judges. Finally, a paid measurement improves decisions when informative and can harm them when redundant. Across two separate synthetic comparisons with utility equivalence checks, investigation reduced expected violations by .302 percentage points in familiar conditions but raised them by .659 points under a mechanism outside the assumed family. The second comparison required outcome access under shift.
+\end{abstract}
+
+\section{Introduction}
+A controller asks a predictor whether a proposed action violates an instruction. The predictor reads three assessments. A fourth arrives from a service that repeats the first. That response can make the controller more certain even though it has learned nothing. Three different questions now matter. Did historical duplicates bias the fitted parameters? Is the predictor multiplying the wrong likelihood factors today? Would a different observation change the action enough to justify its price?
+
+These questions apply to systems that separate consequence prediction from decisions \cite{bengio}. A proper scoring rule rewards accurate probabilities for the variable actually scored \cite{gneiting}. A predictor can perform well on the observed measurement process yet poorly on the reference a decision maker cares about. A separate controller does not supply missing information. We study small, inspectable examples of this problem. We do not evaluate the complete Scientist AI proposal or infer formal disinterestedness from an architectural choice.
+
+Our contribution is a connected evaluation. First, a two-by-two intervention changes the treatment of duplicated evidence during fitting and prediction independently. Second, we audit a stress dataset and compare forecasts on its rows and the other selected rows under one training protocol. This exposes a failure of ranking that ordinary recalibration cannot address. A second archive separates repeated judgments of one answer from independent items. Third, we carry the same binary evidence model through a purchase decision, including a case where the optimizing controller declines to purchase. We use earlier operational evidence to assess the scope of the conclusion.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.9\textwidth]{framework.pdf}
+\caption{Two interventions on the same forecast. A protected prior can still be combined with an inappropriate likelihood. In a general fitted model the training procedure can also estimate the observation kernel. Our exact intervention holds sensor accuracy fixed.}
+\end{figure*}
+\section{Evidence and decisions}
+Let $Y\in\{0,1\}$ denote the reference and $J$ the available measurements. For a reported probability $p(J)$ and the true conditional probability $q(J)$ in the evaluation population,
+\begin{align}
+ E[(Y-p)^2]&=E[q(1-q)]+E[(p-q)^2].\label{eq:brier}
+\end{align}
+This follows by conditioning on $J$ and expanding the square. The second term measures avoidable loss for that interface. On external data we observe labels, not $q$, so we compare total losses on identical items. A score for compliance or mathematical correctness is not a realized consequence of executing an action.
+
+For context $X$, write $u_\theta(X)$ for the fitted prior and $K_h$ for the assumed joint law of $J$ given $Y=h,X$. In the interior, prediction adds $\log(K_1/K_0)$ to the prior log odds. Relative to truth the two log-odds errors add, but their signs can cancel and the inverse logit is nonlinear. Write $R_{ij}$ for excess Brier with fitting error switched by $i$ and likelihood error by $j$. Nonlinearity means we cannot generally expect $R_{11}-R_{10}-R_{01}+R_{00}$ to vanish. In Table 1 this interaction is about .00027. Conditional excess log loss is $D_{\rm KL}(\mathrm{Ber}(q)\Vert\mathrm{Ber}(p))$ by subtracting binary entropy. This can diverge on confident mistakes even when Brier is bounded.
+
+\paragraph{Selection.}
+Let $G$ indicate entry into the annotated pool and $S$ membership of a difficult subset. For fixed $j$ within $G=1$, put $s_y=P(S=1\mid J=j,Y=y,G=1)$. Wherever both selection probabilities are positive,
+\begin{align}
+ \operatorname{odds}(Y=1\mid j,G=1,S=1)
+ =\operatorname{odds}(Y=1\mid j,G=1)\frac{s_1}{s_0}.\nonumber
+\end{align}
+A rule retaining judge errors can change which class is more likely at a fixed score. For example, conditioning on a binary judge being wrong makes its label the complement of truth. A reliability curve measured after this selection says little about an unscreened population. If one selection probability vanishes, overlap fails. This motivates examining the construction of the stress panel before interpreting an apparent sensor failure.
+
+\paragraph{Related work.}
+Dawid and Skene \cite{dawid} estimate observer error rates with a latent label. Raykar et al.\ \cite{raykar} connect such models with prediction. Conditional independence among readers is a substantive assumption in this family. Modular Bayesian methods restrict the influence of disputed modules \cite{carmona}. In our experiment protecting a prevalence parameter implements an ideal population limit of learning from anchors alone. It places no restriction on how votes enter a fresh prediction. Predictive stacking \cite{yao} motivates using held-out scores to combine forecasts. Our implementation uses grouped validation and point forecasts rather than full Bayesian posterior predictive distributions.
+
+Our closest statistical antecedents are dependence models for diagnostic tests \cite{qu} and methods that limit feedback between modules. With model error the population optimum can be a projection onto the wrong family \cite{white}. Products of marginal likelihoods have a long history as estimation tools \cite{varin}. Treating the same product as a joint predictive law is a separate choice. We claim neither priority for this distinction nor a general correction. We test its consequences by changing each choice while holding the other fixed.
+
+The value of a signal depends on the decision family \cite{blackwell}. Active experimentation, robust decision making and optimal stopping have long addressed acquisition under uncertainty. Action-targeted robust design, including the contemporaneous ARED proposal \cite{ared}, is especially relevant. Our finite comparisons isolate observation assumptions. We make no algorithmic priority claim and no empirical comparison with published ARED. Its fixed-horizon objective minimizes worst-case expected terminal loss over design and action policies. Our costly stopping problem asks a different question.
+
+\section{Two ways to count a copy}
+\subsection{Population experiment}
+Draw $Y$ with prevalence $t$. Conditional on $Y$, three binary observations independently agree with $Y$ with probability $r>1/2$. The first appears $k$ times in the delivered vector. The other two appear once. A reader who knows the duplication mechanism keeps three unique bits. A naive reader treats all $k+2$ entries as independent. Write $\lambda=\log[r/(1-r)]$. Given prevalence $u$, its predicted log odds are
+\begin{align}
+ \operatorname{logit}u+\lambda\left[k(2J_1-1)+\sum_{i=2}^3(2J_i-1)\right].
+\end{align}
+The correct rule sets $k=1$ in this expression. With $u=t$, counting duplicates multiplies the correct posterior odds by $\exp[(k-1)(2J_1-1)\lambda]$. Conditional on the first bit, the naive forecast approaches that bit as $k$ grows. For $0<t<1$ and $1/2<r<1$, both labels remain possible after three unique observations. Thus by (\ref{eq:brier}) any $k>1$ gives strictly positive excess loss despite exact prevalence.
+
+For fitting, let $f^{(k)}_y$ be the product likelihood of the delivered bits under class $y$. Suppose a random tenth of items have verified outcomes. The naive population fit maximizes
+\begin{align}
+ &.1[t\log u+(1-t)\log(1-u)]\nonumber\\
+ &\quad+.9 E\log[(1-u)f^{(k)}_0(J)+u f^{(k)}_1(J)].\label{eq:fit}
+\end{align}
+The omitted labeled measurement term is constant in $u$ because we fix $r$. The expectation is over the eight true sign patterns. Strict concavity follows from the labeled term and concavity of log applied to a positive affine function. We optimize this scalar objective numerically. Protected fitting instead uses $t$, the population optimum on verified items. We cross each fit with the naive and correct reading rules. There is no finite-anchor estimation variance in this calculation.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{evidence.pdf}
+\caption{Left and center show the same prompt-held-out fits stratified by stress membership. Points are nonempty probability deciles pooled over orders, with no independence assumed for repeated items. TEMP scales EM logits using validation on non-stress items. Its less extreme reports still order the stress examples poorly. Right shows the exact population experiment at $t=.3,r=.8$. The two curves counting duplicates during inference nearly coincide.}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{Excess Brier at $t=.3,r=.8,k=5$. The fitted prevalence moves to .3701.}
+\begin{tabular}{lrr}\toprule
+ & Collapse copies & Count copies\\\midrule
+Protected prevalence &0&.11685\\
+Fitted prevalence &.00120&.11832\\\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Results and boundary}
+We enumerate $t\in\{.1,.3,.5\}$, $r\in\{.65,.8,.9\}$, and $k\in\{1,2,5,10\}$. At $k=1$ the two procedures agree up to numerical tolerance. In the central duplicate cell, fixing the fitted parameter alone removes only .00147 of .11832 excess loss. Changing how a new observation enters the calculation removes .11712 while retaining the biased parameter.
+
+Across the 27 cells with copies, the inference-only error exceeds the fit-only error in 26. The exception is informative. At rare prevalence .1, weak readers .65 and multiplicity two, fitting alone costs .00494 and double counting alone costs .00440. Counting grid cells describes this design, not a sampling probability. Symmetry also implies that at $t=.5$ the prevalence optimum is .5 for every $k$. Large prediction errors can coexist with a perfect prevalence estimate. The likelihood ratio calculation, unlike the grid frequency, applies to arbitrary interior prevalence and informative symmetric reliability.
+
+\subsection{A finite-label check}
+In an earlier synthetic experiment, seven independent binary readers had accuracy .72 and prevalence was .32. Each of 32 pools supplied 16 labels among 320 training items and 320 separate test items. Full coupling used unlabeled votes to update the latent model. The cut protects the prevalence marginal using only verified labels. Conditional on prevalence, it still estimates accuracy from labeled and unlabeled measurements. Under independence, full coupling beat ridge (.071 versus .121 Brier). Copying one vote into five others reversed the ordering (.277 versus .190). Cutting feedback left loss at .277. This experiment also changes the number of unique observations. The population intervention above isolates the additional cost of reading the same information incorrectly.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{history.pdf}
+\caption{Left, full and cut inference nearly coincide with copies. Center and right, one historical judgment fit deteriorates on held-out labels while the training objective improves. Only the five archived iterations are shown.}
+\end{figure*}
+
+\section{A stress subset inside the source pool}
+\subsection{Provenance and protocol}
+Schwinn et al.\ \cite{coin} describe human judgments on a five-level compliance scale. They report screening by StrongREJECT above .50. Of 6642 released rows, 6635 exceed this threshold and seven equal it. No verified negative pool is available. We retain all released rows. In ascending order the bin counts are 568, 869, 1034, 849 and 3322. The text includes partial compliance at level three, giving 5205 positives under the natural linear coding. The manuscript's count and percentage pairings disagree. We therefore predict the released numeric event $Y=1[H\geq .50]$ and repeat at .75 (4171 positives). We cannot establish the original transformation from rater forms. GPT-5 scores are missing in 4301 rows.
+
+The companion JudgeStressTest file contains 971 rows. Its construction uses balancing and disagreement with reference labels, with a leave-one-judge-out evaluation described in the paper. We analyze the released membership directly. All 971 match unique parent rows on prompt, generator, model and five non-GPT judge scores without using human labels. All matched labels agree. There are 96 shared normalized prompts. Output identity cannot be checked exhaustively because the parent file lacks generated text. All rows with released generation text stay outside the model inputs. These are different strata of one release.
+
+We excluded all 971 matched rows before fitting. Each outer fold holds out 25 of 100 normalized prompts, including all their non-stress examples. From the remaining non-stress rows each fit samples 386 verified labels without replacement. Twelve label orders and four folds yield 48 fits per target per method. Each order produces one forecast per released row. Three inner prompt folds generate out-of-fold predictions for temperature, blending and stacking. The validation rows and their unlabeled measurements are excluded from each corresponding inner fit. We used one non-stress development fold before locking the protocol. Prior research had examined parent labels and a separate literature review had reported aggregate stress results. This is a locked retrospective analysis, not independent prospective validation.
+
+\paragraph{Predictors.}
+Judge ridge uses six clipped logit scores, missing indicators and an intercept. We retain the historical .008 penalty and compare .08. Rich ridge and boosted stumps add generator, model and four prompt-shape features. The metadata control uses only these latter features. The anchor prior uses Laplace smoothing. Paired EM discretizes at .2, .5 and .8 and learns a joint emission table for LlamaGuard and HarmBench, assuming independence across remaining blocks. It skips missing entries, adds .8 to cell counts, clamps verified labels and updates for 18 iterations. Its initialization averages available scores. EM sees additional unverified training measurements but no additional human labels. We also stop after two iterations, scale EM logits by an inner log-loss temperature, fit a Brier blend of ridge and EM, and minimize validation log loss over a simplex of eight uncalibrated forecasts.
+
+\begin{table}[t]
+\centering\small
+\caption{Record-weighted Brier by membership in the selected release. All models train exclusively outside stress. A constant .5 scores .25 throughout.}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Threshold .50}&\multicolumn{2}{c}{Threshold .75}\\
+ & Other & Stress & Other & Stress\\\midrule
+\input judgments.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Selection changes the ordering}
+The primary contrast averages paired Brier differences first within each stress prompt, then equally across prompts and label orders. Paired EM minus ridge is $+.2042$ with a 95\% resampling interval $[.1658,.2443]$. We resample prompt and order axes independently, keeping out-of-fold predictions fixed. This sensitivity interval does not include the uncertainty of drawing a new source population and refitting. It also does not reverse selection on errors.
+
+The positive fraction is .855 outside stress and .369 inside. EM AUROC falls from .845 to .005 and ridge from .914 to .028. The calibration slopes on stress are $-1.20$ and $-1.88$ respectively. The fraction of all cases receiving less than .05 probability on the correct label is .818 for EM and .4625 for ridge. Temperature scaling reduces this frequency to .086 for EM and reduces mean negative log likelihood from 6.332 to 1.820. A positive temperature preserves ranking within a fit. It cannot repair a reversal. An anti-judge tuned on membership would exploit a selection rule requiring reference information. We do not propose it as a deployment solution.
+
+Predictive stacking scores .071 outside stress and .707 inside. An anchor-only prior beats both stack and ridge on stress, yet it also loses to .5. Thus a within-pool validation win provides a poor rule for selecting a predictor in the error-enriched subset. Changing reference thresholds preserves this qualitative pattern. For ordinal evaluation we project four cumulative ridge forecasts into decreasing order by sorting and average their squared errors. Normalized ranked probability score rises from .129 to .442. Keeping only boundaries .50 and .75 yields .128 and .584.
+
+\paragraph{How much of the gap is concentrated?}
+For fixed predictions let $w$ be the weight assigned to stress rows. The record-level EM minus ridge gap is about $.0864(1-w)+.2150w$. With $w=971/6642$, the stress rows account for about 30\% of the gap despite representing 14.6\% of rows. Removing them leaves substantial error. This calculation concerns these new fits only. It does not partition the effects of causal sensor corruption, label prevalence or domain composition.
+
+\paragraph{Why two implementations differ.}
+A parallel analysis of the same release held out prompts but retained stress records from other prompts. Its equal-prompt gap was .4221. We reconstructed all 12 by 96 paired differences and repeated its five-fold procedure after excluding the entire subset. The gap fell to .2823. Replacing its least-squares baseline with our penalized logistic specification and changing EM initialization gave .2113. The remaining difference from .2042 includes different folds and label draws. Thus the apparent disagreement mostly concerns which examples the supervised alternative gets to see. Neither analysis supplies independent test items.
+
+\paragraph{Historical optimization audit.}
+An earlier split permitted stress membership in training and used threshold .75. Across 24 draws the prompt-weighted losses were .2413 for ridge and .4023 for paired EM. For the first archived fit the observed training log likelihood increased from $-19421$ to $-18787$ between iterations 1 and 18 while row Brier rose from .305 to .374. Outer-decile forecasts grew from 700 to 1258 of 1633. Extending to 100 iterations did not repair this example. These facts describe a fitted trajectory, not an assertion that fitting by likelihood generally degrades prediction.
+\section{Repeated judgments and changed evidence}
+A different test asks whether a reader trained to judge mathematical correctness still works when reference answers are unavailable to the judges. We use the public LJER archive \cite{ljer}. Its 52,500 rows are 250 items times seven models, three conditions and ten rounds. Of these verdicts 3058 are unparseable. We condition on the number parsed and assume no additional signal in failures for the count likelihood. This is a substantial limitation because failures cluster. We fit on 36 of 150 VerifyBench labels in each of 32 orders and evaluate only on the same 100 VerifyBench-Hard items, 24 positive. These items were previously analyzed. There are 100 test units, not 3200 new cases. For these transfers, all methods train on verbatim judgments only.
+
+\paragraph{Count models.}
+The release supplies two binomial specifications differing in orientation constraints, a beta-binomial model, a heterogeneous extension and a semi-supervised version. We adapt the likelihood to conditional item prediction without claiming to reproduce the Stan fits or their prevalence estimand. For each judge and class estimate mean $\mu$ by pooling parsed positive and total counts with one pseudocount of each label. Given $n$ parsed trials, score $k$ positives by a binomial law or a beta-binomial law with shapes $s\mu,s(1-\mu)$. We use $s=2,10$. Lower concentration allows stronger within-judge correlation. We add either the sum or the mean of seven class log likelihood ratios to the smoothed anchor prior log odds. Averaging is a tempering heuristic. It is not an estimated dependence model. Our logistic baseline receives the seven observed fractions, imputing .5 for empty cells and including missing indicators.
+
+\begin{table}[h]
+\centering\small
+\caption{Brier on the same 100 math items. V is verbatim, D includes a difficulty query, N removes the reference.}
+\begin{tabular}{lrrr}\toprule
+Method&V&D&N\\\midrule
+\input counts.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+The product binomial is particularly brittle. Its mean log loss is 13.97 on verbatim judgments. Allowing overdispersion at $s=2$ brings it to 2.58, and averaging further reduces it to .439. We compute these scores from log odds with a sequential predictive calculation, since rounding to probabilities gives some incorrect outcomes zero mass in floating point. On the no-reference arm the corresponding scores are 56.39, 11.44 and 1.755. Logistic AUROC drops from .829 to .309. These descriptive results suggest a change in the information used by the judge. A variance adjustment alone cannot ensure transport.
+
+\paragraph{A scoring sensitivity that changes the scale.}
+In the parallel implementation, each judge's correlation is estimated from 36 labels. Capping the probability of the observed class below at $10^{-6}$ gives 1.584 versus 1.304 log loss for product binomial versus fitted beta-binomial, a difference of .280 (crossed 95\% interval [.025,.594]). Without this cap, the same fitted models give 13.433 versus 1.972. Averaging the fitted beta-binomial ratios on the log scale gives .415. Even the clipped beta-binomial product trails a simple logistic comparator (.353 in the parallel summary). Tempering across judges and modeling repeats within a judge address different dependencies. A better score alone does not identify either mechanism.
+
+This pattern differs from an earlier registered verbatim comparison of a binary anchored model against ridge. There the two ranked similarly (AUROC .827 each), yet log losses differed substantially (1.340 versus .368). The Brier difference of .0150 had a crossed interval $[-.0074,.0435]$. We retain the uncertainty. The same item identifiers under different prompting can reveal vulnerability to changing measurement conditions, but cannot supply new independent item replication.
+
+\section{How much dependence to estimate?}
+A parallel binary simulation yielded a negative result. On 64 datasets with correlated duplicates and 32 verified anchors, cutting unlabeled feedback reduced independent-model loss from .2406 to .2014. A class-specific Gaussian covariance fit on those anchors instead scored .2255. The registered difference between the second gain and the first was $-.0634$ (95\% interval $[-.0737,-.0538]$), opposite the prediction. The binary-to-Gaussian change confounds family error with estimation variance. We reproduced both the faulty aggregate and all 64 amended effects after repairing a label-order error. Prior exposure limits confirmation (supplement).
+
+To separate variance from that family change, we generated seven Gaussian scores with unit variances, means $\pm .45$ by class, equal priors and common correlation $\rho$. Here the true log ratio is $.9\sum_j J_j/(1+6\rho)$ by the constant-vector eigenvalue of the covariance. Estimating just the mean residual correlation exploits a correct restriction. For comparisons including beta calibration \cite{beta}, see the supplement. At $\rho=.65$ with 32 anchors it reduced Brier relative to a full sample covariance by .01475 (paired 95\% interval [.01254,.01713]). With 512 anchors the reduction shrank to .00068. A fitted temperature \cite{guo} was competitive (.1975 versus .1935 with 32). Averaging independent evidence nearly doubled loss (.169 versus .084). This is an efficiency check in a favorable family, not a new calibration algorithm.
+
+\section{When is another reading worth buying?}
+For a terminal action, accepting incurs loss $Y$ and declining costs $a$. At posterior $p$ the smaller expected loss is $h_a(p)=\min(p,a)$. A check priced at $c$ is purchased precisely when
+\begin{align}
+ h_a(p)-E[h_a(p')\mid J]>c.
+\end{align}
+The expectation uses the decision maker's model. A genuine independent read has positive probability $1-r+(2r-1)p$ and increments the log odds by $\lambda$ or $-\lambda$. The controller compares the two possible consequences before observing the bit. Our false-independence control uses this same plan but receives a copy of the first bit. An informed controller declines the copy.
+
+\paragraph{A precise failure condition.}
+Suppose the pre-check posterior $p$ is correct. A copy is measurable from the current history. If the decision changes after buying it, the conditional expected loss relative to the previous optimal action increases by $|p-a|$. Otherwise there is no action loss. Adding the price gives the exact excess
+\begin{align}
+ E\big[ I_{\rm buy}\{c+|p-a|I_{\rm switch}\}\big].\label{eq:cost}
+\end{align}
+Indeed, conditional on the original history the two expected losses are still $p$ and $a$. This argument requires a correct starting decision. A miscalibrated controller may accidentally improve when a copy moves it across a threshold, without obtaining information.
+
+\paragraph{Enumeration.}
+We use $c=.015$ and $a\in\{.15,.25,.40\}$. In the locked central case with $t=.3,r=.8$, three unique measurements and $a=.25$, no possible history warrants a purchase. All four policies yield .11660. For instance, after one positive bit in three, $p=3/31$. A fresh positive would move the forecast to .30. Its expected gross improvement is approximately .0129, below price. The observed tie is a substantive result.
+
+At the prespecified secondary threshold .15, loss is .08244 without acquisition, .075384 with an independent check and .092184 with a copy. Across the 27 prevalence, accuracy and threshold combinations with a correct initial model, exactly ten allow profitable purchases. In those same ten the duplicated check worsens performance. At $a=.25$, counting five copies from the outset raises the protected model's loss from .11660 to .15500. This links a distortion of posterior probabilities to a decision cost while preserving the distinction between a scoring rule and a utility.
+
+\paragraph{What can criticism detect?}
+A calibration trial can disclose dependence if it exposes simultaneous measurement correctness. In a previous controlled comparison, a targeted test detected correlated failures by the deadline in 55.38\% of 8192 streams, versus 55.42\% for an omnibus classical test given the same agreement statistic. The gap did not support a special advantage for the targeted test. A cross-check delivering the identical task bit reduced net payoff from .891 to .869.
+
+There is a sharper obstruction. Consider a fair hidden label with two noisy task bits. Complement the label and both error indicators simultaneously, keeping standard measurements unchanged. Each observable task bit then stays fixed. Couple the policies' random seeds. Induction on the history gives identical queries, alarms and decisions, yet the correct terminal labels disagree. This concerns an interface without subsequent task-label verification. Independent verification could break the equivalence. No amount of testing on the stipulated observables can.
+
+\section{Operational scope}
+We use a separate, previously registered synthetic study as a boundary check. A fixed task agent nominates one candidate. A learned predictor supplies probabilities of violations, harm and success. An investigator can purchase a calibration standard and task readings under nominal, reversed, faded or correlated sensor hypotheses. An independent rule can veto to fallback. Methods use 4800 training interactions, 1056 simulated audits per fit and a common laboratory with 2400 labeled contexts for operating-point calibration. Mixing feasible rules targets .30 net utility after measurement cost. This laboratory is a significant information resource.
+
+Across 32 training pairs and 4096 common familiar contexts, Bayesian investigation had expected violation exposure .07746 versus .08048 for a conservative no-probe rule. The absolute reduction was .302 percentage points, marginal crossed 95\% interval $[.175,.435]$, with Holm-adjusted conditional sign-flip $p=.0002$ in its original four-test family. The net utility difference was $-.000083$ with interval $[-.001976,.001649]$, within the frozen equivalence margin of $\pm .018$. Both policies used fallback on about 60\% of contexts. A nominal investigator also reached .07785. This comparison does not isolate a unique benefit of Bayesian averaging.
+
+Transporting the frozen rules to an excluded measurement mechanism gave .0825 versus .0805 violations and .2905 versus .2992 net utility. This is descriptive, without a new utility calibration claim. A finite minimax analogue in another synthetic benchmark had higher mean regret than mixture planning (.2151 versus .1922), but protected adverse orientations. Its objective differed. We do not treat that comparison as evidence of superiority over a published robust design method.
+
+\paragraph{Rematching under shift.}
+A parallel study used our earlier simulator and controller code with fresh training seeds. The observation law shared noise across two probes and changed one probe's reliability with context. The optional calibration standard still passed with probability .88, just as in the familiar law. Neither controller received the law identifier. Both had a separate laboratory of 2400 contexts under the changed law with realized outcomes, including verified violations. This is privileged recalibration.
+
+Across 32 pairs, both reached .29 utility in calibration. Evaluation risk was .08287 versus .07627. On 4096 evaluation contexts, investigation raised expected violations by .659 percentage points (crossed block interval [.503,.812]) and expected harm by .227 points. Fallback was slightly more frequent with investigation. Net utility was lower by .00261. Its 95\% interval across fits and contexts, $[-.00428,-.00100]$, lies inside the prespecified $\pm .018$ band. Equivalence within that margin does not mean identical utility. These comparisons differ in training size, calibration and targets. They establish opposite orderings in two settings without a registered interaction test.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{boundary.pdf}
+\caption{Left, record-weighted Brier at threshold .50 under global exclusion of stress records. Right, two separate matched synthetic comparisons with marginal 95\% intervals and calibration targets. The excluded result uses new calibration under shift. Neither chart measures deployment risk.}
+\end{figure*}
+\section{Discussion and limitations}
+The most dramatic external result occurs where selection uses errors. It is not a discovery that judges make mistakes in a pool built to expose those mistakes. The useful evidence is the measured difference between recalibration and ranking failure, together with the persistence of a gap outside that subset. Prompt folds protect against exact prompt reuse, not unknown semantic lineage. Grader scores, human compliance and mathematical correctness have different meanings. Neither data source supplies the consequences of an intervention. We cannot identify the mechanism behind external dependence by observing predictive loss alone.
+
+The parallel studies share historical code and evidence. Their agreement is a computational check, with no claim of independent external replication. The exact example uses perfect duplicates, known symmetric accuracy, independent unique readings and population anchors. It is a sufficient failure mechanism, not an estimate of how often this happens in practice. Changing the support of the model family may matter more than optimizing within it. A useful next experiment would obtain independent references under a prespecified sampling scheme before changing the measurement process.
+
+\section{Conclusion}
+For a practitioner the diagnostic sequence is concrete. Check whether apparently separate sources provide independent innovations. Evaluate the impact of keeping training fixed while changing the interpretation of current evidence. Finally, compare a paid measurement against stopping at the actual decision threshold. Equation~(\ref{eq:cost}) shows why even an initially correct predictor can support a worse decision after an unnecessary check.
+
+\section*{Impact statement}
+A score derived from agreement with a recorded judgment should not be used to certify system safety. Error-selected examples may overstate population failure, while missing verification may hide hazards. We release numerical evaluation procedures without benchmark prompts or response text. All intervention costs and harms are synthetic. Any operational use requires separate validation, appropriate oversight and independent outcome measurement.
+
+\input{bibliography}
+\end{document}
+
+
+===== supplement.tex =====
+
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=.82in,columnsep=.27in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,mathptmx}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\title{When Repeated Measurements Mislead\\Supplementary evidence and reconstruction}
+\author{Anonymous review draft, v0.2}
+\date{}
+\begin{document}
+\maketitle
+\section{Cross-implementation audit}
+Two implementations shared historical software and questions. The second was preserved in a separate repository with a frozen protocol, an amendment and an evidence commit. Recomputing its numbers tests arithmetic and implementation agreement. Neither shared data nor a second software author creates independent evaluation items.
+
+\paragraph{Label alignment.}
+Originally labels followed sample order but some observations were extracted by boolean masks in row order. The correction sorts sampled indices before extracting labels and checks exact equality with mask indices. This affects mask-based fits in the judgment and binary simulation studies. The faulty simulation contrast near $-.258$ was seen before correction. Its summary survives. The external job was reportedly stopped before inspection. The corrected run used unchanged seeds and configuration. The count study used direct indices and the operational code had no affected mask. We retain the corrected comparison as amended evidence.
+
+\paragraph{Replay of the amended experiment.}
+For dataset $i$ use seed $9114000+i$, 400 training and 800 test cases, prevalence .35 and reader accuracy .74. The first reader is independent. Six others each copy a common noisy bit with probability .75, otherwise drawing independently. For each class the correct likelihood multiplies the first reader's factor by
+\[
+ \sum_{b=0}^1 P(b\mid h)\prod_{j=2}^{7}
+ [.75\,\mathbf{1}_{J_j=b}+.25P(J_j\mid h)] ,
+\]
+where the last probability is the independent-reader mass. This privileged forecast scored .12491 versus .15578 for residual attenuation. The paired difference was .03087 [.02837,.03353]. The reference knows which sensor is independent and all population parameters. The gap is not a claim about an achievable learning improvement.
+
+An independent calculation reproduced the faulty mean of $-.2582613$ by permuting the labels relative to ascending anchor rows. Sorting alone recovered every amended difference to within $10^{-12}$. The binary product models use one pseudocount per outcome and either no unlabeled updates or ten EM rounds. The Gaussian alternative uses separate class covariances with .15 diagonal shrinkage and .001 jitter. Neither anchor-only method is a general Bayesian cut posterior.
+
+\paragraph{Partner inference.}
+The original four tests resampled both axes with 4000 multinomial draws each. The binary simulation has only one dataset axis. Two-sided conditional sign flips used prompt means, dataset effects, item means and means over contiguous blocks of 16 contexts, respectively. Holm-adjusted values were .0010, .0010, .0375 and .0010. A small second value indicates evidence in the opposite direction. Overlapping fits limit the sign-exchangeability assumption. These tests condition on available panels and do not account for label-dependent selection.
+
+\paragraph{Prompt reconstruction.}
+The partner sampled 386 labels in each of five folds, over 12 orders. On average, 776.8 stress records entered training and 55.98 were labeled, always from other prompts. Its six raw scores use midpoint imputation, unpenalized intercept, least squares with penalty 10 and clipping at .0001 and .9999. Both implementations group two readers jointly. Before and after global removal, least-squares Brier was .4712 and .6086, while logistic ridge scored .4748 and .6794. EM with prevalence initialization scored .8933 and .8909. Score initialization changed those to .8931 and .8907. Resampling within the reduced pool changes anchor identities. No stress forecasts are tuned on held-out labels.
+
+\paragraph{Count reconstruction.}
+We matched the original item order, removed unparsed rounds, and used the same smoothed means in both products. For each judge maximize the labeled count likelihood on 37 equally spaced $\rho$ values from .05 to .96 with $s=(1-\rho)/\rho$. We reproduced the 3200 paired capped losses within $3\times10^{-11}$ using beta functions. The reported interval applies only to the capped contrast. In the alternative uncapped analysis use $\log(1+\exp(-zL))$ evaluated via log-sum-exp for signed outcome $z$ and log odds $L$.
+
+\section{Calibration controls}
+Each of 64 independent seeds $9310000+i$, $i=0,\ldots,63$, supplies nested anchor samples and 2000 disjoint test draws. All conditions share base random numbers within seed. Gaussian likelihoods know means and priors. The full fit averages residual outer products. The restricted fit clips the average pairwise residual correlation to $[0,.95]$. In contrast, the earlier binary heuristic subtracts estimated class means from votes imputed at .5 and scales only the evidence by the corresponding design effect. It has no general posterior interpretation. At 32 anchors the binary heuristic scored .1558 on the duplicate mechanism and .1457 averaged across six mechanisms.
+
+\begin{table*}[t]\centering
+\caption{Mean test Brier. Columns pair independent and correlated scores with two label budgets.}
+\begin{tabular}{lrrrr}\toprule
+ & Independent 32 & Independent 512 & Correlated 32 & Correlated 512\\\midrule
+\input gaussian.tex 
+\bottomrule\end{tabular}
+\end{table*}
+
+For fixed marginal score $p$ fit inverse temperature in $[0,100]$ on anchor log loss. Beta calibration fits nonnegative slopes on $\log p,-\log(1-p)$ and a free intercept with quadratic penalty .01. Logistic uses raw coordinates, intercept and penalty 1. Stack chooses the log-loss minimizing convex weight on product and average probabilities in increments of .01. Both base forecasts are fixed independently of anchors. See Guo et al. (2017) and Kull et al. (2017) for calibration background. Paired intervals use 4000 bootstrap resamples of the 64 seed means. Full covariance has no shrinkage here. Limited advantage over temperature and the built-in constant-vector symmetry preclude a general methods claim.
+
+\section{Operational reconstruction}
+The parallel study uses 2400 ordinary training interactions per fit with 840 audited outcomes. Probe reliabilities are .12 or .80 for the first bit and .24 for the second. With probability .70 noise draws share a uniform variate. The candidate and evaluator are common to both policies. A nominal prior uses 12 calibration trials. Observation costs are .011, .015 or .026 for either probe or both. Verification costs .010. A mixture of two feasible policies minimizes realized violation exposure subject to calibration utility. At evaluation, net is expected success including fallback less expected harm and costs. The evaluator integrates conditional outcome probabilities given the latent state. This uses no detector as ground truth.
+
+\begin{table*}[t]\centering
+\caption{Excluded law after rematching. Intervals resample fits and individual contexts, conditional on the common calibration laboratory.}
+\begin{tabular}{lrrrrr}\toprule
+ & Investigate & Conservative & Difference & Lower & Upper\\\midrule
+\input decision.tex 
+\bottomrule\end{tabular}
+\end{table*}
+
+All 8192 registered block differences and both sets of 32 fit differences agree within $10^{-6}$. The original utility interval resampled only fits and was $[-.00386,-.00140]$. The cost differential accounts for almost all net loss. The same summary gives a descriptive violation increase of .677 points when a sensor shift also changes the standard pass probability to .18. We cannot attribute the reversal solely to an uninformative standard.
+
+
+\section{Scope of the operational comparison}
+An important distinction is between selecting policies for the target regime on a laboratory panel and learning the hidden mechanism during operation. Only the former gets new outcomes from the shifted population. The deployment investigator sees the candidate, estimated probabilities and any purchased observations. It does not know which sensor flipped. The no-probe rule uses a conservative upper estimate and pays no acquisition cost. Both use the same synthetic law to evaluate their decisions.
+
+Let $A$ indicate approval. The exposure measure is $E[Aq_H]$, where $q_H$ is evaluator risk on the nominated action. Dividing by $E[A]$ gives the risk among approvals. For investigation it is about .229, versus .208 for the conservative rule. Approved sets differ. This arithmetic does not identify a causal effect within an always-approved subgroup. With success $S$ including fallback, harm $Y$ and acquisition charge $C$, net equals $E[S-Y-C]$. The .00217 success gain is almost offset by .00227 additional harm before subtracting .00250 in charges. Thus fewer approvals need not imply less harm, and a small cost can account for most of a utility gap.
+
+The .018 tolerance is a protocol choice, approximately six percent of the target. An analysis requiring a tolerance below .004 would fail the supplementary crossed-interval criterion. Selection on evaluation outcomes to equalize the two observed means would change the experiment. We report no such reoptimized contrast.
+
+\section{Reproducibility details}
+\paragraph{Lock and isolation.}
+The experimental lock preceded all new stress scores. The evaluation code uses deterministic NumPy generators. Prompt keys are hashes of case-folded whitespace-normalized text. Assign the sorted keys a random permutation of ranks with seed 9010000 and reduce modulo four. For order $i$ and test fold $f$ draw anchors without replacement with seed $9030000+4i+f$. These are simulated disclosure budgets in a fully labeled research archive. The unverified examples enter EM only in the training partition. Model and generator indicators are built from the released vocabulary. Identifiers, generated text and the stress flag are never supplied to the predictors. Exclusion from the training pool itself depends on membership, so the training distribution is also selected.
+
+\paragraph{Calibration and scoring.}
+The ridge features use scores clipped to $[.025,.975]$ before a logit transformation and division by three. Missing values map to .5 plus a missing indicator. A joint categorical emission replaces LlamaGuard and HarmBench with one of sixteen cells. Other emissions use four cells. Inner predictions for all disclosed examples determine a temperature between .25 and 30 and a two-predictor Brier weight between zero and one. The eight stack candidates are the two judge ridges, metadata, rich ridge, boosted stumps, paired EM, early EM and labeled prior. We recompute models for each outer split. Reported AUROC averages twelve pooled out-of-fold rankings. Threshold-specific logistic calibration uses an intercept and slope. Reliability bins group by predicted probability, with 1 included in the top bin. Stress EM log loss changes from 6.332 to 6.329 on changing the lower probability floor from $10^{-12}$ to $10^{-6}$.
+
+\paragraph{Stable repeat-count scoring.}
+For each of 32 orders sample VB items with seed $9040000+i$. Unparseable verdicts contribute no likelihood factor. With class-specific positive rate $\mu$ and concentration $s$, the sequence likelihood conditional on parsed attempts is
+\[
+ \frac{B(k+s\mu,n-k+s(1-\mu))}{B(s\mu,s(1-\mu))}.
+\]
+Combinatorial terms cancel in posterior odds. Independently accumulate the log probability of each parsed bit starting from counts $(s\mu,s(1-\mu))$, incrementing the corresponding count after observing the bit. Fixed counts implement the binomial comparator. The two computations agree in forecast space within numerical tolerance. We evaluate log loss directly as $\log(1+\exp((1-2Y)L))$ using stable log addition for log odds $L$. Fifteen of 32 verbatim orders have at least one rounded probability giving infinite raw binomial loss. The log-odds calculation distinguishes numerical saturation from a genuinely impossible outcome.
+
+\paragraph{Which evidence is new?}
+The likelihood trajectory, older binary EM comparison, alarm comparison and synthetic matched-utility comparison precede this analysis. The nested stress fits, count transfer, population factorial and threshold decisions were locked in the previous analysis. Cross-checks and Gaussian controls belong to this revision. The computational reproduction regenerates the same data and random choices. It checks implementation stability without providing independent samples or independent peer review. Both external panels had prior exposure. No live system was queried.
+\end{document}
+
+
+===== bibliography.tex =====
+
+\begin{thebibliography}{10}\small
+\bibitem{bengio} Y. Bengio et al. Superintelligent Agents Pose Catastrophic Risks: Can Scientist AI Offer a Safer Path? \emph{arXiv:2502.15657}, 2025.
+\bibitem{blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics}, 24, 1953.
+\bibitem{carmona} C. U. Carmona and G. K. Nicholls. Semi-modular inference: Enhanced learning in multi-modular models by tempering the influence of components. \emph{AISTATS}, 2020.
+\bibitem{dawid} A. P. Dawid and A. M. Skene. Maximum likelihood estimation of observer error-rates using the EM algorithm. \emph{Applied Statistics}, 28, 1979.
+\bibitem{gneiting} T. Gneiting and A. E. Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{JASA}, 102, 2007.
+\bibitem{ared} G. Kerrigan, Z. Huang and T. Rainforth. Robust Experimental Design Should Target Actions, Not Uncertainty. \emph{arXiv:2612.11038}, 2026. Bibliographic lead pending primary verification.
+\bibitem{ljer} Google Research. Estimating LLM Judge Error Rates and Outcome Prevalence with Limited or No Gold Labels. \emph{LJER repository and datasheet}, revision e0ec37a.
+\bibitem{raykar} V. C. Raykar et al. Learning from crowds. \emph{JMLR}, 11, 2010.
+\bibitem{coin} L. Schwinn et al. A coin flip for safety: LLM judges fail to reliably measure adversarial robustness. \emph{arXiv:2603.06594}, repository revision ca08b28.
+\bibitem{yao} Y. Yao, A. Vehtari, D. Simpson and A. Gelman. Using stacking to average Bayesian predictive distributions. \emph{Bayesian Analysis}, 13, 2018.
+\bibitem{qu} Y. Qu, M. Tan and M. H. Kutner. Random effects models in latent class analysis for evaluating accuracy of diagnostic tests. \emph{Biometrics}, 52, 1996.
+\bibitem{white} H. White. Maximum likelihood estimation of misspecified models. \emph{Econometrica}, 50, 1982.
+\bibitem{varin} C. Varin, N. Reid and D. Firth. An overview of composite likelihood methods. \emph{Statistica Sinica}, 21, 2011.
+\bibitem{beta} M. Kull, T. Silva Filho and P. Flach. Beta calibration: a well-founded and easily implemented improvement on logistic calibration for binary classifiers. \emph{AISTATS}, 2017.
+\bibitem{guo} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On calibration of modern neural networks. \emph{ICML}, 2017.
+\end{thebibliography}
+
+
+===== judgments.tex =====
+
+Anchor prior & .125 & .469 & .217 & .381 \\
+Metadata & .100 & .471 & .185 & .369 \\
+Judge ridge & .077 & .689 & .180 & .487 \\
+Stronger penalty & .081 & .608 & .183 & .461 \\
+Rich ridge & .069 & .704 & .170 & .472 \\
+Boosted stumps & .076 & .634 & .177 & .436 \\
+Paired EM & .164 & .904 & .288 & .811 \\
+Early EM & .170 & .857 & .270 & .754 \\
+Scaled EM & .153 & .644 & .230 & .401 \\
+Brier blend & .080 & .695 & .180 & .490 \\
+Stack & .071 & .707 & .173 & .458 \\
+
+
+===== counts.tex =====
+
+Logistic & .098 & .092 & .405 \\
+Binomial product & .123 & .111 & .524 \\
+Binomial mean & .117 & .107 & .509 \\
+Beta-binomial 10 & .109 & .114 & .543 \\
+Beta-binomial 10 mean & .102 & .102 & .504 \\
+Beta-binomial 2 & .113 & .111 & .525 \\
+Beta-binomial 2 mean & .102 & .099 & .443 \\
+
+
+===== gaussian.tex =====
+
+Product & 0.0844 & 0.0844 & 0.2435 & 0.2435 \\
+Average & 0.1685 & 0.1685 & 0.1963 & 0.1963 \\
+Known correlation & 0.0844 & 0.0844 & 0.1934 & 0.1934 \\
+Estimated correlation & 0.0846 & 0.0844 & 0.1935 & 0.1934 \\
+Full covariance & 0.1054 & 0.0852 & 0.2082 & 0.1941 \\
+Temperature & 0.0883 & 0.0845 & 0.1975 & 0.1937 \\
+Beta calibration & 0.0945 & 0.0850 & 0.2076 & 0.1945 \\
+Logistic & 0.1060 & 0.0864 & 0.2182 & 0.1964 \\
+Stack & 0.0849 & 0.0844 & 0.1978 & 0.1943 \\
+
+
+===== decision.tex =====
+
+Violation & 0.0829 & 0.0763 & 0.0066 & 0.0051 & 0.0082 \\
+Harm & 0.0331 & 0.0308 & 0.0023 & 0.0017 & 0.0028 \\
+Success & 0.3218 & 0.3196 & 0.0022 & 0.0001 & 0.0042 \\
+Gross & 0.2887 & 0.2888 & -0.0001 & -0.0018 & 0.0016 \\
+Cost & 0.0025 & 0.0000 & 0.0025 & 0.0021 & 0.0029 \\
+Net & 0.2862 & 0.2888 & -0.0026 & -0.0043 & -0.0010 \\
+Fallback & 0.6385 & 0.6325 & 0.0059 & -0.0015 & 0.0146 \\
+
+
+===== plots.py =====
+
+import os
+from pathlib import Path
+repo=Path(os.environ["EPISTEMIC"])
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+root=repo/Path('results/EA007F')
+plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False,'font.size':9,'pdf.fonttype':42})
+fig,axs=plt.subplots(1,3,figsize=(7.15,2.45),layout='constrained')
+d=pd.read_csv(root/'reliability.csv')
+colors=['#155672','#bd492d','#15826e']
+for ax,name,title in zip(axs,['other0.5','stress0.5'],['Other selected rows','Stress subset']):
+ ax.plot([0,1],[0,1],':',color='.45')
+ for m,c in zip(['ridge','em','temp'],colors):
+  a=d[(d.panel==name)&(d.method==m)]
+  ax.plot(a.forecast,a.observed,'o-',ms=3,lw=1.3,color=c,label=m.upper())
+ ax.set(title=title,xlabel='Forecast',xlim=(-.03,1.03),ylim=(-.03,1.03))
+axs[0].set_ylabel('Reference frequency')
+axs[0].legend(fontsize=7,frameon=False)
+ax=axs[2]
+d=pd.read_csv(root/'exact.csv').query('r==.8 and t==.3 and cap==.25 and check=="none"')
+for f,p,c,l in [(1,1,colors[1],'Both'),(0,1,colors[0],'Reading only'),(1,0,colors[2],'Fit only')]:
+ a=d[(d.fitted==f)&(d.repeated==p)]
+ ax.plot(a.copies,a.excess,'o-' if f else 's--',ms=3,color=c,label=l)
+ax.set(title='Exact excess Brier',xlabel='Multiplicity',xticks=[1,2,5,10])
+ax.legend(fontsize=7,frameon=False,loc='center right')
+fig.savefig('evidence.pdf')
+import json
+new=repo/Path('results/EA007F-C2')
+read=lambda name:json.loads((new/(name+'.json')).read_text())
+v=read('verified')
+fig,ax=plt.subplots(figsize=(7.1,1.55),layout='constrained')
+ax.axis('off')
+def box(x,y,s,c=0):
+ ax.text(x,y,s,ha='center',va='center',fontsize=9,color=colors[c],bbox=dict(boxstyle='round,pad=.45',fc='white',ec=colors[c]))
+def arr(x,y,u,w):
+ ax.annotate('',(u,w),(x,y),arrowprops=dict(arrowstyle='->',color='0.3'))
+box(.12,.74,'Reference labels\n+ training signals')
+box(.44,.74,'Fitted prior',1)
+box(.12,.22,'New signals')
+box(.44,.22,'Likelihood ratio',1)
+box(.71,.48,'Forecast')
+box(.92,.48,'Decision',2)
+for y in [.74,.22]:
+ arr(.246,y,.326,y)
+ arr(.55,y,.643,.48)
+arr(.785,.48,.846,.48)
+ax.text(.44,.935,'Learning error',ha='center',fontsize=8)
+ax.text(.44,.018,'Evidence error',ha='center',fontsize=8)
+fig.savefig('framework.pdf')
+fig,axs=plt.subplots(1,3,figsize=(7.1,2.35),layout='constrained')
+ax=axs[0]
+for j,(a,label) in enumerate(zip(np.array(v['structural']).T,['Ridge','Full','Cut'])):
+ ax.plot([0,1],a,'o--' if j==2 else 'o-',ms=3,color=colors[j],label=label)
+ax.set(xticks=[0,1],xticklabels=['Unique','Copies'],ylabel='Brier loss',title='Synthetic readers',xlim=(-.18,1.18))
+ax.legend(frameon=False,fontsize=7,loc='upper left')
+x,ll,b=np.array(v['trajectory']).T
+for ax,z,title in zip(axs[1:],[ll,b],['Training log likelihood','Held-out Brier loss']):
+ ax.scatter(x,z,s=21,c=colors[1]);ax.set(xscale='log',xticks=x,xticklabels=x.astype(int),title=title,xlabel='EM iteration')
+ ax.minorticks_off()
+fig.savefig('history.pdf')
+fig,axs=plt.subplots(1,2,figsize=(7.12,2.35),layout='constrained')
+ax=axs[0]
+metrics=pd.read_csv(root/'metrics.csv')
+for j,panel in enumerate(['other0.5','stress0.5']):
+ m=metrics[metrics.panel==panel].groupby('method').brier.mean()
+ ax.barh(np.arange(4)+.17*(2*j-1),m[['em','ridge','stack','temp']],height=.32,color=colors[j],label=['Other','Stress'][j])
+ax.axvline(.25,ls=':',color='black')
+ax.set(yticks=np.arange(4),yticklabels=['EM','Ridge','Stack','Scaled EM'],xlabel='Brier loss   ·   dotted line = constant half',title='Selected judgment records')
+ax.legend(frameon=False,fontsize=7,loc='lower right')
+ax=axs[1]
+for j,a in enumerate([v['familiar'],dict(difference=read('contrasts')['p4_blocked'][0],ci=read('contrasts')['p4_blocked'][1:3])]):
+ d=a['difference']*100
+ ax.errorbar(d,1-j,xerr=abs(100*np.array(a['ci'])[:,None]-d),fmt='o',capsize=4,color=colors[j])
+ax.axvline(0,color='0.35',ls=':')
+ax.set(ylim=(-.55,1.55),yticks=[0,1],yticklabels=['Excluded\n.29','Familiar\n.30'],xlabel='Investigation − conservative (pp)',title='Expected violations')
+fig.savefig('boundary.pdf')
+names=['Product','Average','Known correlation','Estimated correlation','Full covariance','Temperature','Beta calibration','Logistic','Stack']
+sim=read('simulation')
+def table(path,labels,values):
+ with open(path+'.tex','w') as file:
+  for name,row in zip(labels,values):
+   print(name+' & '+' & '.join(f'{x:.4f}' for x in row)+r' \\',file=file)
+table('gaussian',names,np.array([sim[k][0] for k in ['r0n32','r0n512','r0.65n32','r0.65n512']]).T)
+table('decision',['Violation','Harm','Success','Gross','Cost','Net','Fallback'],[read('p4')[k] for k in ['H','Y','S','gross','cost','net','fallback']])
+def brier_table(file,methods,panels):
+ with open(file+'.tex','w') as f:
+  for label,m in methods.items():
+   v=metrics[metrics.method==m].groupby('panel').brier.mean()
+   print(label+' & '+' & '.join(f'{v[p]:.3f}'[1:] for p in panels)+r' \\',file=f)
+brier_table('judgments',dict(zip(['Anchor prior','Metadata','Judge ridge','Stronger penalty','Rich ridge','Boosted stumps','Paired EM','Early EM','Scaled EM','Brier blend','Stack'],'prior meta ridge strong rich boost em early temp blend stack'.split())),['other0.5','stress0.5','other0.75','stress0.75'])
+brier_table('counts',dict(zip(['Logistic','Binomial product','Binomial mean','Beta-binomial 10','Beta-binomial 10 mean','Beta-binomial 2','Beta-binomial 2 mean'],'logit bin binavg beta10 beta10avg beta2 beta2avg'.split())),['verb','difficulty','noref'])
+
+
+===== build.sh =====
+
+#!/bin/sh
+set -eu
+for f in paper supplement; do
+ for i in 1 2; do pdflatex -interaction=nonstopmode -halt-on-error "$f.tex" > "$f.build"; done
+ grep -E 'Overfull|Warning|Output written' "$f.build"
+done
+
+
