@@ -1,0 +1,9 @@
+{
+ "campaign":"ICML27-LH001",
+ "base":"0ee9cf4bce1bdbc29fbbf06d95bb31a9265800b9",
+ "lock":"ab36b52","raw":"2ff7f19","scores":"0159c2e",
+ "completed":["F1","F2","F3","clean raw replay","sequential count check","private draft"],
+ "pending":["Neon review","primary source verification","human scientific review"],
+ "metering":{"pilot_cpu_s":4.024,"pilot_wall_s":1.315,"generation_cpu_s":26.775,"generation_wall_s":23.796,"rebuild_cpu_s":22.770,"rebuild_wall_s":20.709,"maximum_recorded_process_rss_kib":382028,"gpu_seconds":0,"paid_calls":0,"excluded":"analysis, document builds, validation tests and setup unmetered"},
+ "next":"Review evidence and private draft before any further action. No submission."
+}
