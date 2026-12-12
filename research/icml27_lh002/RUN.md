@@ -3,7 +3,7 @@
 Use a disposable checkout with the repository dependencies and source path. Set OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1 and PYTHONPATH=src:. before Python. Run from repository root. For a read of primary scores, run python -m experiments.ear002.lh_analyze and compare summary.json with git. For spot replay supply the pinned mvlearn/mvlearn directory datasets/UCImultifeature as the sole argument to python -m experiments.ear002.lh_verify. Compare hashes of input CSVs first (external.sha256 lists filenames relative to that directory). Replay checks one seed per study including recurrent and external, both contrasts across all pairs, utility identity and irrelevant-law equality. Compare loaded arrays, not zip timestamps.
 
 For full regeneration use a fresh output root and the following Python. Run diagnostics and analysis in a throwaway checkout pointing results/OPEN-WORLD-001 to that output. Use separate processes for matching historical timing. External requires the mirror as argument.
-    
+
     import sys
     from pathlib import Path
     from experiments.ear002.lh2 import run, a1, a2
