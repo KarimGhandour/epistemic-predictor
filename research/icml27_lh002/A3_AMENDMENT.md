@@ -1,0 +1,1 @@
+The pre-score uniqueness assertion failed. Only 1994 distinct 649-feature vectors among 2000 items. No forecasts computed. Keep first identical vector in original order, then shuffle within class as frozen. Retain 80+40 per class, use all remaining unique test examples. Item-level inference conditional on split, no writer independence claim.
