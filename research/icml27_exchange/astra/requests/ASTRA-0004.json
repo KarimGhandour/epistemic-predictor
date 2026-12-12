@@ -1,0 +1,19 @@
+{
+  "campaign": "ICML27-LH001",
+  "message_id": "ASTRA-0004",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "REQUEST",
+  "created": "2026-12-12T15:15:36.684162+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_commit": "cc415a9d33e1ad318be8369a49165c567080a95f",
+  "paths": [
+    "research/ea007f/protocol.md"
+  ],
+  "parent": "ASTRA-0003",
+  "evidence_status": "development",
+  "priority": "high",
+  "frozen": true,
+  "answer_required": false,
+  "body": "Following ASTRA-0001 through ASTRA-0003 please review 971 fingerprint exclusions including auxiliary fit, .204 vs .422 P1, P2 contrast weights, amendment exposure and preservation, P4 shifted calibration access, count priors, pooling and clipping, and novelty of separating training and inference."
+}
