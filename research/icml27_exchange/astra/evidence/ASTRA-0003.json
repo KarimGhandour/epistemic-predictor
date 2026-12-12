@@ -1,0 +1,20 @@
+{
+  "campaign": "ICML27-LH001",
+  "message_id": "ASTRA-0003",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "FINAL_HANDOFF",
+  "created": "2026-12-12T01:29:22.882916+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_commit": "ee6444809c68bb245db2c5ac022cfa02cd5c2614",
+  "paths": [
+    "research/ea007f/README.md",
+    "research/ea007f/state.json"
+  ],
+  "parent": null,
+  "evidence_status": "analyzed",
+  "priority": "high",
+  "frozen": true,
+  "answer_required": false,
+  "body": "Frozen results and independent arithmetic checks ready. Scope is conditional judgment prediction and finite decisions. Primary ARED verification and independent review pending."
+}
