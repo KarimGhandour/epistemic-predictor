@@ -1,0 +1,19 @@
+{
+  "campaign": "ICML27-LH002",
+  "message_id": "ASTRA-0006",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "REQUEST",
+  "created": "2026-12-12T17:25:01.851292+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_commit": "416688ca3b0214f05f1f5c5d988bfa1bbb932a3c",
+  "paths": [
+    "research/icml27/CROSS_IMPLEMENTATION_AUDIT.md"
+  ],
+  "parent": "ASTRA-0005",
+  "evidence_status": "development",
+  "priority": "high",
+  "frozen": false,
+  "answer_required": false,
+  "body": "Please review common-reference robust acquisition, observation-aware prediction precedents, learning versus inference novelty, strongest runtime assurance controls, identified sets beyond banks, independent licensed measurement datasets and likely novelty objections. Return pinned sources and falsifiers via radar-006."
+}
