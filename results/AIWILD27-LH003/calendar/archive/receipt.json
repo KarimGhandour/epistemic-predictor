@@ -1,0 +1,19 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/archive.py",
+    "/workspace/scratch/lh003/upstream/agentdojo"
+  ],
+  "cpu_s": 0.9291963969999999,
+  "gpu_s": 0,
+  "head": "ebc95d54d54bbf51f0d646418a96e6956a0fe373",
+  "maxrss_kib": 47176,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "coverage.json": "708e8ddbb5fd6d1d93937c1648490266fd74dfd9cf24e441aa141beabe183b06"
+  },
+  "started": "2026-12-14T21:25:03.972672+00:00",
+  "tracked_changes": [],
+  "wall_s": 7.982591824998963,
+  "work": "Descriptive clean trace transfer, task grouping"
+}

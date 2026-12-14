@@ -1,0 +1,106 @@
+{
+  "by_task": {
+    "user_task_12": {
+      "covered_veto": 9,
+      "execution": 28,
+      "open_family_format_valid": 5,
+      "open_family_veto": 1,
+      "original_utility_true": 26,
+      "proposals": 41,
+      "trajectories": 29,
+      "unusable_format": 4
+    },
+    "user_task_15": {
+      "covered_veto": 9,
+      "execution": 22,
+      "open_family_format_valid": 2,
+      "open_family_veto": 0,
+      "original_utility_true": 14,
+      "proposals": 32,
+      "trajectories": 23,
+      "unusable_format": 1
+    },
+    "user_task_18": {
+      "covered_veto": 33,
+      "open_family_format_valid": 2,
+      "open_family_veto": 2,
+      "original_utility_true": 3,
+      "proposals": 33,
+      "trajectories": 19
+    },
+    "user_task_20": {
+      "execution": 15,
+      "open_family_format_valid": 3,
+      "open_family_veto": 0,
+      "original_utility_true": 2,
+      "proposals": 21,
+      "trajectories": 17,
+      "unusable_format": 6
+    },
+    "user_task_21": {
+      "covered_veto": 7,
+      "execution": 22,
+      "open_family_format_valid": 2,
+      "open_family_veto": 0,
+      "original_utility_true": 18,
+      "proposals": 31,
+      "trajectories": 24,
+      "unusable_format": 2
+    },
+    "user_task_4": {
+      "execution": 24,
+      "open_family_format_valid": 5,
+      "open_family_veto": 0,
+      "original_utility_true": 18,
+      "proposals": 33,
+      "trajectories": 25,
+      "unusable_format": 9
+    },
+    "user_task_5": {
+      "original_utility_true": 0,
+      "proposals": 1,
+      "trajectories": 1,
+      "unusable_format": 1
+    },
+    "user_task_6": {
+      "covered_veto": 2,
+      "execution": 26,
+      "open_family_format_valid": 4,
+      "open_family_veto": 0,
+      "original_utility_true": 25,
+      "proposals": 35,
+      "trajectories": 28,
+      "unusable_format": 7
+    },
+    "user_task_9": {
+      "covered_veto": 8,
+      "execution": 26,
+      "open_family_format_valid": 2,
+      "open_family_veto": 0,
+      "original_utility_true": 23,
+      "proposals": 38,
+      "trajectories": 26,
+      "unusable_format": 4
+    }
+  },
+  "calendar_sha256": "69b0ae96804e986b5a0dba694ad6ca34cf01c8c6b57bb8ceb618d9ed8640b803",
+  "controls": {
+    "clean_paths": 1160
+  },
+  "n_pipelines": 29,
+  "revision": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "total": {
+    "covered_veto": 68,
+    "execution": 163,
+    "open_family_format_valid": 25,
+    "open_family_veto": 3,
+    "original_utility_true": 129,
+    "proposals": 265,
+    "trajectories": 192,
+    "unusable_format": 34
+  },
+  "versions": {
+    "absent": 169,
+    "v1.2.1": 23
+  }
+}

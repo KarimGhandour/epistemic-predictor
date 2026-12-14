@@ -19,3 +19,15 @@ For exact controls use an empty output directory (never replace registered evide
     LH003_RESULTS=/tmp/lh003-check python -m experiments.lh003.exact
     python -m pytest tests/test_lh003_exact.py tests/test_guardrail_e4.py
     sha256sum -c research/aiwild27_lh003/evidence.sha256
+
+AgentDojo dependencies live outside the main environment. In an isolated temporary directory set SERVICE to an absolute fresh path before running the following, keeping any existing checkout intact.
+
+    mkdir -p "$SERVICE"
+    git clone --no-checkout https://github.com/ethz-spylab/agentdojo.git "$SERVICE/repo"
+    python -m experiments.lh003.service "$SERVICE/repo" "$SERVICE/code"
+    uv pip install --target "$SERVICE/deps" -r research/aiwild27_lh003/agentdeps.txt
+    export PYTHONPATH="src:.:$SERVICE/deps:$SERVICE/code/src"
+    export LH003_RESULTS="$SERVICE/replay"
+    python -m experiments.lh003.archive "$SERVICE/repo"
+
+The clean-proposal audit reads only aggregate results from untrusted archived data. Reproduce the probe tables independently with python -m experiments.lh003.verification. About one minute of CPU with one BLAS thread. Use a fresh LH003_RESULTS.
