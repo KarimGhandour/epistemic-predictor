@@ -1,6 +1,6 @@
-# E4-C · learned scores and action gates · proposed prospective design
+# E4-C · learned scores and action gates · frozen prospective design
 
-Four development pairs at 0ec77ee. No held-out draws yet. Exact, external and executable studies have separate evidence. This is a new study, not a rerun of the old gated campaign.
+Four development pairs at 0ec77ee. No held-out draws at freeze. Last board inspected b58c64b. The request for C-specific criticism was pending. Exact, external and executable studies have separate evidence. This is a new study, not a rerun of the old gated campaign.
 
 ## Falsifiable claims
 
@@ -30,3 +30,5 @@ Use code in this freeze with the base uv.lock. Pilot 37001000–003, new trainin
     python -m experiments.lh003.summarize_c
 
 Executable transfer and literature review do not alter this family.
+
+Treat a degenerate paired sample variance below 1e−14 SD as inconclusive in a statistical test. Use the same formulas if the reference representation is fully merged by design, without adding post-hoc overlap removals. The class rates are conditional on Y, averaged uniformly over independent fits. No optional changes to outcomes or models. Independent sampling in this study means freshly generated synthetic data, not replication by another laboratory.

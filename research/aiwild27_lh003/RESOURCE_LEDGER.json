@@ -6,6 +6,30 @@
   "preflight_stage_wall_s": 55.73930884001311,
   "scope": "Worker and stage measurements cover completed jobs only. Tooling, preliminary attempts and unmatched analysis overhead excluded.",
   "receipts": {
+    "c/pilot/00/receipt.json": {
+      "cpu_s": 43.746669308,
+      "gpu_s": 0,
+      "maxrss_kib": 398460,
+      "wall_s": 44.42704180099827
+    },
+    "c/pilot/01/receipt.json": {
+      "cpu_s": 39.552896225,
+      "gpu_s": 0,
+      "maxrss_kib": 399616,
+      "wall_s": 40.14041405101307
+    },
+    "c/pilot/02/receipt.json": {
+      "cpu_s": 45.436117302,
+      "gpu_s": 0,
+      "maxrss_kib": 399808,
+      "wall_s": 46.129983803999494
+    },
+    "c/pilot/03/receipt.json": {
+      "cpu_s": 53.232527065,
+      "gpu_s": 0,
+      "maxrss_kib": 399200,
+      "wall_s": 53.977980446012225
+    },
     "exact/receipt.json": {
       "cpu_s": 1.758879077,
       "gpu_s": 0,
@@ -13,5 +37,5 @@
       "wall_s": 1.7571948919940041
     }
   },
-  "total_receipt_cpu_s": 1.758879077
+  "total_receipt_cpu_s": 183.727088977
 }
