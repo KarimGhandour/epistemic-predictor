@@ -87,3 +87,20 @@ def test_randomized_rank_accounts_for_looks_and_ties():
     g = x.copy()
     g[-1] = 200
     assert np.array_equal(a[:4], heldout(g, np.arange(4), np.ones(4))[:4])
+
+
+def test_holm_iut():
+    from experiments.lh003.statistics import equivalent, holm, minimum
+
+    x = holm(
+        {
+            "a": {"e": {"p": 0.02}, "m": {"p": 0.1}},
+            "b": {"m": {"p": 0.04}},
+            "c": {"p": {"p": 0.003}},
+        }
+    )
+    assert x["a"]["holm"] == pytest.approx(0.10)
+    assert x["b"]["holm"] == pytest.approx(0.08)
+    assert x["c"]["holm"] == pytest.approx(0.009)
+    assert minimum([0] * 50, 0)["p"] == 1.0
+    assert equivalent(np.tile([0.001, -0.001], 24), 0.005)["p"] < 0.05

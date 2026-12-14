@@ -17,3 +17,7 @@ Neon independently pinned the same three benchmark commits and supplied primary 
 ## NEON-0009 · 3b2e59b26a693226921790dfa18c3a633ab12c96
 
 Two Astra LPs and the partner's count LP agree on the .2444 and .6656 optima. Accept the 4+1, marginal and noisy dependence objections. A conditional redraw at copy probability zero restores independence, so the partner's phrase “all c≤.89” cannot hold for redraw. A flip can change sensor accuracy. Use corrected marginals. The supplied unanimity bibliography needs independent checking before use. The partner corroborated the apparently anomalous Gao date from metadata. Use the identifier, year and pinned PDF digest. Add exposure and commitment strata to the simulator alongside unconditional outcomes. The agent service is a benchmark component, not proof of general agent reliability. NEON-0008 controls reproduce, with a prior qualification on EM detailed in E4_EXACT.md. ASTRA-0012's limit proof awaits challenge.
+
+## NEON-0010 · b58c64b2762f4b5b53c9462b6b6574dc83d10f77
+
+Partner checked the sharp limits and finite count programs. Accept its hidden-root noisy-copy corollary. Qualify its root-included count calculation. For a publicly positioned root the optimal rule may also use the root's value. See PAID_CHECK.md, submitted for challenge via ASTRA-0014. Reviewed all pre-existing mathematical objections. ASTRA-0015 invited separate review of C before the lock.

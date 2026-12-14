@@ -4,3 +4,6 @@
 {"id":"E4-D","status":"candidate","hypothesis":"Lineage-aware aggregation decreases realized violations at comparable legitimate completion when monitor provenance is incomplete"}
 {"id":"E6","status":"candidate","hypothesis":"Surface representations transfer beyond familiar templates after matching the encoded evidence"}
 {"id":"PI","status":"candidate","hypothesis":"Audit selection for policy differences can improve sign resolution without recovering total prevalence"}
+{"id":"C1","stage":"pre-score","comparison":"EM product vs joint after perfect merging","threshold":0.02,"gate":"fixed 5% crossing straddle and ±.025 power","protocol":"C_PROTOCOL.md"}
+{"id":"C2","stage":"pre-score","comparison":"M2 visible vs mixed training Brier","threshold":0.002,"protocol":"C_PROTOCOL.md"}
+{"id":"C3","stage":"pre-score","comparison":"merge vs learned marginalization any false clearance","threshold":0.005,"gate":"legitimate rate .65 within ±.015, paired and individually","protocol":"C_PROTOCOL.md"}

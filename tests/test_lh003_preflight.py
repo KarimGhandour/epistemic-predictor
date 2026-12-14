@@ -1,7 +1,6 @@
 import json
 
 import pytest
-
 from experiments.lh003.history import population
 from experiments.lh003.receipt import StageStore, check_pool
 
