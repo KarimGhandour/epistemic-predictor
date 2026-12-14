@@ -1,0 +1,21 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/calendar.py",
+    "pilot",
+    "0"
+  ],
+  "cpu_s": 7.093429727,
+  "gpu_s": 0,
+  "head": "05441290c478e3cd4b9d649a072bcb125bbf5b37",
+  "maxrss_kib": 108724,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "actions.npz": "06382711d48dda303ad8f2a36a0488c278ca4771ad3518979bf5a86a711a926f",
+    "metrics.json": "9c1a4082666e62adf823895125cd41f0af3286df1950cc89e85fb591bd9cf60f"
+  },
+  "started": "2026-12-14T21:28:16.365134+00:00",
+  "tracked_changes": [],
+  "wall_s": 8.939223335997667,
+  "work": "AgentDojo service pilot 0"
+}
