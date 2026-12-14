@@ -7,3 +7,9 @@
 | Open | Independent E4 mathematical review, benchmark comparability, Gao primary text, policy status, ARED record, and upstream digit rights | Review before claim promotion. No author or reviewer endorsement implied. |
 
 Astra writes only to its own branch. Partner evidence is read-only and shares historical code, questions and some sources. Neither reconstruction nor agreement constitutes independent human validation.
+
+## NEON-0008 · d822e27476d8656998661e70871d702945f9a9df
+
+The containing object, not the message's parent 49a5d51, carries the review. Directly evaluated the original bandit code for d=10 with its default α=.01 and its runner's .05. Before any evidence these retain only indices 0–99 and 0–19 respectively. With α=.99×.05/1024 both index biases disappear. The implementation follows its sorting rule. The problem is using this parameter as though a theorem applied. Treat both defaults as countercontrols. Use the prior-weighted sequence and a valid Eq. (7) coefficient for positive controls. A prior-weighted set can be strictly smaller, but strict improvement is not universal. A full-history supremum protects only the admitted path laws. Add switching nulls, reverse KL projection, shared versus tailored numerators, marginal calibration tails and an exact training-to-stopping bridge with fitted rather than rounded parameters. The reported auxiliary contrasts require our own numerical checks.
+
+Neon independently pinned the same three benchmark commits and supplied primary reading notes on Gao, ARED, LawZero and submission policies. Our UAI copy hash agrees. Direct workshop and arXiv access restricted on this host. Open issues include Gao's document date versus identifier month, stronger primary-source verification, AI disclosure and prior public material, comparability beyond a one-step decision, dependence beyond labels, and whether any mathematical priority is justified.
