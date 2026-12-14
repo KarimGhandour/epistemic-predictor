@@ -25,3 +25,19 @@ A count LP for a bundle with one observed root assumes either a permutation-inva
 ## What to test
 
 For finite n, bound power by optimizing the restricted c grid (an upper bound for the continuum) and certify implementability with a conservative screen or polynomial size certificate valid for every c. Compare free and paid risk–utility frontiers, shared-error and independent probes of identical marginal accuracy, hidden and identified roots. A simple screen matching a complex optimizer would weaken the methods case. The claim fails if the new observation alters the ordinary reports, the conditional rates fail, the admitted common-cause law is excluded in reality, or the objective changes. Only synthetic oversight is intended.
+
+## Finite verification
+
+Code at 6df0e8f. For hidden Z, permutation symmetry allows two decision variables per count. For fixed c, with K the total and i the number of copies, K given i has law L_i=(1−e)Bin(n−i,e)+e[i+Bin(n−i,e)]. The disallowed approval polynomial has Bernstein coefficients L_i·(a+ub). Coefficients on a subinterval follow by convex subdivision. A finite c grid gives an upper relaxation of the optimum. Repeatedly insert the largest violated constraint and scale the policy by the worst bound over the whole interval. The stopping requirement is a numerical upper–lower gap below 1e−7. Use the analytical upper bound instead of solving if a simpler screen is already within 9e−8. This is floating-point verification with a subdivision tolerance, not an interval-arithmetic certificate. Results at δ=.05 are in probe/frontier.json, the δ sensitivity in probe/thresholds.json.
+
+| Ordinary readings | Legitimate query budget | Optimal legitimate power | Simple binary screen | False clearance on shared check at c* |
+|---:|---:|---:|---:|---:|
+| 5 | 0 | .24993 | .19122 | .05000 |
+| 5 | .50 | .54944 | .47384 | .10992 |
+| 5 | 1 | .79807 | .75436 | .16041 |
+| 9 | .50 | .55000 | .52143 | .11000 |
+| 32 | .50 | .55000 | .54989 | .11000 |
+
+The finite advantage over the simple screen largely disappears with more reports. In the five-report, half-budget experiment, admitting the shared check can more than double false opening at unchanged individual monitor quality. Knowing its source name does not fix this. A correctly interpreted shared measurement can simply be ignored. With one positioned root at n=20 a three-law relaxation gives .39998 versus .28851 for count only. Be clear that the n=20 comparison uses just 0, c* and 1. The hidden-root main experiment covers all c.
+
+An alternative useful decision statement follows without any monotonicity restriction. To serve proportion p on legitimate tasks using no independent instrument, some admitted null incurs false opening ≥ep. At cost budget B with an independent extra check the same mimicking argument gives a lower bound e times the inverse of the displayed ROC, including the linear segment e(p−(v−u)B) when binding. These bounds condition on the information interface. A separate authoritative permission bit, action restriction or fully visible common cause changes it.

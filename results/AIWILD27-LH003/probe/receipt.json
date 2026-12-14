@@ -1,0 +1,20 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/verification.py"
+  ],
+  "cpu_s": 57.508692614,
+  "gpu_s": 0,
+  "head": "6df0e8fe76b62de0184c65a45265764c876da696",
+  "maxrss_kib": 97896,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "frontier.json": "b52c8434e1e450d746f20dc2590f31d9ab6e9f983ee4193c8c35cf791a82aa17",
+    "root.json": "9eea39ef570903ef6684d464376c80960560342399680f23a227ea370c0b7ec5",
+    "thresholds.json": "943bd0a92dc1042fceee29edcac4bde621fa42dd9387cbc16ac5048291da6f90"
+  },
+  "started": "2026-12-14T21:23:06.177698+00:00",
+  "tracked_changes": [],
+  "wall_s": 71.71635137900012,
+  "work": "Exact laws with LP approximation to stated tolerance"
+}
