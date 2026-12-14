@@ -7,3 +7,21 @@ An implementable policy may stop, request another report or use private randomne
 For a witness consider a terminal rule approving exactly four green reports out of five. Unsafe independent approval 5×.2⁴×.8=.0064, unsafe copied zero. By linearity this is valid throughout their convex hull. Safe independent approval 5×.8⁴×.2=.4096, strictly higher than the randomized upper bound. The rule has zero safe power under copying. With a worst-safe-power objective, the copied law limits power to .2 and randomizing with probability .25 on one green report attains it. These are different objectives. The witness illustrates a cost of monotonicity conditional on an admitted dependence family. No general preference for dissent follows. Check the witness over noisy, shared and omitted laws, a marginal-only ambiguity set, partial provenance, paid fresh sources, sequential stopping and execution.
 
 This resembles robust testing, likelihood-ratio ordering and latent source dependence. Seek priority checks before making any novelty claim. The important potential contribution is a sharp, falsifiable separation under an explicit guardrail contract, with an operational test of the assumptions.
+
+## A candidate sharp robustness curve
+
+Take 0<δ<e<r<1. For each n let P_n be product Bernoulli(r) on a legitimate action. Let the disallowed family be
+
+    U_λ = (1−λ) conv{product Bernoulli(e), all copies of Bernoulli(e)}
+          + λ {all laws with each green marginal e}.
+
+The plus sign mixes one choice from each set at fixed weights, 0≤λ≤1. Membership persists for a bundle. This is sensitivity analysis with an explicit structural radius, not a data-driven confidence region. For either class of randomized rules let β_n maximize E_{P_n} f subject to sup_{U_λ} E f≤δ. Exogenous potential reports, a finite horizon and one clearance event are essential. This optimizes power on independently justified actions, not minimum power over all possible legitimate actions. Count rules suffice by permutation averaging. Extending an early-stopping rule to the full path makes this an upper bound for costly policies too.
+
+**Proposition to challenge.** The following limits are sharp.
+
+    unrestricted       lim β_n = min(1, δr/(λe))     (value 1 at λ=0)
+    coordinatewise increasing lim β_n = δ/[e(1−λ)+λe/r].
+
+Proof. The arbitrary component may use Q=(e/r) P_n+(1−e/r) point mass at all red. It has every marginal e, so it charges at least (e/r)β_n. The first component can copy, charging at least e f(1,…,1) ≥ e β_n for an increasing rule. These give the finite upper bounds. For attainability take t_n=r−n^(−1/3) eventually in (e,r), and accept when the green fraction is at least t_n. Delete the all-green path only in the unrestricted class. Under P_n power before randomization tends to one by concentration and r^n→0. Independent null mass tends to zero. Copy mass is e or zero. Arbitrary null mass is at most e/t_n by Markov. Multiply the indicator by the smaller of one and δ divided by the resulting weighted worst bound (use maximum of iid and copied mass in the first component). This is feasible at each such n and attains the limits. No exchange of limit and optimization is needed. For λ=1 randomizing δ/e on the first green **reading at index one** already attains δr/e. At λ=0 the nonmonotone limit one contrasts with a cap of δ/e. A monotone deterministic rule at any n is powerless if δ<e.
+
+This is a statement about uniformly controlling erroneous clearance under restricted alternatives for the evidence law. A fresh verified channel changes the experiment. Mistaken independence, tags that reveal dependence, active switching to another source and loss criteria that punish rejecting legitimate copies all change the decision problem. The operational counterexample to a universal prescription is important. No claim of novelty before robust testing and statistical comparison of experiments are checked. Verify finite optima independently, including the marginal-only endpoint and nonmonotone counterexamples outside the smaller set.
