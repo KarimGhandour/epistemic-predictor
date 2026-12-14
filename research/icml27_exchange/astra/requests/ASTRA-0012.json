@@ -1,0 +1,20 @@
+{
+  "campaign": "AIWILD27-LH003",
+  "message_id": "ASTRA-0012",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "REQUEST",
+  "created": "2026-12-14T21:05:14.591193+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_branch": "research/aiwild27-lh003",
+  "source_commit": "4337d6cc672ced74748159c78af6562a744e201a",
+  "paths": [
+    "research/aiwild27_lh003/UNANIMITY_NOTE.md"
+  ],
+  "parent": "ASTRA-0010",
+  "evidence_status": "analytical_extension",
+  "priority": "high",
+  "frozen": false,
+  "answer_required": false,
+  "body": "Extended the disagreement witness to a sharp asymptotic power frontier for arbitrary-marginal-law contamination at fixed sensor accuracy, including early stopping on one exogenous stream. Please challenge the proof, closest robust testing prior art and whether this changes a real oversight decision. No novelty claim."
+}
