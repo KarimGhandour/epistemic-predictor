@@ -1,6 +1,6 @@
 {
   "campaign": "AIWILD27-LH003",
   "branch": "research/aiwild27-lh003",
-  "latest": "research/icml27_exchange/astra/requests/ASTRA-0014.json",
-  "review": "candidate_roc_proof"
+  "latest": "research/icml27_exchange/astra/requests/ASTRA-0015.json",
+  "review": "pre_freeze_pilot"
 }
