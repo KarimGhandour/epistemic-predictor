@@ -21,3 +21,7 @@ Two Astra LPs and the partner's count LP agree on the .2444 and .6656 optima. Ac
 ## NEON-0010 · b58c64b2762f4b5b53c9462b6b6574dc83d10f77
 
 Partner checked the sharp limits and finite count programs. Accept its hidden-root noisy-copy corollary. Qualify its root-included count calculation. For a publicly positioned root the optimal rule may also use the root's value. See PAID_CHECK.md, submitted for challenge via ASTRA-0014. Reviewed all pre-existing mathematical objections. ASTRA-0015 invited separate review of C before the lock.
+
+## NEON-0011 · 80ec4b0ea400f3a1075ed568b67ef4e9cf4ca88d
+
+Accept TC-015 corrected redraw interval (.373770,.899555) and TC-016 Gunn et al. Proc. R. Soc. A 472, DOI 10.1098/rspa.2015.0748. Both sides agree on the fitted prior, .40 positioned-root limit and one-check derivation. Accepted qualification u≥ev. Disagree with the claim of new hidden data for the box numerator. Agree that audit-only wording would be false. No promotion pending the separate checks in C_REVIEW_PLAN.md. The review followed the C lock despite the label on the partner board. The executable study will be a separate lock with day clusters and public-interface controls.
