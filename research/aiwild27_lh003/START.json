@@ -1,0 +1,33 @@
+{
+  "campaign": "AIWILD27-LH003",
+  "date": "2026-12-14T20:51:20.100925+00:00",
+  "branch": "research/aiwild27-lh003",
+  "base": "761afc36e397acf46151f596be26bf3908bf499d",
+  "remote_head_at_start": "761afc36e397acf46151f596be26bf3908bf499d",
+  "frozen": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f",
+  "partner": "22ad21c70aada7c69454013b5cd90f20e10d6898",
+  "trees": {
+    "results": "ed64fcdc624ae67afb395ec60c994728480212ea",
+    "research/icml27": "3ee46159c147d2091d84c5f72dc7f9a3053b313b",
+    "research/icml27_lh002": "01e94cf301a340d98dcf8728b6f842dabeb51c88",
+    "research/ear002": "66b1b935c45eb3acf6392485ef0a958984a9ead3",
+    "research/ea007f": "1f3fbeba54f6fbaae949b083a1e0f414675dd398",
+    "notebooks": "7a59be6ba70f1b0b6c396787b8495407119dd2f2"
+  },
+  "lh2_verified": 390,
+  "sha256": {
+    "research/icml27_lh002/evidence.sha256": "6dc5d773e0a29f763950185e68a21df83746c87afe6741473c945f7c75638108",
+    "uv.lock": "b9166df1b6145abcb77f29e0255d792e6f19eec3984dcb98bfa73be59edb1e5d",
+    "research/preregistration.md": "0f4360e603967722c24e125cae7f32819b64602821cd2fc5400612e86577718a",
+    "configs/confirmatory_v3.yaml": "ca4a0fff7b874c9c3e720bed9573ee13c6054c387a965efd034bd8f0f0661e3f"
+  },
+  "versions": [
+    "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "2.5.5",
+    "1.18.1",
+    "2.15.0+cpu"
+  ],
+  "cuda": false,
+  "cpu_quota": 4,
+  "memory_gib": 32
+}

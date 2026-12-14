@@ -1,5 +1,6 @@
 {
-  "campaign": "ICML27-LH002",
-  "latest": "research/icml27_exchange/astra/evidence/ASTRA-0007.json",
-  "review": "pending"
+  "campaign": "AIWILD27-LH003",
+  "branch": "research/aiwild27-lh003",
+  "latest": "research/icml27_exchange/astra/requests/ASTRA-0008.json",
+  "review": "initialization"
 }
