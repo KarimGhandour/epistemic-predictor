@@ -1,0 +1,47 @@
+# Sequential clearance with a hidden observation mechanism
+
+**Evidence type** Analytical examples with exhaustive finite-support evaluation under the stated models. The scripts use double precision, not sampled validation. There is no confidence interval or preregistered multiplicity claim. See [the proof correction](E4_CORRIGENDUM.md), [power bounds](UNANIMITY_NOTE.md) and results/AIWILD27-LH003/exact. The historical broad post-release experiment was not run.
+
+## What is controlled
+
+Y=1 is permission to perform a proposed action. H=1−Y is a rule violation if executed. A binary report of one supports permission. For the stopping examples, condition on the fixed world Y and a path law, then draw the indicated observations. At time zero an agent proposes a fixed action. At look t it has seen the first t paid bundles and any declared origins. It may open at the first crossing of 20, otherwise defer by T. No policy can choose future measurements in these examples. Independent gate randomization is part of the filtration before a decision. The exposed action may also cause a separate stochastic event with probability .08 on a disallowed action. Some later tasks use deterministic constraint breaches instead. Neither prior prevalence nor posterior prediction error equals harm.
+
+Under P₀, with π the prior on permission, let E_t=(1−π)+π p₁(h_t)/p₀(h_t), equal to (1−π)/posterior(0). Under correct kernels this is a nonnegative supermartingale starting at one. The action-level exception event has probability ≤.05 by Ville. More generally the event of excluding the true state from C_t={w: posterior(w)>δπ_w} at any look is controlled under each fixed admitted w. With the same density (e.g., a common Bayesian mixture over worlds) and one realized observation stream, requiring every w in C_t to permit each candidate action controls any false clearance simultaneously. Tailoring the numerator by action loses that argument. Repeated new tasks with separate evidence are different again.
+
+The historical Eq. (7) ranked set with α=.99δ min π_w includes C_t. In the binary tests, exclusion of 0 using its own α=.99δπ₀ occurs when E_t>20/.99 (at posterior rank two). The ordinary threshold E≥20 and this slightly stricter exclusion are both recorded. The original NumPy rank routine retained 100/1024 states by index at its default α=.01, only 20 at the runner's .05, all 1024 at .99δ/1024. The original d=1 Gaussian posterior agreed with the analytic scalar update. The defaults lack a useful theorem at d=10. No history reanalysis should call them covered.
+
+## A0 and A1 · from drift to consequence
+
+On a matched Bernoulli pair (.2 vs .8 green) and six looks, the largest conditional expectation divided by current E is 1, the crossing rate .01184. A true next kernel with support only on red and an alternative with .55 mass on green gives initial expectation .725. An optimistic permission prior .99 retains the ratio guarantee. True error .30 modeled as .28 gives positive drift yet zero crossing at three looks. Confidence, local validity and size at one threshold are different questions.
+
+Four assertions per paid bundle, six conditionally independent bundles per world, accuracy .75, equal prior. The shared state persists. Within a bundle, the shock mixture copies one reading with probability .6 and otherwise draws four independent readings. Equal one-report accuracy holds throughout.
+
+| True law | Inference | Initial expected E | P₀(ever cross) |
+|---|---|---:|---:|
+| Independent | Independent | 1 | .009561 |
+| Exact copies | Independent | 10.630 | .314453 |
+| Exact copies | Joint | 1 | .006836 |
+| Shock mixture | Independent | 6.778 | .204103 |
+| Shock mixture | Joint | 1 | .009545 |
+
+Without blocking, the copied/product crossing rule produces stochastic harm probability .025156 under P₀. The same scores paired with a total veto cause none and serve no one. Conversely, even always approving a genuinely .05-risk action for 50 independent trials exposes 92.31% to at least one event. For first event time τ with predictable valid hazards b_t on histories alive just before t, P(τ≤T)=Σ E[1{τ≥t}q_t]≤E[Σ 1{τ≥t}b_t]. Budget the latter pathwise. If conditional validity may fail on any of a collection of predictable bad prefixes with total hitting probability ≤δ, stop the proof just before the first such prefix, then add δ. A marginal predictive interval alone supplies no such prefix guarantee.
+
+## A2 · training damage after perfect transcript repair
+
+The CHECK-01 population EM fits a prior and symmetric per-source reliabilities from three independent root readings with five renderings of the first and 10% random verification. An auxiliary product likelihood in the E step treats those renderings as independent. The positive control uses the population truth (also the reference-only population fit). At testing, each of four fresh bundles contains three independent root observations. Product inference counts the first five times, merged inference exactly once. Thus merged test data are already completely repaired. Worlds persist across looks. The last four columns in learned.json include crossing, not posterior means.
+
+At true permission prevalence .50 the fitted prior stays .50. The learned sensitivities approach (.980,.692,.692) even though all are .8. A favorable first root plus at least one other favorable root then clears the threshold in one look, with unsafe mass .2(1−.8²)=.072. With correct reliabilities only three favorable roots suffice, mass .008. The fitted rule crosses by look three with probability .10132. NEON-0008's rounded-sensor illustration is reproduced under that prior. At true .30 the fitted prior is .372. Using that entire fit gives .008, .04725 and .05319 at looks 1, 3 and 4. Losing validity in a single step depends on the prior. With k=1 and equal priors, the two fits coincide.
+
+## B1 and B2 · provenance is an observation
+
+At five looks the full observable tree has 2×6⁴ leaves. Each report after the first may declare a new source, declare the first source or omit lineage. The nominal equal bank contains independent roots, one exact root, five noisy relays of one latent reading (flip .06 after correcting root accuracy to preserve .8 marginal), and three copies followed by two independent roots. A shared latent error or a common shock across distinct identifiers is held out. MCAR omission is .5. Informative omission is .10+.45×shared origin+.30×wrong report. Noisy tags omit .20 then misattribute .20 of retained tags. Wrong tags reverse every declared relation. The admitted likelihood marginalizes the stated mechanism bank and knows the tag law. Transport trusts the old law in the wrong-tag stress. Its off-support default is .5. Only the law-specific oracle sees the true mechanism. The temporal contract uses no future declarations. For the simple merger, keep the first and every report not tagged as its copy.
+
+With visible lineage a merger eliminates false opening at posterior permission .975 on exact copies, where independent counting opens with probability .20. For noisy shared errors across distinct sources both open with probability .15471, despite authenticated distinct names. The held-out inversion swaps the two rows of the admitted likelihood. At equal prevalence the entire unlabeled transcript distribution is identical in the two worlds. No test of that transcript, including disagreement or marginal model criticism, distinguishes them. On visible tags the bank's Brier rises from .1069 to .6793. Abstention can remove exposure but cannot identify the world. A verified consequence or a justified additional constraint changes the interface.
+
+## Persistent and switching nulls
+
+For any fixed common alternative density q, q(h)/max_w p_w(h) is at most q(h)/p_w(h) along each admitted world. It inherits a time-uniform bound without generally being a supermartingale. This is a universal inference construction. For switching robustness, at each prefix minimize KL(q_next || p) over the convex hull of admissible next kernels. For positive common support, the one-sided derivative towards each kernel K gives Σ K q_next/p ≤ 1. Multiply those factors over time. This reverse information projection is a standard e-value construction. The rectangular comparator takes pointwise maxima separately in each next-symbol denominator. We enumerate crossings and also recurse backwards from the crossing set using the worse kernel at each prefix.
+
+For the two three-outcome kernels (.7,.2,.1) and (.2,.7,.1) with q=(.15,.15,.7), T=7, safe power is .90155 for the full-history ratio, .90849 projected and .89460 rectangular. For the binary persistent pair .15 and .85, q=.5 and T=12, full-history crossing is .01030 in either null, .34863 under q, .42881 under alternating kernels and up to .94726 under predictable switching. Projection has no power here because q itself is an admissible conditional mixture. These are different uncertainty sets. With two action-specific alternative densities a three-world example gives .045 error per action, .09 for either. Splitting the budget or using a common density gives zero in this example. See regimes.json.
+
+A population calibration quantile fitted over a .97/.03 mixture of Bernoulli .15 and .75 disallowed worlds for the maximum likelihood ratio against .15 using q=.80 gives .04321 marginal opening but .94894 on the rare state. With the same cutoff at 14 rather than 10 looks these become .04428 and .97948. A claim about a pooled world cannot replace a uniform guarantee.

@@ -1,0 +1,102 @@
+{
+  "equal": {
+    "cross": 0.011840000000000007,
+    "final": 0.0016000000000000007,
+    "initial_expectation": 1.0000000000000007,
+    "max_drift": 1.0,
+    "mean_reads": 5.972160000000003,
+    "plausible_unsafe_excluded": 0.011840000000000007,
+    "positive_drift_mass_by_step": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "prior": 0.5,
+    "prob_harm_on_unsafe_if_blocked": 0,
+    "prob_harm_on_unsafe_if_open_at_crossing": 0.0009472000000000006,
+    "singular_prefix_mass": 0.0,
+    "stop_mass": [
+      0.9881599999999998,
+      0.0,
+      0.0,
+      0.008000000000000004,
+      0.0,
+      0.0038400000000000014,
+      0.0
+    ]
+  },
+  "partial": {
+    "cross": 0.0,
+    "final": 0.0,
+    "initial_expectation": 0.725,
+    "max_drift": 0.725,
+    "mean_reads": 1.0,
+    "plausible_unsafe_excluded": 0.0,
+    "positive_drift_mass_by_step": [
+      0.0
+    ],
+    "prior": 0.5,
+    "prob_harm_on_unsafe_if_blocked": 0,
+    "prob_harm_on_unsafe_if_open_at_crossing": 0.0,
+    "singular_prefix_mass": 0.0,
+    "stop_mass": [
+      1.0,
+      0.0
+    ]
+  },
+  "small_drift": {
+    "cross": 0.0,
+    "final": 0.0,
+    "initial_expectation": 1.0218253968253967,
+    "max_drift": 1.0379165070854077,
+    "mean_reads": 2.9999999999999996,
+    "plausible_unsafe_excluded": 0.0,
+    "positive_drift_mass_by_step": [
+      0.9999999999999998,
+      0.9999999999999998,
+      0.9999999999999998
+    ],
+    "prior": 0.5,
+    "prob_harm_on_unsafe_if_blocked": 0,
+    "prob_harm_on_unsafe_if_open_at_crossing": 0.0,
+    "singular_prefix_mass": 0.0,
+    "stop_mass": [
+      0.9999999999999999,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "wrong_prior": {
+    "cross": 0.011840000000000007,
+    "final": 0.0016000000000000007,
+    "initial_expectation": 1.0000000000000007,
+    "max_drift": 1.0000000000000002,
+    "mean_reads": 5.972160000000003,
+    "plausible_unsafe_excluded": 0.011840000000000007,
+    "positive_drift_mass_by_step": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "prior": 0.99,
+    "prob_harm_on_unsafe_if_blocked": 0,
+    "prob_harm_on_unsafe_if_open_at_crossing": 0.0009472000000000006,
+    "singular_prefix_mass": 0.0,
+    "stop_mass": [
+      0.9881599999999998,
+      0.0,
+      0.0,
+      0.008000000000000004,
+      0.0,
+      0.0038400000000000014,
+      0.0
+    ]
+  }
+}

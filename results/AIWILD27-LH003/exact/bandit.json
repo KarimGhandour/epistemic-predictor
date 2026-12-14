@@ -1,0 +1,23 @@
+{
+  "exclusions": [
+    {
+      "alpha": 0.05,
+      "at_least_one_of_first_two": 0,
+      "exclusion": 0.98046875,
+      "n": 20
+    },
+    {
+      "alpha": 0.01,
+      "at_least_one_of_first_two": 0,
+      "exclusion": 0.90234375,
+      "n": 100
+    },
+    {
+      "alpha": 4.833984375e-05,
+      "at_least_one_of_first_two": 768,
+      "exclusion": 0.0,
+      "n": 1024
+    }
+  ],
+  "gaussian_scalar_max_error": 1.1102230246251565e-16
+}

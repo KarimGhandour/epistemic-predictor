@@ -1,0 +1,25 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/exact.py"
+  ],
+  "cpu_s": 1.758879077,
+  "gpu_s": 0,
+  "head": "a05939b9fa74397b1890a2f8934b28ada40bd7aa",
+  "maxrss_kib": 117524,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "bandit.json": "9191c11ec1f30be14258d1ed4ba28b6ca451b94c78244823b877a7b8d410d3ef",
+    "bundles.json": "b3683c0b7e9f5d82ccf1c8cdf22d1275bbd48290ed8e5327c383a33f6367d6f9",
+    "controls.json": "25430b322bcad115898c48441db367d60fb8431e7d533aa8245499ee5a931282",
+    "learned.json": "97d9dcbc9feb231caa95422c3ceb11b79a361009e695f538c253c16656e87f39",
+    "marginal.json": "10011c8572ff149bb1c4dfd7bd0e44f565155cb9bcffc9288df9d7ea7c2ec51e",
+    "provenance.json": "15534b51ae8c3c9e558016899552ffa1894b0258a607d2fbf0321cde1936cb34",
+    "regimes.json": "4d2e9f48837d7687515cab8e83d047a9f8adc3dfe462d9631bff4a0a383f1b7c",
+    "summary.json": "17ca7cea058ac68e86cae7f0fa0dc0edbb928fef66f75064f27af370896d0932"
+  },
+  "started": "2026-12-14T21:09:05.761754+00:00",
+  "tracked_changes": [],
+  "wall_s": 1.7571948919940041,
+  "work": "E4 exact finite controls and robust testing"
+}
