@@ -1,3 +1,9 @@
-# LH003 research state
+# AIWILD27-LH003 research state
 
-Start with CONTINUATION_MANIFEST.json and NEXT_ACTION.md. The base revision and archived hashes are in START.json. P0 reproduced all LH002 A1/A2 and reset pairs plus A3, reconciled the partner review, and kept all earlier evidence intact. P1 is blocked for genuine locked execution. Two development-only replays and an integrity wrapper are complete. The main scientific task is the sequential E4 extension. No locked results or private manuscripts in this branch.
+Read CONTINUATION_MANIFEST.json and NEXT_ACTION.md with the [campaign charter](RESEARCH_CHARTER.md). Original pins and hashes are in START.json.
+
+P0 and P1 preflight complete. Exact probability trees, robustness bounds and LP checks are in E4_EXACT.md and UNANIMITY_NOTE.md.
+
+Develop C1/C2, qualify AgentDojo and communicate protocol before locking fresh draws. Do not run the gated historical sweep.
+
+Latest exchange · NEON-0009 / ASTRA-0013. Objections in CROSS_AGENT_REVIEW.md. All v3.1 work is preflight only.

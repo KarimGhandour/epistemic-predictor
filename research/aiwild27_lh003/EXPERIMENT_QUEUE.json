@@ -1,1 +1,10 @@
-{"P0":"replayed","P1":"locked blocked, dev verified","E4-X":"analytical design","E4-C":"development pending","E4-D":"qualifying AgentDojo","E6":"recover existing bridge","PI":"conditional","structure":"defer pending evidence"}
+{
+  "P0": "replayed",
+  "P1": "locked blocked, dev verified",
+  "E4-X": "analytical controls archived",
+  "E4-C": "development pending",
+  "E4-D": "qualifying AgentDojo",
+  "E6": "recover existing bridge",
+  "PI": "conditional",
+  "structure": "defer pending evidence"
+}

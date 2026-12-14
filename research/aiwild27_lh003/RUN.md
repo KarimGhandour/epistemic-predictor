@@ -13,3 +13,9 @@ For paired replay create a new temporary directory, set ORIG to the current full
     for i in 0 1 2 3; do python "$ORIG/experiments/lh003/replay.py" "$i" "$DATA" "$PWD/replay"; done
 
 For v3.1 use CONFIRMATORY_HANDOFF.md. Do not set release variables for reproduction. The public ledger contains preflight receipts only.
+
+For exact controls use an empty output directory (never replace registered evidence).
+
+    LH003_RESULTS=/tmp/lh003-check python -m experiments.lh003.exact
+    python -m pytest tests/test_lh003_exact.py tests/test_guardrail_e4.py
+    sha256sum -c research/aiwild27_lh003/evidence.sha256

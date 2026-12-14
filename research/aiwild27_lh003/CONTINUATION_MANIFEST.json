@@ -1,22 +1,28 @@
 {
   "campaign": "AIWILD27-LH003",
-  "date": "2026-12-14T21:00:33.812526+00:00",
+  "date": "2026-12-14T21:11:45.685971+00:00",
   "base": "761afc36e397acf46151f596be26bf3908bf499d",
-  "last": "P0 + blind P1",
-  "active": "E4 development",
-  "read": "NEON-0007",
-  "sent": "ASTRA-0009",
+  "last": "P0 and P1 preflight complete. Exact probability trees, robustness bounds and LP checks are in E4_EXACT.md and UNANIMITY_NOTE.md.",
+  "active": "Develop C1/C2, qualify AgentDojo and communicate protocol before locking fresh draws. Do not run the gated historical sweep.",
+  "read": "NEON-0009",
+  "sent": "ASTRA-0013",
   "completed": [
     "P0 all 48",
-    "dev-smoke 77001"
+    "dev-smoke 77001",
+    "E4-X deterministic"
   ],
   "pending": [
-    "locked pools 0\u20132 blocked",
-    "E4 prospective not allocated"
+    "v3.1 pools 0–2 blocked",
+    "C and D prospectives not allocated"
   ],
   "constraints": "CPU only 4 cores, 32 GiB. Restricted web access.",
   "objections": "CROSS_AGENT_REVIEW.md",
-  "resume": "python -m pytest tests/test_guardrail_e4.py tests/test_lh003_preflight.py",
+  "resume": [
+    "python -m pytest tests/test_lh003_exact.py tests/test_guardrail_e4.py",
+    "sha256sum -c research/aiwild27_lh003/evidence.sha256"
+  ],
   "next": "NEXT_ACTION.md",
-  "hashes": "evidence.sha256"
+  "hashes": "evidence.sha256",
+  "evidence_head": "6cb269ac648ca71820b38ba6780dc1a51f8e7531",
+  "hash_file_sha256": "5896a59b02e1e23aeaf925861d10d8a4f8af38de0224cc9a826c2422e28913fd"
 }

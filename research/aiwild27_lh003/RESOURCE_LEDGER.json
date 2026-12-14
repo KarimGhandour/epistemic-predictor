@@ -4,5 +4,14 @@
   "replay_max_worker_kib": 391704,
   "gpu_s": 0,
   "preflight_stage_wall_s": 55.73930884001311,
-  "scope": "Worker and stage measurements cover completed jobs only. Tooling, preliminary attempts and unmatched analysis overhead excluded."
+  "scope": "Worker and stage measurements cover completed jobs only. Tooling, preliminary attempts and unmatched analysis overhead excluded.",
+  "receipts": {
+    "exact/receipt.json": {
+      "cpu_s": 1.758879077,
+      "gpu_s": 0,
+      "maxrss_kib": 117524,
+      "wall_s": 1.7571948919940041
+    }
+  },
+  "total_receipt_cpu_s": 1.758879077
 }

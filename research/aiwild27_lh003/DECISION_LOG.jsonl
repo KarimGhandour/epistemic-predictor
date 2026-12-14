@@ -1,1 +1,2 @@
 {"time": "2026-12-14T21:00:33.811633+00:00", "decision": "Preserve LH002, qualify its empirical scope, no locked v3.1 due to missing GPU and release variable. Use independent code for the finite E4 extension."}
+{"time": "2026-12-14T21:11:45.685971+00:00", "revision": "6cb269ac648ca71820b38ba6780dc1a51f8e7531", "decision": "P0 and P1 preflight complete. Exact probability trees, robustness bounds and LP checks are in E4_EXACT.md and UNANIMITY_NOTE.md. Develop C1/C2, qualify AgentDojo and communicate protocol before locking fresh draws. Do not run the gated historical sweep."}

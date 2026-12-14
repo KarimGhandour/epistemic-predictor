@@ -1,2 +1,3 @@
 {"id":"P0","classification":"computational reconstruction","pin":"36d0c18531ead076fedda39b6e217a24e4736f3e","path":"p0/independent.json","units":"48 archived paired fits","limit":"same evidence"}
 {"id":"P1","classification":"development-only preflight","path":"preflight/smoke.json","units":"one development dataset repeated","limit":"no locked pools or hosted runtime"}
+{"id":"X1-X5","classification":"finite probability and linear programs","pin":"00b49b5","path":"exact/receipt.json","units":"population integrals, explicit possible paths","limit":"assumption-conditional. See E4_EXACT.md and UNANIMITY_NOTE.md"}
