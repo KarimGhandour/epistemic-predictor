@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "config": "ca4a0fff7b874c9c3e720bed9573ee13c6054c387a965efd034bd8f0f0661e3f",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.4",
+      "scipy": "1.18.1"
+    },
+    "hardware": {
+      "cuda_version": null,
+      "gpu_name": null,
+      "python": "3.12.14",
+      "torch_version": "2.15.0+cpu"
+    },
+    "locked": false,
+    "override": "auto",
+    "payload": "a5a40efca44b63745951e988f1c0143a9f070be2bfbb4ff653433eb0731f617f",
+    "pin": "34f23edbad610d13c41d1e7d0c85c4ecf42b672f"
+  },
+  "stages": {
+    "analyze_dev_smoke": {
+      "seconds": 3.7689723359944765,
+      "status": "PASSED",
+      "timestamp_utc": "2026-12-14T20:58:38.272446+00:00"
+    },
+    "confirmatory_dev_smoke": {
+      "seconds": 14.349938565996126,
+      "status": "PASSED",
+      "timestamp_utc": "2026-12-14T20:58:34.498017+00:00"
+    },
+    "device_benchmark": {
+      "seconds": 5.713659926012042,
+      "status": "PASSED",
+      "timestamp_utc": "2026-12-14T20:58:20.144343+00:00"
+    },
+    "e0_oracle_smoke": {
+      "seconds": 5.546779633004917,
+      "status": "PASSED",
+      "timestamp_utc": "2026-12-14T20:58:14.413868+00:00"
+    },
+    "pytest_full": {
+      "seconds": 26.304910236009164,
+      "status": "PASSED",
+      "timestamp_utc": "2026-12-14T20:58:08.863075+00:00"
+    },
+    "ruff_lint": {
+      "seconds": 0.05504814299638383,
+      "status": "PASSED",
+      "timestamp_utc": "2026-12-14T20:57:42.555686+00:00"
+    }
+  },
+  "restored_files": 7,
+  "skipped_on_resume": true,
+  "dev_fresh_repeat_arrays": 233,
+  "max_dev_difference": 0.0,
+  "locked_evaluation": false
+}

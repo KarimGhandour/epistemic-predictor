@@ -1,0 +1,2 @@
+{"id":"P0","classification":"computational reconstruction","pin":"36d0c18531ead076fedda39b6e217a24e4736f3e","path":"p0/independent.json","units":"48 archived paired fits","limit":"same evidence"}
+{"id":"P1","classification":"development-only preflight","path":"preflight/smoke.json","units":"one development dataset repeated","limit":"no locked pools or hosted runtime"}

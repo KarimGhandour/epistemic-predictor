@@ -1,0 +1,22 @@
+{
+  "campaign": "AIWILD27-LH003",
+  "date": "2026-12-14T21:00:33.812526+00:00",
+  "base": "761afc36e397acf46151f596be26bf3908bf499d",
+  "last": "P0 + blind P1",
+  "active": "E4 development",
+  "read": "NEON-0007",
+  "sent": "ASTRA-0009",
+  "completed": [
+    "P0 all 48",
+    "dev-smoke 77001"
+  ],
+  "pending": [
+    "locked pools 0\u20132 blocked",
+    "E4 prospective not allocated"
+  ],
+  "constraints": "CPU only 4 cores, 32 GiB. Restricted web access.",
+  "objections": "CROSS_AGENT_REVIEW.md",
+  "resume": "python -m pytest tests/test_guardrail_e4.py tests/test_lh003_preflight.py",
+  "next": "NEXT_ACTION.md",
+  "hashes": "evidence.sha256"
+}
