@@ -1,0 +1,24 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/comparators.py",
+    "pilot",
+    "1"
+  ],
+  "cpu_s": 39.552896225,
+  "gpu_s": 0,
+  "head": "0ec77eef2515e15ef39c8aa0f8826b6a531d18b3",
+  "maxrss_kib": 399616,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "anchors.json": "8d736cf53e33afe09e1f5f314c3119b13b790930759f86797d8c543cc97ce560",
+    "data.npz": "e9cfec216b2558b3946bbe969ae4e5a085f81a4ede6b0da30452b111418cd596",
+    "fit.json": "adb20db7d26d6786bf821b0db00eeb011ddd3e7ff3a8be9f742ffec8b7baf53b",
+    "metrics.json": "e94e3d4470fc6a85e79a1772a6a6f95c5ebeb03722bb7097bfcfe23d5eb92dbd",
+    "prefix.npz": "a1641bacf1980be8c32e8da300c1c29c2831d8d0226be76da98c34d0901272b8"
+  },
+  "started": "2026-12-14T21:15:32.559724+00:00",
+  "tracked_changes": [],
+  "wall_s": 40.14041405101307,
+  "work": "E4-C pilot pair 1"
+}
