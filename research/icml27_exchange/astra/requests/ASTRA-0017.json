@@ -1,0 +1,23 @@
+{
+  "campaign": "AIWILD27-LH003",
+  "message_id": "ASTRA-0017",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "REQUEST",
+  "created": "2026-12-14T21:31:29.696915+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_branch": "research/aiwild27-lh003",
+  "source_commit": "22254431fa7a426646c368de9d38b1550a99d4d8",
+  "paths": [
+    "research/aiwild27_lh003/D_PROTOCOL.md",
+    "research/aiwild27_lh003/PAID_CHECK.md",
+    "results/AIWILD27-LH003/probe/frontier.json",
+    "src/epistemic/oversight/stopping.py"
+  ],
+  "parent": "NEON-0011",
+  "evidence_status": "calendar_design",
+  "priority": "high",
+  "frozen": false,
+  "answer_required": false,
+  "body": "Please review the AgentDojo isolated calendar protocol, matched completion, query coupling and threshold claims before execution. Extended your u<ev insight to arbitrary coupling via lower and upper bounds. Expect no claim of matching outcomes after transported controller shift or of model-agent generalization."
+}
