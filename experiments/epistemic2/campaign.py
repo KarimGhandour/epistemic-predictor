@@ -31,7 +31,7 @@ STAGES = {"A": "validation", "B": "smoke", "C": "profile", "D": "development"}
 SPEC = {
     "validation": (3, 2, 4, 1, [714901], 8, 4),
     "smoke": (4, 2, 4, 1, [714951], 16, 6),
-    "profile": (4, 1, 4, 1, [715101], 16, 4),
+    "profile": (4, 2, 8, 1, [715101], 16, 4),
     "integration": (48, 2, 8, 1, [715201], 64, 24),
     "development": (120, 2, 8, 2, list(range(715301, 715307)), 64, 24),
 }
@@ -304,6 +304,27 @@ def inputs(plan, cache, output, device, guard):
     return data, meta, create
 
 
+class ProgressTrain(Train):
+    """Stream measured progress from committed update boundaries to a Colab cell."""
+
+    def advance(self):
+        super().advance()
+        if self.step == 1 or self.step % self.cfg.save_every == 0:
+            last = self.history[-1]
+            print(
+                f"{self.arm} {self.step}/{self.cfg.steps} loss {last['loss']:.5g} grad {last['grad']:.4g} scores {last['scores']} rollout gap {last['rollout_max_abs']:.3g}",
+                flush=True,
+            )
+
+    def evaluation(self, final):
+        super().evaluation(final)
+        m = self.curves[-1]
+        print(
+            f"{self.arm} step {self.step} TV {m.get('tv', '-')} KL {m.get('fkl', '-')} risk MAE {m['risk_mae']:.5f} peak {self.meter.current()['cuda_reserved_MiB']:.0f} MiB",
+            flush=True,
+        )
+
+
 def execute(plan, out, cache, *, resume=False, consent=False, authorization=None, protocol=None):
     mode = plan["mode"]
     if mode == "B" and not consent:
@@ -386,7 +407,7 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
             cfg = Fit(**job["fit"])
             path = out / f"{index:03d}-{cfg.arm}-{cfg.seed}"
             model = make(cfg.seed)
-            trainer = Train(model, data, cfg, meta, path, guard=guard)
+            trainer = ProgressTrain(model, data, cfg, meta, path, guard=guard)
             before = trainer.meta["init"]
             if initialized.setdefault(cfg.seed, before) != before:
                 raise RuntimeError("different start")

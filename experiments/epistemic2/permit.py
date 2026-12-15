@@ -92,6 +92,7 @@ class Reservation:
             if old.get("id") != self.ledger["id"]:
                 raise PermissionError("ledger is bound to another authorization")
             self.ledger = old
+        self.ledger.update(cap_MiB=grant.get("memory_MiB"), allowance_s=grant["seconds"])
         self.previous = self.ledger["charged_s"]
         if not math.isfinite(self.previous) or self.previous < 0:
             raise ValueError("ledger")
