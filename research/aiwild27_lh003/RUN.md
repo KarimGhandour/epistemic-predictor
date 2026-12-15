@@ -35,3 +35,10 @@ The clean-proposal audit reads only aggregate results from untrusted archived da
 ## Recovery of C
 
 Use the detached C freeze 4b690d036629b069982a898e6657e6d94ef43b63 with LH003_RESULTS an absolute path outside that tree. Verify C_FREEZE.sha256 there. For empty output run the C_PROTOCOL commands. For interrupted outputs verify each receipt against all files and the freeze, preserve valid pairs, quarantine partials outside the destination and feed only absent IDs into xargs. Run summarize_c exactly once in a clean analysis directory. The December recovery found no surviving pairs on disk after the workspace change. Recovery reproduces the same sample.
+
+For D use the allowlist above. Set LH003_RESULTS to an absolute fresh output directory with the verified c/paired input tree present. Check D_FREEZE.sha256 at the D freeze.
+
+    seq 0 47 | xargs -n1 -P4 python -m experiments.lh003.calendar paired
+    python -m experiments.lh003.summarize_d
+
+To reconstruct integration only, make c/pilot available and substitute integration with IDs 0..3. The old pilot code itself predates this integration. Summaries recheck all action arrays and per-batch receipts.
