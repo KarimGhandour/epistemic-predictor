@@ -16,3 +16,12 @@ Public cases encode sensors, task, probe status, prior level and channel strengt
 
 Reserve namespace `E2-LH001/SEALED/v1` for ungenerated evaluation, with a future independent seed commitment, independent parameter grid and excluded public measurement groups where possible. Never call this CPU panel a sealed holdout. A prospective extension will need genuinely new support beyond a fresh shuffle of 144 reading groups. Access to the sealed namespace and training on its outcomes are disabled. No EPISTEMIC-1 sealed release is involved.
 
+
+## Paired matrix decision after pilot
+
+The pilot selected .004 for both GPT posterior objectives and .0015 for the risk head, with .01 for all numeric objectives. Largest selected individual-arm TV SD across three pilots was .0077. Use 24 paired adaptation seeds (710401–710424). With a paired SD around .012 this gives a descriptive 95% half-width around .005. This is a precision heuristic. The fixed feature backbones, including one random backbone, remain common to all seeds. Report uncertainty across fits and separately across public reading groups. Treat all analyses as development with no significance gates.
+
+Use the same 100-step schedule, eight contexts, plain prompts, and 8 iid on-policy trajectories unless specified. In `design.paired` the original pretrained, random and numeric arms use direct, exact, TB, VarGrad, Hellinger, forward, entropy and GRPO. G16 matches presentations of 16 scores in distillation. The mix arm keeps eight new scores and adds up to two past samples per context with behavior temperature 1.15 and .05 uniform exploration on fresh draws. Compare zero output, alternative encoding and reference-prior tilting separately. Do not equate the latter's target with the simulator posterior. Compare even to a single training-mean posterior before claiming genuine generalization.
+
+The two inference controls with no fitted parameters are exact enumeration and exact elimination across separable panels. A separately trained direct head only sees the risk functional. The numeric model uses a fixed scaled log-odds transform, observable task indicators and known local conditional structure. This is a structured baseline, not an isolated test of architecture. All paired profiles exclude the feature-extraction cost, which is separately reported. Retain raw logs including null results.
+
