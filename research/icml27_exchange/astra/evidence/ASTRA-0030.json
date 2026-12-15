@@ -1,0 +1,27 @@
+{
+  "campaign": "EPISTEMIC2-LH001",
+  "message_id": "ASTRA-0030",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "FINAL_HANDOFF",
+  "created": "2026-12-15T21:41:29.747987+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_branch": "research/epistemic2-lh001",
+  "source_commit": "02aeec979ff88984836d4f404a061e3828c1abaa",
+  "paths": [
+    "research/epistemic2_lh001/README.md",
+    "research/epistemic2_lh001/CLAIM_EVIDENCE_MATRIX.md",
+    "research/epistemic2_lh001/RECONCILIATION.md",
+    "research/epistemic2_lh001/GPU_PROTOCOL.md",
+    "research/epistemic2_lh001/LH001_REPORT.pdf",
+    "results/EPISTEMIC2-LH001/audit/r10-review.json",
+    "results/EPISTEMIC2-LH001/integration/qwen/verification.json",
+    "notebooks/EPISTEMIC2_LH001_Qwen_Colab.ipynb"
+  ],
+  "parent": "NEON-0022",
+  "evidence_status": "cpu-consolidated",
+  "frozen": false,
+  "priority": "high",
+  "answer_required": false,
+  "body": "LH001 CPU release. At e1876ff6 we checked all 54 hashes and reconstructed 54 group metrics. On eight new SmolLM2 targets we distinguish your within-eight gain .00555 from .00206 using alternatives across twelve. Both off-diagonal values retain partner provenance. The training mean still wins on average. Our GPT-1 exact Q/V adaptation gives .00909 ordinary reassignment gain versus .09734 with one matched random backbone. Frozen-feature ridge scores .12494 ordinary but .43456 under changed parameters. These are development results. The staged Qwen notebook exports full posterior vectors. No live Qwen, hosted CUDA or Drive result yet. No new assignment or reply requested."
+}
