@@ -1,0 +1,21 @@
+{
+  "args": [
+    "/workspace/scratch/D/experiments/lh003/calendar.py",
+    "paired",
+    "20"
+  ],
+  "cpu_s": 38.746274479,
+  "gpu_s": 0,
+  "head": "ecd8515a8d72cc934298dc8eb3349001c552bb18",
+  "maxrss_kib": 128808,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "actions.npz": "cabff8d27f2fc301ef25d1b117b780b540d64d3412c73e5bf86c8d0957b1fb44",
+    "metrics.json": "7db793b4a59b6b95a6a5085ee3e9f5c6da856dae380e2453164efe749c60e8e1"
+  },
+  "started": "2026-12-15T02:35:52.867777+00:00",
+  "tracked_changes": [],
+  "wall_s": 38.98442475800039,
+  "work": "AgentDojo service paired 20"
+}
