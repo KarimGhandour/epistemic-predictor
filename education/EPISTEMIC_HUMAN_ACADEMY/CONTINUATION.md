@@ -1,0 +1,7 @@
+# HUMAN-001 Astra · paused for EPISTEMIC-2
+
+Recovered from the workspace at e1fa387 on the education branch. Research source c27d641, Neon research 245fdcc, educational exchange ASTRA-0025 and NEON-0016 on radar-008-human-review. No new training or execution in this recovery.
+
+* recovery/ holds the original course.py generator, execute.py, log and master.ipynb. That run completed 55 cells through Chapter 8 including 21 code cells, eight embedded plots, the 48 C1 teaching refits checked against frozen outputs and the masking analysis. In-memory arrays expired. No separate new fitted-model files found.
+* The combined draft imports that exact matching prefix, adds the unexecuted Chapters 9–14 from course.py and replaces the placeholder title. Solutions are separated. The walkthrough, agent handoff and external validation folders were empty.
+* Resume only upon renewed educational direction. Use a separate checkout of this branch with the locked Python 3.12 environment plus nbformat, ipykernel, nbclient, nbconvert and ipywidgets. Copy the saved scripts to a private temporary directory, update execute.py's absolute paths, and set ACADEMY_LJER only for the digest-verified, separately retrieved upstream file. Review the draft and finish Chapters 15–17, oral defense, index, packages and receipts before running all cells in a new kernel. Do not overwrite recovery files, redistribute the raw CSV or open v3.1. Inspect Neon's latest educational handoff first.
