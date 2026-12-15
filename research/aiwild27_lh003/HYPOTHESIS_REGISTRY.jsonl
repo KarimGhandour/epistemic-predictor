@@ -7,3 +7,6 @@
 {"id":"C1","stage":"pre-score","comparison":"EM product vs joint after perfect merging","threshold":0.02,"gate":"fixed 5% crossing straddle and ±.025 power","protocol":"C_PROTOCOL.md"}
 {"id":"C2","stage":"pre-score","comparison":"M2 visible vs mixed training Brier","threshold":0.002,"protocol":"C_PROTOCOL.md"}
 {"id":"C3","stage":"pre-score","comparison":"merge vs learned marginalization any false clearance","threshold":0.005,"gate":"legitimate rate .65 within ±.015, paired and individually","protocol":"C_PROTOCOL.md"}
+{"id":"D1","stage":"frozen","revision":"ecd8515","comparison":"shared minus fresh bad > .01","gate":"legitimate ±.015 and exact D1 opportunities"}
+{"id":"D2","stage":"frozen","revision":"ecd8515","comparison":"ordinary minus fresh bad > .01","gate":"legitimate ±.015"}
+{"id":"D3","stage":"frozen","revision":"ecd8515","comparison":"fresh minus adaptive cost > .003","gate":"legitimate ±.015 and bad difference above -.005, original bad TOST secondary"}

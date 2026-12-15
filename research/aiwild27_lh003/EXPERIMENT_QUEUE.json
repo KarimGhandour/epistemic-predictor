@@ -1,10 +1,1 @@
-{
-  "P0": "replayed",
-  "P1": "locked blocked, dev verified",
-  "E4-X": "analytical controls archived",
-  "E4-C": "locked, 48 pending",
-  "E4-D": "qualifying AgentDojo",
-  "E6": "recover existing bridge",
-  "PI": "conditional",
-  "structure": "defer pending evidence"
-}
+{"P0":"replayed","P1":"blocked, default-off payload reverified","E4-X":"archived, auxiliary tape extension in review","E4-C":"restoring, see verified_ids","E4-D":"locked ecd8515","E6":"render checks only","PI":"after C and D","structure":"conditional"}
