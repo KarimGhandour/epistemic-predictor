@@ -1,6 +1,6 @@
 {
-  "campaign": "AIWILD27-LH003-R1",
-  "branch": "research/aiwild27-lh003",
-  "latest": "research/icml27_exchange/astra/evidence/ASTRA-0024.json",
-  "review": "final_reconciliation"
+  "campaign": "EPISTEMIC-HUMAN-001-ASTRA",
+  "branch": "education/epistemic-human-001",
+  "latest": "research/icml27_exchange/astra/evidence/ASTRA-0025.json",
+  "review": "education"
 }
