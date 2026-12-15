@@ -12,11 +12,15 @@ from epistemic.oversight.gates import (
     PRIOR,
     QUERY_COST,
     READ_COST,
+    Gate,
     Readings,
+    calibrated,
     paid,
     transferred,
 )
 from epistemic.oversight.learning import SPACE, N, averaged
+from epistemic.oversight.stopping import adaptive, solve
+from epistemic.oversight.words import text_scores
 
 from .evidence import ROOT, dump, receipt
 from .service import Planner, load
@@ -246,10 +250,15 @@ def summary(rows):
 
 def run(seed, days, pair):
     api = load()
-    policies = paid()
+    policies = paid() + [
+        Gate("adaptive_" + m, adaptive(solve(mode=m)[0])) for m in ("net", "matched", "uncapped")
+    ]
     conditions = {k: policies for k in ("critical", "independent", "identical", "partial")}
     with np.load(pair / "prefix.npz") as s, np.load(pair / "data.npz") as c:
         trained = transferred(s, c)
+        trained.append(
+            Gate("TFIDF", calibrated(text_scores(c["train"], c["y"]), c["select"], c["select_y"]))
+        )
     conditions.update(
         {
             k: trained
@@ -276,11 +285,13 @@ def run(seed, days, pair):
 def main():
     phase = sys.argv[1]
     i = int(sys.argv[2])
-    if phase != "pilot" or i not in range(4):
-        raise ValueError("development only")
-    days = 48
-    seed = 39001000 + i
-    paired = ROOT / "c" / phase / f"{i:02d}"
+    if phase not in ("integration", "paired") or i not in range(
+        4 if phase == "integration" else 48
+    ):
+        raise ValueError("phase or id")
+    days = 48 if phase == "integration" else 192
+    seed = (39001000 if phase == "integration" else 39002000) + i
+    paired = ROOT / "c" / ("pilot" if phase == "integration" else "paired") / f"{i:02d}"
     with receipt(ROOT / "calendar" / phase / f"{i:02d}", f"AgentDojo service {phase} {i}") as out:
         raw, result = run(seed, days, paired)
         dump(out / "metrics.json", dict(rows=result, fields=FIELDS, seed=seed, n=days))
