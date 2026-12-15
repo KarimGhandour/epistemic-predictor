@@ -1,0 +1,19 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/coupling.py"
+  ],
+  "cpu_s": 4.705518388,
+  "gpu_s": 0,
+  "head": "6d3755dd2a4568e1625c3d936f0840703a5ce8f8",
+  "maxrss_kib": 96992,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "controls.json": "c8b4336c351bd8460cb7054d80798cd6217b2c99d5f1fbc223279fc7f4f77da4",
+    "values.json": "941c95370cb10b4fbb3f5948807b39333a6077b406bccdf80045207a51158f6c"
+  },
+  "started": "2026-12-15T02:14:41.388832+00:00",
+  "tracked_changes": [],
+  "wall_s": 6.718854104999991,
+  "work": "finite arbitrary-coupling numerical enclosures"
+}

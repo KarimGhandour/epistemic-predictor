@@ -42,3 +42,10 @@ For D use the allowlist above. Set LH003_RESULTS to an absolute fresh output dir
     python -m experiments.lh003.summarize_d
 
 To reconstruct integration only, make c/pilot available and substitute integration with IDs 0..3. The old pilot code itself predates this integration. Summaries recheck all action arrays and per-batch receipts.
+
+For C sensitivity use 2614c4e with verified C pairs and analysis in LH003_RESULTS. Per-pair workers require only their own completed C draw. Keep all outputs separate.
+
+    seq 0 47 | xargs -n1 -P4 python -m experiments.lh003.sensitivity
+    python -m experiments.lh003.sensitivity summary
+
+For arbitrary dependence use python -m experiments.lh003.coupling with an empty coupled directory. No random training or hidden campaign data required.

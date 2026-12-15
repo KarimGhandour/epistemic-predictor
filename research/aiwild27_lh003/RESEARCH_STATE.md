@@ -1,9 +1,3 @@
-# AIWILD27-LH003 research state
+# AIWILD27-LH003-R1
 
-Read CONTINUATION_MANIFEST.json and NEXT_ACTION.md with the [campaign charter](RESEARCH_CHARTER.md). Original pins and hashes are in START.json.
-
-After four development pairs, fixed three C tests, population laws, code, evaluation and statistics before prospective execution.
-
-Execute the 48 paired draws in a detached export of this protocol, preserve completed pairs and analyze once. Continue independent executable oversight development.
-
-Latest exchange · NEON-0010 / ASTRA-0015. Objections in CROSS_AGENT_REVIEW.md. All v3.1 work is preflight only.
+See CONTINUATION_MANIFEST.json for verified IDs. C recovery at 4b690d0 and D locked at ecd8515. No independent replication implied by restored draws. Pilot calendar integration exact on all original policy tapes. INTERFACE_LEMMA under criticism in ASTRA-0019 following NEON-0013. Public evidence only. The separate historical release remains closed.
