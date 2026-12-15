@@ -1,0 +1,18 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/investigate.py"
+  ],
+  "cpu_s": 0.39086621999999993,
+  "gpu_s": 0,
+  "head": "32f01fb1a7b8ad8fb94e9d15e824bea0e4c69e47",
+  "maxrss_kib": 73964,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "decision.json": "bef81a95960bea6d64f25dedef96024076c9bfd25f7dadff030ad72b917e8e34"
+  },
+  "started": "2026-12-15T02:43:00.251096+00:00",
+  "tracked_changes": [],
+  "wall_s": 0.3935534860002008,
+  "work": "Exact two-query toy, exploratory"
+}
