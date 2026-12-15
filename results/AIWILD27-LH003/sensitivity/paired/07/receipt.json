@@ -1,0 +1,20 @@
+{
+  "args": [
+    "/workspace/scratch/S/experiments/lh003/sensitivity.py",
+    "7"
+  ],
+  "cpu_s": 37.306302163999995,
+  "gpu_s": 0,
+  "head": "2614c4ec13259cc4e4519b523ee4a442a56858e5",
+  "maxrss_kib": 411992,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "checks.json": "40ca74f135cea16f6f226a0a60f53eec58d7e92dafd4d4c0c478e5c16f57bc97",
+    "scores.npz": "4aeb627da368a357a0809ea6f501461d4a4d0f5655bbcf39bc1913ac3ff90a3c"
+  },
+  "started": "2026-12-15T02:24:34.881542+00:00",
+  "tracked_changes": [],
+  "wall_s": 60.75953615399976,
+  "work": "C same-draw sensitivity 7"
+}

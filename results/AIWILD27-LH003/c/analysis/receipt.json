@@ -1,0 +1,20 @@
+{
+  "args": [
+    "/workspace/scratch/C/experiments/lh003/summarize_c.py"
+  ],
+  "cpu_s": 3.3052732609999995,
+  "gpu_s": 0,
+  "head": "4b690d036629b069982a898e6657e6d94ef43b63",
+  "maxrss_kib": 125068,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "aggregate.json": "9a76e15752d0ceadff121b52daa70691492d700109895e567fceefd48a2d11c9",
+    "anchor_summary.json": "f3daa490c408e61fc7b6af15a1d16a0db9b92ae1f624ecbc0dacc951f532cc02",
+    "tests.json": "c206880d7dc595b08bfc5b25c4bd0ed2f2c98a04ae1b8b527f0ab5a9af6cc089"
+  },
+  "started": "2026-12-15T02:27:17.359318+00:00",
+  "tracked_changes": [],
+  "wall_s": 3.3589070460002404,
+  "work": "E4 C paired tests"
+}
