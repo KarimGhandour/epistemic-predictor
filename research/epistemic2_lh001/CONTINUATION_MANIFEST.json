@@ -1,0 +1,49 @@
+{
+  "campaign": "EPISTEMIC2-LH001",
+  "branch": "research/epistemic2-lh001",
+  "status": "CPU consolidation complete. PI handoff. No GPU work authorized.",
+  "evidence": "development only",
+  "history": {
+    "attention": "5bc8af9b13ef63a289ca812401e251926b36a203",
+    "consolidation": "d740e44c38a9939207780e49c1b43a5cdbea145e",
+    "handoff_in": "ee865a6dbf17e337cbf28d76c83f7273e639e4b6",
+    "recovery": "a7e1555dc0460de6765509c7ded38b62f55b2af9",
+    "staged_trainer": "8ad544cf00954992b04f42c512858b06883bbcab",
+    "notebook": "9a2fc854551f42fa0b7139805116d3424fb39f48"
+  },
+  "peer_review": "e1876ff6ea04b6ae4bccf301d0034c880e6e8d26",
+  "receipt": "results/EPISTEMIC2-LH001/integration/qwen/verification.json",
+  "registry": "results/EPISTEMIC2-LH001/consolidated/registry.jsonl",
+  "runs": 1431,
+  "resources": "results/EPISTEMIC2-LH001/consolidated/measurement.json",
+  "checks": "VERIFY.md",
+  "inventory": "SHA256SUMS",
+  "claims": "CLAIM_EVIDENCE_MATRIX.md",
+  "report": "README.md",
+  "operator": "GPU_PROTOCOL.md",
+  "notebook": "notebooks/EPISTEMIC2_LH001_Qwen_Colab.ipynb",
+  "plans": "results/EPISTEMIC2-LH001/integration/qwen",
+  "gates": {
+    "A": "passed within scope",
+    "B": "partial",
+    "C": "failed to establish",
+    "D": "passed CPU",
+    "E": "partial",
+    "F": "partial",
+    "G": "not evaluated"
+  },
+  "pending": [
+    "Verify live Qwen license, revision, tokenization, scoring and gradients via CPU PREP on Colab",
+    "PI may approve Stage A only after PREP. B and C require separate approval and preceding gates.",
+    "Return D evidence.zip and digest including failures. PLUS requires separate review and freeze."
+  ],
+  "limitations": [
+    "No independent SmolLM2 model replay. Reassignment uses NEON-0022 reported off-diagonals.",
+    "Hosted Drive, live Qwen snapshot and CUDA runtime unverified.",
+    "No sealed evaluation. Keep confirmatory-v3.1 unopened. No additional CPU campaign."
+  ],
+  "deferred": [
+    "Encoder-conditioned posterior adaptation",
+    "Fixed-size treewidth ladder"
+  ]
+}
