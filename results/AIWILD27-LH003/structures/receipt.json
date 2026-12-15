@@ -1,0 +1,19 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/structures.py"
+  ],
+  "cpu_s": 0.49127522700000004,
+  "gpu_s": 0,
+  "head": "8ecb1ad03fb0ca06c5fcc840d40f8f557014da86",
+  "maxrss_kib": 60840,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "draws.json": "5909e7f0d7d3c565fc7fd5a4e1c2f8015cbcaa974174b99fd40d91ac51c1df82",
+    "summary.json": "36c0acb6d42f79ff786cab0d695d0398c195b0851782273467c2de4ef93f6ebc"
+  },
+  "started": "2026-12-15T02:43:51.642946+00:00",
+  "tracked_changes": [],
+  "wall_s": 0.5039380429998346,
+  "work": "Ordered graph approximations, exploratory"
+}

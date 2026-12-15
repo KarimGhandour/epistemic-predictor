@@ -51,3 +51,25 @@ def test_lexical_prefixes_are_public_only():
         for j, k in enumerate(ids[i]):
             assert docs[k][("report",)] == j + 1
             assert docs[k][("yes",)] == SPACE.bits[i, : j + 1].sum()
+
+
+def test_exact_policy_and_excluded_reference():
+    from experiments.lh003.investigate import solve
+
+    result = solve()
+    assert result["policy_count"] == 786
+    r = result["methods"]
+    assert r["optimal"]["prior_mean"] > r["world"]["prior_mean"]
+    assert min(r["robust"]["net"][:2]) == pytest.approx(0.386)
+    assert r["robust"]["net"][2] < 0
+    assert r["expanded"]["prior_mean"] == pytest.approx(0)
+
+
+def test_structural_orientation_unobserved_without_references():
+    from experiments.lh003.structures import evaluate, generate
+
+    law = generate()
+    mixture = law.mean(1)
+    np.testing.assert_allclose(mixture, law[:, ::-1].mean(1))
+    row = evaluate(np.eye(16)[0], law, law[0])
+    assert row["admitted"]["net"] > row["omitted"]["net"]
