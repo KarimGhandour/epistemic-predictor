@@ -15,7 +15,7 @@ from pathlib import Path
 
 import torch
 
-from . import hub
+from . import benchmarks, hub
 from .attention import AttentionDecoder, data_from, prepare
 from .decoding import CausalDecoder, Grammar, attach
 from .engine import Fit, Train
@@ -123,13 +123,29 @@ def make_plan(mode, stage=None, key=None, arms=None, freeze=None, dtype=None):
             sample = arm not in ("risk", "distill", "frozen")
             jobs.append(
                 dict(
+                    comparison="equal_updates",
                     fit=asdict(fit),
                     scores=count * (group if sample else 16),
                     rollouts=count * group if sample else 0,
                     updates=0 if arm == "frozen" else steps,
                 )
             )
+            if arm == "distill" and stage in ("integration", "development"):
+                # A second, shorter distillation fit also matches *score presentations*
+                # against G=8 training. Its cosine schedule ends at half as many updates.
+                f = asdict(fit)
+                f.update(steps=steps // 2, eval_every=max(1, steps // 8))
+                jobs.append(
+                    dict(
+                        comparison="equal_scores",
+                        fit=f,
+                        scores=count * 8,
+                        rollouts=0,
+                        updates=steps // 2,
+                    )
+                )
     return dict(
+        requested_arms=list(arms),
         campaign="EPISTEMIC2-LH001",
         mode=mode,
         stage=stage,
@@ -148,6 +164,9 @@ def make_plan(mode, stage=None, key=None, arms=None, freeze=None, dtype=None):
         n_train=n,
         n_dev=m,
         panels="development-only",
+        controls=["exact", "training_mean", "training_median_lp", "numeric_ridge", "frozen_ridge"],
+        pooled_control_training_scores=16 * n,
+        training_rendering="fixture" if key == "fixture" else "plain",
         maximum_prompt_tokens=128,
         support="4x2x2 + forced EOS",
         charge_scope="whole matrix",
@@ -250,6 +269,8 @@ def inputs(plan, cache, output, device, guard):
         if dtype == torch.bfloat16 and not torch.cuda.is_bf16_supported(including_emulation=False):
             raise Halt("bf16 unavailable. A different precision needs a reviewed plan")
         if not (cache / (key + ".json")).is_file():
+            if device.type == "cuda":
+                raise Halt("preflight and cache the pinned public files on CPU first")
             hub.fetch(key, cache)
         guard.check()
         base, tok, receipt = hub.load(key, cache, dtype)
@@ -276,17 +297,23 @@ def inputs(plan, cache, output, device, guard):
     return data, meta, create
 
 
-def execute(plan, out, cache, *, resume=False, consent=False, authorization=None):
+def execute(plan, out, cache, *, resume=False, consent=False, authorization=None, protocol=None):
     mode = plan["mode"]
     if mode == "B" and not consent:
         raise PermissionError("explicit bounded CPU model opt-in required")
     if plan["code_sha256"] != code_id():
         raise ValueError("source changed since planning")
+    if plan != make_plan(
+        mode, plan["stage"], plan["model"], plan["requested_arms"], plan["freeze"], plan["dtype"]
+    ):
+        raise ValueError("launch plan does not match the registered design")
     gpu = mode in ("C", "D")
     if gpu:
-        manager = Session(plan, authorization, out)
+        manager = Session(plan, authorization, out, protocol=protocol)
     else:
         manager = nullcontext(CpuLimit(900 if mode == "B" else 180))
+    if cache.resolve().is_relative_to(out.resolve()):
+        raise ValueError("keep the model cache outside the run directory")
     if (out / "plan.json").exists():
         if not resume:
             raise FileExistsError("explicit resume or new run root required")
@@ -294,6 +321,10 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
             raise ValueError("refuse drift on resume")
     elif resume:
         raise FileNotFoundError("no saved plan")
+    elif out.exists() and any(out.iterdir()):
+        raise FileExistsError("new experiments require an empty output directory")
+    if gpu and resume and not (out / "resource-ledger.json").is_file():
+        raise PermissionError("missing previous cumulative GPU ledger")
     t0 = time.monotonic()
     tick = time.process_time()
     torch.set_num_threads(1)
@@ -310,7 +341,23 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
         data, meta, make = inputs(plan, cache, out, device, guard)
         guard.check()
         start = time.monotonic()
+        lp = benchmarks.truth(data)
+        controls = out / "controls.json"
+        if controls.exists():
+            old = json.loads(controls.read_text())
+            if (old["plan"], old["data"]) != (identity(plan), benchmarks.data_id(data)):
+                raise ValueError("control identity mismatch")
+        else:
+            model = make(plan["jobs"][0]["fit"]["seed"])
+            benchmark = benchmarks.controls(model, data, guard, plan)
+            put(controls, benchmark)
+            del model
+            guard.check()
         initialized = {}
+        previous = out / "completed.json"
+        receipts = (
+            {r["path"]: r for r in json.loads(previous.read_text())} if previous.exists() else {}
+        )
         for index, job in enumerate(plan["jobs"]):
             guard.check()
             cfg = Fit(**job["fit"])
@@ -322,11 +369,24 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
                 raise RuntimeError("different start")
             active = resume and (path / "active.json").is_file()
             report = trainer.run(resume=active)
+            if (
+                path.name in receipts
+                and digest(path / "results.json") != receipts[path.name]["receipt"]
+            ):
+                raise ValueError("saved results changed")
             if report["counters"]["scores"] != job["scores"] or report["step"] != job["updates"]:
                 raise RuntimeError("training did not match plan")
             if not (path / "results.json").is_file():
                 put(path / "results.json", report)
+            if report["counters"]["fresh_choice_tokens"] != 3 * job["rollouts"]:
+                raise RuntimeError("rollouts did not match plan")
+            measured = benchmarks.evidence(report, data, lp)
+            put(path / "evidence.json", measured)
             row = dict(
+                comparison=job["comparison"],
+                evidence=digest(path / "evidence.json"),
+                controls=digest(controls),
+                alignment_gain=measured["dev"].get("gain_tv"),
                 id=trainer.id,
                 arm=cfg.arm,
                 seed=cfg.seed,
@@ -381,7 +441,15 @@ def export(out):
                         "verified-hub.json",
                     }
                     or p.match("attempt-*.json")
-                    or p.name in {"results.json", "usage.json", "active.json"}
+                    or p.name
+                    in {
+                        "results.json",
+                        "controls.json",
+                        "evidence.json",
+                        "usage.json",
+                        "active.json",
+                        "snapshot.json",
+                    }
                     or p.match("state-?.pt")
                     or p.match("stop-*.json")
                 )
@@ -397,6 +465,7 @@ def main():
     p.add_argument("--model")
     p.add_argument("--dtype")
     p.add_argument("--freeze")
+    p.add_argument("--protocol", type=Path)
     p.add_argument("--arms", nargs="+", choices=ARMS)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cache", type=Path, required=True)
@@ -424,7 +493,13 @@ def main():
         return
     try:
         execute(
-            plan, a.out, a.cache, resume=a.resume, consent=a.opt_in, authorization=a.authorization
+            plan,
+            a.out,
+            a.cache,
+            resume=a.resume,
+            consent=a.opt_in,
+            authorization=a.authorization,
+            protocol=a.protocol,
         )
     finally:
         if (a.out / "plan.json").exists():

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import torch
 
+from .features import digest
 from .panels import identity
 from .storage import Halt, put
 
@@ -18,7 +19,7 @@ RESERVE = 120
 MARGIN = 30
 
 
-def approval(path, plan, root):
+def approval(path, plan, root, protocol=None):
     if path is None or not path.is_file():
         raise PermissionError("external PI authorization required")
     a = json.loads(path.read_text())
@@ -48,6 +49,23 @@ def approval(path, plan, root):
             or source != a.get("approved_freeze")
         ):
             raise PermissionError("frozen scientific protocol required")
+        if not protocol or not protocol.is_file() or digest(protocol) != a.get("protocol_sha256"):
+            raise PermissionError("need the approved protocol file")
+        locked = json.loads(protocol.read_text())
+        if (
+            locked.get("matrix_sha256") != identity({**plan, "freeze": None})
+            or locked.get("status") != "frozen-development"
+        ):
+            raise PermissionError("protocol design mismatch")
+        for k in (
+            "primary_contrast",
+            "primary_metric",
+            "analysis",
+            "sampling_unit",
+            "stopping_rule",
+        ):
+            if not isinstance(locked.get(k), str) or not locked[k].strip():
+                raise PermissionError("protocol missing " + k)
     elif stage == "development":
         raise PermissionError("Mode D only")
     if type(a.get("seconds")) is not int or not 2 * MARGIN < a["seconds"] <= LIMITS[stage]:
@@ -110,10 +128,10 @@ class Session:
 
     approved = False
 
-    def __init__(self, plan, path, root):
+    def __init__(self, plan, path, root, protocol=None):
         self.plan = plan
         self.root = Path(root)
-        self.grant = approval(path, plan, self.root)
+        self.grant = approval(path, plan, self.root, protocol)
         self.expires = dt.datetime.fromisoformat(self.grant["expires_utc"]).timestamp()
         self.cap = self.grant["memory_MiB"]
         self.diag = {}

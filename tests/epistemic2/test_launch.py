@@ -68,7 +68,36 @@ def test_approval_gates(tmp_path, monkeypatch):
     with pytest.raises(PermissionError):
         approval(file, d, tmp_path)
     put(file, dict(**b, profile_reviewed=True, integration_reviewed=True, approved_freeze="f" * 40))
-    assert approval(file, d, tmp_path)["mode"] == "D"
+    with pytest.raises(PermissionError, match="protocol"):
+        approval(file, d, tmp_path)
+    proto = tmp_path / "protocol.json"
+    put(
+        proto,
+        dict(
+            matrix_sha256=identity({**d, "freeze": None}),
+            status="frozen-development",
+            primary_metric="TV",
+            sampling_unit="paired seed",
+            analysis="fixed paired",
+            primary_contrast="vs supervised",
+            stopping_rule="fixed",
+        ),
+    )
+    receipt = dict(
+        **b,
+        profile_reviewed=True,
+        integration_reviewed=True,
+        approved_freeze="f" * 40,
+        protocol_sha256=digest(proto),
+    )
+    put(file, receipt)
+    assert approval(file, d, tmp_path, proto)["mode"] == "D"
+    put(proto, {"status": "corrupted"})
+    with pytest.raises(PermissionError, match="protocol"):
+        approval(file, d, tmp_path, proto)
+    put(file, dict(receipt, protocol_sha256=digest(proto)))
+    with pytest.raises(PermissionError, match="design"):
+        approval(file, d, tmp_path, proto)
     with pytest.raises(ValueError):
         make_plan("D", arms=["hellinger"])
     with pytest.raises(ValueError):
