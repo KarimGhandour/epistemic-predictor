@@ -1,0 +1,20 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/cap_audit.py"
+  ],
+  "cpu_s": 0.5075192020000001,
+  "gpu_s": 0,
+  "head": "8fd31c4bb84ef45ddb10d32b41d636cc6067d1ca",
+  "maxrss_kib": 100976,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "population.json": "67bb03b17ff1052f44625298219d85621447bca0221cafb9bc9781f551bf8070"
+  },
+  "started": "2026-12-15T02:47:23.735881+00:00",
+  "tracked_changes": [
+    "M research/aiwild27_lh003/RESOURCE_LEDGER.json"
+  ],
+  "wall_s": 0.5040827900002114,
+  "work": "secondary population check after NEON-0015"
+}

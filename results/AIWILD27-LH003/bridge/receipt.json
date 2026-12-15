@@ -1,0 +1,21 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/bridge.py",
+    "/workspace/scratch/ratings.csv"
+  ],
+  "cpu_s": 0.30053637,
+  "gpu_s": 0,
+  "head": "df8f089357c60c094630dd546b9753d5f0577f0b",
+  "maxrss_kib": 102356,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "joint.json": "7088a265b4bee5a497740f3729b4b4b1e4851343e8d61c272adc1a005d4b4d0a"
+  },
+  "started": "2026-12-15T02:46:49.514495+00:00",
+  "tracked_changes": [
+    "M research/aiwild27_lh003/RESOURCE_LEDGER.json"
+  ],
+  "wall_s": 0.32005069500064565,
+  "work": "Retrospective LJER item aggregates"
+}
