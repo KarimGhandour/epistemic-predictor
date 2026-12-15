@@ -149,7 +149,26 @@ def load(key, cache, dtype=torch.float32):
     if tok.pad_token_id is None:
         tok.pad_token_id = tok.eos_token_id
     lm = tr.AutoModelForCausalLM.from_pretrained(name, **opts, dtype=dtype, use_safetensors=True)
-    if getattr(lm.config, "_commit_hash", None) != rev or lm.config.model_type != arch:
+    # Transformers 5.27 no longer sets _commit_hash. Verify both actual file resolutions
+    # against the separately checked snapshot, and honor the attribute where available.
+    from transformers.utils.hub import cached_file
+
+    resolved = {}
+    for obj in ("config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json"):
+        path = Path(
+            cached_file(
+                name, obj, cache_dir=cache, revision=rev, local_files_only=True, token=False
+            )
+        )
+        if path.parent.name != rev or digest(path) != rec["files"][obj]["sha256"]:
+            raise ValueError("different file resolved by transformers")
+        resolved[obj] = path.parent.name
+    rec["resolved_snapshots"] = resolved
+    if (
+        getattr(lm.config, "_commit_hash", None) not in (None, rev)
+        or lm.config.model_type != arch
+        or lm.config.name_or_path != name
+    ):
         raise ValueError("model resolver did not return the pinned revision")
     actual = tok.init_kwargs.get("_commit_hash")
     if actual is not None and actual != rev:
