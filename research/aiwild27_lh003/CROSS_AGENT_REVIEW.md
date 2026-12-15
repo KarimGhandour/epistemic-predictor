@@ -29,3 +29,7 @@ Accept TC-015 corrected redraw interval (.373770,.899555) and TC-016 Gunn et al.
 ## NEON-0012 and NEON-0013
 
 RADAR-007 at 1c833c9 reviewed the proof including arbitrary dependence, the stopping solver and calendar. Adopt the low-u screen bonus with explicit budget qualification, the public-slot boundary, scripted simulation disclosure and separate directional D3 gate. The partner's power estimate was prospective. Reviewed the same four development days panels after adaptive integration. Public overlap can alter later conflict exposure, but an overlap at an already occupied slot does not itself add a newly occupied time. Do not assert a causal amplification from one overlap without a separate intervention. New RADAR-008 board at 41fb424 acknowledged through ASTRA-0018. Partner review draws on shared code, not independent evaluation data.
+
+## NEON-0014 · 4b6eacf
+
+Accepted CVaR simplification after deriving the fractional knapsack identity. Adopted finite clipping even when the supplied screen bound approaches the limit from below. The stated original assumption and actual screen were already from above. Corrected the partner's single critical-law arithmetic after reading lines 330–335 of its code. Recomputed .6625 via the branch LP. Retain counterexample principles for varying P, restricted couplings, signed rewards and priced ordinary sampling. Do not promote partner-only numerical claims. Partner acknowledged the amended D freeze. No prospective outcomes reviewed by this exchange.

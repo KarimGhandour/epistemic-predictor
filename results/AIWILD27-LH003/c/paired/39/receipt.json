@@ -1,0 +1,24 @@
+{
+  "args": [
+    "/workspace/scratch/C/experiments/lh003/comparators.py",
+    "paired",
+    "39"
+  ],
+  "cpu_s": 58.413128402,
+  "gpu_s": 0,
+  "head": "4b690d036629b069982a898e6657e6d94ef43b63",
+  "maxrss_kib": 415404,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "anchors.json": "c7bec6e83359a66b6940bb5aea988ef65b6cc18dbaba5ed6d03dd8eaf3d9dd2e",
+    "data.npz": "81d5d96d7eceb9235a83806e7d1c2c78d090b30c20960a67098a0a5c9acbfc12",
+    "fit.json": "bd51330f95ad3fa733de8e49ac5662bcbd9c669cfcde1fec566ca757825ef263",
+    "metrics.json": "cf3fb842b6bab4c3ec2d2ae53f50da6b4fef32f478bb7c1df1ce08c97283c697",
+    "prefix.npz": "4f22a37d060bb282aef0d07cae74110f7da96e240e1ef6a0bfef79383fa77ab6"
+  },
+  "started": "2026-12-15T02:20:36.541224+00:00",
+  "tracked_changes": [],
+  "wall_s": 85.35787129799974,
+  "work": "E4-C paired pair 39"
+}
