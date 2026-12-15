@@ -1,0 +1,18 @@
+{
+  "args": [
+    "/workspace/epistemic-predictor/experiments/lh003/recheck.py"
+  ],
+  "cpu_s": 0.673657034,
+  "gpu_s": 0,
+  "head": "ac43d222674c22ebec52f7f1615bb0a322da4bd1",
+  "maxrss_kib": 101508,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "audit.json": "eae7e829a4e70c6c8cac648c2b448f76618f437f604eeaac96de5c051d4d1b75"
+  },
+  "started": "2026-12-15T02:41:12.716882+00:00",
+  "tracked_changes": [],
+  "wall_s": 0.6694077829997696,
+  "work": "Second action reconstruction without service"
+}

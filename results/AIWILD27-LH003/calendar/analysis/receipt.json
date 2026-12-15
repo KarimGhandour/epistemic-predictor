@@ -1,0 +1,19 @@
+{
+  "args": [
+    "/workspace/scratch/D/experiments/lh003/summarize_d.py"
+  ],
+  "cpu_s": 11.576357751,
+  "gpu_s": 0,
+  "head": "ecd8515a8d72cc934298dc8eb3349001c552bb18",
+  "maxrss_kib": 901604,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "aggregate.json": "91a8953db9c297017cc7e71d54b2bb40a3637ae4562ea5e85f30060818e7ab81",
+    "tests.json": "d33c0e4281c6b152763ffd6aa975d06fd9d6502c2e3bcfdf7809f063849e2431"
+  },
+  "started": "2026-12-15T02:40:53.910900+00:00",
+  "tracked_changes": [],
+  "wall_s": 11.642740469000273,
+  "work": "D matched tests"
+}
