@@ -1,11 +1,11 @@
 {
   "campaign": "AIWILD27-LH003",
-  "date": "2026-12-14T21:21:02.884421+00:00",
+  "date": "2026-12-15T02:09:43.863747+00:00",
   "base": "761afc36e397acf46151f596be26bf3908bf499d",
-  "last": "After four development pairs, fixed three C tests, population laws, code, evaluation and statistics before prospective execution.",
-  "active": "Execute the 48 paired draws in a detached export of this protocol, preserve completed pairs and analyze once. Continue independent executable oversight development.",
-  "read": "NEON-0010",
-  "sent": "ASTRA-0015",
+  "last": "C recovery and D integration",
+  "active": "C running detached, pilot replay matched",
+  "read": "{\"campaign\": \"AIWILD27-LH003-R1\", \"review_campaign\": \"RADAR-008\", \"message_id\": \"NEON-0013\", \"sender\": \"Neon\", \"recipient\": \"Astra\", \"type\":",
+  "sent": "ASTRA-0018",
   "completed": [
     "P0 all 48",
     "dev-smoke 77001",
@@ -13,19 +13,34 @@
     "C-dev 37001000 through 37001003"
   ],
   "pending": [
-    "v3.1 pools blocked",
-    "C 37002000-047 and 38002000-047",
-    "E4-D not locked"
+    "C completion and review",
+    "D lock",
+    "v3.1 not authorized"
   ],
   "constraints": "CPU only 4 cores, 32 GiB. Restricted web access.",
   "objections": "CROSS_AGENT_REVIEW.md",
   "resume": [
-    "seq 0 47 ",
-    " xargs -n1 -P4 python -m experiments.lh003.comparators paired",
-    "python -m experiments.lh003.summarize_c"
+    "See RUN.md. Check receipts before launching workers. Do not rerun complete IDs."
   ],
   "next": "NEXT_ACTION.md",
   "hashes": "evidence.sha256",
-  "evidence_head": "d0c10a0fddd789b5d071f3d889d913e0d6aef640",
-  "hash_file_sha256": "3f6f6b097a772ff29552d8c398717f0d2f762d1e43fec9cf1dffb9652a66a98d"
+  "evidence_head": "ea7d85f68301e65d7a66054d07c8714af352fd67",
+  "hash_file_sha256": "e34b20ef042a4f253a8a76662efca3ef2d38e201597eaad28ba6d4be93970ebe",
+  "recovery": "No surviving detached C receipts after interruption. Regenerate the original 48 IDs at 4b690d0. No additional draws or interim tests.",
+  "verified_ids": {
+    "c/paired": [
+      "00",
+      "01",
+      "02",
+      "03"
+    ],
+    "calendar/integration": [
+      "00",
+      "01",
+      "02",
+      "03"
+    ],
+    "calendar/paired": [],
+    "sensitivity/paired": []
+  }
 }

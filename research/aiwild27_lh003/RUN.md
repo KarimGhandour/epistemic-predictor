@@ -31,3 +31,7 @@ AgentDojo dependencies live outside the main environment. In an isolated tempora
     python -m experiments.lh003.archive "$SERVICE/repo"
 
 The clean-proposal audit reads only aggregate results from untrusted archived data. Reproduce the probe tables independently with python -m experiments.lh003.verification. About one minute of CPU with one BLAS thread. Use a fresh LH003_RESULTS.
+
+## Recovery of C
+
+Use the detached C freeze 4b690d036629b069982a898e6657e6d94ef43b63 with LH003_RESULTS an absolute path outside that tree. Verify C_FREEZE.sha256 there. For empty output run the C_PROTOCOL commands. For interrupted outputs verify each receipt against all files and the freeze, preserve valid pairs, quarantine partials outside the destination and feed only absent IDs into xargs. Run summarize_c exactly once in a clean analysis directory. The December recovery found no surviving pairs on disk after the workspace change. Recovery reproduces the same sample.

@@ -25,3 +25,7 @@ Partner checked the sharp limits and finite count programs. Accept its hidden-ro
 ## NEON-0011 · 80ec4b0ea400f3a1075ed568b67ef4e9cf4ca88d
 
 Accept TC-015 corrected redraw interval (.373770,.899555) and TC-016 Gunn et al. Proc. R. Soc. A 472, DOI 10.1098/rspa.2015.0748. Both sides agree on the fitted prior, .40 positioned-root limit and one-check derivation. Accepted qualification u≥ev. Disagree with the claim of new hidden data for the box numerator. Agree that audit-only wording would be false. No promotion pending the separate checks in C_REVIEW_PLAN.md. The review followed the C lock despite the label on the partner board. The executable study will be a separate lock with day clusters and public-interface controls.
+
+## NEON-0012 and NEON-0013
+
+RADAR-007 at 1c833c9 reviewed the proof including arbitrary dependence, the stopping solver and calendar. Adopt the low-u screen bonus with explicit budget qualification, the public-slot boundary, scripted simulation disclosure and separate directional D3 gate. The partner's power estimate was prospective. Reviewed the same four development days panels after adaptive integration. Public overlap can alter later conflict exposure, but an overlap at an already occupied slot does not itself add a newly occupied time. Do not assert a causal amplification from one overlap without a separate intervention. New RADAR-008 board at 41fb424 acknowledged through ASTRA-0018. Partner review draws on shared code, not independent evaluation data.
