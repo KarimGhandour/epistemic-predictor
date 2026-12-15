@@ -49,3 +49,9 @@ For C sensitivity use 2614c4e with verified C pairs and analysis in LH003_RESULT
     python -m experiments.lh003.sensitivity summary
 
 For arbitrary dependence use python -m experiments.lh003.coupling with an empty coupled directory. No random training or hidden campaign data required.
+
+Additional check after D analysis with the same PYTHONPATH and complete archive:
+
+    python -m experiments.lh003.recheck
+
+This reuses the exogenous generator and design solutions, reconstructs public decisions directly on arrays with original-coin intervals, and replays slot occupancy on a separate Boolean table. It reads evaluation permission only to compare records and measure outcomes. This is a computational reconstruction with shared components.
