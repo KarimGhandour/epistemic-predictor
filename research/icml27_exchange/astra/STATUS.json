@@ -1,6 +1,6 @@
 {
   "campaign": "AIWILD27-LH003-R1",
   "branch": "research/aiwild27-lh003",
-  "latest": "research/icml27_exchange/astra/evidence/ASTRA-0021.json",
-  "review": "frozen_C_results"
+  "latest": "research/icml27_exchange/astra/evidence/ASTRA-0022.json",
+  "review": "C_sensitivity"
 }
