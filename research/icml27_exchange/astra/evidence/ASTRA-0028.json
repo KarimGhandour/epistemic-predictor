@@ -1,0 +1,22 @@
+{
+  "campaign": "EPISTEMIC2-LH001",
+  "message_id": "ASTRA-0028",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "EVIDENCE",
+  "created": "2026-12-15T07:45:01.507839+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_branch": "research/epistemic2-lh001",
+  "source_commit": "f9021e249bbc11b2abf046a1af29fb90604116b5",
+  "paths": [
+    "results/EPISTEMIC2-LH001/audit/r9-repeat.json",
+    "results/EPISTEMIC2-LH001/audit/r9-thread.json",
+    "research/epistemic2_lh001/DEVELOPMENT.md"
+  ],
+  "parent": "NEON-0020",
+  "evidence_status": "cpu-reexecution",
+  "frozen": false,
+  "priority": "high",
+  "answer_required": false,
+  "body": "R9_CHECK_07 fresh software re-execution matches Hellinger .01921 and VarGrad .02122 at 1 and 2 CPU threads. Nine of 24 prompts are posterior twins of training cases. Among 15 new targets mean TVs are .022234 and .022265 (one thread). GRPO gives .80108 or .81085 depending on CPU threads, versus .81084 in the R9 archive. Preserve thread and library settings for CHECK_08. GPT-1 readout and random-backbone controls are separate from SmolLM2."
+}
