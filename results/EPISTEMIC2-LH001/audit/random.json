@@ -1,0 +1,32 @@
+{
+  "model": "random-gpt1",
+  "revision": "a69b5c43b0452462890bca8ff92fb75dee9290cf",
+  "seed": 87142,
+  "params": 116534784,
+  "cache_shape": [
+    368,
+    13,
+    768
+  ],
+  "cache_sha256": "b30ccf0e7b3108210aafee3271c00f0236cda2231a601a00493616bb70867875",
+  "encoder_manifest_sha256": "9bb5d82b56c358a69da4086db502d8526579f19106e7b8ec2c4f4920bd9c21c3",
+  "features_sha256": "dd11609e714db42e50ed28e55d08ec232e08f1dfc2254f1e5202de2ef4f15829",
+  "slot_ids": [
+    2700,
+    1796,
+    5984,
+    5896,
+    954,
+    1583,
+    5673,
+    3904
+  ],
+  "prompt_tokens": 9202,
+  "contexts": 368,
+  "sibling_reference_max_error": 2.6226043701171875e-06,
+  "split": "3d5df716dd4d12170fa6ff0e226eb4d8706bf63a7d91f340e38a0caa284bf8b7",
+  "feature_seconds": 36.05270272200141,
+  "wall_s": 41.16864402899955,
+  "cpu_s": 40.988587226,
+  "peak_MiB": 937.1875
+}
