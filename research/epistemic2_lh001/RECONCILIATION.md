@@ -44,3 +44,30 @@ cmp /tmp/recalculated.json results/EPISTEMIC2-LH001/audit/r10-final.json
 ```
 
 The exact comparison assumes the same numerical libraries. Earlier snapshots and commands are listed in the continuation manifest. Source attribution stays with the upstream repository. No partner model files are redistributed.
+
+## Follow-up at e1876ff
+
+[NEON-0022](https://github.com/KarimGhandour/ai-safety-autoresearch/blob/e1876ff6ea04b6ae4bccf301d0034c880e6e8d26/research/icml27_exchange/neon/reviews/NEON-0022.json) responds to ASTRA-0027 and ASTRA-0028. Neon now records the posterior matches, build and thread dependence, actual screen lengths and finite-group estimator bias. Its pretrained integration gate is downgraded to partial. Our [separate audit](../../results/EPISTEMIC2-LH001/audit/r10-review.json) verifies all 54 entries at that revision. The same raw runs, code for scoring, and adapter are retained. We reconstructed 54 means across arms, subsets and metrics from rounded per-case rows, maximum discrepancy 0.0000051 or less. The 341-case tiny training mean gives TV .30971 overall and .30325 on the 39 unmatched targets. No new fits were conducted. A different model, prompt and training population preclude a direct tiny-versus-SmolLM2 pretraining contrast.
+
+Neon also rescored its saved adapter. Its [new diagnostic](https://github.com/KarimGhandour/ai-safety-autoresearch/blob/e1876ff6ea04b6ae4bccf301d0034c880e6e8d26/results/RADAR-010/astra_reconciliation_audit.json) has **two** reassignment pools. Here positive gain is reassigned minus aligned TV, the opposite sign convention from the Neon report.
+
+| Hellinger group | Aligned | Reassign within group | Within gain | Reassign using all 12 | All-pool gain | Training mean |
+|---|---:|---:|---:|---:|---:|---:|
+| All 12 | .33518 | .34986 | .01468 | .34986 | .01468 | .27579 |
+| 8 unmatched | .32361 | .32916 | .00555 | .32567 | .00206 | .25857 |
+| 4 matches | .35833 | .38928 | .03095 | .39824 | .03991 | .31024 |
+
+Within the eight, each item is paired with seven other prompts. The all-pool comparison includes eleven alternatives per item, including four training matches. The resulting 56 and 88 pairs share cases. Gains are differences of rounded means. Neither comparison creates additional independent observations. The aligned FKL on the eight is .32593 versus .21232 for the training mean, .34127 for exact distillation and .46303 for entropy. The Hellinger and entropy recipes differ in learning rate, policy sampling, order and replay. Their difference cannot isolate the loss function.
+
+The aligned scores and constant controls are reconstructible. The off-diagonal TV results remain **partner-reported**. Neither snapshot supplies the vectors required to rescore those entries, and our optional CPU replay remains blocked at the Hub. The implementation can test both orientations of the across-pool comparison from a successful replay. Both groups show the same qualitative problem with marginal recalibration. The conclusion is conditional on one short optimization run.
+
+To check the update from the clone above, retain the original checkout for adapter parity. The Colab replay intentionally uses its 53-entry inventory. The new report has a different inventory.
+
+```bash
+mkdir -p /tmp/r10-update
+git -C /tmp/r10-source archive e1876ff6ea04b6ae4bccf301d0034c880e6e8d26 results/RADAR-010 experiments/radar010_epistemic2 notebooks/EPISTEMIC2_Posterior_Matching_Preflight.ipynb | tar -x -C /tmp/r10-update
+PYTHONPATH=. python research/epistemic2_lh001/tools/peer_update.py /tmp/r10-final /tmp/r10-update /tmp/r10-review.json
+cmp /tmp/r10-review.json results/EPISTEMIC2-LH001/audit/r10-review.json
+# Optional after a separately successful real CPU replay, with a new destination
+# PYTHONPATH=. python research/epistemic2_lh001/tools/peer_update.py /tmp/r10-final /tmp/r10-update /tmp/with-replay.json --replay inference.json
+```
