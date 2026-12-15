@@ -8,34 +8,1117 @@
   "receipts": {
     "c/pilot/00/receipt.json": {
       "cpu_s": 43.746669308,
-      "gpu_s": 0,
+      "wall_s": 44.42704180099827,
       "maxrss_kib": 398460,
-      "wall_s": 44.42704180099827
+      "gpu_s": 0
     },
     "c/pilot/01/receipt.json": {
       "cpu_s": 39.552896225,
-      "gpu_s": 0,
+      "wall_s": 40.14041405101307,
       "maxrss_kib": 399616,
-      "wall_s": 40.14041405101307
+      "gpu_s": 0
     },
     "c/pilot/02/receipt.json": {
       "cpu_s": 45.436117302,
-      "gpu_s": 0,
+      "wall_s": 46.129983803999494,
       "maxrss_kib": 399808,
-      "wall_s": 46.129983803999494
+      "gpu_s": 0
     },
     "c/pilot/03/receipt.json": {
       "cpu_s": 53.232527065,
-      "gpu_s": 0,
+      "wall_s": 53.977980446012225,
       "maxrss_kib": 399200,
-      "wall_s": 53.977980446012225
+      "gpu_s": 0
     },
     "exact/receipt.json": {
       "cpu_s": 1.758879077,
-      "gpu_s": 0,
+      "wall_s": 1.7571948919940041,
       "maxrss_kib": 117524,
-      "wall_s": 1.7571948919940041
+      "gpu_s": 0
+    },
+    "c/analysis/receipt.json": {
+      "cpu_s": 3.3052732609999995,
+      "wall_s": 3.3589070460002404,
+      "maxrss_kib": 125068,
+      "gpu_s": 0
+    },
+    "c/paired/00/receipt.json": {
+      "cpu_s": 79.965821797,
+      "wall_s": 98.11690173599982,
+      "maxrss_kib": 421896,
+      "gpu_s": 0
+    },
+    "c/paired/01/receipt.json": {
+      "cpu_s": 74.46415651,
+      "wall_s": 94.31578232299944,
+      "maxrss_kib": 425816,
+      "gpu_s": 0
+    },
+    "c/paired/02/receipt.json": {
+      "cpu_s": 86.934677909,
+      "wall_s": 101.54413416599982,
+      "maxrss_kib": 422504,
+      "gpu_s": 0
+    },
+    "c/paired/03/receipt.json": {
+      "cpu_s": 60.839590872,
+      "wall_s": 72.00907238799937,
+      "maxrss_kib": 425696,
+      "gpu_s": 0
+    },
+    "c/paired/04/receipt.json": {
+      "cpu_s": 79.156092426,
+      "wall_s": 83.33259228499992,
+      "maxrss_kib": 415780,
+      "gpu_s": 0
+    },
+    "c/paired/05/receipt.json": {
+      "cpu_s": 53.130670101,
+      "wall_s": 55.9547111210004,
+      "maxrss_kib": 415448,
+      "gpu_s": 0
+    },
+    "c/paired/06/receipt.json": {
+      "cpu_s": 71.64064381,
+      "wall_s": 75.0920152839999,
+      "maxrss_kib": 415836,
+      "gpu_s": 0
+    },
+    "c/paired/07/receipt.json": {
+      "cpu_s": 56.799234771,
+      "wall_s": 59.2961302599997,
+      "maxrss_kib": 415688,
+      "gpu_s": 0
+    },
+    "c/paired/08/receipt.json": {
+      "cpu_s": 70.534702246,
+      "wall_s": 76.38736121399961,
+      "maxrss_kib": 415068,
+      "gpu_s": 0
+    },
+    "c/paired/09/receipt.json": {
+      "cpu_s": 61.66657215200001,
+      "wall_s": 67.57804367100016,
+      "maxrss_kib": 415624,
+      "gpu_s": 0
+    },
+    "c/paired/10/receipt.json": {
+      "cpu_s": 47.562815716,
+      "wall_s": 49.69154992199947,
+      "maxrss_kib": 414944,
+      "gpu_s": 0
+    },
+    "c/paired/11/receipt.json": {
+      "cpu_s": 47.921615935,
+      "wall_s": 51.98659117999978,
+      "maxrss_kib": 414948,
+      "gpu_s": 0
+    },
+    "c/paired/12/receipt.json": {
+      "cpu_s": 49.899889619,
+      "wall_s": 55.910722398999496,
+      "maxrss_kib": 415244,
+      "gpu_s": 0
+    },
+    "c/paired/13/receipt.json": {
+      "cpu_s": 59.82404652099999,
+      "wall_s": 63.477850768999815,
+      "maxrss_kib": 415524,
+      "gpu_s": 0
+    },
+    "c/paired/14/receipt.json": {
+      "cpu_s": 67.77163319499999,
+      "wall_s": 71.15246981100063,
+      "maxrss_kib": 414932,
+      "gpu_s": 0
+    },
+    "c/paired/15/receipt.json": {
+      "cpu_s": 48.671669329,
+      "wall_s": 52.00364103700031,
+      "maxrss_kib": 415676,
+      "gpu_s": 0
+    },
+    "c/paired/16/receipt.json": {
+      "cpu_s": 58.441900373,
+      "wall_s": 59.997242706999714,
+      "maxrss_kib": 415888,
+      "gpu_s": 0
+    },
+    "c/paired/17/receipt.json": {
+      "cpu_s": 51.984989686,
+      "wall_s": 53.452548890999424,
+      "maxrss_kib": 415584,
+      "gpu_s": 0
+    },
+    "c/paired/18/receipt.json": {
+      "cpu_s": 64.22632974300001,
+      "wall_s": 65.82541739699991,
+      "maxrss_kib": 415732,
+      "gpu_s": 0
+    },
+    "c/paired/19/receipt.json": {
+      "cpu_s": 45.736588882999996,
+      "wall_s": 46.7848675260002,
+      "maxrss_kib": 415056,
+      "gpu_s": 0
+    },
+    "c/paired/20/receipt.json": {
+      "cpu_s": 53.752866072,
+      "wall_s": 56.157314459999725,
+      "maxrss_kib": 415188,
+      "gpu_s": 0
+    },
+    "c/paired/21/receipt.json": {
+      "cpu_s": 72.593827396,
+      "wall_s": 78.37947664900003,
+      "maxrss_kib": 415512,
+      "gpu_s": 0
+    },
+    "c/paired/22/receipt.json": {
+      "cpu_s": 55.570450604,
+      "wall_s": 60.46172359999946,
+      "maxrss_kib": 416388,
+      "gpu_s": 0
+    },
+    "c/paired/23/receipt.json": {
+      "cpu_s": 60.813216039000004,
+      "wall_s": 65.15792616599992,
+      "maxrss_kib": 414776,
+      "gpu_s": 0
+    },
+    "c/paired/24/receipt.json": {
+      "cpu_s": 62.36621627699999,
+      "wall_s": 66.08437588800007,
+      "maxrss_kib": 414980,
+      "gpu_s": 0
+    },
+    "c/paired/25/receipt.json": {
+      "cpu_s": 72.404945529,
+      "wall_s": 73.81496156100002,
+      "maxrss_kib": 415728,
+      "gpu_s": 0
+    },
+    "c/paired/26/receipt.json": {
+      "cpu_s": 56.521953108,
+      "wall_s": 57.65215647700006,
+      "maxrss_kib": 414416,
+      "gpu_s": 0
+    },
+    "c/paired/27/receipt.json": {
+      "cpu_s": 62.267657817,
+      "wall_s": 63.392205182,
+      "maxrss_kib": 415316,
+      "gpu_s": 0
+    },
+    "c/paired/28/receipt.json": {
+      "cpu_s": 81.09614664200001,
+      "wall_s": 89.74320437300048,
+      "maxrss_kib": 414980,
+      "gpu_s": 0
+    },
+    "c/paired/29/receipt.json": {
+      "cpu_s": 89.767814804,
+      "wall_s": 105.86157923700011,
+      "maxrss_kib": 414308,
+      "gpu_s": 0
+    },
+    "c/paired/30/receipt.json": {
+      "cpu_s": 75.568751348,
+      "wall_s": 89.14555826600008,
+      "maxrss_kib": 415544,
+      "gpu_s": 0
+    },
+    "c/paired/31/receipt.json": {
+      "cpu_s": 73.72108041,
+      "wall_s": 88.04158276399994,
+      "maxrss_kib": 415040,
+      "gpu_s": 0
+    },
+    "c/paired/32/receipt.json": {
+      "cpu_s": 99.34848413799999,
+      "wall_s": 125.71050007299982,
+      "maxrss_kib": 415752,
+      "gpu_s": 0
+    },
+    "c/paired/33/receipt.json": {
+      "cpu_s": 83.143848533,
+      "wall_s": 115.19752263700047,
+      "maxrss_kib": 414884,
+      "gpu_s": 0
+    },
+    "c/paired/34/receipt.json": {
+      "cpu_s": 68.903432197,
+      "wall_s": 94.37488649599982,
+      "maxrss_kib": 415028,
+      "gpu_s": 0
+    },
+    "c/paired/35/receipt.json": {
+      "cpu_s": 101.974677085,
+      "wall_s": 136.81598788800056,
+      "maxrss_kib": 414512,
+      "gpu_s": 0
+    },
+    "c/paired/36/receipt.json": {
+      "cpu_s": 53.943000717,
+      "wall_s": 68.87339054800032,
+      "maxrss_kib": 415032,
+      "gpu_s": 0
+    },
+    "c/paired/37/receipt.json": {
+      "cpu_s": 72.783865901,
+      "wall_s": 94.81351199600067,
+      "maxrss_kib": 415632,
+      "gpu_s": 0
+    },
+    "c/paired/38/receipt.json": {
+      "cpu_s": 96.742038408,
+      "wall_s": 150.03534784099975,
+      "maxrss_kib": 414692,
+      "gpu_s": 0
+    },
+    "c/paired/39/receipt.json": {
+      "cpu_s": 58.413128402,
+      "wall_s": 85.35787129799974,
+      "maxrss_kib": 415404,
+      "gpu_s": 0
+    },
+    "c/paired/40/receipt.json": {
+      "cpu_s": 74.36341303,
+      "wall_s": 101.4215060079996,
+      "maxrss_kib": 415556,
+      "gpu_s": 0
+    },
+    "c/paired/41/receipt.json": {
+      "cpu_s": 72.722192274,
+      "wall_s": 102.26394688100027,
+      "maxrss_kib": 415144,
+      "gpu_s": 0
+    },
+    "c/paired/42/receipt.json": {
+      "cpu_s": 53.545631772,
+      "wall_s": 78.38879484999961,
+      "maxrss_kib": 415504,
+      "gpu_s": 0
+    },
+    "c/paired/43/receipt.json": {
+      "cpu_s": 91.180130354,
+      "wall_s": 136.34401461499965,
+      "maxrss_kib": 415956,
+      "gpu_s": 0
+    },
+    "c/paired/44/receipt.json": {
+      "cpu_s": 95.30342758500001,
+      "wall_s": 134.34185866299958,
+      "maxrss_kib": 416304,
+      "gpu_s": 0
+    },
+    "c/paired/45/receipt.json": {
+      "cpu_s": 95.458287702,
+      "wall_s": 129.67599330600024,
+      "maxrss_kib": 415220,
+      "gpu_s": 0
+    },
+    "c/paired/46/receipt.json": {
+      "cpu_s": 92.82603546499999,
+      "wall_s": 151.00370489200031,
+      "maxrss_kib": 415436,
+      "gpu_s": 0
+    },
+    "c/paired/47/receipt.json": {
+      "cpu_s": 97.254538286,
+      "wall_s": 101.49863965499935,
+      "maxrss_kib": 416036,
+      "gpu_s": 0
+    },
+    "calendar/analysis/receipt.json": {
+      "cpu_s": 11.576357751,
+      "wall_s": 11.642740469000273,
+      "maxrss_kib": 901604,
+      "gpu_s": 0
+    },
+    "calendar/archive/receipt.json": {
+      "cpu_s": 0.9291963969999999,
+      "wall_s": 7.982591824998963,
+      "maxrss_kib": 47176,
+      "gpu_s": 0
+    },
+    "calendar/integration/00/receipt.json": {
+      "cpu_s": 13.668481662,
+      "wall_s": 32.66914029899999,
+      "maxrss_kib": 131148,
+      "gpu_s": 0
+    },
+    "calendar/integration/01/receipt.json": {
+      "cpu_s": 14.211304621,
+      "wall_s": 31.11251959799938,
+      "maxrss_kib": 130444,
+      "gpu_s": 0
+    },
+    "calendar/integration/02/receipt.json": {
+      "cpu_s": 11.368852327,
+      "wall_s": 18.32809143800023,
+      "maxrss_kib": 129088,
+      "gpu_s": 0
+    },
+    "calendar/integration/03/receipt.json": {
+      "cpu_s": 11.748914342,
+      "wall_s": 14.906498021000516,
+      "maxrss_kib": 129200,
+      "gpu_s": 0
+    },
+    "calendar/paired/00/receipt.json": {
+      "cpu_s": 32.677765261,
+      "wall_s": 33.461834210000234,
+      "maxrss_kib": 129656,
+      "gpu_s": 0
+    },
+    "calendar/paired/01/receipt.json": {
+      "cpu_s": 36.831917049,
+      "wall_s": 37.65345098200032,
+      "maxrss_kib": 129328,
+      "gpu_s": 0
+    },
+    "calendar/paired/02/receipt.json": {
+      "cpu_s": 35.883769471,
+      "wall_s": 36.74556270300036,
+      "maxrss_kib": 129896,
+      "gpu_s": 0
+    },
+    "calendar/paired/03/receipt.json": {
+      "cpu_s": 32.510397474,
+      "wall_s": 33.23765576799997,
+      "maxrss_kib": 128532,
+      "gpu_s": 0
+    },
+    "calendar/paired/04/receipt.json": {
+      "cpu_s": 31.209359630999998,
+      "wall_s": 31.49998353400042,
+      "maxrss_kib": 129492,
+      "gpu_s": 0
+    },
+    "calendar/paired/05/receipt.json": {
+      "cpu_s": 49.883843254999995,
+      "wall_s": 50.18209249699976,
+      "maxrss_kib": 129060,
+      "gpu_s": 0
+    },
+    "calendar/paired/06/receipt.json": {
+      "cpu_s": 31.284345589,
+      "wall_s": 31.66982597599963,
+      "maxrss_kib": 129616,
+      "gpu_s": 0
+    },
+    "calendar/paired/07/receipt.json": {
+      "cpu_s": 42.632661727,
+      "wall_s": 42.9384407790003,
+      "maxrss_kib": 128960,
+      "gpu_s": 0
+    },
+    "calendar/paired/08/receipt.json": {
+      "cpu_s": 29.260955207,
+      "wall_s": 31.145285189000788,
+      "maxrss_kib": 129572,
+      "gpu_s": 0
+    },
+    "calendar/paired/09/receipt.json": {
+      "cpu_s": 42.095464359000005,
+      "wall_s": 44.86842355799945,
+      "maxrss_kib": 129264,
+      "gpu_s": 0
+    },
+    "calendar/paired/10/receipt.json": {
+      "cpu_s": 35.117155247999996,
+      "wall_s": 37.78663752000011,
+      "maxrss_kib": 127756,
+      "gpu_s": 0
+    },
+    "calendar/paired/11/receipt.json": {
+      "cpu_s": 34.739518142,
+      "wall_s": 37.48281214999952,
+      "maxrss_kib": 129836,
+      "gpu_s": 0
+    },
+    "calendar/paired/12/receipt.json": {
+      "cpu_s": 39.192921934000005,
+      "wall_s": 40.296871268999894,
+      "maxrss_kib": 129416,
+      "gpu_s": 0
+    },
+    "calendar/paired/13/receipt.json": {
+      "cpu_s": 27.500203787,
+      "wall_s": 27.59437862699997,
+      "maxrss_kib": 129016,
+      "gpu_s": 0
+    },
+    "calendar/paired/14/receipt.json": {
+      "cpu_s": 36.900736727,
+      "wall_s": 37.2915008989994,
+      "maxrss_kib": 129708,
+      "gpu_s": 0
+    },
+    "calendar/paired/15/receipt.json": {
+      "cpu_s": 28.887324326,
+      "wall_s": 28.989943606000452,
+      "maxrss_kib": 129656,
+      "gpu_s": 0
+    },
+    "calendar/paired/16/receipt.json": {
+      "cpu_s": 25.684205420999998,
+      "wall_s": 26.250478873000247,
+      "maxrss_kib": 128800,
+      "gpu_s": 0
+    },
+    "calendar/paired/17/receipt.json": {
+      "cpu_s": 36.854986148,
+      "wall_s": 37.467046077000305,
+      "maxrss_kib": 129268,
+      "gpu_s": 0
+    },
+    "calendar/paired/18/receipt.json": {
+      "cpu_s": 36.999564004999996,
+      "wall_s": 37.554375617000005,
+      "maxrss_kib": 130028,
+      "gpu_s": 0
+    },
+    "calendar/paired/19/receipt.json": {
+      "cpu_s": 40.385322963,
+      "wall_s": 40.572215553000206,
+      "maxrss_kib": 129364,
+      "gpu_s": 0
+    },
+    "calendar/paired/20/receipt.json": {
+      "cpu_s": 38.746274479,
+      "wall_s": 38.98442475800039,
+      "maxrss_kib": 128808,
+      "gpu_s": 0
+    },
+    "calendar/paired/21/receipt.json": {
+      "cpu_s": 37.461921385,
+      "wall_s": 37.68020852799964,
+      "maxrss_kib": 129464,
+      "gpu_s": 0
+    },
+    "calendar/paired/22/receipt.json": {
+      "cpu_s": 26.847416285,
+      "wall_s": 27.039430124999853,
+      "maxrss_kib": 129404,
+      "gpu_s": 0
+    },
+    "calendar/paired/23/receipt.json": {
+      "cpu_s": 28.469914101999997,
+      "wall_s": 28.62954471699959,
+      "maxrss_kib": 129680,
+      "gpu_s": 0
+    },
+    "calendar/paired/24/receipt.json": {
+      "cpu_s": 36.388575945999996,
+      "wall_s": 36.614178259000255,
+      "maxrss_kib": 128624,
+      "gpu_s": 0
+    },
+    "calendar/paired/25/receipt.json": {
+      "cpu_s": 27.636109528,
+      "wall_s": 27.877047285000117,
+      "maxrss_kib": 129900,
+      "gpu_s": 0
+    },
+    "calendar/paired/26/receipt.json": {
+      "cpu_s": 51.240004466,
+      "wall_s": 52.813555713000824,
+      "maxrss_kib": 129260,
+      "gpu_s": 0
+    },
+    "calendar/paired/27/receipt.json": {
+      "cpu_s": 47.45065014,
+      "wall_s": 49.30339035700035,
+      "maxrss_kib": 129576,
+      "gpu_s": 0
+    },
+    "calendar/paired/28/receipt.json": {
+      "cpu_s": 37.299389028,
+      "wall_s": 38.66298686400023,
+      "maxrss_kib": 129216,
+      "gpu_s": 0
+    },
+    "calendar/paired/29/receipt.json": {
+      "cpu_s": 34.712593656,
+      "wall_s": 36.41304678300003,
+      "maxrss_kib": 128788,
+      "gpu_s": 0
+    },
+    "calendar/paired/30/receipt.json": {
+      "cpu_s": 68.876691906,
+      "wall_s": 69.32330890399953,
+      "maxrss_kib": 129484,
+      "gpu_s": 0
+    },
+    "calendar/paired/31/receipt.json": {
+      "cpu_s": 30.380733073000002,
+      "wall_s": 30.493240047000654,
+      "maxrss_kib": 129500,
+      "gpu_s": 0
+    },
+    "calendar/paired/32/receipt.json": {
+      "cpu_s": 34.082871399,
+      "wall_s": 34.26179709799999,
+      "maxrss_kib": 128832,
+      "gpu_s": 0
+    },
+    "calendar/paired/33/receipt.json": {
+      "cpu_s": 44.693413754000005,
+      "wall_s": 44.883525756999916,
+      "maxrss_kib": 129456,
+      "gpu_s": 0
+    },
+    "calendar/paired/34/receipt.json": {
+      "cpu_s": 38.447399665,
+      "wall_s": 38.818707850000465,
+      "maxrss_kib": 128644,
+      "gpu_s": 0
+    },
+    "calendar/paired/35/receipt.json": {
+      "cpu_s": 44.607322919,
+      "wall_s": 44.85403185799987,
+      "maxrss_kib": 129512,
+      "gpu_s": 0
+    },
+    "calendar/paired/36/receipt.json": {
+      "cpu_s": 40.062098903999996,
+      "wall_s": 40.268306811,
+      "maxrss_kib": 128704,
+      "gpu_s": 0
+    },
+    "calendar/paired/37/receipt.json": {
+      "cpu_s": 23.368229191,
+      "wall_s": 23.455667037999774,
+      "maxrss_kib": 128272,
+      "gpu_s": 0
+    },
+    "calendar/paired/38/receipt.json": {
+      "cpu_s": 23.085485655000003,
+      "wall_s": 23.205265710000276,
+      "maxrss_kib": 129128,
+      "gpu_s": 0
+    },
+    "calendar/paired/39/receipt.json": {
+      "cpu_s": 29.295514863999998,
+      "wall_s": 29.429870018000656,
+      "maxrss_kib": 129540,
+      "gpu_s": 0
+    },
+    "calendar/paired/40/receipt.json": {
+      "cpu_s": 36.983637611,
+      "wall_s": 37.16072120000081,
+      "maxrss_kib": 128272,
+      "gpu_s": 0
+    },
+    "calendar/paired/41/receipt.json": {
+      "cpu_s": 35.188896770999996,
+      "wall_s": 35.34590364700034,
+      "maxrss_kib": 129504,
+      "gpu_s": 0
+    },
+    "calendar/paired/42/receipt.json": {
+      "cpu_s": 21.606761759,
+      "wall_s": 21.66612916900067,
+      "maxrss_kib": 129636,
+      "gpu_s": 0
+    },
+    "calendar/paired/43/receipt.json": {
+      "cpu_s": 33.680431473000006,
+      "wall_s": 34.56280791900008,
+      "maxrss_kib": 129516,
+      "gpu_s": 0
+    },
+    "calendar/paired/44/receipt.json": {
+      "cpu_s": 33.01489555,
+      "wall_s": 34.682354724000106,
+      "maxrss_kib": 128904,
+      "gpu_s": 0
+    },
+    "calendar/paired/45/receipt.json": {
+      "cpu_s": 32.997758385,
+      "wall_s": 34.60483387000022,
+      "maxrss_kib": 130288,
+      "gpu_s": 0
+    },
+    "calendar/paired/46/receipt.json": {
+      "cpu_s": 34.729533694000004,
+      "wall_s": 36.377178988000196,
+      "maxrss_kib": 128940,
+      "gpu_s": 0
+    },
+    "calendar/paired/47/receipt.json": {
+      "cpu_s": 28.473041018,
+      "wall_s": 29.04784931099948,
+      "maxrss_kib": 127976,
+      "gpu_s": 0
+    },
+    "calendar/pilot/00/receipt.json": {
+      "cpu_s": 7.093429727,
+      "wall_s": 8.939223335997667,
+      "maxrss_kib": 108724,
+      "gpu_s": 0
+    },
+    "calendar/pilot/01/receipt.json": {
+      "cpu_s": 8.225949646999998,
+      "wall_s": 10.388235589009128,
+      "maxrss_kib": 109400,
+      "gpu_s": 0
+    },
+    "calendar/pilot/02/receipt.json": {
+      "cpu_s": 8.646752834,
+      "wall_s": 12.545798627994373,
+      "maxrss_kib": 109152,
+      "gpu_s": 0
+    },
+    "calendar/pilot/03/receipt.json": {
+      "cpu_s": 7.372425211,
+      "wall_s": 9.31712937199336,
+      "maxrss_kib": 108848,
+      "gpu_s": 0
+    },
+    "calendar/recheck/receipt.json": {
+      "cpu_s": 0.673657034,
+      "wall_s": 0.6694077829997696,
+      "maxrss_kib": 101508,
+      "gpu_s": 0
+    },
+    "coupled/receipt.json": {
+      "cpu_s": 4.705518388,
+      "wall_s": 6.718854104999991,
+      "maxrss_kib": 96992,
+      "gpu_s": 0
+    },
+    "investigate/receipt.json": {
+      "cpu_s": 0.39086621999999993,
+      "wall_s": 0.3935534860002008,
+      "maxrss_kib": 73964,
+      "gpu_s": 0
+    },
+    "probe/receipt.json": {
+      "cpu_s": 57.508692614,
+      "wall_s": 71.71635137900012,
+      "maxrss_kib": 97896,
+      "gpu_s": 0
+    },
+    "sensitivity/analysis/receipt.json": {
+      "cpu_s": 0.010445338999999887,
+      "wall_s": 0.037035168999864254,
+      "maxrss_kib": 293336,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/00/receipt.json": {
+      "cpu_s": 30.406779377,
+      "wall_s": 39.31109705400013,
+      "maxrss_kib": 411304,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/01/receipt.json": {
+      "cpu_s": 38.565738231000005,
+      "wall_s": 48.765290684999854,
+      "maxrss_kib": 412336,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/02/receipt.json": {
+      "cpu_s": 35.837461903,
+      "wall_s": 57.76381315600065,
+      "maxrss_kib": 411332,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/03/receipt.json": {
+      "cpu_s": 40.164398116,
+      "wall_s": 81.20859025899972,
+      "maxrss_kib": 412584,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/04/receipt.json": {
+      "cpu_s": 35.930224835000004,
+      "wall_s": 48.70683064000059,
+      "maxrss_kib": 411060,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/05/receipt.json": {
+      "cpu_s": 28.563364505000003,
+      "wall_s": 45.0774049519996,
+      "maxrss_kib": 413156,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/06/receipt.json": {
+      "cpu_s": 32.119690412,
+      "wall_s": 47.850779739000245,
+      "maxrss_kib": 412120,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/07/receipt.json": {
+      "cpu_s": 37.306302163999995,
+      "wall_s": 60.75953615399976,
+      "maxrss_kib": 411992,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/08/receipt.json": {
+      "cpu_s": 32.126658338,
+      "wall_s": 33.940925934000006,
+      "maxrss_kib": 411232,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/09/receipt.json": {
+      "cpu_s": 39.873871498,
+      "wall_s": 39.91976653300026,
+      "maxrss_kib": 412272,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/10/receipt.json": {
+      "cpu_s": 30.518052190000002,
+      "wall_s": 30.604989687999478,
+      "maxrss_kib": 412180,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/11/receipt.json": {
+      "cpu_s": 33.89967257399999,
+      "wall_s": 34.82263495500047,
+      "maxrss_kib": 411760,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/12/receipt.json": {
+      "cpu_s": 51.871777341,
+      "wall_s": 53.55435096599922,
+      "maxrss_kib": 412008,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/13/receipt.json": {
+      "cpu_s": 25.041068730000003,
+      "wall_s": 25.981742342999496,
+      "maxrss_kib": 411596,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/14/receipt.json": {
+      "cpu_s": 28.929490723,
+      "wall_s": 29.334905050999623,
+      "maxrss_kib": 412296,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/15/receipt.json": {
+      "cpu_s": 26.509743086,
+      "wall_s": 26.921810251999887,
+      "maxrss_kib": 412820,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/16/receipt.json": {
+      "cpu_s": 54.192584369,
+      "wall_s": 55.05367814999954,
+      "maxrss_kib": 410652,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/17/receipt.json": {
+      "cpu_s": 49.824773439,
+      "wall_s": 51.37909319499977,
+      "maxrss_kib": 412876,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/18/receipt.json": {
+      "cpu_s": 24.60436754,
+      "wall_s": 25.6254152599995,
+      "maxrss_kib": 411776,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/19/receipt.json": {
+      "cpu_s": 38.406573009,
+      "wall_s": 39.28383110999948,
+      "maxrss_kib": 412792,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/20/receipt.json": {
+      "cpu_s": 21.002358830000002,
+      "wall_s": 21.36328918700019,
+      "maxrss_kib": 412336,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/21/receipt.json": {
+      "cpu_s": 34.421663581000004,
+      "wall_s": 35.240969326000595,
+      "maxrss_kib": 412172,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/22/receipt.json": {
+      "cpu_s": 29.708593345999997,
+      "wall_s": 30.33947426800023,
+      "maxrss_kib": 411648,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/23/receipt.json": {
+      "cpu_s": 23.808392601,
+      "wall_s": 23.864327198000865,
+      "maxrss_kib": 411528,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/24/receipt.json": {
+      "cpu_s": 36.320757271000005,
+      "wall_s": 74.54503462699995,
+      "maxrss_kib": 412256,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/25/receipt.json": {
+      "cpu_s": 29.105423032999997,
+      "wall_s": 37.00494376900042,
+      "maxrss_kib": 412028,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/26/receipt.json": {
+      "cpu_s": 29.593944369,
+      "wall_s": 47.130070807000266,
+      "maxrss_kib": 412044,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/27/receipt.json": {
+      "cpu_s": 37.869645316,
+      "wall_s": 69.79198283900041,
+      "maxrss_kib": 412148,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/28/receipt.json": {
+      "cpu_s": 24.913872579,
+      "wall_s": 33.19164341399937,
+      "maxrss_kib": 411380,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/29/receipt.json": {
+      "cpu_s": 32.068510603,
+      "wall_s": 47.85101124499943,
+      "maxrss_kib": 412248,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/30/receipt.json": {
+      "cpu_s": 43.855075805,
+      "wall_s": 57.472565989999566,
+      "maxrss_kib": 411936,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/31/receipt.json": {
+      "cpu_s": 38.324867728,
+      "wall_s": 38.44203742700029,
+      "maxrss_kib": 412012,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/32/receipt.json": {
+      "cpu_s": 29.022190593,
+      "wall_s": 29.84586840999964,
+      "maxrss_kib": 411780,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/33/receipt.json": {
+      "cpu_s": 33.050335722999996,
+      "wall_s": 34.00658379000015,
+      "maxrss_kib": 411688,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/34/receipt.json": {
+      "cpu_s": 27.662251898999997,
+      "wall_s": 28.268754421000267,
+      "maxrss_kib": 411660,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/35/receipt.json": {
+      "cpu_s": 45.185234772,
+      "wall_s": 46.79548114699992,
+      "maxrss_kib": 412268,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/36/receipt.json": {
+      "cpu_s": 28.540571203000002,
+      "wall_s": 29.011999493000076,
+      "maxrss_kib": 411220,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/37/receipt.json": {
+      "cpu_s": 23.37971852,
+      "wall_s": 23.755910862000746,
+      "maxrss_kib": 412992,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/38/receipt.json": {
+      "cpu_s": 25.387142424999997,
+      "wall_s": 25.911139109000032,
+      "maxrss_kib": 412348,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/39/receipt.json": {
+      "cpu_s": 39.728990361,
+      "wall_s": 40.561698073000116,
+      "maxrss_kib": 411376,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/40/receipt.json": {
+      "cpu_s": 43.180172587,
+      "wall_s": 45.68896353299988,
+      "maxrss_kib": 411284,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/41/receipt.json": {
+      "cpu_s": 46.475112497,
+      "wall_s": 48.557412281000325,
+      "maxrss_kib": 412216,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/42/receipt.json": {
+      "cpu_s": 40.18878986,
+      "wall_s": 41.091226421999636,
+      "maxrss_kib": 412004,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/43/receipt.json": {
+      "cpu_s": 21.538507151,
+      "wall_s": 21.821088911000516,
+      "maxrss_kib": 411808,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/44/receipt.json": {
+      "cpu_s": 30.028849791000003,
+      "wall_s": 30.850582595999185,
+      "maxrss_kib": 411544,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/45/receipt.json": {
+      "cpu_s": 30.780774633,
+      "wall_s": 31.203719457999796,
+      "maxrss_kib": 410836,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/46/receipt.json": {
+      "cpu_s": 25.524924283,
+      "wall_s": 25.643520434000493,
+      "maxrss_kib": 411608,
+      "gpu_s": 0
+    },
+    "sensitivity/paired/47/receipt.json": {
+      "cpu_s": 19.652260747,
+      "wall_s": 19.714389159999882,
+      "maxrss_kib": 411252,
+      "gpu_s": 0
+    },
+    "structures/receipt.json": {
+      "cpu_s": 0.49127522700000004,
+      "wall_s": 0.5039380429998346,
+      "maxrss_kib": 60840,
+      "gpu_s": 0
+    },
+    "bridge/receipt.json": {
+      "cpu_s": 0.30053637,
+      "wall_s": 0.32005069500064565,
+      "maxrss_kib": 102356,
+      "gpu_s": 0
+    },
+    "calendar/cap_audit/receipt.json": {
+      "cpu_s": 0.5075192020000001,
+      "wall_s": 0.5040827900002114,
+      "maxrss_kib": 100976,
+      "gpu_s": 0
     }
   },
-  "total_receipt_cpu_s": 183.727088977
+  "total_receipt_cpu_s": 7019.358745457,
+  "R1": {
+    "bridge": {
+      "n": 1,
+      "cpu_s": 0.30053637,
+      "worker_wall_s": 0.32005069500064565,
+      "peak_worker_kib": 102356
+    },
+    "c/analysis": {
+      "n": 1,
+      "cpu_s": 3.3052732609999995,
+      "worker_wall_s": 3.3589070460002404,
+      "peak_worker_kib": 125068
+    },
+    "c/paired": {
+      "n": 48,
+      "cpu_s": 3361.524699489,
+      "worker_wall_s": 4053.9191883569965,
+      "peak_worker_kib": 425816
+    },
+    "calendar/analysis": {
+      "n": 1,
+      "cpu_s": 11.576357751,
+      "worker_wall_s": 11.642740469000273,
+      "peak_worker_kib": 901604
+    },
+    "calendar/cap_audit": {
+      "n": 1,
+      "cpu_s": 0.5075192020000001,
+      "worker_wall_s": 0.5040827900002114,
+      "peak_worker_kib": 100976
+    },
+    "calendar/integration": {
+      "n": 4,
+      "cpu_s": 50.997552952,
+      "worker_wall_s": 97.01624935600012,
+      "peak_worker_kib": 131148
+    },
+    "calendar/paired": {
+      "n": 48,
+      "cpu_s": 1706.35998433,
+      "worker_wall_s": 1741.1481286950057,
+      "peak_worker_kib": 130288
+    },
+    "calendar/recheck": {
+      "n": 1,
+      "cpu_s": 0.673657034,
+      "worker_wall_s": 0.6694077829997696,
+      "peak_worker_kib": 101508
+    },
+    "coupled": {
+      "n": 1,
+      "cpu_s": 4.705518388,
+      "worker_wall_s": 6.718854104999991,
+      "peak_worker_kib": 96992
+    },
+    "investigate": {
+      "n": 1,
+      "cpu_s": 0.39086621999999993,
+      "worker_wall_s": 0.3935534860002008,
+      "peak_worker_kib": 73964
+    },
+    "sensitivity/analysis": {
+      "n": 1,
+      "cpu_s": 0.010445338999999887,
+      "worker_wall_s": 0.037035168999864254,
+      "peak_worker_kib": 293336
+    },
+    "sensitivity/paired": {
+      "n": 48,
+      "cpu_s": 1605.011524487,
+      "worker_wall_s": 1914.8321742729995,
+      "peak_worker_kib": 413156
+    },
+    "structures": {
+      "n": 1,
+      "cpu_s": 0.49127522700000004,
+      "worker_wall_s": 0.5039380429998346,
+      "peak_worker_kib": 60840
+    }
+  },
+  "R1_core_h": 1.8738486694583334,
+  "R1_limits": "Restored receipts only. Excludes interrupted or lost work, imports before timers, shell, document preparation, ad hoc checks, lightweight development, tests and partner work. Worker wall times overlap. No accelerator. No billing inference.",
+  "R1_units": {
+    "C_pairs": 48,
+    "C1_bundles_per_fit_per_budget": 2048,
+    "C1_audits_by_budget": [
+      205,
+      41
+    ],
+    "C1_rank_calibration_per_class": 1024,
+    "C2_train_adjust_select_per_pair": [
+      4096,
+      1024,
+      2048
+    ],
+    "C2_slot_history_outcomes": 160,
+    "sensitivity_new_labels": 0,
+    "D_days": 9216,
+    "D_requests_per_condition": 27648,
+    "D1_purchases_each": 10461,
+    "D_fresh_ordinary": 138240,
+    "D_adaptive_ordinary": 99599,
+    "D_adaptive_purchases": 10499,
+    "structure_labelled_tasks": 512
+  }
 }

@@ -1,0 +1,7 @@
+# Validation record
+
+- Restored C from original freeze and verified all 48 receipt sets. D and C freeze files pass unchanged. Per-file hashes for all 671 evidence files are stored in evidence.sha256. Original work through 3a05795 and both frozen protocols remain in Git. Unrelated notebooks and previous ICML trees unchanged.
+- Reanalyzed the preserved inputs into a fresh output tree. Byte-identical C anchor summaries, aggregate and tests, sensitivity summary and signs, D aggregate and tests, action recheck, cap calculation, coupled controls and values, investigation decisions and archive results. The two structures files matched after excluding the cpu fields. No second sample. No access to locked outcomes.
+- Ruff passed for src, tests, experiments. Full regression in locked environment with separately provisioned service dependencies, 200 passed and no skips. Tests include explicit branch-cap vertices, finite dual checks, lexical prefix indexing, hidden polarity, calendar actions and public-state limits.
+- Default-off notebook regenerated privately. Its payload manifest matched preflight/payload.json exactly. No hosted or GPU claims. The historical tag resolves to 34f23edbad610d13c41d1e7d0c85c4ecf42b672f.
+- The role of external criticism and remaining reservations is recorded in CROSS_AGENT_REVIEW.md. Partner confirmation used the existing arrays. Public source verification limits are in STRONGEST_PRIOR_ART.md. No human peer review represented.

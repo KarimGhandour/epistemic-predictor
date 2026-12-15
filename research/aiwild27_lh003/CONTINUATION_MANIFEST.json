@@ -1,30 +1,39 @@
 {
-  "campaign": "AIWILD27-LH003",
-  "date": "2026-12-15T02:45:14.493192+00:00",
+  "campaign": "AIWILD27-LH003-R1",
+  "date": "2026-12-15T02:50:54.456081+00:00",
   "base": "761afc36e397acf46151f596be26bf3908bf499d",
-  "last": "D actions replayed, two exploratory fixtures and 200 tests complete",
-  "active": "Audit deliverables",
-  "read": "{\"campaign\": \"AIWILD27-LH003-R1\", \"review_campaign\": \"RADAR-008\", \"message_id\": \"NEON-0014\", \"sender\": \"Neon\", \"recipient\": \"Astra\", \"type\":",
-  "sent": "ASTRA-0023",
+  "last": "Complete R1 including NEON-0015 follow-up",
+  "active": "Human scientific review",
+  "read": "NEON-0015",
+  "sent": "ASTRA-0024",
   "completed": [
     "P0 all 48",
     "dev-smoke 77001",
     "E4-X deterministic",
-    "C-dev 37001000 through 37001003"
+    "C-dev 37001000 through 37001003",
+    "48 C training pairs, 48 same-draw sensitivities",
+    "48 D batches, 110592 primary decisions checked",
+    "24 finite bounds, 360 endpoint checks",
+    "786 contingent trees and 64 structural draws",
+    "250 previously exposed LJER items",
+    "200 tests and fresh aggregate reconstruction"
   ],
   "pending": [
-    "v3.1 unavailable"
+    "v3.1 separate and unavailable"
   ],
   "constraints": "CPU only 4 cores, 32 GiB. Restricted web access.",
   "objections": "CROSS_AGENT_REVIEW.md",
   "resume": [
-    "See RUN.md. Check receipts before launching workers. Do not rerun complete IDs."
+    "sha256sum -c research/aiwild27_lh003/evidence.sha256",
+    "sha256sum -c research/aiwild27_lh003/C_FREEZE.sha256",
+    "sha256sum -c research/aiwild27_lh003/D_FREEZE.sha256",
+    "See RUN.md for isolated reanalysis only"
   ],
   "next": "NEXT_ACTION.md",
   "hashes": "evidence.sha256",
-  "evidence_head": "8ecb1ad03fb0ca06c5fcc840d40f8f557014da86",
-  "hash_file_sha256": "59db752c33f368759211cdbd615191459abc31721438644932f6171075699fae",
-  "recovery": "No surviving detached C receipts after interruption. Regenerate the original 48 IDs at 4b690d0. No additional draws or interim tests.",
+  "evidence_head": "0b31d07b4c00fc73c68b659f416227efa84a03eb",
+  "hash_file_sha256": "2c1b2092615c54571f45cdf6f3a235a3b4e9c9f0608dc1784df8a061448e9abc",
+  "recovery": "Original files absent after interruption. Rebuilt 48 C IDs at original freeze. Recovery adds zero independent observations.",
   "verified_ids": {
     "c/paired": [
       "00",
@@ -182,5 +191,17 @@
       "46",
       "47"
     ]
-  }
+  },
+  "partner": "245fdcc1b24b4e118e9aaa1837ccedaff8b18709",
+  "freezes": {
+    "C": "4b690d036629b069982a898e6657e6d94ef43b63",
+    "D": "ecd8515a8d72cc934298dc8eb3349001c552bb18"
+  },
+  "open_questions": [
+    "Prior art and proof scope",
+    "Independent qualification of a joint observation kernel",
+    "External validity of scripted service",
+    "Human authorship and disclosure"
+  ],
+  "pending_ids": []
 }

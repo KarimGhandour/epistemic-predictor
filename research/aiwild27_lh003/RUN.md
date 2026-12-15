@@ -55,3 +55,31 @@ Additional check after D analysis with the same PYTHONPATH and complete archive:
     python -m experiments.lh003.recheck
 
 This reuses the exogenous generator and design solutions, reconstructs public decisions directly on arrays with original-coin intervals, and replays slot occupancy on a separate Boolean table. It reads evaluation permission only to compare records and measure outcomes. This is a computational reconstruction with shared components.
+
+## Final analyses
+
+Recreate in a fresh Git checkout with a fresh LH003_RESULTS as above. Receipt metadata, runtime and structural CPU timing naturally vary. Scripts that create receipts refuse overwrites. For a pure reanalysis link only the three archived c/paired, sensitivity/paired and calendar/paired subtrees into their respective fresh parent directories. Leave out all analysis subdirectories.
+
+    python -m experiments.lh003.summarize_c
+    python -m experiments.lh003.sensitivity summary
+    python -m experiments.lh003.summarize_d
+    python -m experiments.lh003.recheck
+    python -m experiments.lh003.cap_audit
+    python -m experiments.lh003.investigate
+    python -m experiments.lh003.structures
+    python -m experiments.lh003.coupling
+    git clone --no-checkout https://github.com/google-research/ljer.git "$SERVICE/ljer"
+    git -C "$SERVICE/ljer" show e0ec37a71768f4d5deefa76188e2ea62ae1eb2ca:data/ratings.csv > "$SERVICE/ratings.csv"
+    python -m experiments.lh003.bridge "$SERVICE/ratings.csv"
+
+Run the following against the archived default result path. Regenerate figures only in a disposable checkout. Service-dependent tests require the pinned dependency path above.
+
+    unset LH003_RESULTS
+    python -m experiments.lh003.tables c
+    python -m experiments.lh003.tables calendar
+    python -m experiments.lh003.figures
+    ruff check src tests experiments
+    python -m pytest -q -o addopts=''
+    sha256sum -c research/aiwild27_lh003/C_FREEZE.sha256
+    sha256sum -c research/aiwild27_lh003/D_FREEZE.sha256
+    sha256sum -c research/aiwild27_lh003/evidence.sha256

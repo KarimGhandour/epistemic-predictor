@@ -2,3 +2,11 @@
 {"id":"P1","classification":"development-only preflight","path":"preflight/smoke.json","units":"one development dataset repeated","limit":"no locked pools or hosted runtime"}
 {"id":"X1-X5","classification":"finite probability and linear programs","pin":"00b49b5","path":"exact/receipt.json","units":"population integrals, explicit possible paths","limit":"assumption-conditional. See E4_EXACT.md and UNANIMITY_NOTE.md"}
 {"id":"C-dev","pin":"c298f56","path":"c/pilot/","classification":"development","units":"4 synthetic training pairs, inspected before freezing C1-3"}
+{"id":"X6","pin":"e73b870","path":"coupled/values.json","classification":"numerical enclosures and analytical limit","units":"24 finite, 360 binary LP checks"}
+{"id":"C1-C3","pin":"0fc62f7","freeze":"4b690d0","path":"c/analysis/tests.json","classification":"frozen prospective, same-seed restoration","units":"48 complete pairs"}
+{"id":"CS","pin":"ddd064a","path":"sensitivity/analysis","classification":"same-draw controls","units":"48 reuses"}
+{"id":"D1-D3","pin":"feb6ebd","freeze":"ecd8515","path":"calendar/analysis/tests.json","classification":"frozen prospective","units":"48 paired 192-day batches"}
+{"id":"DS","pin":"f4df7c1","path":"calendar/cap_audit","classification":"secondary calculation","units":"design laws"}
+{"id":"E","pin":"8ecb1ad","path":"investigate/decision.json","classification":"exploratory enumeration","units":"786 policy trees"}
+{"id":"G","pin":"e55df7f","path":"structures","classification":"exploratory synthetic","units":"64 graph draws"}
+{"id":"J","pin":"f4df7c1","path":"bridge/joint.json","classification":"retrospective exposed LJER archive","units":"250 benchmark items"}
