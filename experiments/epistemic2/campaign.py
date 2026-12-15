@@ -15,7 +15,7 @@ from pathlib import Path
 
 import torch
 
-from . import benchmarks, hub
+from . import benchmarks, hub, preflight
 from .attention import AttentionDecoder, data_from, prepare
 from .decoding import CausalDecoder, Grammar, attach
 from .engine import Fit, Train
@@ -45,8 +45,15 @@ def code_id():
 
 
 def versions():
+    # Core repository CI can inspect and deny a launch without installing the model extra.
+    def installed(name):
+        try:
+            return importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            return None
+
     return {
-        k: importlib.metadata.version(k)
+        k: installed(k)
         for k in (
             "numpy",
             "scipy",
@@ -312,6 +319,8 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
         manager = Session(plan, authorization, out, protocol=protocol)
     else:
         manager = nullcontext(CpuLimit(900 if mode == "B" else 180))
+    if not all(plan["software"].values()):
+        raise RuntimeError("install the pinned LH001 model dependencies before execution")
     if cache.resolve().is_relative_to(out.resolve()):
         raise ValueError("keep the model cache outside the run directory")
     if (out / "plan.json").exists():
@@ -321,10 +330,16 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
             raise ValueError("refuse drift on resume")
     elif resume:
         raise FileNotFoundError("no saved plan")
-    elif out.exists() and any(out.iterdir()):
+    elif (
+        out.exists()
+        and any(out.iterdir())
+        and not (gpu and {x.name for x in out.iterdir()} <= {".exclusive", "resource-ledger.json"})
+    ):
         raise FileExistsError("new experiments require an empty output directory")
     if gpu and resume and not (out / "resource-ledger.json").is_file():
         raise PermissionError("missing previous cumulative GPU ledger")
+    if gpu:
+        cpu_check = preflight.check_receipt(plan["model"], cache, manager.grant)
     t0 = time.monotonic()
     tick = time.process_time()
     torch.set_num_threads(1)
@@ -336,9 +351,15 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
         put(out / "plan.json", plan)
         guard.check()
         if gpu:
+            put(out / "snapshot.json", cpu_check)
             torch.backends.cuda.matmul.allow_tf32 = False
             torch.use_deterministic_algorithms(True)
         data, meta, make = inputs(plan, cache, out, device, guard)
+        if gpu and (
+            meta["hub"]["tokenizer"] != cpu_check["tokenizer"]
+            or (plan["stage"] != "profile" and benchmarks.data_id(data) != cpu_check["data"])
+        ):
+            raise ValueError("tokenizer or panel changed after CPU preflight")
         guard.check()
         start = time.monotonic()
         lp = benchmarks.truth(data)
@@ -358,6 +379,8 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
         receipts = (
             {r["path"]: r for r in json.loads(previous.read_text())} if previous.exists() else {}
         )
+        if any(row["controls"] != digest(controls) for row in receipts.values()):
+            raise ValueError("recorded controls changed")
         for index, job in enumerate(plan["jobs"]):
             guard.check()
             cfg = Fit(**job["fit"])
@@ -378,6 +401,13 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
                 raise RuntimeError("training did not match plan")
             if not (path / "results.json").is_file():
                 put(path / "results.json", report)
+            else:
+                saved_record = json.loads((path / "results.json").read_text())
+                if any(
+                    saved_record[field] != report[field]
+                    for field in ("run_id", "step", "trained_sha256", "curves", "evaluation")
+                ):
+                    raise ValueError("archive differs from restored checkpoint")
             if report["counters"]["fresh_choice_tokens"] != 3 * job["rollouts"]:
                 raise RuntimeError("rollouts did not match plan")
             measured = benchmarks.evidence(report, data, lp)
@@ -400,7 +430,12 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
                 model_sha256=report["trained_sha256"],
             )
             completed.append(row)
-            put(out / "completed.json", completed)
+            if path.name in receipts and receipts[path.name] != row:
+                raise ValueError("inconsistent run receipt")
+            put(
+                out / "completed.json",
+                completed + [r for r in receipts.values() if r["path"] > path.name],
+            )
             print(path.name, row["target"], "TV", row["tv"], "risk MAE", row["risk"], flush=True)
             del model, trainer, report
             gc.collect()

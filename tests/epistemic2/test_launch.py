@@ -160,7 +160,10 @@ def test_license_checks():
             hub.inspect_license("good", "a", info)
 
 
-def offline_snapshot(tmp_path, monkeypatch):
+def offline_snapshot(tmp_path, monkeypatch, layers=1):
+    from experiments.epistemic2.features import STYLES
+
+    pytest.importorskip("tokenizers")
     from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
 
     tr = pytest.importorskip("transformers")
@@ -173,7 +176,7 @@ def offline_snapshot(tmp_path, monkeypatch):
     tok.decoder = decoders.ByteLevel()
     cs = create_splits()
     tok.train_from_iterator(
-        [render(c, "plain") for c in cs["train"]]
+        [render(c, st) for st in STYLES for group in cs.values() for c in group]
         + [" benign drift corrupt critical low high direct shared A B C D X Y"] * 3,
         trainers.BpeTrainer(special_tokens=["<pad>", "<eos>"], vocab_size=512, show_progress=False),
     )
@@ -183,7 +186,7 @@ def offline_snapshot(tmp_path, monkeypatch):
         tr.Qwen2Config(
             vocab_size=len(wrapped),
             hidden_size=32,
-            num_hidden_layers=1,
+            num_hidden_layers=layers,
             num_attention_heads=4,
             num_key_value_heads=2,
             intermediate_size=64,
@@ -220,3 +223,28 @@ def test_real_offline_resolver(tmp_path, monkeypatch):
     (p / "tokenizer.json").write_bytes(b"x")
     with pytest.raises(ValueError, match="size"):
         hub.load("qwen", tmp_path)
+
+
+def test_cpu_preflight_before_gpu_contact(tmp_path, monkeypatch):
+    from experiments.epistemic2 import preflight
+
+    cache = tmp_path / "cache"
+    path = offline_snapshot(cache, monkeypatch, 8)
+    with pytest.raises(PermissionError):
+        preflight.check("qwen", cache)
+    ready = preflight.check("qwen", cache, offline=True, opt_in=True)
+    assert ready["trainable_qv"] > 0 and ready["steps"] == 0 and ready["cases"]["train"] == 64
+    grant = dict(cpu_preflight_sha256=digest(cache / "qwen-preflight.json"))
+    assert ready == preflight.check_receipt("qwen", cache, grant)
+    plan = make_plan("C")
+    file = tmp_path / "receipt.json"
+    root = tmp_path / "out"
+    put(file, template(plan, root))
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: pytest.fail("premature CUDA contact"))
+    with pytest.raises(PermissionError, match="compatibility"):
+        execute(plan, root, cache, authorization=file)
+    put(file, dict(template(plan, root), **grant))
+    (path / "tokenizer.json").write_text("changed")
+    with pytest.raises(ValueError, match="size"):
+        execute(plan, root, cache, authorization=file)
+    assert not root.exists()

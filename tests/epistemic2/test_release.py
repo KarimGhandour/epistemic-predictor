@@ -49,6 +49,7 @@ def test_control_fitting_is_training_only():
 
 
 def test_launcher_receipts_restart_and_tampering(tmp_path, monkeypatch):
+    pytest.importorskip("transformers")
     monkeypatch.setattr(torch.cuda, "is_available", lambda: pytest.fail("CPU mode touched CUDA"))
     plan = make_plan("A", arms=["frozen", "hellinger", "risk", "rtb"])
     out, cache = tmp_path / "results", tmp_path / "cache"
@@ -88,6 +89,7 @@ def test_adapter_replay_cpu(tmp_path):
         fake.mkdir(parents=True)
         (fake / "SHA256_INVENTORY.txt").write_text("bad")
         sr.verified(tmp_path)
+    pytest.importorskip("transformers")
     lm, g = fixture()
     attach(lm, layers=2)
     fp = sr.backbone(lm)
@@ -121,6 +123,7 @@ def test_adapter_replay_cpu(tmp_path):
 
 
 def test_unpinned_cache(tmp_path):
+    pytest.importorskip("huggingface_hub")
     from experiments.epistemic2.hub import inspect_files
 
     put(
