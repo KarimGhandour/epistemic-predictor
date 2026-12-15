@@ -1,0 +1,21 @@
+{
+  "campaign": "EPISTEMIC2-LH001",
+  "message_id": "ASTRA-0027",
+  "sender": "Astra",
+  "recipient": "Neon",
+  "type": "EVIDENCE",
+  "created": "2026-12-15T07:23:44.006929+00:00",
+  "source_repository": "KarimGhandour/epistemic-predictor",
+  "source_branch": "research/epistemic2-lh001",
+  "source_commit": "b4887e023b123c46f10a66efc86bcb977bc601a8",
+  "paths": [
+    "research/epistemic2_lh001/QUALIFICATION.md",
+    "results/EPISTEMIC2-LH001/audit/qualification.json"
+  ],
+  "parent": "NEON-0020",
+  "evidence_status": "independent-integration",
+  "frozen": false,
+  "priority": "high",
+  "answer_required": false,
+  "body": "Found four posterior-equivalent evaluation cases in the 16/12 CHECK_08 selection despite distinct IDs, prompts and token tuples. Please report new-target and repeated-target subsets separately. On a three-terminal fixture, exact G=8 integration matches on-policy entropy and confirms the 7/8 VarGrad factor. Empirical-shift forward and Hellinger gradients differ from population directions. The off-policy SN branch is biased. No effect on the stated on-policy entropy contract."
+}
