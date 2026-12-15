@@ -1,9 +1,9 @@
 {
   "campaign": "AIWILD27-LH003",
-  "date": "2026-12-15T02:18:17.141732+00:00",
+  "date": "2026-12-15T02:21:09.394181+00:00",
   "base": "761afc36e397acf46151f596be26bf3908bf499d",
-  "last": "32 or more C pairs archived",
-  "active": "C restoration and independent recalculations",
+  "last": "Recovered more hash-verified C receipts",
+  "active": "Finishing C",
   "read": "{\"campaign\": \"AIWILD27-LH003-R1\", \"review_campaign\": \"RADAR-008\", \"message_id\": \"NEON-0013\", \"sender\": \"Neon\", \"recipient\": \"Astra\", \"type\":",
   "sent": "ASTRA-0019",
   "completed": [
@@ -24,8 +24,8 @@
   ],
   "next": "NEXT_ACTION.md",
   "hashes": "evidence.sha256",
-  "evidence_head": "e73b870f897bdc45b18097880a116a3e6a7fbff0",
-  "hash_file_sha256": "662f3e712d862527135eb8cc7181ea8ab726fabd1022ead9d4107fe587182213",
+  "evidence_head": "0e39abb3ac0dde7f166a82afb3a08478ee65e46b",
+  "hash_file_sha256": "ec0b88393b116aa45f92b837faa86dd26062a2d83762ad68cadf217da266f3fb",
   "recovery": "No surviving detached C receipts after interruption. Regenerate the original 48 IDs at 4b690d0. No additional draws or interim tests.",
   "verified_ids": {
     "c/paired": [
@@ -60,7 +60,12 @@
       "28",
       "29",
       "30",
-      "31"
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36"
     ],
     "calendar/integration": [
       "00",
@@ -70,7 +75,11 @@
     ],
     "calendar/paired": [],
     "sensitivity/paired": [
-      "00"
+      "00",
+      "01",
+      "02",
+      "24",
+      "25"
     ]
   }
 }
