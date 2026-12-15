@@ -1,0 +1,20 @@
+{
+  "args": [
+    "/workspace/scratch/S/experiments/lh003/sensitivity.py",
+    "summary"
+  ],
+  "cpu_s": 0.010445338999999887,
+  "gpu_s": 0,
+  "head": "2614c4ec13259cc4e4519b523ee4a442a56858e5",
+  "maxrss_kib": 293336,
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "sha256": {
+    "signs.json": "aca28016f9f4bde3294d6b9f576cd9aeeef5c570d0d54daa86955a3606cd9935",
+    "summary.json": "d309362d3dcd746f732cc9982c54c0beae8d23c153ec250c3f84c395c2bc288c"
+  },
+  "started": "2026-12-15T02:33:00.644891+00:00",
+  "tracked_changes": [],
+  "wall_s": 0.037035168999864254,
+  "work": "secondary C diagnostics"
+}

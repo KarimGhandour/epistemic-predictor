@@ -1,9 +1,9 @@
 {
   "campaign": "AIWILD27-LH003",
-  "date": "2026-12-15T02:30:37.595458+00:00",
+  "date": "2026-12-15T02:33:25.654108+00:00",
   "base": "761afc36e397acf46151f596be26bf3908bf499d",
-  "last": "C main results at 0fc62f7, sent ASTRA-0021",
-  "active": "Finish sensitivities",
+  "last": "C and sensitivity 48/48",
+  "active": "D paired 39002000..047 in detached ecd8515",
   "read": "{\"campaign\": \"AIWILD27-LH003-R1\", \"review_campaign\": \"RADAR-008\", \"message_id\": \"NEON-0014\", \"sender\": \"Neon\", \"recipient\": \"Astra\", \"type\":",
   "sent": "ASTRA-0021",
   "completed": [
@@ -13,7 +13,8 @@
     "C-dev 37001000 through 37001003"
   ],
   "pending": [
-    "D at ecd8515",
+    "D analysis and reconstruction",
+    "exploratory",
     "v3.1 blocked"
   ],
   "constraints": "CPU only 4 cores, 32 GiB. Restricted web access.",
@@ -23,8 +24,8 @@
   ],
   "next": "NEXT_ACTION.md",
   "hashes": "evidence.sha256",
-  "evidence_head": "5a0e7b9c6fae347c2a92503b4a09a84a237efe20",
-  "hash_file_sha256": "8accc82c07892d22c5bc8319a325b15e877054500094c2e0b84a54cf629faac2",
+  "evidence_head": "24c76d8d7fbf9f0ce3507e2f5128fc058d7e13ae",
+  "hash_file_sha256": "23a64e220ea94d93b9c649438d1fe238eccea4d05970eda991971ed2d1a27502",
   "recovery": "No surviving detached C receipts after interruption. Regenerate the original 48 IDs at 4b690d0. No additional draws or interim tests.",
   "verified_ids": {
     "c/paired": [
@@ -103,6 +104,12 @@
       "15",
       "16",
       "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
       "24",
       "25",
       "26",
@@ -118,7 +125,15 @@
       "36",
       "37",
       "38",
-      "39"
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47"
     ]
   }
 }

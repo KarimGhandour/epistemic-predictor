@@ -1,0 +1,37 @@
+{
+  "C1/captured_above_05": {
+    "above": 46,
+    "median_margin": 0.051321215999999795,
+    "n": 48,
+    "p": 4.1815439999481896e-12,
+    "ties": 0
+  },
+  "C1/captured_minus_joint": {
+    "above": 48,
+    "median_margin": 0.07065267199999978,
+    "n": 48,
+    "p": 3.552713678800501e-15,
+    "ties": 0
+  },
+  "C1/negative_joint_above_minus05": {
+    "above": 48,
+    "median_margin": 0.03933145599999999,
+    "n": 48,
+    "p": 3.552713678800501e-15,
+    "ties": 0
+  },
+  "C2/visible_minus_mixed": {
+    "above": 48,
+    "median_margin": 0.004592845807613067,
+    "n": 48,
+    "p": 3.552713678800501e-15,
+    "ties": 0
+  },
+  "C3/merge_minus_fit": {
+    "above": 46,
+    "median_margin": 0.006771397597251404,
+    "n": 48,
+    "p": 4.1815439999481896e-12,
+    "ties": 0
+  }
+}
