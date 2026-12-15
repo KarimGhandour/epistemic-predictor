@@ -1,0 +1,1 @@
+[{"arm": "distill", "kind": "pre", "lr": 0.0015, "seed": 711881, "steps": 8}, {"arm": "hellinger", "kind": "pre", "lr": 0.0015, "seed": 711881, "steps": 8}, {"arm": "distill", "kind": "random", "lr": 0.0015, "seed": 711881, "steps": 8}, {"arm": "hellinger", "kind": "random", "lr": 0.0015, "seed": 711881, "steps": 8}]

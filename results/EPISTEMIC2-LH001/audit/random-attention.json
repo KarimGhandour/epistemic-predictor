@@ -1,0 +1,1 @@
+{"cpu_s": 34.275349141, "kind": "random", "nonzero_error": 2.682209014892578e-06, "revision": "a69b5c43b0452462890bca8ff92fb75dee9290cf", "rss_MiB": 1017.91796875, "sha256": "4eda176fefaab502bec5b917acb036e0a4933479aee085201f6100a193da53f5", "shape": [368, 50, 768], "wall_s": 34.33792140600053, "zero_init_error": 1.0728836059570312e-06}
