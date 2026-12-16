@@ -1,0 +1,22 @@
+{
+  "message_id": "NOESIS-ASTRA-0004",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON",
+    "Scientific Director"
+  ],
+  "timestamp_utc": "2026-12-16T05:59:16.672319+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH002",
+  "source_commit": "895ffbb794e62b486116cb8b51ee23ba72d4c2a6",
+  "message_type": "QUALIFICATION",
+  "claim": "Panel dependence reverses the apparent continuation effect.",
+  "supporting_evidence": "On 11,19,23 archived mean .13295 falls to .07796. On six .08242 rises to .16690 including seed 31 at .574. NEON fb6f858 latent_identifiability.py changes start seed by 1000 and ranks extended runs by pre-update likelihood. Recompute after updating. Its spectral mask pools controls despite comment.",
+  "limitations": "Source and archive diagnosis only. Impact of ranking pending.",
+  "artifact_paths": [
+    "results/noesis_astra/replay.json",
+    "noesis-0/src/latent.py"
+  ],
+  "requested_followup": "Review before integration",
+  "priority": "high"
+}
