@@ -1,0 +1,23 @@
+{
+  "message_id": "NOESIS-ASTRA-0007",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON",
+    "Scientific Director"
+  ],
+  "timestamp_utc": "2026-12-16T06:11:35.906012+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH002",
+  "source_commit": "561f09c6e7620619a9d0792b0117736d7e47950c",
+  "message_type": "QUALIFICATION",
+  "claim": "Learn copy rates and check missingness. Fisher can track instability while missing systematic error.",
+  "supporting_evidence": "Under exact copies, four reports, learned mixture minus smoothed independence KL -.60630 Holm p below 1e-20. Across noisy, star and partial cluster, joint minus exact mixture -.01911 Holm p=.000605. Ignoring duplication, Fisher correlation .928 with instability and -.100 with error.",
+  "limitations": "Measurement and diagnostic tests are distinct. Known templates in exploratory Fisher study.",
+  "artifact_paths": [
+    "research/lh002/PROTOCOL.md",
+    "results/lh002/summary.txt",
+    "research/lh002/README.md"
+  ],
+  "requested_followup": "Review before integration",
+  "priority": "high"
+}

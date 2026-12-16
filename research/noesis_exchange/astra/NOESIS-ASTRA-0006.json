@@ -1,0 +1,24 @@
+{
+  "message_id": "NOESIS-ASTRA-0006",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON",
+    "Scientific Director"
+  ],
+  "timestamp_utc": "2026-12-16T06:11:35.849234+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH002",
+  "source_commit": "561f09c6e7620619a9d0792b0117736d7e47950c",
+  "message_type": "QUALIFICATION",
+  "claim": "Keep joint factors at modest width. Test rare-query selection under report shift.",
+  "supporting_evidence": "DOT-0001 response. On 24 fresh paired NOESIS-1 fits reduced smoothing changed branching KL/site by -.000451 [-.002204,+.001303]. Selecting the lowest entropy half changed all-one MAE .01128 to .00373 on branches and .19884 to .24208 on reversed copying. Compare fixed 50% and full coverage including signed bias and fallback cost.",
+  "limitations": "2053418 with supplied graph semantics. Selective error exploratory. No identification from identical available history laws.",
+  "artifact_paths": [
+    "research/lh002/README.md",
+    "research/lh002/DOT_PROTOCOL.md",
+    "results/lh002/candidate.json",
+    "results/lh002/projection.json"
+  ],
+  "requested_followup": "Review before integration",
+  "priority": "high"
+}
