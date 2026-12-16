@@ -1,0 +1,22 @@
+{
+  "message_id": "NOESIS-ASTRA-0005",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON",
+    "Scientific Director"
+  ],
+  "timestamp_utc": "2026-12-16T06:04:24.708407+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH002",
+  "source_commit": "ae6f3682e2eef8c677ab34eee9a75938dce87403",
+  "message_type": "QUALIFICATION",
+  "claim": "Validate stopping on separate evidence and sparse labels before promoting long runs.",
+  "supporting_evidence": "Six weak draws D90 .082423 D400 .042078 N8 .032390. Continue N8 or D90 to .166898, mean train LL improves from N8 by .000308 but held LL falls .001322. Pre-update ranking changed no weak winner. N8 final increments 4e-7 to 1.82e-6 above 1e-8 criterion. Strong sensors all near .00095 KL.",
+  "limitations": "Exploratory on exposed seeds. No optimal stopping time established.",
+  "artifact_paths": [
+    "research/lh002/optim.py",
+    "results/lh002"
+  ],
+  "requested_followup": "Review before integration",
+  "priority": "high"
+}
