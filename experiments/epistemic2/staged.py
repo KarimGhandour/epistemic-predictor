@@ -19,11 +19,13 @@ from .storage import put, restore, tensor_hash
 from .worlds import create_splits, render
 
 # A is an engineering check. B and C partition a single matched integration design.
-BUDGET = {"A": 600, "B": 3600, "C": 3600, "PLUS": 36000}
+BUDGET = {"P": 180, "A": 600, "B": 3600, "C": 3600, "PLUS": 36000}
 PREV = {"B": "A", "C": "B", "PLUS": "C"}
 
 
 def plan(stage, dtype="bf16", freeze=None):
+    if stage == "P":
+        return campaign.parity_plan(dtype)
     if stage == "A":
         return campaign.make_plan("C", dtype=dtype)
     if stage == "PLUS":
@@ -231,6 +233,7 @@ def describe(root, stage, dtype, seconds, memory, freeze=None):
     matrix = plan(stage, dtype, freeze)
     return dict(
         stage=stage,
+        diagnostic_draws=80 if stage in ("P","A") else 0,
         plan_sha256=identity(matrix),
         seconds=seconds,
         memory_MiB=memory,
@@ -516,6 +519,9 @@ def main():
         authorization=auth,
         protocol=proto,
     )
+    if a.stage == "P":
+        bundle(a.root)
+        return
     analyze(out, matrix, a.stage)
     summarize(a.root)
 

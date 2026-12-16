@@ -12,7 +12,7 @@ import scipy
 import torch
 from torch.nn import functional as F
 
-from .decoding import CausalDecoder, reference
+from .decoding import CausalDecoder, PrefixDecoder, reference
 from .features import FeatureDecoder
 from .objectives import ARMS, loss
 from .panels import data_id, evaluate, identity
@@ -313,7 +313,16 @@ class Train:
             return loss(self.arm, self.model.score(ctx, h)[0], joint=joint).mean(), 0.0
         # Replay from previously completed visits only. Fresh samples are never replaced.
         n = min(cfg.replay, min(len(self.buffer[i]) for i in idx))
-        h, lq, lb = self.model.sample(ctx, cfg.group, self.streams.sampling, cfg.temp, cfg.eps)
+        sampled, rescored = [], []
+        trace = isinstance(self.model, PrefixDecoder)
+        h, lq, lb = self.model.sample(
+            ctx,
+            cfg.group,
+            self.streams.sampling,
+            cfg.temp,
+            cfg.eps,
+            **({"trace": sampled} if trace else {}),
+        )
         self.check()
         prior, ll = self.queries(idx, h)
         costs = self.counts
@@ -337,7 +346,9 @@ class Train:
                 ll = torch.cat([ll, past[:, :, 2]], -1)
                 costs["replay"] += len(idx) * n
         self.check()
-        target, behavior = self.model.score(ctx, h, cfg.temp, cfg.eps)
+        target, behavior = self.model.score(
+            ctx, h, cfg.temp, cfg.eps, **({"trace": rescored} if trace else {})
+        )
         gap = float(
             torch.stack(
                 [
@@ -350,6 +361,27 @@ class Train:
         threshold = (
             0.06 if torch.bfloat16 in precision else (0.01 if torch.float16 in precision else 5e-5)
         )
+        if trace:
+            from .parity import differences
+
+            fresh = [(a[:, : cfg.group], b[:, : cfg.group]) for a, b in rescored]
+            details = differences(
+                self.model.grammar,
+                h[:, : cfg.group],
+                sampled,
+                fresh,
+                (lq, lb),
+                (target[:, : cfg.group], behavior[:, : cfg.group]),
+            )
+            slot_gap = max(max(details[k]["max_all_by_slot"]) for k in ("target", "behavior"))
+            if self.step == 0 or not math.isfinite(gap) or max(gap, slot_gap) > threshold:
+                put(
+                    self.directory
+                    / f"parity-batch-{self.step}-{self.counts['context_visits']}.json",
+                    dict(contexts=idx, **details),
+                )
+            if not math.isfinite(slot_gap) or slot_gap > threshold:
+                raise FloatingPointError(f"rollout token mismatch {slot_gap}")
         if not math.isfinite(gap) or gap > threshold:
             raise FloatingPointError(f"rollout conditional mismatch {gap}")
         costs["teacher_trajectories"] += h.numel()

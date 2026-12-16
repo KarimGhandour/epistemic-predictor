@@ -17,7 +17,7 @@ import torch
 
 from . import benchmarks, hub, preflight
 from .attention import AttentionDecoder, data_from, prepare
-from .decoding import CausalDecoder, Grammar, attach
+from .decoding import CausalDecoder, Grammar, PrefixDecoder, attach
 from .engine import Fit, Train
 from .features import GPT, digest, extract
 from .objectives import ARMS
@@ -299,7 +299,8 @@ def inputs(plan, cache, output, device, guard):
         seeded(seed, device)
         lm = copy.deepcopy(base).to(device)
         attach(lm, plan["rank"], plan["alpha"], plan["layers"], tuple(plan["targets"]))
-        return CausalDecoder(lm, grammar)
+        decoder = PrefixDecoder if key == "qwen" else CausalDecoder
+        return decoder(lm, grammar)
 
     return data, meta, create
 
@@ -325,15 +326,31 @@ class ProgressTrain(Train):
         )
 
 
+def parity_plan(dtype):
+    base = make_plan("C", dtype=dtype)
+    return {**base, "jobs": [], "requested_arms": [], "purpose": "parity-only"}
+
+
 def execute(plan, out, cache, *, resume=False, consent=False, authorization=None, protocol=None):
     mode = plan["mode"]
     if mode == "B" and not consent:
         raise PermissionError("explicit bounded CPU model opt-in required")
     if plan["code_sha256"] != code_id():
         raise ValueError("source changed since planning")
-    if plan != make_plan(
-        mode, plan["stage"], plan["model"], plan["requested_arms"], plan["freeze"], plan["dtype"]
-    ):
+    probe_only = plan.get("purpose") == "parity-only"
+    expected = (
+        parity_plan(plan["dtype"])
+        if probe_only
+        else make_plan(
+            mode,
+            plan["stage"],
+            plan["model"],
+            plan["requested_arms"],
+            plan["freeze"],
+            plan["dtype"],
+        )
+    )
+    if plan != expected:
         raise ValueError("launch plan does not match the registered design")
     gpu = mode in ("C", "D")
     if gpu:
@@ -382,6 +399,20 @@ def execute(plan, out, cache, *, resume=False, consent=False, authorization=None
         ):
             raise ValueError("tokenizer or panel changed after CPU preflight")
         guard.check()
+        if gpu and plan["stage"] == "profile" and plan["model"] == "qwen":
+            from .parity import qualify
+
+            design = make_plan("C", dtype=plan["dtype"])
+            cfg = Fit(
+                **next(job["fit"] for job in design["jobs"] if job["fit"]["arm"] == "hellinger")
+            )
+            diagnostic = out / f"parity-{time.time_ns()}.json"
+            qualify(make(cfg.seed).eval(), data, cfg, guard.check, diagnostic, plan["revision"])
+            gc.collect()
+            torch.cuda.empty_cache()
+            guard.check()
+            if probe_only:
+                return []
         start = time.monotonic()
         lp = benchmarks.truth(data)
         controls = out / "controls.json"
@@ -496,6 +527,7 @@ def export(out):
                         "pretrain-receipt.json",
                         "verified-hub.json",
                     }
+                    or p.match("parity-*.json")
                     or p.match("attempt-*.json")
                     or p.name
                     in {

@@ -135,19 +135,24 @@ def gather(logp, digit):
 class Decoder(nn.Module):
     """Core interface. Each batch is a list of public contexts, draws shape [B,G]."""
 
-    def score(self, contexts, h, temp=1.0, eps=0.0):
+    def score(self, contexts, h, temp=1.0, eps=0.0, *, trace=None):
         digits = self.grammar.unpack(h)
         rows = self.logits(contexts, digits[..., :-1])
         target, behavior = [], []
         for j, row in enumerate(rows):
             lq, lb = log_policies(row, temp, eps)
+            if trace is not None:
+                trace.append((lq.detach(), lb.detach()))
             target.append(gather(lq, digits[..., j]))
             behavior.append(gather(lb, digits[..., j]))
         # Only EOS is available after the final slot, hence log probability zero.
         return torch.stack(target, -1).sum(-1), torch.stack(behavior, -1).sum(-1)
 
+    def next_logits(self, contexts, prefix):
+        return self.logits(contexts, prefix)[-1]
+
     @torch.no_grad()
-    def sample(self, contexts, g, gen, temp=1.0, eps=0.0):
+    def sample(self, contexts, g, gen, temp=1.0, eps=0.0, *, trace=None):
         if g < 1:
             raise ValueError("empty group")
         device = next(self.parameters()).device
@@ -157,8 +162,10 @@ class Decoder(nn.Module):
         prefix = ids[..., None][..., :0]
         for j, slot in enumerate(self.grammar.slots):
             # A single prompt prefill suffices when no output tokens exist yet.
-            row = self.logits(contexts, prefix if j else prefix[:, :1])[-1]
+            row = self.next_logits(contexts, prefix if j else prefix[:, :1])
             lp, lb = log_policies(row, temp, eps)
+            if trace is not None:
+                trace.append((lp.expand(-1, g, -1), lb.expand(-1, g, -1)))
             digit = torch.multinomial(
                 lb.exp().reshape(-1, len(slot)), 1 if j else g, replacement=True, generator=gen
             ).reshape_as(ids)
@@ -212,6 +219,36 @@ class CausalDecoder(Decoder):
             len(contexts), 1, 0, dtype=torch.long, device=self.risk_head.weight.device
         )
         return self.risk_head(self.hidden(contexts, empty)[:, 0, 0].float()).flatten()
+
+
+class PrefixDecoder(CausalDecoder):
+    """Evaluate each possible prefix once per prompt in canonical radix order.
+
+    Both no-grad sampling and independent gradient rescoring use B x (1,4,8)
+    rows. Never branch on future digits, duplicates or group width.
+    """
+
+    def next_logits(self, contexts, prefix):
+        b, _, depth = prefix.shape
+        radices = tuple(map(len, self.grammar.slots))
+        if radices != (4, 2, 2) or depth >= len(radices):
+            raise ValueError("unqualified prefix grammar")
+        count = math.prod(radices[:depth])
+        stride = self.grammar.size // count
+        ids = torch.arange(count, device=prefix.device) * stride
+        grid = self.grammar.unpack(ids)[:, :depth].expand(b, -1, -1)
+        with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
+            states = self.hidden(contexts, grid)[:, :, -1]
+        allowed = list(self.grammar.slots[depth])
+        with torch.autocast(device_type=prefix.device.type, enabled=False):
+            logits = F.linear(states.float(), self.lm.lm_head.weight[allowed].float())
+        index = prefix.new_zeros(prefix.shape[:2])
+        for j in range(depth):
+            index = index * radices[j] + prefix[..., j]
+        return logits.gather(1, index.unsqueeze(-1).expand(-1, -1, len(allowed)))
+
+    def logits(self, contexts, prefix):
+        return [self.next_logits(contexts, prefix[..., :j]) for j in range(prefix.size(-1) + 1)]
 
 
 def trie_scores(forward, prompts, paths, eos, pad):
