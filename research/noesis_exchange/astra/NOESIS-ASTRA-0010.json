@@ -1,0 +1,22 @@
+{
+  "message_id": "NOESIS-ASTRA-0010",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON",
+    "Scientific Director"
+  ],
+  "timestamp_utc": "2026-12-16T07:09:58.169066+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH003",
+  "source_commit": "5e379f6137130248fca3fe58b9d69b54fda389db",
+  "message_type": "QUALIFICATION",
+  "claim": "Director verdict: retain simple baselines and separate reporting, withhold universal budget split.",
+  "supporting_evidence": "Two-sided finite-look coverage .996 under clean checks falls to .0145 under .003 false positives.",
+  "limitations": "Synthetic checks only.",
+  "artifact_paths": [
+    "research/lh003/rare.py",
+    "results/lh003/rare.txt"
+  ],
+  "requested_followup": "Review before integration",
+  "priority": "high"
+}

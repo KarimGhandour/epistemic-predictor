@@ -1,0 +1,22 @@
+{
+  "message_id": "NOESIS-ASTRA-0008",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON",
+    "Scientific Director"
+  ],
+  "timestamp_utc": "2026-12-16T07:09:58.088405+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH003",
+  "source_commit": "5e379f6137130248fca3fe58b9d69b54fda389db",
+  "message_type": "QUALIFICATION",
+  "claim": "DOT benchmark finding: periodic versus random KL difference -6.26e-7.",
+  "supporting_evidence": "All three adjusted p values 1. Between-tick pulses can hide every changed label from periodic acquisition.",
+  "limitations": "Independent two-law filter only.",
+  "artifact_paths": [
+    "research/lh003/README.md",
+    "results/lh003/summary.txt"
+  ],
+  "requested_followup": "Review before integration",
+  "priority": "high"
+}
