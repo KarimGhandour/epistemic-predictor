@@ -1,0 +1,298 @@
+{
+  "causal_direction": {
+    "observational": [
+      [
+        0.4,
+        0.1,
+        0.1,
+        0.4
+      ],
+      [
+        0.4,
+        0.1,
+        0.1,
+        0.4
+      ],
+      [
+        0.4,
+        0.1,
+        0.1,
+        0.4
+      ],
+      [
+        0.4,
+        0.1,
+        0.1,
+        0.4
+      ]
+    ],
+    "actions": {
+      "repeat_observation": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "calibrate_instrument": [
+        0.03,
+        0.97,
+        0.03,
+        0.97
+      ],
+      "randomize_X_observe_Y": [
+        0.24,
+        0.3,
+        0.76,
+        0.7
+      ],
+      "control_intervention": [
+        0.45,
+        0.99,
+        0.55,
+        0.01
+      ],
+      "weak_intervention": [
+        0.4,
+        0.42,
+        0.6,
+        0.58
+      ]
+    },
+    "prior": [
+      0.46,
+      0.24,
+      0.2,
+      0.1
+    ],
+    "query": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "seed": 80203,
+    "n": 12000,
+    "acquisition_scores": {
+      "repeat_observation": {
+        "output_entropy": 0.6931471805599453,
+        "full_hypothesis_EIG": 0.0,
+        "query_weighted": 0.0,
+        "disagreement": 0.0
+      },
+      "calibrate_instrument": {
+        "output_entropy": 0.6471986716410325,
+        "full_hypothesis_EIG": 0.5124565034612658,
+        "query_weighted": 1.5544034158876396e-05,
+        "disagreement": 0.19827984000000004
+      },
+      "randomize_X_observe_Y": {
+        "output_entropy": 0.6747554288178177,
+        "full_hypothesis_EIG": 0.10334881358175196,
+        "query_weighted": 0.04208434553690467,
+        "disagreement": 0.04907664
+      },
+      "control_intervention": {
+        "output_entropy": 0.6869516551061272,
+        "full_hypothesis_EIG": 0.21373951637451083,
+        "query_weighted": 0.012556313946729444,
+        "disagreement": 0.08019264
+      },
+      "weak_intervention": {
+        "output_entropy": 0.6903769415387754,
+        "full_hypothesis_EIG": 0.014889961247333994,
+        "query_weighted": 0.006168165416117782,
+        "disagreement": 0.0073921599999999974
+      }
+    },
+    "results": {
+      "random": {
+        "action": "uniform",
+        "exact_query_brier_gain": 0.012164873786782155,
+        "simulated_gain": 0.01093157682929143,
+        "paired_se": 0.0009118526084799186,
+        "decision_seconds": 3.300000344097498e-07,
+        "likelihood_cells": 0
+      },
+      "output_entropy": {
+        "action": "repeat_observation",
+        "exact_query_brier_gain": 0.0,
+        "simulated_gain": 0.0,
+        "paired_se": 0.0,
+        "decision_seconds": 0.00012014799995085923,
+        "likelihood_cells": 40
+      },
+      "full_hypothesis_EIG": {
+        "action": "calibrate_instrument",
+        "exact_query_brier_gain": 1.5544034158876396e-05,
+        "simulated_gain": 6.322955290587331e-05,
+        "paired_se": 3.252212515759527e-05,
+        "decision_seconds": 0.00014026899998498266,
+        "likelihood_cells": 40
+      },
+      "query_weighted": {
+        "action": "randomize_X_observe_Y",
+        "exact_query_brier_gain": 0.04208434553690467,
+        "simulated_gain": 0.041091081310393275,
+        "paired_se": 0.0016547806520811992,
+        "decision_seconds": 5.4100999932416016e-05,
+        "likelihood_cells": 40
+      },
+      "disagreement": {
+        "action": "calibrate_instrument",
+        "exact_query_brier_gain": 1.5544034158876396e-05,
+        "simulated_gain": 6.322955290587331e-05,
+        "paired_se": 3.252212515759527e-05,
+        "decision_seconds": 6.219199997303804e-05,
+        "likelihood_cells": 40
+      }
+    }
+  },
+  "oscillator_symmetry": {
+    "observational": [
+      [
+        0.1,
+        0.4,
+        0.4,
+        0.1
+      ],
+      [
+        0.1,
+        0.4,
+        0.4,
+        0.1
+      ],
+      [
+        0.1,
+        0.4,
+        0.4,
+        0.1
+      ],
+      [
+        0.1,
+        0.4,
+        0.4,
+        0.1
+      ]
+    ],
+    "actions": {
+      "unforced_binary_phase": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "calibrate_offset": [
+        0.04,
+        0.95,
+        0.04,
+        0.95
+      ],
+      "phase_locked_force": [
+        0.19,
+        0.26,
+        0.77,
+        0.7
+      ],
+      "cross_channel_probe": [
+        0.08,
+        0.96,
+        0.86,
+        0.12
+      ],
+      "weak_force": [
+        0.35,
+        0.4,
+        0.64,
+        0.6
+      ]
+    },
+    "prior": [
+      0.46,
+      0.24,
+      0.2,
+      0.1
+    ],
+    "query": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "seed": 80204,
+    "n": 12000,
+    "acquisition_scores": {
+      "unforced_binary_phase": {
+        "output_entropy": 0.6931471805599453,
+        "full_hypothesis_EIG": 0.0,
+        "query_weighted": 0.0,
+        "disagreement": 0.0
+      },
+      "calibrate_offset": {
+        "output_entropy": 0.6470744240918356,
+        "full_hypothesis_EIG": 0.4687361038496846,
+        "query_weighted": 1.4571552198500148e-05,
+        "disagreement": 0.18582564000000001
+      },
+      "phase_locked_force": {
+        "output_entropy": 0.6609471740947528,
+        "full_hypothesis_EIG": 0.13080925173388802,
+        "query_weighted": 0.05345609986877631,
+        "disagreement": 0.060683560000000004
+      },
+      "cross_channel_probe": {
+        "output_entropy": 0.6883767099244569,
+        "full_hypothesis_EIG": 0.4021510073146466,
+        "query_weighted": 0.009554411430225604,
+        "disagreement": 0.16990655999999998
+      },
+      "weak_force": {
+        "output_entropy": 0.6870849202888889,
+        "full_hypothesis_EIG": 0.0297518605910706,
+        "query_weighted": 0.012026520902925414,
+        "disagreement": 0.014645000000000002
+      }
+    },
+    "results": {
+      "random": {
+        "action": "uniform",
+        "exact_query_brier_gain": 0.015010320750825165,
+        "simulated_gain": 0.015363837013788191,
+        "paired_se": 0.0010222850548282864,
+        "decision_seconds": 3.200000264769187e-07,
+        "likelihood_cells": 0
+      },
+      "output_entropy": {
+        "action": "unforced_binary_phase",
+        "exact_query_brier_gain": 0.0,
+        "simulated_gain": 0.0,
+        "paired_se": 0.0,
+        "decision_seconds": 6.085100005748245e-05,
+        "likelihood_cells": 40
+      },
+      "full_hypothesis_EIG": {
+        "action": "calibrate_offset",
+        "exact_query_brier_gain": 1.4571552198500148e-05,
+        "simulated_gain": 2.6461130400344697e-05,
+        "paired_se": 3.187979210471873e-05,
+        "decision_seconds": 5.721500008348812e-05,
+        "likelihood_cells": 40
+      },
+      "query_weighted": {
+        "action": "phase_locked_force",
+        "exact_query_brier_gain": 0.05345609986877631,
+        "simulated_gain": 0.05244468084322583,
+        "paired_se": 0.0018454321373597093,
+        "decision_seconds": 5.8706999993773934e-05,
+        "likelihood_cells": 40
+      },
+      "disagreement": {
+        "action": "calibrate_offset",
+        "exact_query_brier_gain": 1.4571552198500148e-05,
+        "simulated_gain": 2.6461130400344697e-05,
+        "paired_se": 3.187979210471873e-05,
+        "decision_seconds": 9.543199996642215e-05,
+        "likelihood_cells": 40
+      }
+    }
+  }
+}

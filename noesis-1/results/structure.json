@@ -1,0 +1,20 @@
+{
+  "binary_causal_direction": {
+    "passive_likelihood_bayes_factor": 1.0,
+    "prior_brier": 0.25,
+    "queried_brier": 0.22437601135128613,
+    "exact_queried_brier": 0.22527472527472528,
+    "simulated_panels": 4000,
+    "action": "offline do(X=1), read Y",
+    "observed_pairs_per_trial": 24
+  },
+  "ar_sign_from_unsigned_sensor": {
+    "passive_likelihood_bayes_factor": 1.0,
+    "prior_brier": 0.25,
+    "queried_brier": 0.04524383430444233,
+    "exact_queried_brier": 0.04550643450245497,
+    "simulated_panels": 4000,
+    "action": "offline positive reset and signed read",
+    "observations_per_trial": 24
+  }
+}

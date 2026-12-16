@@ -1,0 +1,1 @@
+{"controls":[0,1,1,0],"observations":[[0,0,"a",1],[0,0,"a",1],[1,0,"b",0],[2,1,"d",1]],"new_observations":[[3,1,"e",1]],"joint_state":2,"terminal_window":2,"proposed_controls":[1,0]}

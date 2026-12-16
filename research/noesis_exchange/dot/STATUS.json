@@ -1,0 +1,27 @@
+{
+  "checkpoint": "NOESIS-1 LH003-A",
+  "base": "2bebf184e4105e83dd6ef30a32006ab0db960f42",
+  "completed": [
+    "controlled categorical masked-sensor HMM",
+    "paired sparse-anchor and duration sweeps",
+    "learned hidden copy controls",
+    "neural marginal comparator",
+    "exact verification",
+    "Fisher missing-joint diagnostic",
+    "two structure and two query acquisition demonstrations",
+    "chain scaling"
+  ],
+  "running": [],
+  "reproduce": "./reproduce.sh",
+  "next": [
+    "preregister unknown measurement-regime and abstention test",
+    "broaden graph families and approximate inference comparisons",
+    "evaluate trained likelihood geometry before architecture promotion"
+  ],
+  "publication": "Standalone synthetic experimental checkpoint on the noesis branch",
+  "current_architecture": "NOESIS-1 LH003-A",
+  "state": "completed",
+  "compute_scope": "CPU only",
+  "core_training_seconds_measured": 5.69,
+  "compute_note": "Core fitting only; diagnostics, orchestration and independent replay excluded"
+}

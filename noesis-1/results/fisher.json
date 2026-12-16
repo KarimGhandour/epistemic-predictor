@@ -1,0 +1,132 @@
+{
+  "rows": [
+    {
+      "joint_measurement_frequency": 0,
+      "eigenvalues": [
+        0.0,
+        2.083333333328248,
+        2.3809523809571433
+      ],
+      "query_results": [
+        {
+          "query": 0,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.41999999999915993,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.41999999999915993
+        },
+        {
+          "query": 1,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.4800000000011716,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.4800000000011716
+        },
+        {
+          "query": 2,
+          "null_overlap": 1.0,
+          "raw_pinv": 0.0,
+          "status": "unidentified",
+          "reported_crlb": null
+        }
+      ]
+    },
+    {
+      "joint_measurement_frequency": 0.0001,
+      "eigenvalues": [
+        0.0019836921220184665,
+        2.0837202175530942,
+        2.3815083919116775
+      ],
+      "query_results": [
+        {
+          "query": 0,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.4199580041979968,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.4199580041979968
+        },
+        {
+          "query": 1,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.4799520048017066,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.4799520048017066
+        },
+        {
+          "query": 2,
+          "null_overlap": 0.0,
+          "raw_pinv": 504.110388960687,
+          "status": "locally_identifiable",
+          "reported_crlb": 504.110388960687
+        }
+      ]
+    },
+    {
+      "joint_measurement_frequency": 0.001,
+      "eigenvalues": [
+        0.019797563710048913,
+        2.087200215677252,
+        2.3865538079186965
+      ],
+      "query_results": [
+        {
+          "query": 0,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.4195804195791392,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.4195804195791392
+        },
+        {
+          "query": 1,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.47952047952114374,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.47952047952114374
+        },
+        {
+          "query": 2,
+          "null_overlap": 0.0,
+          "raw_pinv": 50.510289710271074,
+          "status": "locally_identifiable",
+          "reported_crlb": 50.510289710271074
+        }
+      ]
+    },
+    {
+      "joint_measurement_frequency": 0.01,
+      "eigenvalues": [
+        0.19381801542479143,
+        2.121697127856709,
+        2.4414293011773314
+      ],
+      "query_results": [
+        {
+          "query": 0,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.4158415841564381,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.4158415841564381
+        },
+        {
+          "query": 1,
+          "null_overlap": 0.0,
+          "raw_pinv": 0.4752475247518094,
+          "status": "locally_identifiable",
+          "reported_crlb": 0.4752475247518094
+        },
+        {
+          "query": 2,
+          "null_overlap": 0.0,
+          "raw_pinv": 5.14930693069436,
+          "status": "locally_identifiable",
+          "reported_crlb": 5.14930693069436
+        }
+      ]
+    }
+  ],
+  "global_compatible_joint_range": [
+    0,
+    0.3
+  ]
+}

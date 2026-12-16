@@ -1,0 +1,79 @@
+{
+  "revisions": [
+    {
+      "unique_observations": 3,
+      "posterior": [
+        [
+          0.14126216358447402,
+          0.5000081934050645,
+          0.35872964301046145
+        ],
+        [
+          0.2323726441064009,
+          0.542015550507465,
+          0.22561180538613423
+        ],
+        [
+          0.06115930344609833,
+          0.5129350481577368,
+          0.42590564839616496
+        ],
+        [
+          0.2851319110675605,
+          0.3815151388841547,
+          0.3333529500482847
+        ]
+      ],
+      "joint_state": 2,
+      "joint_terminal_probability": 0.24400623809127478,
+      "log_evidence": -2.7528694126408984,
+      "future": [
+        0.3738109082119922,
+        0.3521295385245094,
+        0.27405955326349823
+      ],
+      "intervention_status": "in-model known control; not a causal guarantee"
+    },
+    {
+      "unique_observations": 4,
+      "posterior": [
+        [
+          0.14736548009672154,
+          0.46081729995876836,
+          0.39181721994451013
+        ],
+        [
+          0.24299202725478675,
+          0.47843708224691933,
+          0.2785708904982939
+        ],
+        [
+          0.031164371088221267,
+          0.4061708579767883,
+          0.5626647709349905
+        ],
+        [
+          0.04849022305870729,
+          0.3713937033541652,
+          0.5801160735871276
+        ]
+      ],
+      "joint_state": 2,
+      "joint_terminal_probability": 0.4246308327308125,
+      "log_evidence": -3.5016968305852094,
+      "future": [
+        0.3039481738147956,
+        0.36244334090681074,
+        0.33360848527839376
+      ],
+      "intervention_status": "in-model known control; not a causal guarantee"
+    }
+  ],
+  "limits": [
+    "fixed measurement mechanism",
+    "independent times given state",
+    "missingness not modeled as informative",
+    "same-ID dedup only",
+    "no guarantee under unmeasured interventions or mechanism shift"
+  ]
+}
