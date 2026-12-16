@@ -13,7 +13,7 @@ OUT = Path("../../results/noesis_astra")
 W = t.tensor([0.18, 0.042, 0.58, 0.29, 0.82, 0.09, 0.85, 0.21, 0.74], dtype=t.double)
 
 
-def draw(seed, n, k, rate, shift=False):
+def draw(seed, n, k, rate, shift=False, control=None, forced=0):
     g = t.Generator().manual_seed(seed)
     par = [(i - 1) // 2 for i in range(k)]
     u = t.randint(2, (n, k), generator=g)
@@ -25,9 +25,12 @@ def draw(seed, n, k, rate, shift=False):
     else:
         for i in range(1, k, 2):
             u[:, i + 1] = u[:, i]
+    if control is not None:
+        u[:, 1:] = control
     x = t.zeros_like(u)
     rand = t.rand(n, k, generator=g)
     x[:, 0] = rand[:, 0] < W[0]
+    x[:forced, 0] = rand[:forced, 0] < 0.5
     for i in range(1, k):
         x[:, i] = rand[:, i] < W[1 + 2 * u[:, i] + x[:, par[i]]]
     y = (t.rand(n, k, 2, generator=g) < W[5:].reshape(2, 2)[x]).long()

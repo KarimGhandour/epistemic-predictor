@@ -56,7 +56,7 @@ def unpack(v, kind):
     return v.sigmoid()
 
 
-def fit(u, y, x, par, kind, starts, floor=0.0):
+def fit(u, y, x, par, kind, starts, floor=0.0, smooth=False, forced=0):
     def decode(v):
         w = unpack(v, kind)
         if kind == "joint":
@@ -69,10 +69,17 @@ def fit(u, y, x, par, kind, starts, floor=0.0):
         opt = t.optim.LBFGS([v], max_iter=65, line_search_fn="strong_wolfe", tolerance_change=1e-11)
         labels = clamp(x)
 
-        def obj():
+        def obj(v=v, opt=opt, labels=labels):
             opt.zero_grad()
-            a, l = factors(decode(v), u, y, kind)
-            loss = -infer(a, l + labels, par)[0].mean()
+            a, local = factors(decode(v), u, y, kind)
+            if forced:
+                a = a.clone()
+                a[:forced, 0] = 0.0  # known assigned roots clamped by labels
+            loss = -infer(a, local + labels, par)[0].mean()
+            if smooth:
+                prob = decode(v)
+                binary = prob[:5] if kind == "joint" else prob
+                loss = loss - (prob.log().sum() + (-binary).log1p().sum()) / len(x)
             loss.backward()
             return loss
 

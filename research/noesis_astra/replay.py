@@ -9,16 +9,16 @@ from tree import clamp, factors, fit, infer, marg
 
 root = Path("../../noesis-0")
 sys.path.append(str(root / "src"))
-from core import TRUE, generate
+from core import TRUE, generate  # noqa: E402
 
 
 def query(w, u, y):
     par = list(range(-1, 7))
-    a, l = factors(w, u, y, "ind")
-    z, q = infer(a, l, par)
+    a, local = factors(w, u, y, "ind")
+    z, q = infer(a, local, par)
     mask = t.full_like(u, -1)
     mask[:, -4:] = 1
-    return marg(q, par), (infer(a, l + clamp(mask), par)[0] - z).exp()
+    return marg(q, par), (infer(a, local + clamp(mask), par)[0] - z).exp()
 
 
 def kl(p, q):
