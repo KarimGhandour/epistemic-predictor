@@ -1,0 +1,21 @@
+{
+  "shared_label_q": 4,
+  "integrated_cut_log_ranks": [
+    2.0,
+    2.0,
+    4.643856189774724
+  ],
+  "geometry_width_full_site_set": 2,
+  "exact_residual": 1,
+  "binary64_residual": 0.0,
+  "residues_3_5": [
+    1,
+    1
+  ],
+  "residual_15_residues_3_5": [
+    0,
+    0
+  ],
+  "binary_support_price_one_unit": 1,
+  "biased_bit_mutual_information": 0.08079313589591118
+}

@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "seed": 11,
+      "trajectories": 1536,
+      "observed": 16184,
+      "n_hmm": 9,
+      "n_direct": 17,
+      "train_windows": 4608
+    },
+    {
+      "seed": 19,
+      "trajectories": 1536,
+      "observed": 16190,
+      "n_hmm": 9,
+      "n_direct": 17,
+      "train_windows": 4608
+    },
+    {
+      "seed": 23,
+      "trajectories": 1536,
+      "observed": 16156,
+      "n_hmm": 9,
+      "n_direct": 17,
+      "train_windows": 4608
+    },
+    {
+      "seed": 29,
+      "trajectories": 1536,
+      "observed": 16334,
+      "n_hmm": 9,
+      "n_direct": 17,
+      "train_windows": 4608
+    },
+    {
+      "seed": 31,
+      "trajectories": 1536,
+      "observed": 16222,
+      "n_hmm": 9,
+      "n_direct": 17,
+      "train_windows": 4608
+    },
+    {
+      "seed": 43,
+      "trajectories": 1536,
+      "observed": 16172,
+      "n_hmm": 9,
+      "n_direct": 17,
+      "train_windows": 4608
+    }
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}

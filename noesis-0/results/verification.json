@@ -1,0 +1,288 @@
+{
+  "verified_placement_pairs": 56,
+  "exact_dyadic_max_error": 3.3306690738754696e-16,
+  "update_bayes_max_error": 3.3306690738754696e-16,
+  "examples": [
+    {
+      "case": 0,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 0,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 0,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 0,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 0,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 0,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 0,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 1,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 1,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 1,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 1,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 1,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 1,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 1,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 2,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 2,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 2,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 2,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 2,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 2,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 2,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 3,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 3,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 3,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 3,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 3,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 3,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 3,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 4,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 4,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 4,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 4,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 4,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 4,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 4,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 5,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 5,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 5,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 5,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 5,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 5,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 5,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 6,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 6,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 6,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 6,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 6,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 6,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 6,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 7,
+      "mode": "width",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 7,
+      "mode": "clique",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 7,
+      "mode": "clique_degree",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 7,
+      "mode": "mst",
+      "payload_bits_per_configuration": 15
+    },
+    {
+      "case": 7,
+      "mode": "cut_capacity",
+      "payload_bits_per_configuration": 24
+    },
+    {
+      "case": 7,
+      "mode": "route_aware",
+      "payload_bits_per_configuration": 12
+    },
+    {
+      "case": 7,
+      "mode": "topology_snake",
+      "payload_bits_per_configuration": 15
+    }
+  ],
+  "scope": "Exact for stored binary64 parameters interpreted as dyadics, not a certificate of model correctness."
+}

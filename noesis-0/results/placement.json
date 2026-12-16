@@ -1,0 +1,123 @@
+{
+  "generic": {
+    "clique": {
+      "cases": 16,
+      "mean_bit_hops": 321.375,
+      "mean_yx": 335.375,
+      "mean_peak": 29.1875,
+      "mean_fractional_gain": 0.2090727497873099,
+      "worst_fractional_gain": 0.1254480286738351,
+      "median_seconds": 0.009241329500000006
+    },
+    "clique_degree": {
+      "cases": 16,
+      "mean_bit_hops": 320.8125,
+      "mean_yx": 333.625,
+      "mean_peak": 30.9375,
+      "mean_fractional_gain": 0.21547763668289763,
+      "worst_fractional_gain": 0.12205567451820132,
+      "median_seconds": 0.009561089000001743
+    },
+    "cut_capacity": {
+      "cases": 16,
+      "mean_bit_hops": 410.6875,
+      "mean_yx": 410.375,
+      "mean_peak": 36.9375,
+      "mean_fractional_gain": 0.0,
+      "worst_fractional_gain": 0.0,
+      "median_seconds": 0.0018202924999997094
+    },
+    "mst": {
+      "cases": 16,
+      "mean_bit_hops": 338.3125,
+      "mean_yx": 337.3125,
+      "mean_peak": 31.9375,
+      "mean_fractional_gain": 0.16715079090657892,
+      "worst_fractional_gain": 0.06521739130434778,
+      "median_seconds": 0.023502613499999825
+    },
+    "route_aware": {
+      "cases": 16,
+      "mean_bit_hops": 310.3125,
+      "mean_yx": 358.875,
+      "mean_peak": 29.8125,
+      "mean_fractional_gain": 0.23961582179041618,
+      "worst_fractional_gain": 0.1871508379888268,
+      "median_seconds": 0.015629667500007827
+    },
+    "width": {
+      "cases": 16,
+      "mean_bit_hops": 330.8125,
+      "mean_yx": 330.4375,
+      "mean_peak": 31.5,
+      "mean_fractional_gain": 0.1841547005263461,
+      "worst_fractional_gain": 0.09420289855072461,
+      "median_seconds": 0.024548394999982293
+    }
+  },
+  "hmm": {
+    "clique": {
+      "cases": 32,
+      "mean_bit_hops": 120.15625,
+      "mean_yx": 120.65625,
+      "mean_peak": 3.21875,
+      "mean_fractional_gain": 0.4062006518448311,
+      "worst_fractional_gain": 0.26315789473684215,
+      "median_seconds": 0.003441439500008414
+    },
+    "clique_degree": {
+      "cases": 32,
+      "mean_bit_hops": 120.15625,
+      "mean_yx": 120.65625,
+      "mean_peak": 3.21875,
+      "mean_fractional_gain": 0.4062006518448311,
+      "worst_fractional_gain": 0.26315789473684215,
+      "median_seconds": 0.0036716660000024604
+    },
+    "cut_capacity": {
+      "cases": 32,
+      "mean_bit_hops": 190.5,
+      "mean_yx": 189.0,
+      "mean_peak": 4.8125,
+      "mean_fractional_gain": 0.0,
+      "worst_fractional_gain": 0.0,
+      "median_seconds": 0.0007639490000030946
+    },
+    "mst": {
+      "cases": 32,
+      "mean_bit_hops": 129.84375,
+      "mean_yx": 126.3125,
+      "mean_peak": 3.6875,
+      "mean_fractional_gain": 0.3336988462427941,
+      "worst_fractional_gain": 0.052631578947368474,
+      "median_seconds": 0.010410713999988275
+    },
+    "route_aware": {
+      "cases": 32,
+      "mean_bit_hops": 110.1875,
+      "mean_yx": 135.25,
+      "mean_peak": 2.84375,
+      "mean_fractional_gain": 0.4444225632742728,
+      "worst_fractional_gain": 0.26315789473684215,
+      "median_seconds": 0.008513984499998628
+    },
+    "topology_snake": {
+      "cases": 32,
+      "mean_bit_hops": 49.0,
+      "mean_yx": 48.0,
+      "mean_peak": 2.0,
+      "mean_fractional_gain": 0.5990201782988633,
+      "worst_fractional_gain": 0.21052631578947367,
+      "median_seconds": 0.0
+    },
+    "width": {
+      "cases": 32,
+      "mean_bit_hops": 124.15625,
+      "mean_yx": 122.1875,
+      "mean_peak": 3.4375,
+      "mean_fractional_gain": 0.37098848907281834,
+      "worst_fractional_gain": 0.21052631578947367,
+      "median_seconds": 0.008979766999999583
+    }
+  }
+}

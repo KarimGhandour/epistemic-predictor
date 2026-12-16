@@ -1,0 +1,77 @@
+{
+  "times": 8,
+  "horizon": 4,
+  "unique_events": 6,
+  "p_state_1": [
+    0.26248538564268525,
+    0.26969991205406535,
+    0.5937785812471078,
+    0.5741933530852912,
+    0.3320395839325769,
+    0.19701507224209225,
+    0.38083849378127427,
+    0.46831281835145805
+  ],
+  "p_all_1_in_final_window": 0.1147078680764584,
+  "log_evidence": -4.4869007898661675,
+  "assumptions": [
+    "first-order state given supplied controls",
+    "independent events given current state",
+    "unchanged reporting lineage must retain original identity",
+    "missingness is not modeled"
+  ],
+  "top_worlds": [
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p": 0.13129084929940568
+    },
+    {
+      "path": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p": 0.05876479041287637
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "p": 0.05420561100102597
+    },
+    {
+      "path": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "p": 0.04846012104759463
+    }
+  ]
+}

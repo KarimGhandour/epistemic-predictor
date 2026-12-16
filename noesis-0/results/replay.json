@@ -1,0 +1,47 @@
+{
+  "exhaustive_checks.csv": {
+    "rows": 18,
+    "timing_excluded": true
+  },
+  "inference.csv": {
+    "rows": 96,
+    "timing_excluded": true
+  },
+  "dependency-scale.csv": {
+    "rows": 36,
+    "timing_excluded": true
+  },
+  "duplicates.csv": {
+    "rows": 60,
+    "timing_excluded": true
+  },
+  "placement.csv": {
+    "rows": 320,
+    "timing_excluded": true
+  },
+  "latent.csv": {
+    "rows": 18,
+    "timing_excluded": true
+  },
+  "em-11.npz": "all stored arrays bitwise identical",
+  "em-19.npz": "all stored arrays bitwise identical",
+  "em-23.npz": "all stored arrays bitwise identical",
+  "em-29.npz": "all stored arrays bitwise identical",
+  "em-31.npz": "all stored arrays bitwise identical",
+  "em-43.npz": "all stored arrays bitwise identical",
+  "fit-11.npz": "all stored arrays bitwise identical",
+  "fit-19.npz": "all stored arrays bitwise identical",
+  "fit-23.npz": "all stored arrays bitwise identical",
+  "fit-29.npz": "all stored arrays bitwise identical",
+  "fit-31.npz": "all stored arrays bitwise identical",
+  "fit-43.npz": "all stored arrays bitwise identical",
+  "lag2-11.npz": "all stored arrays bitwise identical",
+  "lag2-19.npz": "all stored arrays bitwise identical",
+  "lag2-23.npz": "all stored arrays bitwise identical",
+  "lag2-29.npz": "all stored arrays bitwise identical",
+  "lag2-31.npz": "all stored arrays bitwise identical",
+  "lag2-43.npz": "all stored arrays bitwise identical",
+  "verification.json": "byte-identical",
+  "arithmetic-audit.json": "byte-identical",
+  "example-posterior.json": "byte-identical"
+}

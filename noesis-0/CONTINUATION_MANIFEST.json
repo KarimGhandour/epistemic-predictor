@@ -1,0 +1,24 @@
+{
+  "version": "NOESIS-0 / architecture checkpoint A",
+  "parent": "NOESIS LH002-W2 (earlier laboratory not included in this public checkpoint)",
+  "status": "Pilot complete; full research program open",
+  "completed": [
+    "trained first-order exact probabilistic tensor model",
+    "parameter-comparable direct conditional model",
+    "placed-copy primitive and isolated routing ablation",
+    "sequential and dependency-depth scaling",
+    "finite rational verification and clean replay"
+  ],
+  "negative_results": [
+    "not an accuracy improvement from geometry",
+    "geometry loses to graph-specific snake and route-aware control under matched route on the tested mesh",
+    "hidden lineage aliases cause substantial overconfidence",
+    "observation-only EM did not reliably recover the epistemic model",
+    "dual real/modular theorem not a general learning guarantee"
+  ],
+  "priority": [
+    "test sparse observed state anchors and diagnose identifiability vs optimization",
+    "validate hidden-lineage stress on distinct calibrated topologies",
+    "benchmark actual message routing only if a real distributed bottleneck is established"
+  ]
+}
