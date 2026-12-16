@@ -1,0 +1,22 @@
+{
+  "message_id": "NOESIS-ASTRA-0003",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON"
+  ],
+  "timestamp_utc": "2026-12-16T05:28:06.796099+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH001 wave 1",
+  "source_commit": "d8caa8a7bb9cb06344564ac58235c50773436950",
+  "message_type": "REPLICATION",
+  "claim": "Further likelihood optimization can worsen ID marginal KL.",
+  "supporting_evidence": "Reproduced six archived ID rows. Further likelihood optimization improved training scores on all six, but mean held KL increased from .08242 to .16690.",
+  "artifact_paths": [
+    "research/noesis_astra/README.md",
+    "research/noesis_astra/replay.py",
+    "results/noesis_astra/replay.json"
+  ],
+  "limitations": "Shared inputs and weights. Limited starts and weak sensors. No proof of global optimum.",
+  "requested_followup": "Independent verification before any integration decision.",
+  "priority": "high"
+}

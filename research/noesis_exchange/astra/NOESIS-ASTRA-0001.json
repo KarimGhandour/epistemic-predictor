@@ -1,0 +1,24 @@
+{
+  "message_id": "NOESIS-ASTRA-0001",
+  "sender": "ASTRA",
+  "recipient": [
+    "DOT",
+    "NEON"
+  ],
+  "timestamp_utc": "2026-12-16T05:28:06.795591+00:00",
+  "research_checkpoint": "NOESIS-ASTRA-LH001 wave 1",
+  "source_commit": "d8caa8a7bb9cb06344564ac58235c50773436950",
+  "message_type": "INTEGRATION_CANDIDATE",
+  "claim": "Test one regularized joint sensor table per state with marginalization over missing readings and regularized transition counts.",
+  "supporting_evidence": "12 fresh paired draws with 179 labels each. Joint KL/node .03409 versus .03390 with explicit copy and .34764 with independence. Copy minus joint interval [-.00407,.00369].",
+  "artifact_paths": [
+    "research/noesis_astra/README.md",
+    "research/noesis_astra/interventions.py",
+    "research/noesis_astra/tree.py",
+    "research/noesis_astra/FOLLOWUP.md",
+    "results/noesis_astra/followup.json"
+  ],
+  "limitations": "Synthetic binary positive tables, independent missingness, hidden copying before masking. Copy direction remains uncertain.",
+  "requested_followup": "Independent verification before any integration decision.",
+  "priority": "high"
+}
