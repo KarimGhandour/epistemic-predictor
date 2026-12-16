@@ -24,7 +24,7 @@ assert (
 out = Path("results/lh002")
 
 
-def job(args):
+def job(args, size=None):
     s, strong = args
     tick = time.process_time()
     truth = n.NOESIS0_TRUE_HIGH_SNR if strong else d.TRUE
@@ -39,7 +39,7 @@ def job(args):
             assert np.array_equal(a, b)
         return u, y, d.obs_counts(y)
 
-    u, y, c = data(s, 1536, "id")
+    u, y, c = data(s, size or 1536, "id")
     ev = []
     for j, m in enumerate(["id", "composition", "misspecified"]):
         a, _, b = data(991000 + s * 101 + j, 384, m)
@@ -103,6 +103,11 @@ def job(args):
         paths[key] = trace
         record(key, w, d.predict(w, u, c, 4)[2].mean(), reg, str(opt.message))
 
+    if size:
+        optimize("oracle_start", truth, 0)
+        np.savez_compressed(out / f"scale{s}-{size}.npz", **paths)
+        return dict(seed=s, size=size, cpu=time.process_time() - tick, **rows[0])
+
     def em(key, start, step, limit, reg=0):
         w = start
         tr = []
@@ -115,8 +120,6 @@ def job(args):
                 break
             if reg:
                 # Independent posterior counts via finite probability backward pass
-                P, A, L = d.factors(w, u, c)
-                d.forward(P, A, L)
                 g = d.predict(w, u, c, 4)[0]
                 post = np.stack([1 - g, g], 2)
                 totals = np.r_[
